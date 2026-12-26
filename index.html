@@ -1147,6 +1147,95 @@ const MACHINES=[{
       safe:'Không đưa tay hoặc vật dụng vào cửa hút khi hệ thống hoạt động. Không bịt kín đường hút / lỗ thoát theo cách không được nhà sản xuất cho phép.',
       source:'Căn cứ trực tiếp: Manual Chapter V, PDF tr. 110–111: contour mở có thể làm mất vacuum; máy có tùy chọn sẽ tăng công suất bơm để duy trì áp suất trong quá trình cắt.',
       parts:['cpv']
+    },
+    {
+      id:'phase-imbalance',code:'THREE-PHASE-VOLTAGE-IMBALANCE',state:'hypothesis',
+      title:'Máy báo lỗi nguồn hoặc servo lỗi ngẫu nhiên do điện áp ba pha mất cân bằng',
+      summary:'Máy có thể khởi động lúc được lúc không, nhiều drive báo lỗi cùng lúc hoặc lỗi xuất hiện khi tải tăng; cần loại trừ nguồn cấp ba pha trước khi kết luận hỏng drive.',
+      causes:['Điện áp giữa các pha không cân bằng hoặc sụt khi tải lớn.','Một pha mất tiếp xúc tại cầu đấu, cầu dao hoặc contactor nguồn.','Đầu cos / điểm đấu nguồn bị lỏng, oxy hóa hoặc phát nhiệt.'],
+      checks:['Ghi điện áp từng cặp pha tại điểm đo được phép và so sánh khi máy nghỉ với lúc tải hoạt động; người đo phải đủ chuyên môn và dùng PPE phù hợp.','Kiểm tra lịch sử lỗi: nhiều drive cùng báo lỗi đồng thời thường cần kiểm tra nguồn chung trước.','Sau khi cô lập và khóa nguồn, kiểm tra dấu cháy, đổi màu, lỏng tại đầu nối và contactor nguồn.','Đối chiếu điện áp danh định trên nhãn máy / cấu hình thực tế; không mặc định mọi máy đều dùng đúng cấu hình 400 V.'],
+      safe:'Đo điện áp trong tủ đang mang điện chỉ do thợ điện đủ chuyên môn thực hiện. Manual yêu cầu nguồn ổn định trong giới hạn ±5% theo cấu hình nêu trong tài liệu; phải đối chiếu nhãn máy thực tế.',
+      source:'Manual Chapter I, PDF tr. 12: cấu hình cấp nguồn được nêu là 400 V, 50 Hz, 3 pha/N/PE và điện áp ổn định ±5%; Chapter I, PDF tr. 6–7: chỉ chuyên gia được làm việc với nguồn điện và phải kiểm tra kết nối/dây hỏng.'
+    },{
+      id:'loose-electrical-terminal',code:'INTERMITTENT-LOOSE-ELECTRICAL-CONNECTION',
+      state:'hypothesis',title:'Máy chập chờn khi rung hoặc khi cầu cắt di chuyển do đầu nối điện lỏng',
+      summary:'Lỗi xuất hiện không cố định: cảm biến mất tín hiệu thoáng qua, drive ngắt hoặc máy dừng khi cầu / đầu cắt di chuyển.',
+      causes:['Đầu nối tại tủ điện, hộp nối hoặc đầu nối chuyển động bị lỏng.','Dây dẫn bị gãy ngầm gần vị trí uốn / xích dẫn cáp.','Tiếp điểm connector bị oxy hóa hoặc khóa giắc chưa chặt.'],
+      checks:['Ghi lại vị trí trục và điều kiện xảy ra lỗi; xem lỗi có lặp lại ở một vùng hành trình hay không.','Đọc trạng thái DI và mã lỗi drive tại thời điểm lỗi nếu hệ thống lưu được; không chỉ dựa vào việc reset hết lỗi.','Cô lập, khóa nguồn; kiểm tra bằng mắt và kiểm tra độ chắc của đầu nối theo quy trình siết của nhà sản xuất.','Kiểm tra vỏ cáp, bán kính uốn, điểm kẹp và dây trong xích dẫn cáp; thay dây hỏng đúng chủng loại.','Sau sửa chữa, kiểm tra lại toàn bộ chức năng bảo vệ và chạy thử có giám sát.'],
+      safe:'Không lắc, kéo hoặc chạm dây trong tủ khi máy đang cấp điện để tìm lỗi. Manual yêu cầu cô lập nguồn, khóa chống đóng điện lại trước bảo trì và xử lý ngay các kết nối lỏng / dây hư.',
+      source:'Manual Chapter I, PDF tr. 6–7 và tr. 13: kiểm tra thiết bị điện định kỳ, xử lý kết nối lỏng/dây hỏng; bảo trì phải cắt nguồn và khóa chống đóng điện ngoài ý muốn.'
+    },{
+      id:'control-fuse-open',code:'CONTROL-CIRCUIT-FUSE-OPEN',
+      state:'hypothesis',title:'Mất một nhóm chức năng điều khiển do cầu chì nhánh bị đứt',
+      summary:'Một nhóm cảm biến, van hoặc module không hoạt động trong khi các phần khác của máy vẫn có điện.',
+      causes:['Cầu chì nhánh nguồn điều khiển bị đứt do quá tải hoặc chạm chập phía sau.','Đế cầu chì tiếp xúc kém hoặc bị phát nhiệt.','Thiết bị / dây dẫn trên nhánh bị hỏng gây dòng bất thường.'],
+      checks:['Xác định chính xác nhóm thiết bị mất chức năng và lần theo sơ đồ điện đúng phiên bản máy để tìm nhánh cấp nguồn.','Cô lập nguồn, khóa chống đóng điện; kiểm tra cầu chì và đế cầu chì bằng dụng cụ phù hợp.','Nếu cầu chì đứt, kiểm tra nguyên nhân phía tải trước khi thay; không thay cầu chì dòng lớn hơn hoặc nối tắt.','Chỉ thay đúng loại, dòng định mức, đặc tính tác động và khả năng cắt theo sơ đồ / linh kiện gốc.','Cấp điện lại theo quy trình, quan sát xem cầu chì có tiếp tục đứt và ghi nhận thiết bị gây lỗi.'],
+      safe:'Không câu tắt cầu chì, không tăng trị số cầu chì để máy chạy tạm. Công việc trong tủ điện chỉ dành cho người đủ chuyên môn sau khi cô lập nguồn.',
+      source:'Manual Chapter I, PDF tr. 6–7 và tr. 13 yêu cầu người có chuyên môn xử lý điện, cô lập nguồn trước bảo trì và khắc phục hư hỏng điện. Việc định vị cầu chì phải dựa trên sơ đồ điện đúng máy.'
+    },{
+      id:'di-wiring-open',code:'DIGITAL-INPUT-WIRING-OPEN',
+      state:'hypothesis',title:'Một đầu vào số luôn ở 0 do đứt dây hoặc mất nguồn cảm biến',
+      summary:'Một cảm biến / công tắc không được NextGen nhận dù cơ cấu đã tới vị trí; trạng thái DI không đổi khi tác động đúng điều kiện.',
+      causes:['Đứt dây tín hiệu hoặc dây nguồn của cảm biến.','Mất nguồn cấp chung cho nhóm cảm biến hoặc mất dây common.','Giắc cắm lỏng, chân connector tụt hoặc tiếp điểm oxy hóa.','Bản thân cảm biến hỏng hoặc chưa được tác động đúng vị trí.'],
+      checks:['Mở cửa sổ Digital Inputs theo Chapter VII và ghi trạng thái DI khi cơ cấu ở hai trạng thái thực tế khác nhau.','Xác định đúng cảm biến và chân tín hiệu trên sơ đồ điện; không suy đoán địa chỉ DI từ tên cơ cấu.','Cô lập nguồn trước khi tháo giắc / kiểm tra liên tục dây; kiểm tra nguồn cảm biến theo đúng điện áp ghi trên sơ đồ và nhãn thiết bị.','Nếu dây và nguồn tốt, kiểm tra vị trí lắp, khe hở tác động và cảm biến theo datasheet đúng model.','Sau khi khắc phục, xác nhận DI chuyển trạng thái ổn định và chức năng liên quan hoạt động bình thường.'],
+      safe:'Không chập thử chân DI hoặc cấp điện ngoài vào module PLC. Trạng thái DI chỉ là thông tin logic, không tự chứng minh cảm biến hỏng.',
+      source:'Manual Chapter VII, PDF tr. 4–5: NextGen có màn hình hiển thị trạng thái Digital Inputs/Outputs bằng trạng thái 0/1. Manual Chapter I, PDF tr. 6–7: chỉ người chuyên môn làm việc điện và phải kiểm tra dây / kết nối.'
+    },{
+      id:'di-noise-chatter',code:'DIGITAL-INPUT-NOISE-CHATTER',
+      state:'hypothesis',title:'Tín hiệu DI nhấp nháy khiến máy lúc nhận lúc không',
+      summary:'Trạng thái đầu vào số thay đổi bất thường dù cơ cấu đứng yên, gây báo lỗi không ổn định hoặc chu trình bị ngắt.',
+      causes:['Đầu nối / dây tín hiệu tiếp xúc chập chờn.','Dây cảm biến đi chung tuyến với dây công suất hoặc bị ảnh hưởng nhiễu điện từ.','Nguồn DC cấp cảm biến không ổn định.','Cảm biến lắp lệch, rung hoặc khoảng cách tác động sát ngưỡng.'],
+      checks:['Quan sát trạng thái DI trên màn hình Digital Inputs khi cơ cấu đứng yên và khi máy ở điều kiện gây lỗi.','Đối chiếu trạng thái DI với đèn báo trên cảm biến (nếu model có LED) và kiểm tra vị trí cơ khí.','Cô lập nguồn rồi kiểm tra đầu nối, lớp cách điện, điểm kẹp và tuyến đi dây; xem có dây tín hiệu bị bó sát cáp motor / drive hay không.','Người có chuyên môn đo nguồn cảm biến và kiểm tra tín hiệu theo sơ đồ, dùng thiết bị đo phù hợp; không tự ý thêm bộ lọc hoặc đổi kiểu đấu.','Sau sửa chữa kiểm tra tín hiệu qua nhiều chu kỳ vận hành.'],
+      safe:'Không tháo nắp tủ hoặc đo tín hiệu trong mạch đang điện nếu không đủ chuyên môn. Không vô hiệu hóa interlock để tránh lỗi DI.',
+      source:'Manual Chapter VII, PDF tr. 4–5 hướng dẫn xem trạng thái DI; Chapter I, PDF tr. 6–7 yêu cầu kiểm tra định kỳ thiết bị điện, kết nối và dây dẫn.'
+    },{
+      id:'do-load-short',code:'DIGITAL-OUTPUT-LOAD-SHORT',
+      state:'hypothesis',title:'Lệnh DO có nhưng đầu ra bị bảo vệ do tải chập hoặc quá dòng',
+      summary:'Phần mềm phát lệnh nhưng thiết bị đầu ra không hoạt động; có thể xảy ra khi cuộn van, relay hoặc dây tải bị chập.',
+      causes:['Cuộn coil hoặc tải đầu ra bị chập / suy giảm cách điện.','Dây từ module DO tới tải bị chạm vỏ hoặc chạm nhau.','Tải không đúng điện áp / loại ngõ ra được thiết kế.','Kênh DO hoặc phần tử bảo vệ đầu ra đã hỏng sau sự cố tải.'],
+      checks:['Ghi đúng tên DO và trạng thái lệnh trong phần Digital Outputs; đối chiếu sơ đồ để xác định loại module và tải.','Cô lập nguồn; kiểm tra dây tải, coil và connector theo thông số của đúng linh kiện.','Tách tải khỏi mạch chỉ theo quy trình kỹ thuật được phê duyệt; không thử bằng cách chập chân hoặc thay tải tùy tiện.','Kiểm tra module DO và phần tử bảo vệ theo tài liệu hãng của module; phân biệt lỗi tải với lỗi kênh xuất.','Sau sửa chữa kiểm tra tải hoạt động đúng và không phát nhiệt bất thường.'],
+      safe:'Không ép DO ON để thử khi chưa xác định tải và vùng chuyển động; DO có thể kích hoạt cơ cấu thật. Không đoản mạch đầu ra để kiểm tra.',
+      source:'Manual Chapter VII, PDF tr. 4–5 có chức năng hiển thị và thay đổi Digital Outputs; việc thay đổi DO có thể điều khiển thiết bị thực. Chapter I, PDF tr. 6–7 quy định công việc điện cho chuyên gia.'
+    },{
+      id:'relay-contact-burn',code:'CONTROL-RELAY-CONTACT-BURN',
+      state:'hypothesis',title:'Có lệnh điều khiển nhưng contactor / relay không đóng ổn định',
+      summary:'Thiết bị đóng cắt không hút, rung, phát tiếng rè hoặc có lúc đóng lúc không dù điều kiện điều khiển đã thỏa.',
+      causes:['Cuộn hút không nhận đúng điện áp hoặc bị hở / chập.','Tiếp điểm relay / contactor mòn, cháy hoặc tăng điện trở tiếp xúc.','Mạch liên động phía trước chưa cấp lệnh hoặc nguồn điều khiển bị sụt.','Đầu nối cuộn hút hoặc tiếp điểm phụ bị lỏng.'],
+      checks:['Xác định relay / contactor trên sơ đồ điện và kiểm tra trạng thái điều khiển tương ứng; không đoán theo vị trí trong tủ.','Ghi nhận triệu chứng: không hút, rung, hút nhưng tải không cấp, hay tiếp điểm phụ không phản hồi.','Cô lập nguồn và kiểm tra dấu cháy, biến dạng, tiếp điểm, đầu nối và cơ cấu cơ khí.','Người đủ chuyên môn đo điện áp cuộn hút và kiểm tra tiếp điểm theo thông số ghi trên thiết bị / sơ đồ.','Thay đúng mã hoặc linh kiện được nhà sản xuất chấp thuận; xác nhận lại liên động và chức năng bảo vệ.'],
+      safe:'Không giữ tay ép contactor đóng hoặc đấu tắt tiếp điểm để máy chạy. Chỉ kiểm tra mạch điện bởi người đủ chuyên môn sau khi cô lập nguồn.',
+      source:'Manual Chapter I, PDF tr. 6–7: thiết bị điện cần kiểm tra định kỳ, kết nối lỏng / dây hỏng phải xử lý; chỉ chuyên gia được làm việc nguồn điện.'
+    },{
+      id:'solenoid-coil-open',code:'SOLENOID-COIL-OPEN-OR-BURN',
+      state:'hypothesis',title:'Van điện từ không tác động do cuộn coil hở hoặc cháy',
+      summary:'NextGen có thể phát lệnh DO nhưng van không chuyển trạng thái; đèn LED trên coil có thể không sáng hoặc coil nóng bất thường.',
+      causes:['Cuộn coil bị đứt hoặc cháy.','Điện áp / loại coil không khớp với nguồn điều khiển.','Giắc coil hoặc dây cấp bị lỏng, oxy hóa.','Van bị kẹt cơ khí đồng thời với lỗi điện, khiến dễ nhầm nguyên nhân.'],
+      checks:['Xác định đúng mã van, điện áp coil và sơ đồ dây trước khi đo.','Quan sát trạng thái DO và LED coil nếu có; không coi LED sáng là bằng chứng van đã chuyển cơ khí.','Cô lập nguồn; tháo giắc theo quy trình và kiểm tra coil bằng phép đo phù hợp với thông số nhà sản xuất.','Kiểm tra dây, giắc, nguồn cấp và cơ cấu van; tách riêng lỗi điện coil với kẹt khí / kẹt spool.','Thay coil đúng điện áp, công suất và chuẩn đầu nối; kiểm tra lại chu trình sau khi lắp.'],
+      safe:'Không cấp điện trực tiếp từ nguồn ngoài vào coil khi chưa xác nhận điện áp và sơ đồ. Không thao tác van khi cơ cấu có thể chuyển động bất ngờ.',
+      source:'Manual Chapter VII, PDF tr. 4–5 cung cấp trạng thái DI/DO; Chapter I, PDF tr. 6–7 quy định an toàn làm việc điện. Danh mục phụ tùng có cụm van điện từ, nhưng mã coil phải xác minh trên máy.'
+    },{
+      id:'encoder-feedback-intermittent',code:'AXIS-ENCODER-FEEDBACK-INTERMITTENT',
+      state:'hypothesis',title:'Trục servo báo lỗi phản hồi vị trí chập chờn do cáp encoder / feedback',
+      summary:'Một trục có thể báo lỗi vị trí, mất tham chiếu hoặc dừng bất thường; lỗi thay đổi theo vị trí chuyển động của cáp.',
+      causes:['Cáp encoder / feedback đứt ngầm hoặc connector khóa chưa chặt.','Chân connector cong, bẩn hoặc oxy hóa.','Cáp bị gập quá bán kính cho phép trong xích dẫn cáp.','Nguồn cấp encoder hoặc đầu feedback trên drive có vấn đề.'],
+      checks:['Ghi lại trục, mã alarm drive và vị trí hành trình khi lỗi xuất hiện; không chỉ xóa alarm rồi chạy tiếp.','Đối chiếu mã cáp / connector và sơ đồ của đúng drive, motor đang lắp.','Cô lập nguồn theo quy trình; kiểm tra vỏ cáp, đầu nối, khóa connector và tuyến xích dẫn cáp.','Người có chuyên môn kiểm tra nguồn feedback và tín hiệu bằng dụng cụ / quy trình của hãng drive; không đoán chân tín hiệu.','Sau sửa chữa thực hiện quy trình tham chiếu trục và chạy thử có giám sát.'],
+      safe:'Không rút / cắm cáp encoder khi drive còn cấp nguồn. Không tráo cáp giữa các trục nếu chưa xác minh pinout và cấu hình.',
+      source:'Manual Chapter VII, PDF tr. 3–4 mô tả các trục X/Y/C/Z và chức năng định vị thủ công; Chapter I, PDF tr. 6–7 yêu cầu xử lý dây điện hư hỏng. Phần kiểm tra encoder là hướng khoanh vùng kỹ thuật, cần đối chiếu manual drive thực tế.'
+    },{
+      id:'cabinet-overheat-electrical',code:'ELECTRICAL-CABINET-OVERHEAT',
+      state:'hypothesis',title:'Tủ điện nóng bất thường khiến máy lỗi sau một thời gian chạy',
+      summary:'Máy chạy nguội bình thường nhưng sau thời gian vận hành xuất hiện lỗi drive, PLC hoặc nguồn điều khiển; sau khi nguội có thể chạy lại.',
+      causes:['Quạt / bộ lọc thông gió tủ điện bẩn hoặc không hoạt động.','Nhiệt độ môi trường vượt điều kiện vận hành cho phép.','Đầu nối công suất lỏng tạo điểm phát nhiệt.','Drive hoặc nguồn điều khiển bị quá tải / tản nhiệt kém.'],
+      checks:['Ghi thời gian từ lúc khởi động đến khi lỗi và nhiệt độ môi trường / cảnh báo thiết bị nếu có.','Kiểm tra bên ngoài tình trạng quạt, lưới lọc và luồng gió; không mở tủ khi đang cấp điện.','Cô lập nguồn, khóa chống đóng điện rồi kiểm tra bụi, đường gió, dấu đổi màu hoặc phát nhiệt ở đầu nối.','Đối chiếu giới hạn nhiệt độ của drive / nguồn theo datasheet đúng mã; không dùng ngưỡng chung cho mọi thiết bị.','Khắc phục thông gió hoặc điểm tiếp xúc lỗi, sau đó theo dõi máy trong chu kỳ tải tương đương.'],
+      safe:'Không thổi khí nén bụi vào tủ khi thiết bị đang cấp điện. Không chạm hoặc đo nhiệt trực tiếp lên thanh cái / đầu nối đang mang điện.',
+      source:'Manual Chapter I, PDF tr. 12 quy định điều kiện môi trường vận hành +5…+35 °C và độ ẩm không ngưng tụ; Chapter I, PDF tr. 6–7 yêu cầu kiểm tra thiết bị điện và dây nối định kỳ.'
+    },{
+      id:'protective-earth-continuity',code:'PROTECTIVE-EARTH-CONTINUITY',
+      state:'hypothesis',title:'Nhiễu hoặc cảnh báo điện bất thường do dây PE / tiếp địa bảo vệ không tốt',
+      summary:'Có thể xuất hiện nhiễu tín hiệu, lỗi không ổn định hoặc dấu hiệu bất thường liên quan an toàn điện; cần kiểm tra hệ thống PE thay vì tự ý nối đất bổ sung.',
+      causes:['Dây PE lỏng hoặc đứt tại điểm đấu nối.','Liên kết đẳng thế giữa tủ, khung máy và các cụm chuyển động bị gián đoạn.','Điểm tiếp địa bị oxy hóa hoặc lắp sai sau bảo trì / di chuyển máy.'],
+      checks:['Đối chiếu sơ đồ điện và cấu hình nguồn của máy để xác định đúng điểm PE / bonding.','Cô lập nguồn; kiểm tra trực quan dây PE, đầu cos, điểm bắt vào khung và dấu ăn mòn.','Người có chuyên môn đo tính liên tục của PE bằng thiết bị kiểm tra phù hợp theo tiêu chuẩn áp dụng.','Kiểm tra lại sau khi máy được di chuyển, thay dây nguồn hoặc sửa tủ điện.','Chỉ đưa máy vào vận hành khi kết quả kiểm tra bảo vệ đạt yêu cầu.'],
+      safe:'Không tháo dây PE để thử nhiễu và không dùng dây tín hiệu / ống khí làm tiếp địa thay thế. Đây là hạng mục an toàn bắt buộc do người đủ chuyên môn thực hiện.',
+      source:'Manual Chapter I, PDF tr. 12 nêu cấu hình nguồn có PE; Chapter I, PDF tr. 6–7 yêu cầu công việc điện do chuyên gia thực hiện và thiết bị điện phải được kiểm tra định kỳ.'
     }
   ]
 }];
