@@ -1466,7 +1466,7 @@ function renderModule(m,tab){
    {title:'User Manual gốc (English)',sub:'PDF chính hãng Delta · xem trực tiếp trong trang',id:'modulePdfManual'},
    {title:'Catalogue gốc (English)',sub:'PDF chính hãng Delta · xem trực tiếp trong trang',id:'modulePdfCatalog'}
   ];
-  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt – tra cứu tại chỗ</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Đọc trực tiếp</span></div><div id="moduleManualVi" class="manual-content"><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div><div class="act"><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div></div>'+
+  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
   '<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem ngay trên web</button></div></div>').join('')+
   '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div></div>'+
   '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem nhúng · nguồn PDF chính hãng Delta</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Delta PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a>.</p></div>';
@@ -1484,20 +1484,32 @@ function renderModule(m,tab){
   $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
  }
  if(tab==='manuals'){
-  loadModuleManual(m);
+  const viButton=document.querySelector('#toggleModuleManualVi');
+  const viPanel=document.querySelector('#moduleManualVi');
+  let viLoaded=false;
+  viButton.addEventListener('click',()=>{
+   const willShow=viPanel.hidden;
+   viPanel.hidden=!willShow;
+   viButton.textContent=willShow?'Thu gọn bản dịch tiếng Việt':'Xem bản dịch tiếng Việt';
+   if(willShow&&!viLoaded){loadModuleManual(m);viLoaded=true;}
+  });
   const manualUrl=m.manual,catalogUrl=m.catalog;
   const openPdf=(url,title)=>{
-   const panel=$('#modulePdfViewer'),frame=$('#modulePdfFrame');
+   const panel=document.querySelector('#modulePdfViewer');
+   const frame=document.querySelector('#modulePdfFrame');
    if(!panel||!frame)return;
-   $('#modulePdfTitle').text(title);
-   $('#modulePdfDirect').attr('href',url);
-   frame.attr('src','https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(url));
-   panel.prop('hidden',false);
-   panel[0].scrollIntoView({behavior:'smooth',block:'start'});
+   document.querySelector('#modulePdfTitle').textContent=title;
+   document.querySelector('#modulePdfDirect').href=url;
+   frame.src=url;
+   panel.hidden=false;
+   panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  $('#modulePdfManual').on('click',()=>openPdf(manualUrl,'User Manual gốc (English)'));
-  $('#modulePdfCatalog').on('click',()=>openPdf(catalogUrl,'Catalogue gốc (English)'));
-  $('#closeModulePdf').on('click',()=>{$('#modulePdfFrame').attr('src','about:blank');$('#modulePdfViewer').prop('hidden',true)});
+  document.querySelector('#modulePdfManual').addEventListener('click',()=>openPdf(manualUrl,'User Manual gốc (English)'));
+  document.querySelector('#modulePdfCatalog').addEventListener('click',()=>openPdf(catalogUrl,'Catalogue gốc (English)'));
+  document.querySelector('#closeModulePdf').addEventListener('click',()=>{
+   document.querySelector('#modulePdfFrame').src='about:blank';
+   document.querySelector('#modulePdfViewer').hidden=true;
+  });
  }
 }
 function mdInline(text){
