@@ -23,7 +23,7 @@ button{cursor:pointer}
 .side-item:hover{background:#35414d;color:#fff;transform:translateX(2px)}
 .side-item.active{background:#3a4652;color:#fff;box-shadow:inset 3px 0 #c0cbd5}
 .side-item .side-icon{width:19px;flex:0 0 19px;text-align:center;color:#c0cbd5}
-.side-subnav{display:grid;gap:2px;padding:3px 0 8px 19px}
+.side-subnav{display:grid;gap:2px;padding:3px 0 8px 19px}.side-parent{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}.side-chevron{margin-left:auto;color:#9eabb7}.side-subnav.collapsed{display:none}
 .side-subnav .side-item{min-height:36px;padding:8px 10px;font-size:12px}
 .side-footer{margin-top:auto;padding:16px 10px 3px;border-top:1px solid #46525e;color:#94a2ae;font-size:10px;line-height:1.5}
 .side-toggle{display:none}
@@ -129,12 +129,16 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 <body>
 <aside class="sidebar" id="sidebar">
   <a class="side-brand" href="#/" title="Về trang chủ"><span class="logo">R</span><span>REPAIR HANDBOOK<br><small style="font-size:9px;color:#aab5bf;letter-spacing:1.2px">TRUNG TÂM TRA CỨU</small></span></a>
-  <div class="side-label">KHÔNG GIAN TRA CỨU</div>
-  <a class="side-item" id="sideHome" href="#/"><span class="side-icon">⌂</span><span>Trang chủ</span></a>
-  <div class="side-label">MÁY / THIẾT BỊ</div>
-  <nav id="machineNav"></nav>
-  <div class="side-label">NỘI DUNG MÁY ĐANG XEM</div>
-  <nav class="side-subnav" id="sectionNav"><span class="meta" style="padding:8px 10px">Chọn một máy để tra cứu.</span></nav>
+  <div class="side-label">DANH MỤC TRA CỨU</div>
+  <div class="side-group">
+    <button class="side-item side-parent" id="machinesToggle" type="button" aria-expanded="true" onclick="toggleSideGroup('machinesSubnav',this)"><span class="side-icon">▣</span><span>Danh sách máy</span><span class="side-chevron">⌄</span></button>
+    <nav class="side-subnav" id="machinesSubnav">
+      <a class="side-item" id="machineD8002S" href="#/m/d8002s" onclick="closeSidebar()"><span class="side-icon">✂</span><span>Bullmer D8002S</span></a>
+    </nav>
+  </div>
+  <a class="side-item" id="sideModules" href="#/modules" onclick="closeSidebar()"><span class="side-icon">▦</span><span>Danh sách module</span></a>
+  <a class="side-item" id="sideParts" href="#/parts" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Danh sách linh kiện</span></a>
+  <a class="side-item" id="sideAbout" href="#/about" onclick="closeSidebar()"><span class="side-icon">ⓘ</span><span>Giới thiệu</span></a>
   <div class="side-footer">REPAIR HANDBOOK 247<br>Sổ tay kỹ thuật và chẩn đoán sửa chữa</div>
 </aside>
 <button class="side-backdrop" id="sideBackdrop" aria-label="Đóng menu" onclick="closeSidebar()"></button>
@@ -1320,14 +1324,20 @@ function closeSidebar(){
  $('#sideBackdrop').classList.remove('open');
  $('#sideToggle').setAttribute('aria-expanded','false');
 }
+function toggleSideGroup(id,button){
+ const nav=document.getElementById(id);
+ const collapsed=nav.classList.toggle('collapsed');
+ button.setAttribute('aria-expanded',collapsed?'false':'true');
+ button.querySelector('.side-chevron').textContent=collapsed?'›':'⌄';
+}
 function syncMenu(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
- const current=machine(p[1]);
- $('#sideHome').classList.toggle('active',!p.length);
- $('#machineNav').innerHTML=MACHINES.map(m=>'<a class="side-item '+(m.id===p[1]?'active':'')+'" href="#/m/'+m.id+'" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>'+esc(m.name)+'</span></a>').join('');
- $('#sectionNav').innerHTML=current
-  ?'<a class="side-item '+((!p[2]||p[2]==="f")?'active':'')+'" href="#/m/'+current.id+'" onclick="closeSidebar()"><span class="side-icon">⌕</span><span>Pán bệnh ('+current.faults.length+')</span></a><a class="side-item '+(p[2]==="manuals"?'active':'')+'" href="#/m/'+current.id+'/manuals" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Manual ('+current.manuals.length+')</span></a><a class="side-item '+(p[2]==="datasheets"?'active':'')+'" href="#/m/'+current.id+'/datasheets" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Datasheet ('+current.datasheets.length+')</span></a>'
-  :'<span class="meta" style="padding:8px 10px">Chọn một máy để tra cứu các mục.</span>';
+ const onMachine=p[0]==='m'&&p[1]==='d8002s';
+ $('#machineD8002S').classList.toggle('active',onMachine);
+ $('#sideModules').classList.toggle('active',p[0]==='modules');
+ $('#sideParts').classList.toggle('active',p[0]==='parts');
+ $('#sideAbout').classList.toggle('active',p[0]==='about');
+ $('#machinesToggle').classList.toggle('active',onMachine);
 }
 
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
@@ -1380,6 +1390,21 @@ function drawSearch(q){
   });
   box.innerHTML='<p class="muted" style="font-size:13px">'+(n?'Tìm thấy '+n+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+
     (rows?'<div class="flist">'+rows+'</div><hr>':'');
+}
+
+function renderSimplePage(title,description,backLabel,backHref){
+ crumb('<a href="#/">Danh sách máy</a> / <b>'+esc(title)+'</b>');
+ app.innerHTML='<a class="back" href="'+backHref+'">← '+backLabel+'</a>'+
+  '<div class="eyebrow">REPAIR HANDBOOK</div><h1>'+title+'</h1>'+
+  '<p class="lead">'+description+'</p>'+
+  '<div class="empty">Danh mục này sẽ được cập nhật trong các phiên bản tiếp theo.</div>';
+}
+function renderAbout(){
+ crumb('<b>Giới thiệu</b>');
+ app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a>'+
+  '<div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1>'+
+  '<div class="panel"><h2>REPAIR HANDBOOK</h2><p class="muted" style="margin:8px 0 0">Sổ tay tra cứu kỹ thuật, module, linh kiện và hỗ trợ chẩn đoán sửa chữa máy móc. Nội dung được xây dựng từ tài liệu kỹ thuật, dữ liệu linh kiện và kinh nghiệm kiểm tra thực tế; các tình huống chưa xác nhận sẽ được ghi rõ là gợi ý tham khảo.</p></div>'+
+  '<div class="panel"><h3>Thông tin liên hệ</h3><p>Điện thoại: <a href="tel:0912500396">0912500396</a></p><p style="margin:0">Email: <a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></p></div>';
 }
 
 /* ---------- TRANG MÁY ---------- */
@@ -1452,6 +1477,9 @@ function renderFault(m,f){
 /* ---------- ROUTER ---------- */
 function route(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
+  if(p[0]==='modules'){renderSimplePage('Danh sách module','Danh mục module của các máy sẽ được tổng hợp tại đây.','Về danh sách máy','#/');return}
+  if(p[0]==='parts'){renderSimplePage('Danh sách linh kiện','Danh mục linh kiện, mã phụ tùng và tài liệu kỹ thuật sẽ được tổng hợp tại đây.','Về danh sách máy','#/');return}
+  if(p[0]==='about'){renderAbout();return}
   if(p[0]==='m'){
     const m=machine(p[1]);
     if(!m){renderHome();return}
