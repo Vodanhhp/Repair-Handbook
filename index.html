@@ -1645,7 +1645,7 @@ function drawSearch(q){
 
 function renderModules(){
  crumb('<b>Danh sách module</b>');
- app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY</div><h1>Danh sách module</h1><p class="lead">Danh mục module theo cùng quy chuẩn với trang máy: tổng quan, pan bệnh, manual và tài liệu kỹ thuật.</p><div class="grid machines">'+MODULES.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>1</b> manual tiếng Việt</span><span><b>2</b> PDF gốc / catalogue</span></div></a>').join('')+'</div>';
+ app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY</div><h1>Danh sách module</h1><p class="lead">Danh mục module theo cùng quy chuẩn với trang máy: tổng quan, pan bệnh, manual và tài liệu kỹ thuật.</p><div class="grid machines">'+MODULES.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>1</b> ghi chú tiếng Việt</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu gốc</span></div></a>').join('')+'</div>';
 }
 function renderModule(m,tab){
  const docsCount=(m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length;
