@@ -1485,23 +1485,23 @@ function renderModule(m,tab){
  if(tab==='manuals')loadModuleManual(m);
 }
 function mdInline(text){
- return esc(text).replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^ )]+)\\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\\*\\*([^*]+)\\*\\*/g,'<strong>$1</strong>').replace(/\\*([^*]+)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
 }
 function renderMarkdownManual(source){
- const lines=source.replace(/\\r/g,'').split('\\n');let out='',inList='',inTable=false,tableRows=[];
+ const lines=source.replace(/\r/g,'').split('\n');let out='',inList='',inTable=false,tableRows=[];
  const closeList=()=>{if(inList){out+='</'+inList+'>';inList=''}};
  const flushTable=()=>{if(inTable){out+='<div class="manual-table-wrap"><table class="manual-table">'+tableRows.join('')+'</table></div>';tableRows=[];inTable=false}};
  for(let i=0;i<lines.length;i++){
   const line=lines[i],t=line.trim();
-  if(/^\\|.*\\|$/.test(t)){
+  if(/^\|.*\|$/.test(t)){
    closeList();const cells=t.slice(1,-1).split('|').map(x=>x.trim());
    if(cells.every(x=>/^:?-{3,}:?$/.test(x)))continue;
    const tag=!inTable?'th':'td';tableRows.push('<tr>'+cells.map(x=>'<'+tag+'>'+mdInline(x)+'</'+tag+'>').join('')+'</tr>');inTable=true;continue;
   }else flushTable();
   if(!t){closeList();continue}
-  if(/^>/.test(t)){closeList();out+='<blockquote>'+mdInline(t.replace(/^>\\s?/,''))+'</blockquote>';continue}
-  const h=t.match(/^(#{1,4})\\s+(.*)$/);if(h){closeList();const n=h[1].length;out+='<h'+n+'>'+mdInline(h[2])+'</h'+n+'>';continue}
-  const ul=t.match(/^[-*]\\s+(.*)$/),ol=t.match(/^\\d+\\.\\s+(.*)$/);
+  if(/^>/.test(t)){closeList();out+='<blockquote>'+mdInline(t.replace(/^>\s?/,''))+'</blockquote>';continue}
+  const h=t.match(/^(#{1,4})\s+(.*)$/);if(h){closeList();const n=h[1].length;out+='<h'+n+'>'+mdInline(h[2])+'</h'+n+'>';continue}
+  const ul=t.match(/^[-*]\s+(.*)$/),ol=t.match(/^\d+\.\s+(.*)$/);
   if(ul||ol){const kind=ul?'ul':'ol';if(inList!==kind){closeList();inList=kind;out+='<'+kind+'>'}out+='<li>'+mdInline((ul||ol)[1])+'</li>';continue}
   closeList();out+='<p>'+mdInline(t)+'</p>';
  }
