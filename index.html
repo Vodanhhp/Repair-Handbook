@@ -124,7 +124,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
  .menu-panel{position:fixed;top:58px;right:8px;width:min(290px,calc(100vw - 16px))}
 }
 \n@media(max-width:760px){.top{padding:0 10px;height:58px}.brand span{display:none}.wrap{padding:20px 15px 50px}.cols{grid-template-columns:1fr}.fcard{flex-direction:column;gap:8px}h1{font-size:22px}}
-</style>
+.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -1462,13 +1462,13 @@ function renderModule(m,tab){
  crumb('<a href="#/modules">Danh sách module</a> / <b>'+esc(m.name)+'</b>');
  let body='';
  if(tab==='manuals'){
+  const viPath='manuals/DELTA-ASDA-'+(m.id==='asda-b2'?'B2':'A2')+'-VI.md';
   const docs=[
    {title:'User Manual gốc (English)',sub:'Tài liệu chính hãng Delta · giữ nguyên thuật ngữ và mã alarm',url:m.manual,label:'Mở User Manual gốc'},
-   {title:'Manual tiếng Việt',sub:'Bản dịch diễn giải để tra cứu; giữ nguyên keyword gốc, alarm code và parameter',url:m.manualVi,label:'Mở Manual tiếng Việt'},
    {title:'Catalogue chính hãng',sub:'Đối chiếu dòng sản phẩm, model, công suất và điện áp',url:m.catalog,label:'Mở Catalogue'},
    {title:'Phần mềm / công cụ',sub:'Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt',url:m.software,label:'Mở trang phần mềm'}
   ];
-  body='<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">Tài liệu</span></div><div class="act"><a class="btn primary" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.label)+' ↗</a></div></div>').join('')+'</div>';
+  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt – tra cứu tại chỗ</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Đọc trực tiếp</span></div><div id="moduleManualVi" class="manual-content"><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div><div class="act"><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div></div><div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">Tài liệu</span></div><div class="act"><a class="btn primary" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.label)+' ↗</a></div></div>').join('')+'</div>';
  }else if(tab==='info'){
   body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
   '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
@@ -1482,6 +1482,35 @@ function renderModule(m,tab){
   drawModuleFaults(m,'');
   $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
  }
+ if(tab==='manuals')loadModuleManual(m);
+}
+function mdInline(text){
+ return esc(text).replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^ )]+)\\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\\*\\*([^*]+)\\*\\*/g,'<strong>$1</strong>').replace(/\\*([^*]+)\\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+}
+function renderMarkdownManual(source){
+ const lines=source.replace(/\\r/g,'').split('\\n');let out='',inList='',inTable=false,tableRows=[];
+ const closeList=()=>{if(inList){out+='</'+inList+'>';inList=''}};
+ const flushTable=()=>{if(inTable){out+='<div class="manual-table-wrap"><table class="manual-table">'+tableRows.join('')+'</table></div>';tableRows=[];inTable=false}};
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],t=line.trim();
+  if(/^\\|.*\\|$/.test(t)){
+   closeList();const cells=t.slice(1,-1).split('|').map(x=>x.trim());
+   if(cells.every(x=>/^:?-{3,}:?$/.test(x)))continue;
+   const tag=!inTable?'th':'td';tableRows.push('<tr>'+cells.map(x=>'<'+tag+'>'+mdInline(x)+'</'+tag+'>').join('')+'</tr>');inTable=true;continue;
+  }else flushTable();
+  if(!t){closeList();continue}
+  if(/^>/.test(t)){closeList();out+='<blockquote>'+mdInline(t.replace(/^>\\s?/,''))+'</blockquote>';continue}
+  const h=t.match(/^(#{1,4})\\s+(.*)$/);if(h){closeList();const n=h[1].length;out+='<h'+n+'>'+mdInline(h[2])+'</h'+n+'>';continue}
+  const ul=t.match(/^[-*]\\s+(.*)$/),ol=t.match(/^\\d+\\.\\s+(.*)$/);
+  if(ul||ol){const kind=ul?'ul':'ol';if(inList!==kind){closeList();inList=kind;out+='<'+kind+'>'}out+='<li>'+mdInline((ul||ol)[1])+'</li>';continue}
+  closeList();out+='<p>'+mdInline(t)+'</p>';
+ }
+ closeList();flushTable();return out;
+}
+function loadModuleManual(m){
+ const el=$('#moduleManualVi');if(!el)return;
+ const path='manuals/DELTA-ASDA-'+(m.id==='asda-b2'?'B2':'A2')+'-VI.md';
+ fetch(path).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML=renderMarkdownManual(md)}).catch(()=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML='<p class="muted">Chưa tải được bản dịch. Có thể mở file Markdown riêng bằng liên kết bên dưới.</p>'});
 }
 function drawModuleFaults(m,q){
  const nq=norm(q);
