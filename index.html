@@ -1,42 +1,501 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a18"><title>Repair Handbook 247</title><style>
-:root{--bg:#0d1514;--p:#14211e;--p2:#192925;--line:#294039;--t:#e8f2ed;--m:#91a79c;--g:#38d39f;--y:#f2bd58;--b:#75baff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui, sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#101c19;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:10px;align-items:center;padding:5px 8px 28px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#35d49d,#168c6d);display:grid;place-items:center;color:#06261b;font-size:22px;font-weight:900}.brand b{display:block}.brand small,.muted,.meta{color:var(--m)}.nav{display:block;width:100%;text-align:left;border:0;background:none;color:#a8bcb2;padding:11px 12px;border-radius:9px;margin:3px 0}.nav.active,.nav:hover{background:#1b3029;color:var(--g)}.label{font-size:11px;color:#688176;letter-spacing:1.3px;padding:15px 10px 6px}.main{min-width:0}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#101a18}.pill{font-size:12px;color:var(--g);background:#18372d;padding:6px 10px;border-radius:20px}.content{padding:28px 32px;max-width:1450px;margin:auto}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}.eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1.5px}.welcome h1{margin:5px 0;font-size:28px}.welcome p{color:var(--m);margin:0}.btn{border:1px solid var(--line);background:var(--p2);color:var(--t);padding:10px 14px;border-radius:9px}.primary{background:var(--g);color:#06271c;border-color:var(--g);font-weight:750}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat,.panel{background:var(--p);border:1px solid var(--line);border-radius:14px;padding:17px}.stat small{color:var(--m)}.stat strong{display:block;font-size:27px;margin:4px 0}.stat em{font-size:12px;color:var(--g);font-style:normal}.layout{display:grid;grid-template-columns:1.55fr .8fr;gap:17px}.panel{margin-bottom:17px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.head h2{font-size:16px;margin:0}.search{display:flex;gap:8px;margin-bottom:12px}.search input,.field input,.field textarea,.field select{width:100%;background:#0e1916;color:var(--t);border:1px solid var(--line);border-radius:9px;padding:11px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.chip{background:#101b18;color:var(--m);border:1px solid var(--line);padding:5px 10px;border-radius:18px;font-size:12px}.chip.active{color:var(--g);border-color:#34775b;background:#1c3b30}.case,.doc{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;cursor:pointer}.case:hover b{color:var(--g)}.case b,.doc b{display:block}.meta{font-size:12px}.tag{font-size:11px;padding:4px 8px;border-radius:18px;white-space:nowrap;height:max-content;background:#19344a;color:var(--b)}.tag.warn{background:#46371c;color:var(--y)}.tag.ok{background:#173b2d;color:var(--g)}.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick button{background:#10201b;border:1px solid var(--line);color:var(--t);border-radius:10px;padding:13px;text-align:left}.quick strong{display:block;color:var(--g);font-size:20px}.quick small{color:var(--m)}.notice{border-left:3px solid var(--y);background:#2c281b;padding:12px;color:#e7d8ad;font-size:13px}.machine{padding:13px 0;border-top:1px solid var(--line)}.machine b{display:block}.empty{padding:22px;text-align:center;color:var(--m)}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detailbox{background:#0f1b17;border:1px solid var(--line);padding:13px;border-radius:10px}.detailbox h3{font-size:13px;color:var(--g);margin-top:0}.detailbox li,.detailbox p{font-size:13px;color:#c0d0c7;margin-bottom:7px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:5}.modal.show{display:grid}.modalbox{width:min(570px,100%);max-height:90vh;overflow:auto;background:var(--p);border:1px solid var(--line);border-radius:15px;padding:20px}.field{margin:12px 0}.field label{display:block;color:var(--m);font-size:12px;margin-bottom:5px}.field textarea{min-height:80px}.toast{position:fixed;bottom:20px;right:20px;background:#1d4938;padding:12px 16px;border-radius:9px;display:none}.mobile{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:4;left:-260px;width:245px;transition:.2s}.side.open{left:0}.mobile{display:inline-block}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.content{padding:20px 16px}}@media(max-width:560px){.welcome{display:block}.welcome .btn{margin-top:12px}.detailgrid{grid-template-columns:1fr}.top{padding:0 14px}.pill{display:none}}
-</style></head><body><div class="app"><aside class="side" id="side"><div class="brand"><div class="logo">R</div><div><b>REPAIR HANDBOOK</b><small>247 · Sổ tay kỹ thuật</small></div></div><div class="label">KHÔNG GIAN LÀM VIỆC</div><button class="nav active" data-page="home">▦　Tổng quan</button><button class="nav" data-page="cases">⌕　Tra cứu bệnh</button><button class="nav" data-page="docs">▤　Kho tài liệu</button><button class="nav" data-page="machines">⚙　Máy móc & thiết bị</button><button class="nav" data-page="records">✓　Ca sửa đã xác nhận</button><div class="label">CÔNG CỤ</div><button class="nav" id="addDocNav">＋　Thêm tài liệu mới</button><small style="position:absolute;bottom:20px;left:24px;color:#71877c">Demo 0.1 · Dữ liệu minh họa</small></aside><main class="main"><header class="top"><div><button class="btn mobile" id="menu">☰</button> <span class="muted">Sổ tay kỹ thuật / </span><b id="crumb">Tổng quan</b></div><span class="pill">● Không gian cá nhân</span></header><div class="content">
-<section class="page active" id="home"><div class="welcome"><div><div class="eyebrow">REPAIR KNOWLEDGE BASE</div><h1>Sổ tay sửa chữa của bạn</h1><p>Tài liệu kỹ thuật, triệu chứng và kinh nghiệm sửa chữa được lưu trữ có hệ thống.</p></div><button class="btn primary" id="addDoc">＋ Thêm tài liệu</button></div><div class="stats"><div class="stat"><small>Tài liệu kỹ thuật</small><strong id="nDocs">03</strong><em>Manual & datasheet mẫu</em></div><div class="stat"><small>Tình huống bệnh</small><strong>12</strong><em>Ca giả lập từ manual và phân tích kỹ thuật</em></div><div class="stat"><small>Ca đã xác nhận</small><strong id="nRecords">00</strong><em>Kỹ thuật viên ghi nhận</em></div><div class="stat"><small>Nhóm thiết bị</small><strong>05</strong><em>Máy, điện, điện tử, điều khiển</em></div></div><div class="layout"><div><div class="panel"><div class="head"><h2>Tình huống bệnh gần đây</h2><button class="btn" data-go="cases">Xem tất cả →</button></div><div class="search"><input id="search" placeholder="Tìm mã lỗi, triệu chứng, model máy, linh kiện..."><button class="btn primary" id="searchBtn">Tìm</button></div><div class="chips" id="filters"><button class="chip active" data-filter="all">Tất cả</button><button class="chip" data-filter="Bullmer">Bullmer</button><button class="chip" data-filter="Điện tử">Điện tử</button></div><div id="recentCases"></div></div><div class="panel"><div class="head"><h2>Tài liệu mới cập nhật</h2><button class="btn" data-go="docs">Mở kho →</button></div><div id="recentDocs"></div></div></div><div><div class="panel"><div class="head"><h2>Truy cập nhanh</h2></div><div class="quick"><button data-go="cases"><strong>⌕</strong><small>Tra cứu tình huống</small></button><button id="quickUpload"><strong>＋</strong><small>Thêm manual / datasheet</small></button><button data-go="machines"><strong>⚙</strong><small>Danh mục thiết bị</small></button><button data-go="records"><strong>✓</strong><small>Kinh nghiệm thực tế</small></button></div></div><div class="panel"><div class="head"><h2>Nguyên tắc sử dụng</h2></div><div class="notice">Không coi mọi nguyên nhân AI đề xuất là kết luận. Luôn đo kiểm, đối chiếu sơ đồ và xác nhận an toàn trước khi thao tác.</div><p class="muted" style="font-size:12px">Phân loại rõ: theo tài liệu · phân tích kỹ thuật · đã xác nhận thực tế.</p></div></div></div></section>
-<section class="page" id="cases"><div class="welcome"><div><div class="eyebrow">FAULT LIBRARY</div><h1>Tra cứu tình huống bệnh</h1><p>Tìm theo biểu hiện, mã lỗi hoặc thiết bị.</p></div></div><div class="panel"><div class="search"><input id="caseSearch" placeholder="Ví dụ: LOCKED, dao mài không chạy, mất nguồn 24V..."></div><div id="allCases"></div></div></section>
-<section class="page" id="docs"><div class="welcome"><div><div class="eyebrow">TECHNICAL DOCUMENTS</div><h1>Kho tài liệu kỹ thuật</h1><p>Lưu manual, datasheet, sơ đồ điện và tài liệu hãng.</p></div><button class="btn primary" id="addDoc2">＋ Thêm tài liệu</button></div><div class="panel" id="docList"></div></section>
-<section class="page" id="machines"><div class="welcome"><div><div class="eyebrow">EQUIPMENT LIBRARY</div><h1>Máy móc & thiết bị</h1><p>Danh mục máy, cụm cơ cấu và linh kiện.</p></div></div><div class="panel"><div class="machine"><b>✂　Bullmer D8002S</b><span class="muted">Máy cắt vải tự động · 12 tình huống nghiên cứu</span></div><div class="machine"><b>▣　Bo mạch điều khiển</b><span class="muted">Điện tử công nghiệp</span></div><div class="machine"><b>⌁　Cảm biến & công tắc hành trình</b><span class="muted">Cảm biến công nghiệp</span></div><div class="machine"><b>ϟ　Nguồn switching</b><span class="muted">Nguồn và mạch công suất</span></div></div></section>
-<section class="page" id="records"><div class="welcome"><div><div class="eyebrow">FIELD EXPERIENCE</div><h1>Ca sửa chữa đã xác nhận</h1><p>Chỉ ghi những lỗi đã đo kiểm và xử lý thực tế.</p></div><button class="btn primary" id="addRecord">＋ Ghi ca sửa chữa</button></div><div class="panel" id="recordList"><div class="empty">Chưa có ca sửa chữa thực tế.</div></div></section>
-<section class="page" id="detail"><button class="btn" data-go="cases">← Quay lại danh sách</button><div id="detailContent" style="margin-top:18px"></div></section></div></main></div>
-<div class="modal" id="docModal"><div class="modalbox"><div class="head"><h2>Thêm tài liệu kỹ thuật</h2><button class="btn" data-close>Đóng ×</button></div><p class="muted">Bản demo chỉ lưu thông tin vào trình duyệt, chưa tải file lên máy chủ hay phân tích AI.</p><div class="field"><label>Tên tài liệu</label><input id="docName" placeholder="Ví dụ: Bullmer D8002S Service Manual"></div><div class="field"><label>Loại tài liệu</label><select id="docType"><option>Manual máy</option><option>Datasheet linh kiện</option><option>Sơ đồ điện</option><option>Tài liệu khác</option></select></div><div class="field"><label>Model / linh kiện</label><input id="docModel" placeholder="Ví dụ: Bullmer D8002S"></div><div class="field"><label>Chọn file (thử nghiệm)</label><input id="docFile" type="file" accept=".pdf,.txt,.doc,.docx,.jpg,.png"></div><button class="btn primary" id="saveDoc">Lưu tài liệu demo</button></div></div>
-<div class="modal" id="recModal"><div class="modalbox"><div class="head"><h2>Ghi nhận ca sửa chữa</h2><button class="btn" data-close>Đóng ×</button></div><div class="field"><label>Thiết bị / model</label><input id="recMachine" value="Bullmer D8002S"></div><div class="field"><label>Triệu chứng</label><input id="recSymptom" placeholder="Máy báo lỗi..."></div><div class="field"><label>Nguyên nhân đã xác định</label><textarea id="recCause" placeholder="Kết quả đo kiểm và nguyên nhân thực tế..."></textarea></div><div class="field"><label>Cách khắc phục</label><textarea id="recFix" placeholder="Đã xử lý thế nào, kiểm tra lại ra sao..."></textarea></div><button class="btn primary" id="saveRecord">Lưu ca sửa chữa</button></div></div><div class="toast" id="toast"></div>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a18">
+<meta name="robots" content="noindex">
+<title>Repair Handbook 247 – Sổ tay máy</title>
+<style>
+:root{--bg:#0d1514;--p:#14211e;--p2:#192925;--line:#294039;--t:#e8f2ed;--m:#91a79c;--g:#38d39f;--y:#f2bd58;--b:#75baff;--r:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--g);text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:64px;padding:0 24px;background:#101a18;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t);font-weight:800;letter-spacing:.4px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#35d49d,#168c6d);display:grid;place-items:center;color:#06261b;font-size:20px;font-weight:900}
+.crumb{color:var(--m);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.crumb b{color:var(--t)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+.eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{margin:5px 0 6px;font-size:26px;line-height:1.25}
+h2{margin:0;font-size:17px}
+h3{margin:0 0 8px;font-size:12px;letter-spacing:1px;color:var(--m);text-transform:uppercase}
+p{margin:0 0 10px}
+.muted{color:var(--m)}
+.meta{display:block;color:var(--m);font-size:12.5px}
+.lead{color:var(--m);margin:0 0 22px}
+.back{display:inline-block;margin-bottom:14px;font-size:13.5px;color:var(--m)}
+.back:hover{color:var(--g)}
+.card{display:block;background:var(--p);border:1px solid var(--line);border-radius:13px;padding:18px;color:var(--t)}
+a.card:hover{border-color:var(--g)}
+.grid{display:grid;gap:13px}
+.machines{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-bottom:26px}
+.machine{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.machine b{font-size:17px}
+.machine .icon{font-size:22px;color:var(--g)}
+.counts{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--m)}
+.counts b{color:var(--t)}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:20px;background:#1c2f29;color:var(--g);white-space:nowrap}
+.tag.ok{background:#173a2c;color:#5ee6ad}
+.tag.info{background:#17304a;color:var(--b)}
+.tag.warn{background:#3b2f17;color:var(--y)}
+.tag.dim{background:#1c2724;color:var(--m)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 14px;border:0;background:none;color:var(--m);font-weight:650;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--t)}
+.tab.on{color:var(--g);border-bottom-color:var(--g)}
+.tab small{color:var(--m);font-weight:500;margin-left:5px}
+.search{display:flex;gap:8px;margin-bottom:14px}
+.search input{flex:1;min-width:0;background:var(--p2);border:1px solid var(--line);color:var(--t);padding:11px 13px;border-radius:9px;outline:none}
+.search input:focus{border-color:var(--g)}
+.flist{display:grid;gap:10px}
+.fcard{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;background:var(--p);border:1px solid var(--line);border-radius:12px;padding:15px 16px;color:var(--t)}
+.fcard:hover{border-color:var(--g)}
+.fcard b{display:block;font-size:15px;margin-bottom:3px}
+.head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.panel{background:var(--p);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin-bottom:13px}
+.panel ul,.panel ol{margin:0;padding-left:20px}
+.panel li{margin:7px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.safe{border-color:#5a471c}
+.safe h3{color:var(--y)}
+.doc{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.doc .act{margin-top:8px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--p2);color:var(--t);padding:9px 13px;border-radius:9px;font-weight:600;font-size:13.5px}
+.btn.primary{background:var(--g);border-color:var(--g);color:#06271c}
+.btn:hover{border-color:var(--g)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chips a{font-size:12px;padding:4px 9px;border-radius:20px;border:1px solid var(--line);color:var(--m)}
+.chips a:hover{color:var(--g);border-color:var(--g)}
+.empty{background:var(--p);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--m);text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.foot{color:#71877c;font-size:12px;margin-top:26px}
+@media(max-width:760px){.top{padding:0 14px;height:56px}.brand span{display:none}.wrap{padding:20px 15px 50px}.cols{grid-template-columns:1fr}.fcard{flex-direction:column;gap:8px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/" title="Về danh sách máy"><span class="logo">R</span><span>REPAIR HANDBOOK 247</span></a>
+  <span class="crumb" id="crumb"></span>
+</header>
+<main class="wrap" id="app"></main>
 <script>
-const cases=[
-{id:1,title:'Máy báo LOCKED khi thực hiện mài dao',machine:'Bullmer D8002S',group:'Bullmer',code:'LOCKED',state:'Cần khoanh vùng',summary:'Máy chuyển sang trạng thái khóa trong chu trình mài dao sau khi vệ sinh cụm gá phía sau.',causes:['Cảm biến vị trí hoặc công tắc hành trình chưa chuyển trạng thái đúng.','Giắc cắm, dây tín hiệu hoặc nguồn cảm biến bị lỏng sau khi vệ sinh.','Cơ cấu gá/giá đỡ chưa về đúng vị trí, bị kẹt hoặc lệch hành trình.','Một điều kiện liên động an toàn khác chưa thỏa mãn.'],checks:['Ghi lại chính xác thời điểm LOCKED xuất hiện.','Đối chiếu sơ đồ điện đúng phiên bản để xác định cảm biến và tín hiệu liên quan.','Quan sát trạng thái Digital Inputs khi tác động cơ cấu ở chế độ an toàn.','Kiểm tra nguồn cấp, giắc nối, dây dẫn và tín hiệu tại cảm biến.','Kiểm tra cơ khí xem có kẹt, lệch hoặc chưa hồi vị.'],safe:'Cô lập nguồn trước khi kiểm tra cơ khí/đấu nối. Không câu tắt công tắc an toàn hoặc ép đầu ra để bỏ qua liên động.',source:'Manual không định nghĩa mã LOCKED. Phần phân tích là giả thuyết; đối chiếu Chapter VII, mục 1.2 (PDF tr. 197–198) và sơ đồ điện đúng phiên bản.'},
-{id:2,title:'Đầu mài dao không chạy khi gọi chu trình',machine:'Bullmer D8002S',group:'Bullmer',code:'SHARPEN',state:'Giả thuyết kỹ thuật',summary:'Gọi chức năng mài dao nhưng cụm mài không hoạt động hoặc chu trình không hoàn tất.',causes:['Lệnh/chế độ mài dao chưa được gọi đúng.','Một điều kiện cho phép hoặc tín hiệu phản hồi chưa thỏa mãn.','Cơ cấu cơ khí bị kẹt hoặc chưa ở vị trí ban đầu.','Đường điều khiển đầu ra, van hoặc cơ cấu chấp hành có vấn đề; cần xác định theo sơ đồ máy.'],checks:['Ghi lại trạng thái máy và thao tác ngay trước khi lỗi xuất hiện.','Manual liệt kê Ctrl+F5 là phím chức năng mài dao; xác nhận đúng chức năng trên cấu hình máy.','Theo dõi DI để tìm tín hiệu trạng thái không chuyển; đối chiếu sơ đồ I/O.','Kiểm tra cơ khí và nguồn cấp cơ cấu chấp hành theo sơ đồ thực tế.'],safe:'Không thử kích DO khi chưa xác định chính xác cơ cấu được điều khiển. Cô lập nguồn trước khi kiểm tra cơ khí.',source:'Manual Chapter VII, mục 1.4 (PDF tr. 200): Ctrl+F5 – Sharpening/Afiação. Nguyên nhân là giả thuyết chẩn đoán.'},
-{id:3,title:'Tín hiệu cảm biến không đổi trên màn hình DI',machine:'Bullmer D8002S / I/O',group:'Bullmer',code:'DI-STATIC',state:'Theo dõi DI',summary:'LED trạng thái đầu vào số giữ nguyên 0 hoặc 1 dù cơ cấu/cảm biến đã được tác động.',causes:['Cảm biến không được cấp nguồn hoặc nguồn không đúng định mức.','Cảm biến/tiếp điểm không chuyển trạng thái.','Đứt dây, lỏng terminal hoặc lỗi giắc nối.','Ngõ vào module hoặc đường chung tín hiệu có vấn đề.'],checks:['Mở Digital Inputs và ghi trạng thái trước/sau khi tác động.','Xác định đúng mã DI từ sơ đồ điện; manual chỉ hướng dẫn quan sát trạng thái 0/1, không cung cấp pinout cụ thể.','Đo nguồn tại cảm biến và tín hiệu đầu ra theo loại cảm biến.','Kiểm tra liên tục dây dẫn/terminal sau khi cô lập nguồn.','Nếu tín hiệu đến đúng terminal mà DI không đổi, kiểm tra module và cấu hình I/O.'],safe:'Không đo điện trở trên mạch đang cấp điện. Không đấu thử PNP/NPN khi chưa biết loại ngõ vào.',source:'Manual Chapter VII, mục 1.2 (PDF tr. 197–198): hiển thị trạng thái đầu vào số 0/1. Các phép đo là quy trình phân tích kỹ thuật.'},
-{id:4,title:'Nguồn 24VDC sụt khi tải hoạt động',machine:'Bullmer D8002S / tủ điện',group:'Bullmer',code:'24V-DROP',state:'Cần đo kiểm',summary:'Nguồn điều khiển 24VDC (nếu cấu hình máy sử dụng) bình thường khi ít tải nhưng sụt khi cơ cấu hoạt động.',causes:['Quá tải hoặc một nhánh tải bị chập/rò.','Nguồn cấp suy giảm hoặc điện áp đầu vào không ổn định.','Terminal, cầu đấu hoặc dây dẫn có điện trở tiếp xúc cao.','Tụ lọc hoặc linh kiện nguồn suy giảm.'],checks:['Xác nhận điện áp danh định trên bộ nguồn và sơ đồ máy; không mặc định mọi phiên bản đều dùng cùng cấu hình.','Đo điện áp tại đầu ra nguồn và tại tải trong điều kiện vận hành an toàn.','Kiểm tra sụt áp trên dây và terminal.','Khoanh vùng từng nhánh tải theo sơ đồ để tìm nhánh gây sụt.'],safe:'Không chạm phần sơ cấp nguồn khi đang cấp điện; tụ nguồn có thể còn điện sau khi ngắt.',source:'Phân tích kỹ thuật; manual yêu cầu điện áp cấp máy ổn định ±5% (Chapter I, PDF tr. 17–18). Không có mô tả riêng lỗi 24VDC.'},
-{id:5,title:'Trục X hoặc Y không chạy khi định vị thủ công',machine:'Bullmer D8002S',group:'Bullmer',code:'XY-NO-MOVE',state:'Theo manual + giả thuyết',summary:'Nhập tọa độ X/Y trong CNC → Manual Positioning nhưng máy không thực hiện chuyển động.',causes:['Máy chưa ở chế độ AUTOMATIC – điều kiện được manual nêu rõ cho chức năng định vị.','Giá trị yêu cầu nằm ngoài giới hạn hành trình cho phép.','Trục chưa sẵn sàng hoặc có điều kiện liên động chưa thỏa mãn.','Lỗi drive, phản hồi vị trí, dây động lực hoặc cơ cấu truyền động – cần kiểm tra theo sơ đồ.'],checks:['Xác nhận máy ở AUTOMATIC trước khi dùng chức năng định vị.','Thử một tọa độ nhỏ, nằm chắc chắn trong vùng làm việc cho phép; không thử gần giới hạn hành trình.','Theo dõi trạng thái DI/hiển thị trục và thông báo phần mềm.','Nếu lệnh hợp lệ nhưng trục không chạy, kiểm tra drive/servo, nguồn và cơ khí theo tài liệu đúng cấu hình.'],safe:'Đảm bảo vùng di chuyển X/Y không có người hoặc vật cản. Không cưỡng bức trục vượt hành trình.',source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): X là chuyển động cầu máy, Y là chuyển động đầu cắt; cần AUTOMATIC và tọa độ trong biên cho phép.'},
-{id:6,title:'Băng chổi trục Z không di chuyển',machine:'Bullmer D8002S',group:'Bullmer',code:'Z-BRUSH-NO-MOVE',state:'Điều kiện manual',summary:'Nhập giá trị dịch chuyển Z trong Machine Positioning nhưng băng chổi không di chuyển.',causes:['Vacuum chưa bật – manual quy định trục Z chỉ định vị được khi vacuum bật.','Giá trị nhập không hợp lệ hoặc nằm ngoài phạm vi cho phép.','Cơ cấu Z/drive hoặc tín hiệu điều khiển có vấn đề.'],checks:['Kiểm tra trạng thái vacuum trước; đây là điều kiện được manual nêu trực tiếp.','Xác nhận đúng chức năng Z: chuyển động băng chổi.','Chỉ thử lệnh trong phạm vi cho phép và theo quy trình vận hành.','Nếu vacuum đã bật mà Z vẫn không chạy, kiểm tra trạng thái I/O, drive và cơ cấu theo sơ đồ máy.'],safe:'Không đưa tay vào băng chổi hoặc vùng truyền động. Cô lập nguồn trước khi kiểm tra cơ khí.',source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): Z là băng chổi và chỉ định vị khi vacuum bật.'},
-{id:7,title:'Trục C không quay đúng góc yêu cầu',machine:'Bullmer D8002S',group:'Bullmer',code:'C-AXIS-ANGLE',state:'Giả thuyết kỹ thuật',summary:'Nhập góc cho trục C trong cửa sổ định vị nhưng dao không quay hoặc góc thực tế không đúng.',causes:['Lệnh định vị chưa được chấp nhận do chế độ/điều kiện máy.','Trục C chưa sẵn sàng hoặc có lỗi drive/phản hồi.','Cơ cấu quay dao bị cản, kẹt hoặc có độ rơ.','Sai lệch hiệu chuẩn/tham số – chỉ kết luận sau khi đo kiểm.'],checks:['Xác nhận trục C là trục quay dao theo manual.','Thử lệnh góc nhỏ, an toàn trong điều kiện máy cho phép.','Quan sát trạng thái trục và tín hiệu phản hồi; đối chiếu sơ đồ.','Kiểm tra cơ khí, khớp nối và drive sau khi cô lập nguồn.'],safe:'Dao là bộ phận sắc và có thể quay bất ngờ; cô lập nguồn trước khi kiểm tra cơ khí.',source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): trục C được định vị bằng góc nhập theo độ. Nguyên nhân là giả thuyết.'},
-{id:8,title:'Máy cắt đúng hình nhưng sai vị trí so với đèn chỉ điểm',machine:'Bullmer D8002S',group:'Bullmer',code:'TOOL-OFFSET',state:'Bài kiểm tra theo manual',summary:'Điểm bắt đầu/biên dạng cắt không trùng với vị trí đã đánh dấu bằng đèn chỉ điểm.',causes:['Thông số bù dao theo X/Y chưa đúng.','Điểm đánh dấu hoặc cách xác định điểm bắt đầu chưa đúng.','Cấu hình hướng chạy trái/phải chưa được tính đến khi so sánh.'],checks:['Dùng QUAD200.ISO theo hướng dẫn của manual, cắt thử trên giấy theo quy trình.','Đánh dấu điểm bắt đầu được đèn chỉ điểm chiếu trước khi cắt.','So sánh biên dạng vuông cắt được với dấu đèn.','Nếu lệch, kiểm tra thông số Knife compensation X/Y; không chỉnh tùy tiện khi chưa ghi lại giá trị gốc.'],safe:'Thử nghiệm trên giấy và điều kiện an toàn; không đưa tay vào vùng dao khi máy hoạt động.',source:'Manual Chapter VII, mục 1.6 (PDF tr. 202–203): QUAD200.ISO dùng kiểm tra bù dao X/Y so với light pointer.'},
-{id:9,title:'Kích thước hình vuông cắt thử không chính xác',machine:'Bullmer D8002S',group:'Bullmer',code:'XY-SCALE-ERROR',state:'Bài kiểm tra theo manual',summary:'Hình vuông cắt trên giấy có cạnh không đạt kích thước chuẩn của file thử.',causes:['Tham số scale/độ phân giải trục X hoặc Y chưa đúng.','Sai lệch cơ khí hoặc truyền động trục.','Quá trình đo mẫu hoặc vật liệu thử không chuẩn.'],checks:['Dùng QUAD400.ISO theo manual và cắt trên giấy.','Đo riêng chiều dài và chiều rộng bằng thước phù hợp.','Xác định sai lệch thuộc X, Y hay cả hai.','Manual hướng dẫn kiểm tra tham số axis scaling X/Y; chỉ điều chỉnh bởi người có thẩm quyền và lưu giá trị ban đầu.'],safe:'Không thay đổi tham số máy nếu chưa sao lưu/ghi nhận cấu hình hiện tại.',source:'Manual Chapter VII, mục 1.6 (PDF tr. 202–203): QUAD400.ISO dùng xác minh độ chính xác X/Y; cạnh chuẩn 400 mm.'},
-{id:10,title:'Đường cắt hình thoi bị cong hoặc hai trục không đồng bộ',machine:'Bullmer D8002S',group:'Bullmer',code:'XY-AMPLIFIER-MATCH',state:'Bài kiểm tra theo manual',summary:'Khi cắt mẫu hình thoi, các cạnh xuất hiện cong hoặc biến dạng không đối xứng.',causes:['Đáp ứng khuếch đại/servo X và Y không cân bằng; một trục phản ứng chậm hơn trục kia.','Tham số đồng bộ trục chưa phù hợp.','Có vấn đề cơ khí hoặc phản hồi vị trí ở một trục.'],checks:['Dùng RAUTE.ISO theo manual để kiểm tra sự cân bằng trục.','Quan sát cạnh hình thoi và xác định kiểu biến dạng.','So sánh đáp ứng X/Y và kiểm tra drive, phản hồi, cơ khí theo sơ đồ.','Không tự ý chỉnh amplifier khi chưa có quy trình cân chỉnh và thông số gốc.'],safe:'Đây là bài kiểm tra hiệu chuẩn/chuyển động; cần vùng máy trống và người có chuyên môn.',source:'Manual Chapter VII, mục 1.6 (PDF tr. 203–204): RAUTE.ISO phát hiện sai khác đáp ứng giữa amplifier X/Y.'},
-{id:11,title:'Máy hoạt động chập chờn khi điện áp cấp thay đổi',machine:'Bullmer D8002S',group:'Bullmer',code:'MAINS-VOLTAGE',state:'Thông số manual',summary:'Máy có biểu hiện không ổn định khi nguồn cấp tại tủ điện biến động.',causes:['Điện áp nguồn không ổn định hoặc lệch quá dung sai cho phép.','Mất cân bằng pha, đầu nối lỏng hoặc sụt áp trên đường cấp.','Nguồn cấp không phù hợp cấu hình/nameplate của máy.'],checks:['Đọc nameplate và cấu hình điện thực tế trước khi đo.','Manual mẫu nêu 400V/50Hz và điện áp ổn định trong dung sai ±5%; xác minh có phải phiên bản máy này không.','Đo điện áp các pha và kiểm tra sụt áp khi tải hoạt động bởi thợ điện đủ chuyên môn.','Kiểm tra terminal, contactor và đầu nối khi đã cô lập nguồn.'],safe:'Đo điện áp 3 pha nguy hiểm; chỉ người đủ chuyên môn và thiết bị đo phù hợp thực hiện.',source:'Manual Chapter I, mục 1.7.10 (PDF tr. 17–18): 400V/50Hz, dung sai điện áp ±5%; có ghi chú phiên bản đặc biệt.'},
-{id:12,title:'Áp suất/lưu lượng khí nén không đáp ứng khi cắt',machine:'Bullmer D8002S',group:'Bullmer',code:'AIR-SUPPLY',state:'Thông số manual',summary:'Máy có biểu hiện bất thường liên quan cơ cấu khí nén trong quá trình cắt.',causes:['Áp suất cấp thấp hơn yêu cầu của cấu hình.','Lưu lượng cấp không đủ khi cơ cấu tiêu thụ khí.','Rò rỉ ống, đầu nối hoặc bộ lọc/điều áp bị tắc.','Van/cơ cấu chấp hành khí nén có vấn đề.'],checks:['Kiểm tra áp suất tại điểm cấp khi máy ở trạng thái vận hành phù hợp.','Manual mẫu nêu mức tiêu thụ khí khi cắt 200 lít/phút tại 6 bar; đối chiếu nameplate/cấu hình thực tế.','Kiểm tra rò rỉ, ống và bộ lọc/điều áp.','Cô lập và xả áp trước khi tháo bất kỳ đường ống/cụm khí nào.'],safe:'Xả hết áp trước khi mở đường ống. Không tháo đầu nối khi hệ thống còn áp.',source:'Manual Chapter VII, mục 4 – Technical Data (PDF tr. 206): tiêu thụ khí khi cắt 200 lít/phút ở 6 bar; cần xác minh theo phiên bản máy.'}
-];
-let docs=[{name:'Bullmer D8002S – Manual NextGen',type:'Manual máy',model:'Bullmer D8002S',file:'PDF tham khảo 208 trang'},{name:'Sơ đồ tín hiệu DI/DO (mẫu)',type:'Sơ đồ điện',model:'Điều khiển máy',file:'Chưa đính kèm'},{name:'Datasheet cảm biến tiệm cận (mẫu)',type:'Datasheet linh kiện',model:'Cảm biến công nghiệp',file:'Chưa đính kèm'}],records=[];
+const STATES={
+  confirmed:{t:'Đã xác nhận thực tế',c:'ok'},
+  manual:{t:'Manual nêu',c:'info'},
+  test:{t:'Bài kiểm tra theo manual',c:'info'},
+  hypothesis:{t:'Giả lập – cần đo kiểm',c:'warn'}
+};
+
+const MACHINES=[{
+  id:'d8002s',
+  name:'Bullmer D8002S',
+  icon:'✂',
+  model:'Máy cắt vải tự động (cầu cắt CNC)',
+  desc:'Máy cắt vải tự động của Topcut-Bullmer. Tài liệu gốc: Manual NextGen GA-CU-0809-01-EN (208 trang). Pán bệnh dưới đây được ghi sẵn từ manual và danh mục linh kiện; ca nào chưa đo thực tế thì ghi rõ là giả lập.',
+  datasheets:[
+    {id:'sme8m',name:'Cảm biến từ SME-8M-DS-24V-K2.5-OE',maker:'Festo',pn:'063113',use:'Báo vị trí cuối hành trình của xy-lanh mài (không báo được thì máy chờ và khóa chu trình).',file:'Chưa có file PDF'},
+    {id:'advul',name:'Xy-lanh mài ADVUL-16-65-P-A',maker:'Festo',pn:'060275',use:'Đẩy cụm mài. Hành trình 65 mm.',file:'Chưa có file PDF'},
+    {id:'cpv',name:'Cụm van khí nén Festo CPV',maker:'Festo',pn:'Y2, Y3, Y4, Y5, Y6, Y7, Y9, Y11',use:'Cấp và ngắt khí cho các cơ cấu, gồm cụm mài (van Y5 "Sharp"). Bụi vải, xơ làm van kẹt.',file:'Chưa có file PDF'},
+    {id:'motor',name:'Mô-tơ mài DC 90W (×2)',maker:'—',pn:'054509',use:'Quay đá mài trong cụm mài dao.',file:'Chưa có file PDF'},
+    {id:'blade',name:'Đá mài kim cương',maker:'—',pn:'105821',use:'Đá mài dùng để mài dao cắt.',file:'Chưa có file PDF'},
+    {id:'e5cn',name:'Bộ điều khiển nhiệt Omron E5CN',maker:'Omron',pn:'—',use:'Hiển thị / điều khiển nhiệt độ trên tủ điện. Chưa có datasheet để xác nhận dải đo và chức năng chính xác.',file:'Chưa có file PDF'}
+  ],
+  manuals:[
+    {id:'nextgen',title:'Bullmer D8002S – Manual NextGen',sub:'GA-CU-0809-01-EN · Topcut-Bullmer · 208 trang',note:'Bản gốc tiếng Bồ Đào Nha (in kèm tiếng Anh). Đã dịch tiếng Việt: bảng thuật ngữ, Chương I (an toàn), Chương II (hệ thống), Chương VI mục 8–10 (mài dao), Chương VII (bảo trì, kiểm tra, dữ liệu kỹ thuật). Chưa dịch: Chương III, IV, V và phần còn lại của Chương VI.',act:'D8002S-ban-dich-tieng-Viet.html',actLabel:'Mở bản dịch tiếng Việt',status:'Đã dịch 1 phần'}
+  ],
+  faults:[
+    {
+      id:'locked-festo',code:'LOCKED',state:'confirmed',
+      title:'Máy báo LOCKED khi mài dao – hết sau khi vệ sinh cụm van khí nén',
+      summary:'Trong chu trình mài dao, máy báo LOCKED và đứng chờ. Sau khi vệ sinh cụm van khí nén (van Festo), máy chạy lại bình thường.',
+      causes:[
+        'Bụi vải và xơ lọt vào cụm van khí nén làm van kẹt, không mở hết.',
+        'Van kẹt nên xy-lanh mài không đi đủ hành trình.',
+        'Cảm biến từ trên xy-lanh không báo đã tới vị trí.',
+        'Máy chờ mãi tín hiệu vị trí nên khóa chu trình (LOCKED).'
+      ],
+      checks:[
+        'Tắt nguồn, khóa thẻ (LOTO), xả hết khí nén trước khi mở tủ hoặc tháo cụm.',
+        'Tháo, vệ sinh cụm van khí nén; lau sạch bụi, xơ ở thân van và đầu nối khí.',
+        'Lắp lại, cấp khí, cho xy-lanh mài chạy thử và xem có đi hết hành trình không.',
+        'Kiểm tra cảm biến từ SME-8M báo đúng khi xy-lanh tới vị trí (đèn trên cảm biến, và trạng thái DI trên màn hình).',
+        'Chạy lại chu trình mài dao (Ctrl+F5) và theo dõi tín hiệu DI.'
+      ],
+      safe:'Tắt nguồn, LOTO, xả khí nén trước khi tháo cụm van. Không câu tắt công tắc an toàn. Không đưa tay vào vùng dao.',
+      source:'Kinh nghiệm thực tế trên máy (đã xác nhận, hết lỗi sau khi vệ sinh cụm van). Manual không định nghĩa mã LOCKED.',
+      parts:['cpv','advul','sme8m']
+    },
+    {
+      id:'locked',code:'LOCKED',state:'hypothesis',
+      title:'Máy báo LOCKED khi thực hiện mài dao',
+      summary:'Máy chuyển sang trạng thái khóa trong chu trình mài dao sau khi vệ sinh cụm gá phía sau.',
+      causes:[
+        'Cảm biến vị trí hoặc công tắc hành trình chưa chuyển trạng thái đúng.',
+        'Giắc cắm, dây tín hiệu hoặc nguồn cảm biến bị lỏng sau khi vệ sinh.',
+        'Cơ cấu gá / giá đỡ chưa về đúng vị trí, bị kẹt hoặc lệch hành trình.',
+        'Một điều kiện liên động an toàn khác chưa thỏa mãn.'
+      ],
+      checks:[
+        'Ghi lại chính xác thời điểm LOCKED xuất hiện.',
+        'Đối chiếu sơ đồ điện đúng phiên bản để xác định cảm biến và tín hiệu liên quan.',
+        'Quan sát trạng thái Digital Inputs khi tác động cơ cấu ở chế độ an toàn.',
+        'Kiểm tra nguồn cấp, giắc nối, dây dẫn và tín hiệu tại cảm biến.',
+        'Kiểm tra cơ khí xem có kẹt, lệch hoặc chưa hồi vị.'
+      ],
+      safe:'Cô lập nguồn trước khi kiểm tra cơ khí / đấu nối. Không câu tắt công tắc an toàn hoặc ép đầu ra để bỏ qua liên động.',
+      source:'Manual không định nghĩa mã LOCKED. Phần phân tích là giả thuyết; đối chiếu Chapter VII, mục 1.2 (PDF tr. 197–198) và sơ đồ điện đúng phiên bản.',
+      parts:['sme8m','cpv']
+    },
+    {
+      id:'sharpen',code:'SHARPEN',state:'hypothesis',
+      title:'Đầu mài dao không chạy khi gọi chu trình',
+      summary:'Gọi chức năng mài dao nhưng cụm mài không hoạt động hoặc chu trình không hoàn tất.',
+      causes:[
+        'Lệnh / chế độ mài dao chưa được gọi đúng.',
+        'Một điều kiện cho phép hoặc tín hiệu phản hồi chưa thỏa mãn.',
+        'Cơ cấu cơ khí bị kẹt hoặc chưa ở vị trí ban đầu.',
+        'Đường điều khiển đầu ra, van hoặc cơ cấu chấp hành có vấn đề; cần xác định theo sơ đồ máy.'
+      ],
+      checks:[
+        'Ghi lại trạng thái máy và thao tác ngay trước khi lỗi xuất hiện.',
+        'Manual liệt kê Ctrl+F5 là phím chức năng mài dao; xác nhận đúng chức năng trên cấu hình máy.',
+        'Theo dõi DI để tìm tín hiệu trạng thái không chuyển; đối chiếu sơ đồ I/O.',
+        'Kiểm tra cơ khí và nguồn cấp cơ cấu chấp hành theo sơ đồ thực tế.'
+      ],
+      safe:'Không thử kích DO khi chưa xác định chính xác cơ cấu được điều khiển. Cô lập nguồn trước khi kiểm tra cơ khí.',
+      source:'Manual Chapter VII, mục 1.4 (PDF tr. 200): Ctrl+F5 – Sharpening / Afiação. Nguyên nhân là giả thuyết chẩn đoán.',
+      parts:['cpv','motor','advul']
+    },
+    {
+      id:'di-static',code:'DI-STATIC',state:'hypothesis',
+      title:'Tín hiệu cảm biến không đổi trên màn hình DI',
+      summary:'Đèn trạng thái đầu vào số (DI) giữ nguyên 0 hoặc 1 dù cơ cấu / cảm biến đã được tác động.',
+      causes:[
+        'Cảm biến không được cấp nguồn hoặc nguồn không đúng định mức.',
+        'Cảm biến / tiếp điểm không chuyển trạng thái.',
+        'Đứt dây, lỏng terminal hoặc lỗi giắc nối.',
+        'Ngõ vào module hoặc đường chung tín hiệu có vấn đề.'
+      ],
+      checks:[
+        'Mở Digital Inputs và ghi trạng thái trước / sau khi tác động.',
+        'Xác định đúng mã DI từ sơ đồ điện; manual chỉ hướng dẫn quan sát trạng thái 0/1, không cung cấp chân cụ thể.',
+        'Đo nguồn tại cảm biến và tín hiệu đầu ra theo loại cảm biến.',
+        'Kiểm tra liên tục dây dẫn / terminal sau khi cô lập nguồn.',
+        'Nếu tín hiệu đến đúng terminal mà DI không đổi, kiểm tra module và cấu hình I/O.'
+      ],
+      safe:'Không đo điện trở trên mạch đang cấp điện. Không đấu thử PNP/NPN khi chưa biết loại ngõ vào.',
+      source:'Manual Chapter VII, mục 1.2 (PDF tr. 197–198): hiển thị trạng thái đầu vào số 0/1. Các phép đo là quy trình phân tích kỹ thuật.',
+      parts:['sme8m']
+    },
+    {
+      id:'24v-drop',code:'24V-DROP',state:'hypothesis',
+      title:'Nguồn 24VDC sụt khi tải hoạt động',
+      summary:'Nguồn điều khiển 24VDC (nếu cấu hình máy sử dụng) bình thường khi ít tải nhưng sụt khi cơ cấu hoạt động.',
+      causes:[
+        'Quá tải hoặc một nhánh tải bị chập / rò.',
+        'Nguồn cấp suy giảm hoặc điện áp đầu vào không ổn định.',
+        'Terminal, cầu đấu hoặc dây dẫn có điện trở tiếp xúc cao.',
+        'Tụ lọc hoặc linh kiện nguồn suy giảm.'
+      ],
+      checks:[
+        'Xác nhận điện áp danh định trên bộ nguồn và sơ đồ máy; không mặc định mọi phiên bản đều dùng cùng cấu hình.',
+        'Đo điện áp tại đầu ra nguồn và tại tải trong điều kiện vận hành an toàn.',
+        'Kiểm tra sụt áp trên dây và terminal.',
+        'Khoanh vùng từng nhánh tải theo sơ đồ để tìm nhánh gây sụt.'
+      ],
+      safe:'Không chạm phần sơ cấp nguồn khi đang cấp điện; tụ nguồn có thể còn điện sau khi ngắt.',
+      source:'Phân tích kỹ thuật; manual yêu cầu điện áp cấp máy ổn định ±5% (Chapter I, PDF tr. 17–18). Không có mô tả riêng lỗi 24VDC.'
+    },
+    {
+      id:'xy-no-move',code:'XY-NO-MOVE',state:'hypothesis',
+      title:'Trục X hoặc Y không chạy khi định vị thủ công',
+      summary:'Nhập tọa độ X/Y trong CNC → Manual Positioning nhưng máy không thực hiện chuyển động.',
+      causes:[
+        'Máy chưa ở chế độ AUTOMATIC – điều kiện được manual nêu rõ cho chức năng định vị.',
+        'Giá trị yêu cầu nằm ngoài giới hạn hành trình cho phép.',
+        'Trục chưa sẵn sàng hoặc có điều kiện liên động chưa thỏa mãn.',
+        'Lỗi drive, phản hồi vị trí, dây động lực hoặc cơ cấu truyền động – cần kiểm tra theo sơ đồ.'
+      ],
+      checks:[
+        'Xác nhận máy ở AUTOMATIC trước khi dùng chức năng định vị.',
+        'Thử một tọa độ nhỏ, nằm chắc chắn trong vùng làm việc cho phép; không thử gần giới hạn hành trình.',
+        'Theo dõi trạng thái DI / hiển thị trục và thông báo phần mềm.',
+        'Nếu lệnh hợp lệ nhưng trục không chạy, kiểm tra drive / servo, nguồn và cơ khí theo tài liệu đúng cấu hình.'
+      ],
+      safe:'Đảm bảo vùng di chuyển X/Y không có người hoặc vật cản. Không cưỡng bức trục vượt hành trình.',
+      source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): X là chuyển động cầu máy, Y là chuyển động đầu cắt; cần AUTOMATIC và tọa độ trong biên cho phép.'
+    },
+    {
+      id:'z-brush',code:'Z-BRUSH-NO-MOVE',state:'manual',
+      title:'Băng chổi trục Z không di chuyển',
+      summary:'Nhập giá trị dịch chuyển Z trong Machine Positioning nhưng băng chổi không di chuyển.',
+      causes:[
+        'Vacuum chưa bật – manual quy định trục Z chỉ định vị được khi vacuum bật.',
+        'Giá trị nhập không hợp lệ hoặc nằm ngoài phạm vi cho phép.',
+        'Cơ cấu Z / drive hoặc tín hiệu điều khiển có vấn đề.'
+      ],
+      checks:[
+        'Kiểm tra trạng thái vacuum trước; đây là điều kiện được manual nêu trực tiếp.',
+        'Xác nhận đúng chức năng Z: chuyển động băng chổi.',
+        'Chỉ thử lệnh trong phạm vi cho phép và theo quy trình vận hành.',
+        'Nếu vacuum đã bật mà Z vẫn không chạy, kiểm tra trạng thái I/O, drive và cơ cấu theo sơ đồ máy.'
+      ],
+      safe:'Không đưa tay vào băng chổi hoặc vùng truyền động. Cô lập nguồn trước khi kiểm tra cơ khí.',
+      source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): Z là băng chổi và chỉ định vị khi vacuum bật.'
+    },
+    {
+      id:'c-axis',code:'C-AXIS-ANGLE',state:'hypothesis',
+      title:'Trục C không quay đúng góc yêu cầu',
+      summary:'Nhập góc cho trục C trong cửa sổ định vị nhưng dao không quay hoặc góc thực tế không đúng.',
+      causes:[
+        'Lệnh định vị chưa được chấp nhận do chế độ / điều kiện máy.',
+        'Trục C chưa sẵn sàng hoặc có lỗi drive / phản hồi.',
+        'Cơ cấu quay dao bị cản, kẹt hoặc có độ rơ.',
+        'Sai lệch hiệu chuẩn / tham số – chỉ kết luận sau khi đo kiểm.'
+      ],
+      checks:[
+        'Xác nhận trục C là trục quay dao theo manual.',
+        'Thử lệnh góc nhỏ, an toàn trong điều kiện máy cho phép.',
+        'Quan sát trạng thái trục và tín hiệu phản hồi; đối chiếu sơ đồ.',
+        'Kiểm tra cơ khí, khớp nối và drive sau khi cô lập nguồn.'
+      ],
+      safe:'Dao là bộ phận sắc và có thể quay bất ngờ; cô lập nguồn trước khi kiểm tra cơ khí.',
+      source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197): trục C được định vị bằng góc nhập theo độ. Nguyên nhân là giả thuyết.'
+    },
+    {
+      id:'tool-offset',code:'TOOL-OFFSET',state:'test',
+      title:'Máy cắt đúng hình nhưng sai vị trí so với đèn chỉ điểm',
+      summary:'Điểm bắt đầu / biên dạng cắt không trùng với vị trí đã đánh dấu bằng đèn chỉ điểm.',
+      causes:[
+        'Thông số bù dao theo X/Y chưa đúng.',
+        'Điểm đánh dấu hoặc cách xác định điểm bắt đầu chưa đúng.',
+        'Cấu hình hướng chạy trái / phải chưa được tính đến khi so sánh.'
+      ],
+      checks:[
+        'Dùng QUAD200.ISO theo hướng dẫn của manual, cắt thử trên giấy theo quy trình.',
+        'Đánh dấu điểm bắt đầu được đèn chỉ điểm chiếu trước khi cắt.',
+        'So sánh biên dạng vuông cắt được với dấu đèn.',
+        'Nếu lệch, kiểm tra thông số Knife compensation X/Y; không chỉnh tùy tiện khi chưa ghi lại giá trị gốc.'
+      ],
+      safe:'Thử nghiệm trên giấy và điều kiện an toàn; không đưa tay vào vùng dao khi máy hoạt động.',
+      source:'Manual Chapter VII, mục 1.6 (PDF tr. 202–203): QUAD200.ISO dùng kiểm tra bù dao X/Y so với light pointer.'
+    },
+    {
+      id:'xy-scale',code:'XY-SCALE-ERROR',state:'test',
+      title:'Kích thước hình vuông cắt thử không chính xác',
+      summary:'Hình vuông cắt trên giấy có cạnh không đạt kích thước chuẩn của file thử.',
+      causes:[
+        'Tham số scale / độ phân giải trục X hoặc Y chưa đúng.',
+        'Sai lệch cơ khí hoặc truyền động trục.',
+        'Quá trình đo mẫu hoặc vật liệu thử không chuẩn.'
+      ],
+      checks:[
+        'Dùng QUAD400.ISO theo manual và cắt trên giấy.',
+        'Đo riêng chiều dài và chiều rộng bằng thước phù hợp.',
+        'Xác định sai lệch thuộc X, Y hay cả hai.',
+        'Manual hướng dẫn kiểm tra tham số axis scaling X/Y; chỉ điều chỉnh bởi người có thẩm quyền và lưu giá trị ban đầu.'
+      ],
+      safe:'Không thay đổi tham số máy nếu chưa sao lưu / ghi nhận cấu hình hiện tại.',
+      source:'Manual Chapter VII, mục 1.6 (PDF tr. 202–203): QUAD400.ISO dùng xác minh độ chính xác X/Y; cạnh chuẩn 400 mm.'
+    },
+    {
+      id:'xy-amplifier',code:'XY-AMPLIFIER-MATCH',state:'test',
+      title:'Đường cắt hình thoi bị cong hoặc hai trục không đồng bộ',
+      summary:'Khi cắt mẫu hình thoi, các cạnh xuất hiện cong hoặc biến dạng không đối xứng.',
+      causes:[
+        'Đáp ứng khuếch đại / servo X và Y không cân bằng; một trục phản ứng chậm hơn trục kia.',
+        'Tham số đồng bộ trục chưa phù hợp.',
+        'Có vấn đề cơ khí hoặc phản hồi vị trí ở một trục.'
+      ],
+      checks:[
+        'Dùng RAUTE.ISO theo manual để kiểm tra sự cân bằng trục.',
+        'Quan sát cạnh hình thoi và xác định kiểu biến dạng.',
+        'So sánh đáp ứng X/Y và kiểm tra drive, phản hồi, cơ khí theo sơ đồ.',
+        'Không tự ý chỉnh amplifier khi chưa có quy trình cân chỉnh và thông số gốc.'
+      ],
+      safe:'Đây là bài kiểm tra hiệu chuẩn / chuyển động; cần vùng máy trống và người có chuyên môn.',
+      source:'Manual Chapter VII, mục 1.6 (PDF tr. 203–204): RAUTE.ISO phát hiện sai khác đáp ứng giữa amplifier X/Y.'
+    },
+    {
+      id:'mains',code:'MAINS-VOLTAGE',state:'manual',
+      title:'Máy hoạt động chập chờn khi điện áp cấp thay đổi',
+      summary:'Máy có biểu hiện không ổn định khi nguồn cấp tại tủ điện biến động.',
+      causes:[
+        'Điện áp nguồn không ổn định hoặc lệch quá dung sai cho phép.',
+        'Mất cân bằng pha, đầu nối lỏng hoặc sụt áp trên đường cấp.',
+        'Nguồn cấp không phù hợp cấu hình / nameplate của máy.'
+      ],
+      checks:[
+        'Đọc nameplate và cấu hình điện thực tế trước khi đo.',
+        'Manual mẫu nêu 400V/50Hz và điện áp ổn định trong dung sai ±5%; xác minh có phải phiên bản máy này không.',
+        'Đo điện áp các pha và kiểm tra sụt áp khi tải hoạt động bởi thợ điện đủ chuyên môn.',
+        'Kiểm tra terminal, contactor và đầu nối khi đã cô lập nguồn.'
+      ],
+      safe:'Đo điện áp 3 pha nguy hiểm; chỉ người đủ chuyên môn và thiết bị đo phù hợp thực hiện.',
+      source:'Manual Chapter I, mục 1.7.10 (PDF tr. 17–18): 400V/50Hz, dung sai điện áp ±5%; có ghi chú phiên bản đặc biệt.'
+    },
+    {
+      id:'air',code:'AIR-SUPPLY',state:'manual',
+      title:'Áp suất / lưu lượng khí nén không đáp ứng khi cắt',
+      summary:'Máy có biểu hiện bất thường liên quan cơ cấu khí nén trong quá trình cắt.',
+      causes:[
+        'Áp suất cấp thấp hơn yêu cầu của cấu hình.',
+        'Lưu lượng cấp không đủ khi cơ cấu tiêu thụ khí.',
+        'Rò rỉ ống, đầu nối hoặc bộ lọc / điều áp bị tắc.',
+        'Van / cơ cấu chấp hành khí nén có vấn đề.'
+      ],
+      checks:[
+        'Kiểm tra áp suất tại điểm cấp khi máy ở trạng thái vận hành phù hợp.',
+        'Manual mẫu nêu mức tiêu thụ khí khi cắt 200 lít/phút tại 6 bar; đối chiếu nameplate / cấu hình thực tế.',
+        'Kiểm tra rò rỉ, ống và bộ lọc / điều áp.',
+        'Cô lập và xả áp trước khi tháo bất kỳ đường ống / cụm khí nào.'
+      ],
+      safe:'Xả hết áp trước khi mở đường ống. Không tháo đầu nối khi hệ thống còn áp.',
+      source:'Manual Chapter VII, mục 4 – Technical Data (PDF tr. 206): tiêu thụ khí khi cắt 200 lít/phút ở 6 bar; cần xác minh theo phiên bản máy.',
+      parts:['cpv']
+    }
+  ]
+}];
+
 const $=s=>document.querySelector(s);
-function renderCases(target,q='',f='all'){q=q.toLowerCase();let a=cases.filter(c=>(f==='all'||c.group===f)&&[c.title,c.machine,c.code,c.summary].join(' ').toLowerCase().includes(q));$(target).innerHTML=a.length?a.map(c=>'<div class="case" data-id="'+c.id+'"><div><b>'+c.title+'</b><span class="meta">'+c.machine+' · '+c.code+' · Phân tích kỹ thuật</span></div><span class="tag '+(c.state==='Cần khoanh vùng'?'warn':'')+'">'+c.state+'</span></div>').join(''):'<div class="empty">Không tìm thấy tình huống phù hợp.</div>';$(target).querySelectorAll('[data-id]').forEach(x=>x.onclick=()=>detail(+x.dataset.id))}
-function renderDocs(){let h=docs.map(d=>'<div class="doc"><div><b>▤ '+d.name+'</b><span class="meta">'+d.type+' · '+d.model+'</span></div><span class="tag">Đã lưu</span></div>').join('');$('#docList').innerHTML=h;$('#recentDocs').innerHTML=h;$('#nDocs').textContent=String(docs.length).padStart(2,'0')}
-function renderRecords(){$('#recordList').innerHTML=records.length?records.map(r=>'<div class="doc"><div><b>'+r.machine+' – '+r.symptom+'</b><span class="meta">Nguyên nhân: '+r.cause+'</span><p class="muted">'+r.fix+'</p></div><span class="tag ok">Đã xác nhận</span></div>').join(''):'<div class="empty">Chưa có ca sửa chữa thực tế.</div>';$('#nRecords').textContent=String(records.length).padStart(2,'0')}
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav[data-page]').forEach(n=>n.classList.toggle('active',n.dataset.page===id));$('#crumb').textContent=({home:'Tổng quan',cases:'Tra cứu bệnh',docs:'Kho tài liệu',machines:'Máy móc & thiết bị',records:'Ca sửa đã xác nhận',detail:'Chi tiết tình huống'})[id];$('#side').classList.remove('open');if(id==='cases')renderCases('#allCases',$('#caseSearch').value)}
-function detail(id){let c=cases.find(x=>x.id===id);$('#detailContent').innerHTML='<div class="eyebrow">'+c.machine+' · '+c.code+'</div><h1>'+c.title+'</h1><p class="muted">'+c.summary+'</p><span class="tag warn">'+c.state+'</span><p class="muted">Nguồn nội dung: Phân tích kỹ thuật · Chưa xác nhận thực tế</p><div class="detailgrid"><div class="detailbox"><h3>NGUYÊN NHÂN CẦN XEM XÉT</h3><ul>'+c.causes.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="detailbox"><h3>TRÌNH TỰ ĐO KIỂM</h3><ol>'+c.checks.map(x=>'<li>'+x+'</li>').join('')+'</ol></div></div><div class="panel" style="margin-top:14px"><h3 style="color:var(--y)">LƯU Ý AN TOÀN</h3><p>'+c.safe+'</p><p class="meta">Tham chiếu: '+c.source+'</p><p class="muted">Đây là tình huống nghiên cứu minh họa, không phải kết luận lỗi của máy.</p><button class="btn primary" id="detailRecord">＋ Ghi kết quả kiểm tra thực tế</button></div>';go('detail');$('#detailRecord').onclick=()=>{go('records');$('#recModal').classList.add('show');$('#recMachine').value=c.machine;$('#recSymptom').value=c.title}}
-function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';setTimeout(()=>$('#toast').style.display='none',2500)}
-function openDoc(){$('#docModal').classList.add('show')}['addDoc','addDoc2','addDocNav','quickUpload'].forEach(id=>$('#'+id).onclick=openDoc);
-document.querySelectorAll('.nav[data-page], [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.page||b.dataset.go));document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('show'));
-$('#saveDoc').onclick=()=>{let n=$('#docName').value.trim();if(!n){toast('Hãy nhập tên tài liệu.');return}docs.unshift({name:n,type:$('#docType').value,model:$('#docModel').value||'Chưa phân loại',file:$('#docFile').files[0]?.name||'Chưa có file'});renderDocs();$('#docModal').classList.remove('show');toast('Đã thêm tài liệu vào danh sách demo.')};
-$('#addRecord').onclick=()=>$('#recModal').classList.add('show');$('#saveRecord').onclick=()=>{let symptom=$('#recSymptom').value.trim(),cause=$('#recCause').value.trim();if(!symptom||!cause){toast('Cần nhập triệu chứng và nguyên nhân đã xác định.');return}records.unshift({machine:$('#recMachine').value,symptom,cause,fix:$('#recFix').value});renderRecords();$('#recModal').classList.remove('show');toast('Đã lưu ca sửa chữa.')};
-$('#searchBtn').onclick=()=>{go('cases');$('#caseSearch').value=$('#search').value;renderCases('#allCases',$('#caseSearch').value)};$('#search').onkeydown=e=>{if(e.key==='Enter')$('#searchBtn').click()};$('#caseSearch').oninput=e=>renderCases('#allCases',e.target.value);$('#filters').onclick=e=>{let b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderCases('#recentCases',$('#search').value,b.dataset.filter)};$('#menu').onclick=()=>$('#side').classList.toggle('open');
-renderCases('#recentCases');renderCases('#allCases');renderDocs();renderRecords();
-</script></body></html>
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const machine=id=>MACHINES.find(m=>m.id===id);
+const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag '+s.c+'">'+esc(s.t)+'</span>'};
+const partName=(m,pid)=>{const d=m.datasheets.find(x=>x.id===pid);return d?d.name:pid};
+
+function crumb(html){$('#crumb').innerHTML=html}
+
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
+
+function faultText(f){return [f.title,f.code,f.summary,(f.causes||[]).join(' '),(f.checks||[]).join(' '),f.source].join(' ')}
+
+/* ---------- TRANG CHỦ ---------- */
+function renderHome(){
+  crumb('<b>Danh sách máy</b>');
+  const total=MACHINES.reduce((n,m)=>n+m.faults.length,0);
+  app.innerHTML=
+    '<div class="eyebrow">REPAIR KNOWLEDGE BASE</div>'+
+    '<h1>Sổ tay sửa chữa theo máy</h1>'+
+    '<p class="lead">Chọn một máy để xem pán bệnh, manual và datasheet. Pán bệnh được ghi sẵn từ manual và datasheet; ca nào chưa đo thực tế thì ghi rõ là giả lập.</p>'+
+    '<div class="search"><input id="q" placeholder="Tìm pán bệnh, mã lỗi, linh kiện... (không cần dấu)" autocomplete="off"></div>'+
+    '<div id="sRes"></div>'+
+    '<div id="machines"></div>'+
+    '<div class="foot">Demo 0.1 · '+total+' pán bệnh · '+MACHINES.length+' máy. Dữ liệu nằm trong file, chưa có máy chủ.</div>';
+  $('#machines').innerHTML='<h3 style="margin-bottom:10px">Máy / thiết bị</h3><div class="grid machines">'+
+    MACHINES.map(m=>
+      '<a class="card" href="#/m/'+m.id+'">'+
+        '<div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="icon">'+esc(m.icon||'⚙')+'</span></div>'+
+        '<div class="counts"><span><b>'+m.faults.length+'</b> pán bệnh</span><span><b>'+m.manuals.length+'</b> manual</span><span><b>'+m.datasheets.length+'</b> datasheet</span></div>'+
+      '</a>').join('')+
+    '</div>';
+  const q=$('#q');
+  q.oninput=()=>drawSearch(q.value.trim());
+  drawSearch('');
+}
+
+function drawSearch(q){
+  const box=$('#sRes');
+  if(!q){box.innerHTML='';document.getElementById('machines').style.display='';return}
+  document.getElementById('machines').style.display='none';
+  const nq=norm(q);
+  let rows='',n=0;
+  MACHINES.forEach(m=>{
+    m.faults.forEach(f=>{
+      if(norm(faultText(f)).includes(nq)){
+        n++;
+        rows+='<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>';
+      }
+    });
+    m.datasheets.forEach(d=>{
+      if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq)){
+        n++;
+        rows+='<a class="fcard" href="#/m/'+m.id+'/datasheets"><div><b>'+esc(d.name)+'</b><span class="meta">'+esc(m.name)+' · datasheet · '+esc(d.pn)+'</span></div><span class="tag dim">Datasheet</span></a>';
+      }
+    });
+  });
+  box.innerHTML='<p class="muted" style="font-size:13px">'+(n?'Tìm thấy '+n+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+
+    (rows?'<div class="flist">'+rows+'</div><hr>':'');
+}
+
+/* ---------- TRANG MÁY ---------- */
+function renderMachine(m,tab){
+  const tabs=[
+    {id:'faults',label:'Pán bệnh',n:m.faults.length},
+    {id:'manuals',label:'Manual',n:m.manuals.length},
+    {id:'datasheets',label:'Datasheet',n:m.datasheets.length}
+  ];
+  crumb('<a href="#/">Danh sách máy</a> / <b>'+esc(m.name)+'</b>');
+  let body='';
+  if(tab==='manuals'){
+    body=m.manuals.length?'<div class="grid">'+m.manuals.map(d=>
+      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.note)+'</p></div><span class="tag '+(d.act?'ok':'dim')+'">'+esc(d.status||'')+'</span></div>'+
+      (d.act?'<div class="act"><a class="btn primary" href="'+esc(d.act)+'" target="_blank" rel="noopener">'+esc(d.actLabel||'Mở tài liệu')+' →</a></div>':'')+'</div>'
+    ).join('')+'</div>':'<div class="empty">Chưa có manual cho máy này.</div>';
+  }else if(tab==='datasheets'){
+    body=m.datasheets.length?'<div class="grid">'+m.datasheets.map(d=>
+      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.use)+'</p></div><span class="tag dim">'+esc(d.file||'Chưa có file')+'</span></div></div>'
+    ).join('')+'</div>':'<div class="empty">Chưa có datasheet cho máy này.</div>';
+  }else{
+    body='<div class="search"><input id="fq" placeholder="Lọc pán bệnh trong máy này... (không cần dấu)" autocomplete="off"></div><div class="flist" id="flist"></div>';
+  }
+  app.innerHTML=
+    '<a class="back" href="#/">← Tất cả máy</a>'+
+    '<div class="head"><div><div class="eyebrow">'+esc(m.name)+'</div><h1>'+esc(m.model||m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.desc||'')+'</p></div></div>'+
+    '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/m/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+
+    body;
+  if(tab==='faults'){
+    drawFaults(m,'');
+    $('#fq').oninput=e=>drawFaults(m,e.target.value.trim());
+  }
+}
+
+function drawFaults(m,q){
+  const nq=norm(q);
+  const list=m.faults.filter(f=>!nq||norm(faultText(f)).includes(nq));
+  $('#flist').innerHTML=list.length?list.map(f=>
+    '<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(f.state==='confirmed'?'Từ kinh nghiệm thực tế':'Ghi sẵn từ manual / datasheet')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(f.summary)+'</p></div>'+tagOf(f.state)+'</a>'
+  ).join(''):'<div class="empty">Không có pán bệnh nào khớp.</div>';
+}
+
+/* ---------- CHI TIẾT PÁN BỆNH ---------- */
+function renderFault(m,f){
+  if(!f){renderMachine(m,'faults');return}
+  crumb('<a href="#/">Danh sách máy</a> / <a href="#/m/'+m.id+'">'+esc(m.name)+'</a> / <b>'+esc(f.code)+'</b>');
+  const parts=(f.parts||[]).filter(p=>m.datasheets.some(d=>d.id===p));
+  app.innerHTML=
+    '<a class="back" href="#/m/'+m.id+'">← Pán bệnh của '+esc(m.name)+'</a>'+
+    '<div class="eyebrow">'+esc(f.code)+'</div>'+
+    '<h1>'+esc(f.title)+'</h1>'+
+    '<p class="lead">'+esc(f.summary)+'</p>'+
+    '<p style="margin-bottom:18px">'+tagOf(f.state)+'</p>'+
+    '<div class="cols">'+
+      '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+      '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
+    '</div>'+
+    '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(f.safe)+'</p></div>'+
+    (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="chips">'+parts.map(p=>'<a href="#/m/'+m.id+'/datasheets">'+esc(partName(m,p))+'</a>').join('')+'</div></div>':'')+
+    '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
+    '<p class="muted" style="font-size:13px">'+(f.state==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+  if(p[0]==='m'){
+    const m=machine(p[1]);
+    if(!m){renderHome();return}
+    if(p[2]==='f'&&p[3]){renderFault(m,m.faults.find(f=>f.id===p[3]));return}
+    renderMachine(m,(p[2]==='manuals'||p[2]==='datasheets')?p[2]:'faults');return;
+  }
+  renderHome();
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+route();
+</script>
+</body>
+</html>
