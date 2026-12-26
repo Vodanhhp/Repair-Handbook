@@ -21,6 +21,43 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Download and archive original ASDA-A2 PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p manuals/original
+          download_pdf() {
+            local target="$1"; shift
+            local ok=0
+            for url in "$@"; do
+              echo "Trying $url"
+              if curl -fL --retry 2 --retry-delay 2 -A "Mozilla/5.0" "$url" -o "$target"; then
+                if head -c 5 "$target" | grep -q '%PDF-'; then
+                  ok=1
+                  break
+                fi
+              fi
+              rm -f "$target"
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "Could not retrieve a valid PDF for $target" >&2
+              return 1
+            fi
+            ls -lh "$target"
+          }
+          download_pdf manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf \
+            "https://inno-motion.files.svdcdn.com/production/downloads/02.%20AC%20Servo%20system/02.%20Manual/Manual%20ASDA_A2.pdf?dm=1737073833" \
+            "https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf"
+          download_pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf \
+            "https://manuals.plus/m/e828e6f77dd009e31d2217d6e2226c34eecc8f8bd84a4ff89d723a95b8f72068.pdf" \
+            "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-A2/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive original Delta ASDA-A2 PDFs"
+            git push
+          fi
       - name: Apply UI patch
         run: |
           python3 .github/fix-ui.py
