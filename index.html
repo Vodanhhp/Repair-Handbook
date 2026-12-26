@@ -14,6 +14,34 @@ a{color:#c6d2dc;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:66px;padding:0 max(18px,calc((100vw - 1160px)/2));background:linear-gradient(180deg,#303a45,#202832);border-bottom:1px solid #56616d;box-shadow:0 5px 18px #0005}
+/* Sidebar navigation inspired by BAOTRI Mini; metallic palette retained */
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:40;width:246px;display:flex;flex-direction:column;padding:20px 14px;background:linear-gradient(180deg,#252e38,#1b222a);border-right:1px solid #53606d;box-shadow:8px 0 28px #0003;overflow-y:auto}
+.side-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 25px;color:var(--t);font-weight:800;letter-spacing:.5px}
+.side-brand .logo{flex:0 0 38px}
+.side-label{padding:10px 12px 7px;color:#9eabb7;font-size:10px;font-weight:750;letter-spacing:1.15px}
+.side-item{display:flex;align-items:center;gap:11px;min-height:43px;margin:2px 0;padding:10px 12px;border-radius:8px;color:#c4ced7;font-size:13px;font-weight:550;transition:background .16s,color .16s,transform .16s}
+.side-item:hover{background:#35414d;color:#fff;transform:translateX(2px)}
+.side-item.active{background:#3a4652;color:#fff;box-shadow:inset 3px 0 #c0cbd5}
+.side-item .side-icon{width:19px;flex:0 0 19px;text-align:center;color:#c0cbd5}
+.side-subnav{display:grid;gap:2px;padding:3px 0 8px 19px}
+.side-subnav .side-item{min-height:36px;padding:8px 10px;font-size:12px}
+.side-footer{margin-top:auto;padding:16px 10px 3px;border-top:1px solid #46525e;color:#94a2ae;font-size:10px;line-height:1.5}
+.side-toggle{display:none}
+.side-backdrop{display:none}
+body{padding-left:246px}
+.top{padding:0 24px}
+.wrap{max-width:1160px}
+@media(max-width:760px){
+ body{padding-left:0}
+ .sidebar{width:min(290px,84vw);padding:16px 14px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 34px #0008;z-index:60}
+ .sidebar.open{transform:translateX(0)}
+ .side-backdrop.open{display:block;position:fixed;inset:0;z-index:55;border:0;background:#080e14a8}
+ .side-toggle{display:inline-grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #64717e;border-radius:8px;background:#303b46;color:#eef3f7;font-size:19px}
+ .top{gap:9px;padding:0 12px;height:58px}
+ .brand span:last-child{display:inline}
+ .crumb{font-size:11px}
+ .wrap{padding:20px 15px 50px}
+}
 .brand{display:flex;align-items:center;gap:10px;color:var(--t);font-weight:800;letter-spacing:.4px}
 .logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(145deg,#e0e7ed,#82909d 55%,#56616d);display:grid;place-items:center;color:#202832;font-size:20px;font-weight:900;border:1px solid #d4dce3;box-shadow:inset 0 1px 2px #fff9,0 3px 8px #0005}
 .crumb{color:var(--m);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -99,18 +127,21 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 </style>
 </head>
 <body>
+<aside class="sidebar" id="sidebar">
+  <a class="side-brand" href="#/" title="Về trang chủ"><span class="logo">R</span><span>REPAIR HANDBOOK<br><small style="font-size:9px;color:#aab5bf;letter-spacing:1.2px">TRUNG TÂM TRA CỨU</small></span></a>
+  <div class="side-label">KHÔNG GIAN TRA CỨU</div>
+  <a class="side-item" id="sideHome" href="#/"><span class="side-icon">⌂</span><span>Trang chủ</span></a>
+  <div class="side-label">MÁY / THIẾT BỊ</div>
+  <nav id="machineNav"></nav>
+  <div class="side-label">NỘI DUNG MÁY ĐANG XEM</div>
+  <nav class="side-subnav" id="sectionNav"><span class="meta" style="padding:8px 10px">Chọn một máy để tra cứu.</span></nav>
+  <div class="side-footer">REPAIR HANDBOOK 247<br>Sổ tay kỹ thuật và chẩn đoán sửa chữa</div>
+</aside>
+<button class="side-backdrop" id="sideBackdrop" aria-label="Đóng menu" onclick="closeSidebar()"></button>
 <header class="top">
-  <button class="navbtn" id="backBtn" type="button" onclick="goBack()" aria-label="Quay lại">← <span>Quay lại</span></button>
+  <button class="side-toggle" id="sideToggle" type="button" aria-label="Mở menu bên trái" aria-expanded="false" onclick="toggleSidebar()">☰</button>
   <a class="brand" href="#/" title="Về danh sách máy"><span class="logo">R</span><span>REPAIR HANDBOOK 247</span></a>
   <span class="crumb" id="crumb"></span>
-  <div class="menu-wrap">
-    <button class="navbtn menu-trigger" id="menuBtn" type="button" aria-expanded="false" onclick="toggleMenu()">☰ <span>Menu</span></button>
-    <nav class="menu-panel" id="menuPanel">
-      <a href="#/" onclick="closeMenu()">⌂ &nbsp;Trang chủ</a>
-      <div class="menu-label">DANH SÁCH MÁY</div><div id="machineMenu"></div>
-      <div class="menu-label">TRANG ĐANG XEM</div><div id="sectionMenu"></div>
-    </nav>
-  </div>
 </header>
 <main class="wrap" id="app"></main>
 <script>
@@ -1279,25 +1310,25 @@ const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag 
 const partName=(m,pid)=>{const d=m.datasheets.find(x=>x.id===pid);return d?d.name:pid};
 
 function crumb(html){$('#crumb').innerHTML=html;syncMenu()}
-function toggleMenu(){const p=$('#menuPanel');p.classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',p.classList.contains('open')?'true':'false')}
-function closeMenu(){$('#menuPanel').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
-function goBack(){
- const p=location.hash.replace('#/','').split('/').filter(Boolean);
- if(p[0]==='m'&&p[1]){
-   if(p[2]==='f') location.hash='#/m/'+p[1];
-   else if(p[2]==='manuals'||p[2]==='datasheets') location.hash='#/m/'+p[1];
-   else location.hash='#/';
- }else location.hash='#/';
+function toggleSidebar(){
+ const open=$('#sidebar').classList.toggle('open');
+ $('#sideBackdrop').classList.toggle('open',open);
+ $('#sideToggle').setAttribute('aria-expanded',open?'true':'false');
+}
+function closeSidebar(){
+ $('#sidebar').classList.remove('open');
+ $('#sideBackdrop').classList.remove('open');
+ $('#sideToggle').setAttribute('aria-expanded','false');
 }
 function syncMenu(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
  const current=machine(p[1]);
- $('#machineMenu').innerHTML=MACHINES.map(m=>'<a href="#/m/'+m.id+'" onclick="closeMenu()">'+(m.id===p[1]?'▣ ':'⚙ ')+esc(m.name)+'</a>').join('');
- $('#sectionMenu').innerHTML=current?'<a href="#/m/'+current.id+'" onclick="closeMenu()">Pán bệnh ('+current.faults.length+')</a><a href="#/m/'+current.id+'/manuals" onclick="closeMenu()">Manual ('+current.manuals.length+')</a><a href="#/m/'+current.id+'/datasheets" onclick="closeMenu()">Datasheet ('+current.datasheets.length+')</a>':'<span class="meta" style="padding:8px 11px">Chọn một máy để xem các mục.</span>';
- $('#backBtn').disabled=!p.length;
- $('#backBtn').style.opacity=p.length?'1':'.5';
+ $('#sideHome').classList.toggle('active',!p.length);
+ $('#machineNav').innerHTML=MACHINES.map(m=>'<a class="side-item '+(m.id===p[1]?'active':'')+'" href="#/m/'+m.id+'" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>'+esc(m.name)+'</span></a>').join('');
+ $('#sectionNav').innerHTML=current
+  ?'<a class="side-item '+((!p[2]||p[2]==="f")?'active':'')+'" href="#/m/'+current.id+'" onclick="closeSidebar()"><span class="side-icon">⌕</span><span>Pán bệnh ('+current.faults.length+')</span></a><a class="side-item '+(p[2]==="manuals"?'active':'')+'" href="#/m/'+current.id+'/manuals" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Manual ('+current.manuals.length+')</span></a><a class="side-item '+(p[2]==="datasheets"?'active':'')+'" href="#/m/'+current.id+'/datasheets" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Datasheet ('+current.datasheets.length+')</span></a>'
+  :'<span class="meta" style="padding:8px 10px">Chọn một máy để tra cứu các mục.</span>';
 }
-document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))closeMenu()});
 
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
 
@@ -1379,7 +1410,7 @@ function renderMachine(m,tab){
     body='<div class="search"><input id="fq" placeholder="Lọc pán bệnh trong máy này... (không cần dấu)" autocomplete="off"></div><div class="flist" id="flist"></div>';
   }
   app.innerHTML=
-    '<a class="back" href="#/">← Tất cả máy</a>'+
+    (tab==='faults'?'<a class="back" href="#/">← Quay lại danh sách máy</a>':'<a class="back" href="#/m/'+m.id+'">← Quay lại pán bệnh</a>')+
     '<div class="head"><div><div class="eyebrow">'+esc(m.name)+'</div><h1>'+esc(m.model||m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.desc||'')+'</p></div></div>'+
     '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/m/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+
     body;
