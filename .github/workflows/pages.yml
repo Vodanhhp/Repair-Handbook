@@ -84,7 +84,7 @@ jobs:
             "https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6_operation_instruction_pid_en.pdf" \
             "https://www.nexinstrument.com/assets/images/pdf/minas-a6.pdf"
           download_pdf manuals/original/PANASONIC_MINAS_A6_Catalogue_EN.pdf \
-            "https://manuals.plus/m/974ae6d4de6feb2180abc146f82ffb48a0a098b4f7fe03d5793219a4d64849a1.pdf"
+            "https://www.e-motionsupply.com/v/minas-a6_ctlg_e.pdf"
           download_pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf \
             "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIEPS80000155&documentName=SIEPS80000155V_21_0.pdf"
           download_pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf \
