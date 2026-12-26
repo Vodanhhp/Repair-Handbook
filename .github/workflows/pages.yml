@@ -87,13 +87,15 @@ jobs:
             "https://www.e-motionsupply.com/v/minas-a6_ctlg_e.pdf"
           download_pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf \
             "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIEPS80000155&documentName=SIEPS80000155V_21_0.pdf"
+          download_pdf manuals/original/YASKAWA_SIGMA-7_Catalog_400V_EN.pdf \
+            "https://www.yaskawa.pl/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_400V_Catalog_EN.pdf"
           download_pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf \
             "https://documents.mrosupply.com/product_documents/64/86/6486865/SV660N_Troubleshooting_EN_B00_19011908_49lowVG.pdf"
           download_pdf manuals/original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf \
             "https://portal-file.inovance.com/owfile/ProdDoc/SC/PS00001761_PDF_EN/C00/SV660N%20Series%20Servo%20Drive%20Commissioning%20Guide-EN-C00.PDF?response-content-disposition=attachment%3Bfilename%3D%22SV660N+Series+Servo+Drive+Commissioning+Guide-EN-C00.PDF%22"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf manuals/original/MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf manuals/original/PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf manuals/original/PANASONIC_MINAS_A6_Catalogue_EN.pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf manuals/original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf
+          git add manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf manuals/original/MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf manuals/original/PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf manuals/original/PANASONIC_MINAS_A6_Catalogue_EN.pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf manuals/original/YASKAWA_SIGMA-7_Catalog_400V_EN.pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf manuals/original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Archive Mitsubishi Panasonic Yaskawa and Inovance servo manuals"
             git push
