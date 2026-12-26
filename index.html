@@ -1316,7 +1316,7 @@ const MACHINES=[{
 const MODULES=[
 {
  id:'asda-b2',name:'Delta ASDA-B2',maker:'Delta Electronics',kind:'AC Servo Drive',summary:'Servo AC phổ thông, điều khiển vị trí bằng xung, tốc độ hoặc mô-men. Công suất / điện áp phải đọc theo đúng mã drive trên nhãn.',
- manual:'manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf',manualVi:'https://github.com/Vodanhhp/Repair-Handbook/blob/main/manuals/DELTA-ASDA-B2-VI.md',
+ manual:'manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf',manualVi:'manuals/DELTA-ASDA-B2-VI.md',
  catalog:'manuals/original/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf',
  software:'https://deltaacdrives.com/software-download/',
  features:['Chế độ Position (pulse), Speed và Torque; chọn chế độ theo P1-01.','Có monitor trạng thái, mã alarm và các tham số tuning.','Tài liệu hãng mô tả đấu nối R/S/T, U/V/W, CN1/CN2 và điện trở tái sinh.','Phiên bản / công suất / điện áp phải đối chiếu nhãn; không suy thông số từ tên dòng.'],
@@ -1336,7 +1336,7 @@ const MODULES=[
  ]
 },
 {
- id:'asda-a2',name:'Delta ASDA-A2',maker:'Delta Electronics',kind:'High Resolution AC Servo Drive',summary:'Servo AC độ phân giải cao, có nhiều biến thể 220 V / 400 V và model mạng. Một số biến thể hỗ trợ PR, E-CAM, CANopen, DMCNET, EtherCAT hoặc full-closed; phải kiểm tra hậu tố model.',manual:'https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf',manualVi:'https://github.com/Vodanhhp/Repair-Handbook/blob/main/manuals/DELTA-ASDA-A2-VI.md',catalog:'https://filecenter.deltaww.com/Products/download/06/060201/Catalogue/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf',software:'https://deltaacdrives.com/software-download/',
+ id:'asda-a2',name:'Delta ASDA-A2',maker:'Delta Electronics',kind:'High Resolution AC Servo Drive',summary:'Servo AC độ phân giải cao, có nhiều biến thể 220 V / 400 V và model mạng. Một số biến thể hỗ trợ PR, E-CAM, CANopen, DMCNET, EtherCAT hoặc full-closed; phải kiểm tra hậu tố model.',manual:'manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf',manualVi:'manuals/DELTA-ASDA-A2-VI.md',catalog:'manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf',software:'https://deltaacdrives.com/software-download/',
  features:['Các chế độ PT / PR / Speed / Torque và biến thể truyền thông tùy hậu tố drive.','Có chức năng tuning, ước lượng quán tính và bộ lọc notch chống cộng hưởng.','Một số model có cổng pin / encoder tuyệt đối; không mặc định tất cả A2 đều có.','Điện áp đầu vào 220 V hoặc 400 V phụ thuộc mã model; tuyệt đối không cấp theo suy đoán.'],
  cases:[
  {id:'a2-overcurrent',code:'AL001',title:'A2 báo quá dòng khi khởi động hoặc chuyển động',summary:'Drive báo quá dòng trong quá trình Servo ON, JOG hoặc tăng tốc; cần phân biệt chập điện với tải cơ khí gây dòng cao.',causes:['Cáp U/V/W chạm chập hoặc cách điện suy giảm.','Đầu nối motor lỏng / đấu sai thứ tự theo sơ đồ.','Cơ cấu tải kẹt hoặc motor bị khóa cơ khí.','Drive và motor không đúng cặp tương thích.'],checks:['Ghi mã alarm và điều kiện xuất hiện.','Cô lập nguồn, chờ ít nhất 10 phút và xác nhận CHARGE tắt trước khi kiểm tra.','Kiểm tra cáp U/V/W, FG, đầu nối và dấu chạm vỏ; kiểm tra cơ cấu cơ khí.','Đối chiếu mã drive và mã motor trong bảng tương thích Delta.','Chạy thử không tải tốc độ thấp theo quy trình manual, tách cơ cấu truyền động và đảm bảo an toàn trước khi JOG.'],safe:'Không đổi dây U/V/W khi có điện; không tự ý tăng giới hạn dòng. Chỉ kỹ thuật viên điện đủ chuyên môn thực hiện.',source:'Delta ASDA-A2 User Manual: Chapter 3 Wiring; Chapter 5 Applying Power / JOG Trial Run; Chapter 10 Troubleshooting.'},
@@ -1469,7 +1469,7 @@ function renderModule(m,tab){
   body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
   '<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem ngay trên web</button></div></div>').join('')+
   '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div></div>'+
-  '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem nhúng · nguồn PDF chính hãng Delta</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Delta PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a>.</p></div>';
+  '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem nhúng · nguồn PDF chính hãng Delta</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Delta PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a> hoặc <a id="modulePdfDownload">tải PDF về máy</a>.</p></div>';
  }else if(tab==='info'){
   body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
   '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
@@ -1500,6 +1500,8 @@ function renderModule(m,tab){
    if(!panel||!frame)return;
    document.querySelector('#modulePdfTitle').textContent=title;
    document.querySelector('#modulePdfDirect').href=url;
+   const downloadLink=document.querySelector('#modulePdfDownload');
+   downloadLink.href=url;downloadLink.download=url.split('/').pop();
    frame.src=url;
    panel.hidden=false;
    panel.scrollIntoView({behavior:'smooth',block:'start'});
