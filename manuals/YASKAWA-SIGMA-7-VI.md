@@ -44,4 +44,5 @@
 
 ## 6. Nguồn
 - Yaskawa, *Sigma-7S SERVOPACK with 100/200V Input and EtherCAT (CoE) Communication Reference Product Manual*, SIEPS80000155, revision V (2026-04-01): https://www.yaskawa.com/downloads/search-index/details?docnum=SIEPS80000155&showType=details
+- Yaskawa, *Sigma-7 Series Catalogue (400 V family)*, [PDF gốc trong repo](original/YASKAWA_SIGMA-7_Catalog_400V_EN.pdf). Chỉ tham khảo lineup; không áp thông số 400 V cho SGD7S 100/200 V.
 - Yaskawa, *Sigma-7 Digital Operator Operating Manual*, SIEPS80000133: https://www.yaskawa.com/downloads/search-index/details?docnum=SIEPS80000133&showType=details
