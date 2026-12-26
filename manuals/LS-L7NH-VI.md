@@ -34,5 +34,5 @@ LS MECAPION công bố các nhóm protection: overcurrent, overload, overvoltage
 
 ## Nguồn
 - LS MECAPION, *L7NH Drive 200/400 V Manual*, Ver. 1.8 (Korean).
-- [PDF gốc L7NH lưu trong repo](original/LS_MECAPION_L7NH_Manual_KO.pdf).
+- [Trang tải manual L7NH Ver.1.8 của LS MECAPION](https://lsmecapion.com/bbs/board.php?bo_table=manual&sca=Servo&wr_id=11232).
 - [Trang thông số L7NH tại LS ELECTRIC Việt Nam](https://www.ls-electric.com.vn/solution/l7nh-2/)
