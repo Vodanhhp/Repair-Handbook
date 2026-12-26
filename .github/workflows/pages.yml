@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -23,6 +23,24 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Download and commit original Delta PDFs
+        run: |
+          mkdir -p manuals/original
+          curl -fL --retry 3 --retry-delay 2 "https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf
+          curl -fL --retry 3 --retry-delay 2 "https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf
+          curl -fL --retry 3 --retry-delay 2 "https://filecenter.deltaww.com/Products/download/06/060201/Catalogue/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf
+          curl -fL --retry 3 --retry-delay 2 "https://filecenter.deltaww.com/Products/download/06/060201/Catalogue/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf
+          for f in manuals/original/*.pdf; do
+            file "$f"
+            test "$(head -c 4 "$f")" = "%PDF"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuals/original/*.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Add original Delta manuals and catalogues [skip ci]"
+            git push origin HEAD:main
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
