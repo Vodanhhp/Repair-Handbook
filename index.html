@@ -96,8 +96,17 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 </head>
 <body>
 <header class="top">
+  <button class="navbtn" id="backBtn" type="button" onclick="goBack()" aria-label="Quay lại">← <span>Quay lại</span></button>
   <a class="brand" href="#/" title="Về danh sách máy"><span class="logo">R</span><span>REPAIR HANDBOOK 247</span></a>
   <span class="crumb" id="crumb"></span>
+  <div class="menu-wrap">
+    <button class="navbtn menu-trigger" id="menuBtn" type="button" aria-expanded="false" onclick="toggleMenu()">☰ <span>Menu</span></button>
+    <nav class="menu-panel" id="menuPanel">
+      <a href="#/" onclick="closeMenu()">⌂ &nbsp;Trang chủ</a>
+      <div class="menu-label">DANH SÁCH MÁY</div><div id="machineMenu"></div>
+      <div class="menu-label">TRANG ĐANG XEM</div><div id="sectionMenu"></div>
+    </nav>
+  </div>
 </header>
 <main class="wrap" id="app"></main>
 <script>
