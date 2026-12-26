@@ -1746,7 +1746,7 @@ function renderModuleFault(m,c){
  app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Danh sách pan bệnh '+esc(m.name)+'</a><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin-bottom:18px"><span class="tag warn">Giả lập – cần đo kiểm</span></p>'+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p>'+esc(c.safe)+'</p></div><div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Mở User Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở bản dịch tiếng Việt ↗</a></div></div>'+
- '<p class="muted" style="font-size:13px">Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.</p>';
+ '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
 }
 function renderParts(){
  crumb('<a href="#/">Danh sách máy</a> / <b>Danh sách linh kiện</b>');
