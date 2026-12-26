@@ -687,6 +687,262 @@ const MACHINES=[{
       source:'Giả thuyết kỹ thuật kết hợp các bài kiểm tra QUAD200.ISO, QUAD400.ISO và kiểm tra bù dao trong Manual Chapter VII, mục 1.6 (PDF tr. 202–203).'
     }
 
+    ,{
+      id:'sharp-motor-no-start',code:'SHARP-MOTOR-NO-START',state:'hypothesis',
+      title:'Motor mài dao không quay dù chu trình mài đã được gọi',
+      summary:'Chu trình mài được yêu cầu nhưng motor mài không quay; cần tách lỗi điều kiện cho phép, nguồn động lực, driver và bản thân motor.',
+      causes:[
+        'Điều kiện liên động hoặc tín hiệu cho phép mài chưa thỏa mãn.',
+        'Nguồn DC cấp driver / motor bị mất hoặc sụt khi có tải.',
+        'Dây, giắc hoặc terminal motor bị lỏng / đứt.',
+        'Driver, phần tử đóng cắt hoặc motor bị hỏng cơ / điện.'
+      ],
+      checks:[
+        'Ghi nhận máy dừng ở bước nào; kiểm tra trạng thái DI và thông báo trên màn hình trước khi tháo bất kỳ phần nào.',
+        'Đối chiếu sơ đồ để xác định nguồn, driver và tín hiệu enable đúng của motor mài.',
+        'Cô lập nguồn, kiểm tra giắc, dây, dấu hiệu cháy nóng và độ quay tự do của cụm theo quy trình bảo trì.',
+        'Nếu cần đo điện áp khi máy có điện, chỉ thực hiện bởi người đủ chuyên môn và có che chắn; đo tại điểm kiểm tra được xác định từ sơ đồ.',
+        'Chỉ kết luận motor hỏng sau khi đã loại trừ nguồn, driver, dây dẫn và điều kiện liên động.'
+      ],
+      safe:'Không cấp điện trực tiếp thử motor khi chưa xác định điện áp, cực tính và dòng định mức. Không đưa tay vào đĩa mài; cô lập nguồn trước khi kiểm tra cơ khí.',
+      source:'Giả lập dựa trên cụm sharpening trong manual và mã motor Bullmer 054509 / 70133029 trong parts list. Thông số motor hiện có từ nhà cung cấp, chưa có datasheet OEM.',
+      parts:['motor']
+    },{
+      id:'sharp-wheel-uneven',code:'SHARP-WHEEL-UNEН',state:'hypothesis',
+      title:'Dao sau khi mài vẫn cùn hoặc độ sắc không đều',
+      summary:'Máy hoàn tất chu trình mài nhưng chất lượng lưỡi dao không ổn định; không nên mặc định motor yếu hoặc đá mài hỏng.',
+      causes:[
+        'Đá mài bám bẩn, mòn, sứt hoặc sai loại so với cấu hình.',
+        'Đĩa mài đảo / lệch tâm hoặc gá lắp không đúng.',
+        'Cụm mài không đạt đúng vị trí tiếp xúc hoặc hành trình xy-lanh.',
+        'Dao lắp sai, bị mẻ hoặc đã vượt giới hạn có thể phục hồi.'
+      ],
+      checks:[
+        'Ghi nhận loại đá đang lắp, mã phụ tùng và tình trạng bề mặt trước khi vệ sinh / thay.',
+        'Cô lập nguồn; kiểm tra vết nứt, sứt, độ rơ và dấu hiệu cọ lệch của đĩa mài.',
+        'Kiểm tra hành trình cụm mài và cảm biến vị trí; đối chiếu với cấu hình cơ khí thực tế.',
+        'Kiểm tra tình trạng lưỡi dao và cách gá dao theo hướng dẫn của nhà sản xuất.',
+        'Sau khi xử lý, thử trên vật liệu mẫu và đánh giá độ sắc / vết cắt; không tăng thời gian mài tùy tiện để bù lỗi.'
+      ],
+      safe:'Đá mài có thể vỡ khi quay nếu nứt hoặc lắp sai. Không chạm / đo đĩa khi còn quay; chỉ dùng đúng loại đá và tốc độ cho phép.',
+      source:'Giả lập từ chức năng sharpening và phụ tùng đá mài Bullmer 105821 / borax 060588. Manual không định nghĩa mã lỗi “dao mài không sắc”.',
+      parts:['grinding-wheel','motor']
+    },{
+      id:'sharp-cylinder-no-return',code:'SHARP-CYLINDER-NO-RETURN',state:'hypothesis',
+      title:'Cụm mài tiến ra nhưng không thu về vị trí ban đầu',
+      summary:'Xy-lanh cụm mài thực hiện một chiều nhưng không hoàn tất hành trình hồi, khiến chu trình bị dừng hoặc khóa.',
+      causes:[
+        'Van đảo chiều không chuyển trạng thái hoặc cuộn van không được cấp đúng.',
+        'Đường khí hồi bị tắc, tiết lưu chỉnh quá nhỏ hoặc rò khí.',
+        'Xy-lanh / thanh dẫn bị kẹt cơ khí.',
+        'Cảm biến vị trí hồi không đổi trạng thái dù xy-lanh đã về.'
+      ],
+      checks:[
+        'Xác định xy-lanh đã thực sự không hồi hay đã hồi nhưng tín hiệu phản hồi chưa đổi.',
+        'Quan sát DI của cảm biến hành trình và đối chiếu đúng đầu vào theo sơ đồ.',
+        'Kiểm tra áp suất khí tại thời điểm hồi và tình trạng ống, đầu nối, van tiết lưu.',
+        'Cô lập nguồn điện, khóa và xả áp trước khi tháo kiểm tra van hoặc xy-lanh.',
+        'Sau sửa chữa, kiểm tra đủ cả hai đầu hành trình và lặp lại chu trình trong điều kiện an toàn.'
+      ],
+      safe:'Không dùng tay đẩy xy-lanh hoặc ép cơ cấu khi máy còn năng lượng. Xả áp trước khi tháo ống; không kích manual override nếu vùng chuyển động chưa được kiểm soát.',
+      source:'Giả lập dựa trên xy-lanh Festo ADVUL-16-65-P-A, van CPV và cảm biến SME-8M có trong danh mục phụ tùng.',
+      parts:['advul','cpv','sme8m']
+    },{
+      id:'sensor-flicker',code:'SENSOR-SIGNAL-FLICKER',state:'hypothesis',
+      title:'Tín hiệu cảm biến hành trình chập chờn khi cơ cấu rung hoặc di chuyển',
+      summary:'Trạng thái DI lúc ON lúc OFF dù cơ cấu gần như đứng yên hoặc chỉ rung nhẹ.',
+      causes:[
+        'Cảm biến lắp lệch khỏi vùng tác động từ của nam châm piston.',
+        'Khe hở / vị trí cảm biến không ổn định do vít hãm lỏng.',
+        'Dây cảm biến hoặc đầu nối bị đứt ngầm, tiếp xúc kém.',
+        'Cảm biến không đúng loại điện / logic với mạch đầu vào.'
+      ],
+      checks:[
+        'Ghi lại DI khi cơ cấu đứng yên, sau đó quan sát khi di chuyển chậm; không chỉ nhìn LED cảm biến.',
+        'Kiểm tra tem model, số dây, sơ đồ đấu nối và loại ngõ ra của cảm biến.',
+        'Cô lập nguồn trước khi siết gá hoặc kiểm tra dây; lay kiểm tra dây theo phương pháp an toàn.',
+        'Đo nguồn và tín hiệu tại điểm phù hợp, so sánh tại cảm biến và tại terminal đầu vào.',
+        'Chỉnh vị trí cảm biến theo hướng dẫn, cố định gá và xác nhận tín hiệu ổn định qua nhiều chu kỳ.'
+      ],
+      safe:'Không chèn tay vào khe xy-lanh khi thử hành trình. Không nối tắt đầu vào PLC để che lỗi cảm biến hoặc vô hiệu hóa liên động.',
+      source:'Giả lập từ cảm biến từ Festo SME-8M và phần Digital Inputs trong Manual Chapter VII; mã lỗi và ngưỡng DI phải tra theo sơ đồ máy.',
+      parts:['sme8m','advul']
+    },{
+      id:'vacuum-zone-leak',code:'VACUUM-ZONE-LEAK',state:'hypothesis',
+      title:'Một vùng bàn cắt giữ vật liệu kém hơn các vùng còn lại',
+      summary:'Vacuum tổng thể có vẻ vẫn hoạt động nhưng vật liệu ở một khu vực bị phồng, xê dịch hoặc không được giữ chắc.',
+      causes:[
+        'Rò rỉ tại gioăng, mép vật liệu hoặc đường ống nhánh của vùng đó.',
+        'Lỗ hút / rãnh hút bị bụi vải hoặc vật liệu che kín.',
+        'Van phân vùng hoặc cơ cấu đóng mở đường hút không làm việc đúng.',
+        'Vật liệu trải không kín hoặc cách chia vùng hút không phù hợp.'
+      ],
+      checks:[
+        'Đánh dấu vùng có hiện tượng và so sánh với vùng hoạt động bình thường trên cùng điều kiện.',
+        'Kiểm tra cách trải vật liệu, mép nilon phủ và các vị trí có thể lọt khí.',
+        'Cô lập hệ thống theo quy trình; kiểm tra lỗ hút, lọc và ống nhánh có thể tiếp cận.',
+        'Nếu máy có van phân vùng, đối chiếu lệnh điều khiển và phản hồi theo sơ đồ trước khi kết luận van hỏng.',
+        'Thử lại bằng cùng loại vật liệu và ghi nhận độ giữ ở từng vùng.'
+      ],
+      safe:'Không tháo đường ống khi quạt / bơm hút còn chạy. Tránh đưa tay hoặc dụng cụ vào cửa hút khi hệ thống đang hoạt động.',
+      source:'Giả lập từ yêu cầu vacuum trong Manual Chapter VII và chức năng giữ vật liệu của bàn cắt; không phải mã lỗi vacuum OEM.'
+    },{
+      id:'vacuum-filter-restriction',code:'VACUUM-FILTER-RESTRICTED',state:'hypothesis',
+      title:'Vacuum yếu dần sau một thời gian vận hành',
+      summary:'Lúc mới khởi động lực hút tương đối tốt nhưng giảm dần khi máy chạy, nhất là khi bụi vải tích tụ.',
+      causes:[
+        'Lọc bụi hoặc đường hút bị tắc / tăng trở lực.',
+        'Bụi vải tích tụ trong khoang hoặc đường ống.',
+        'Rò khí tăng dần tại khớp nối / gioăng khi rung.',
+        'Quạt / bơm hút nóng lên hoặc có vấn đề cơ khí.'
+      ],
+      checks:[
+        'Ghi nhận thời gian từ lúc khởi động đến khi lực hút giảm và điều kiện tải tại thời điểm đó.',
+        'Kiểm tra chỉ báo lọc nếu máy có trang bị; không suy đoán chênh áp nếu không có cảm biến.',
+        'Cô lập nguồn trước khi mở khoang lọc; vệ sinh theo đúng phương pháp và chiều lắp của phần tử lọc.',
+        'Kiểm tra đường ống, gioăng và dấu vết rò; so sánh trước / sau vệ sinh.',
+        'Nếu lọc sạch nhưng hiện tượng còn, kiểm tra quạt / bơm và nguồn động lực theo tài liệu riêng của cụm.'
+      ],
+      safe:'Bụi vải có thể gây hại hô hấp và dễ cháy. Dùng phương tiện bảo hộ phù hợp; không thổi bụi vào người hoặc tủ điện bằng khí nén.',
+      source:'Giả lập từ hệ thống vacuum và điều kiện giữ vật liệu trong manual; cấu tạo lọc / quạt cụ thể phải xác minh trên phiên bản máy.'
+    },{
+      id:'axis-repeatability',code:'AXIS-REPEATABILITY',state:'hypothesis',
+      title:'Trục X hoặc Y về cùng tọa độ nhưng vị trí thực tế không lặp lại',
+      summary:'Lệnh định vị giống nhau nhưng vị trí cơ khí có sai khác giữa các lần, có thể gây sai kích thước hoặc lệch đường cắt.',
+      causes:[
+        'Độ rơ cơ khí tại khớp nối, puly, dây đai hoặc cơ cấu truyền động.',
+        'Ray dẫn hướng / bạc đạn tuyến tính bẩn hoặc mòn.',
+        'Phản hồi vị trí hoặc kết nối encoder không ổn định.',
+        'Tham số điều khiển / bù trục bị thay đổi.'
+      ],
+      checks:[
+        'Dùng một điểm kiểm tra cố định, tiếp cận từ cùng hướng và ghi sai số qua nhiều lần.',
+        'So sánh sai số khi tiếp cận từ hai hướng để nhận biết độ rơ / backlash.',
+        'Cô lập nguồn trước khi kiểm tra khớp nối, puly, ray và bạc đạn tuyến tính.',
+        'Kiểm tra giắc và dây phản hồi theo sơ đồ; không rút cắm encoder khi hệ thống đang cấp điện.',
+        'Lưu tham số hiện tại; chỉ hiệu chỉnh sau khi loại trừ nguyên nhân cơ khí và phản hồi.'
+      ],
+      safe:'Không đo gần cơ cấu chuyển động khi máy đang chạy tự động. Dùng dụng cụ đo phù hợp và cố định chắc; không đưa tay vào vùng cầu máy.',
+      source:'Giả lập từ Manual Chapter VII về Manual Positioning trục X/Y và bài kiểm tra hình học QUAD; không phải mã lỗi servo OEM.',
+      parts:['linear-bushing']
+    },{
+      id:'c-axis-angle-repeat',code:'C-AXIS-ANGLE-REPEAT',state:'hypothesis',
+      title:'Góc dao C sai lệch hoặc không lặp lại giữa các lần xoay',
+      summary:'Góc dao hiển thị / lệnh và hướng dao thực tế không trùng nhau, nhất là sau khi đổi hướng cắt.',
+      causes:[
+        'Cơ cấu gá dao hoặc khớp truyền động trục C bị lỏng.',
+        'Sai lệch điểm gốc / tham chiếu góc.',
+        'Phản hồi encoder hoặc dây tín hiệu trục C không ổn định.',
+        'Dao lắp lệch hoặc thông số bù góc không phù hợp.'
+      ],
+      checks:[
+        'Dùng dấu chuẩn cơ khí trên cụm dao để so sánh góc thực với góc lệnh ở một số vị trí.',
+        'Kiểm tra độ rơ gá dao và khớp truyền động khi đã cô lập nguồn.',
+        'Kiểm tra trạng thái tham chiếu / home và tín hiệu phản hồi theo sơ đồ.',
+        'So sánh kết quả ở cùng góc khi tiếp cận từ hai chiều; ghi rõ sai số.',
+        'Không thay đổi offset hoặc tham số servo trước khi lưu giá trị gốc và xác định nguyên nhân.'
+      ],
+      safe:'Không giữ hoặc xoay dao bằng tay khi servo còn enable. Cô lập nguồn và tuân thủ quy trình an toàn trước khi kiểm tra gá dao.',
+      source:'Giả lập từ mô tả trục C (góc dao) trong Manual Chapter VII và các bài test hình học; không phải mã lỗi do Bullmer công bố.'
+    },{
+      id:'servo-overcurrent',code:'SERVO-OVERLOAD-SUSPECT',state:'hypothesis',
+      title:'Trục X/Y/C báo quá tải hoặc dừng khi tăng tốc',
+      summary:'Trục chuyển động bình thường ở tốc độ thấp nhưng dừng / báo lỗi khi tăng tốc hoặc khi cơ cấu chịu tải.',
+      causes:[
+        'Cơ cấu cơ khí bị nặng, kẹt hoặc lệch ray.',
+        'Dây đai / khớp nối căng sai hoặc tải cơ khí tăng.',
+        'Nguồn cấp driver suy giảm hoặc kết nối động lực không tốt.',
+        'Thông số tăng tốc / giới hạn dòng không phù hợp với cấu hình.'
+      ],
+      checks:[
+        'Ghi lại trục nào lỗi, điều kiện tải, vị trí và thông báo chính xác trên drive / màn hình.',
+        'Cô lập nguồn theo quy trình; kiểm tra độ trượt, độ rơ và điểm kẹt cơ khí.',
+        'Kiểm tra quạt làm mát, thông gió tủ và dấu hiệu quá nhiệt của driver.',
+        'Kiểm tra nguồn và đầu nối động lực theo sơ đồ; chỉ đo khi có quy trình an toàn phù hợp.',
+        'Không tăng giới hạn dòng hoặc giảm bảo vệ để ép máy chạy; đối chiếu mã drive và manual riêng của servo.'
+      ],
+      safe:'Không tự ý thay đổi tham số servo, giới hạn dòng hoặc chức năng bảo vệ. Trục có thể chuyển động bất ngờ khi reset lỗi.',
+      source:'Giả lập chẩn đoán truyền động CNC; manual D8002S mô tả định vị X/Y/C nhưng mã drive và bảng alarm phải tra đúng bộ servo lắp trên máy.'
+    },{
+      id:'air-pressure-simultaneous',code:'AIR-PRESSURE-DROP-LOAD',state:'hypothesis',
+      title:'Áp suất khí tụt khi nhiều cơ cấu hoạt động cùng lúc',
+      summary:'Từng xy-lanh hoạt động riêng lẻ bình thường nhưng chuyển động chậm hoặc thiếu hành trình khi nhiều van cùng chuyển trạng thái.',
+      causes:[
+        'Nguồn khí hoặc lưu lượng máy nén không đáp ứng nhu cầu tức thời.',
+        'Ống cấp chính / bộ lọc / bộ điều áp có tiết diện hoặc lưu lượng không đủ.',
+        'Rò khí lớn tại một nhánh hoặc van.',
+        'Bình tích áp / đường ống có vấn đề hoặc áp cài đặt không phù hợp.'
+      ],
+      checks:[
+        'Đo áp suất tại đầu vào máy khi không tải và trong lúc các cơ cấu hoạt động; ghi cả hai giá trị.',
+        'So sánh áp suất tại đầu vào và gần cụm van để xác định sụt áp trên đường cấp.',
+        'Kiểm tra rò khí bằng phương pháp phù hợp; kiểm tra lọc, điều áp và ống gập.',
+        'Đối chiếu yêu cầu lưu lượng / áp suất với manual và cấu hình thực tế, không lấy thông số của máy khác.',
+        'Sau khi xử lý, thử lần lượt rồi thử đồng thời các cơ cấu trong điều kiện an toàn.'
+      ],
+      safe:'Xả áp trước khi tháo bất kỳ đường ống nào. Không tháo nhanh khớp nối đang có áp; cố định ống để tránh quật.',
+      source:'Giả lập dựa trên thông số khí nén và cụm van / xy-lanh trong tài liệu máy; giá trị áp suất phải xác nhận trên nhãn máy và bộ điều áp.',
+      parts:['cpv','advul','grla']
+    },{
+      id:'controller-supply-drop',code:'CONTROL-24V-DROP',state:'hypothesis',
+      title:'Nguồn 24VDC ổn định khi không tải nhưng sụt khi nhiều van / cảm biến hoạt động',
+      summary:'Máy có thể phát sinh nhiều biểu hiện rời rạc: DI chập chờn, van không hút chắc hoặc điều khiển reset khi tải tăng.',
+      causes:[
+        'Nguồn 24VDC suy giảm công suất hoặc đã lão hóa.',
+        'Đầu nối, cầu đấu hoặc dây nguồn có điện trở tiếp xúc cao.',
+        'Một tải 24VDC bị chập / tiêu thụ dòng bất thường.',
+        'Phân phối 0V hoặc điểm nối chung không tốt.'
+      ],
+      checks:[
+        'Đo 24VDC tại đầu ra bộ nguồn khi không tải và khi tải hoạt động; ghi giá trị min / max.',
+        'Đo tại đầu tải nghi ngờ để phân biệt sụt trên nguồn với sụt áp trên dây.',
+        'Cô lập từng nhánh tải theo sơ đồ để tìm nhánh làm điện áp tụt; không rút dây khi đang có điện nếu không có quy trình.',
+        'Kiểm tra điểm đấu 0V, terminal, cầu chì và dấu hiệu nóng bất thường sau khi cô lập nguồn.',
+        'Đối chiếu tổng dòng tải với định mức bộ nguồn và dòng tiêu thụ thực tế.'
+      ],
+      safe:'Đo trong tủ điện chỉ dành cho người đủ chuyên môn, dùng đồng hồ và que đo đúng cấp an toàn. Không chập que đo giữa +24V và 0V.',
+      source:'Giả lập từ các mạch cảm biến SME và van CPV 24VDC trong danh mục linh kiện; điện áp / công suất nguồn thực tế phải đọc trên nhãn bộ nguồn.',
+      parts:['sme8m','cpv']
+    },{
+      id:'cut-dimension-axis-vs-material',code:'CUT-DIMENSION-VARIATION',state:'hypothesis',
+      title:'Kích thước chi tiết cắt thay đổi theo độ dày hoặc số lớp vật liệu',
+      summary:'Mẫu cắt đạt kích thước khi thử ít lớp nhưng sai lệch khi tăng chiều cao bó vải hoặc thay đổi loại vật liệu.',
+      causes:[
+        'Độ lún / biến dạng vật liệu dưới vacuum làm thay đổi hình học cắt.',
+        'Dao không đủ chiều dài hữu dụng hoặc bị lệch khi cắt nhiều lớp.',
+        'Vật liệu trượt giữa các lớp hoặc độ căng trải không đồng đều.',
+        'Sai lệch cơ khí / bù dao bị nhầm với biến dạng vật liệu.'
+      ],
+      checks:[
+        'So sánh cùng một mẫu ở một lớp và nhiều lớp; ghi số lớp, chiều cao và loại vật liệu.',
+        'Đo kích thước tại nhiều vị trí, phân biệt sai số đồng đều với sai số cục bộ.',
+        'Kiểm tra độ giữ vacuum và độ trượt giữa các lớp trước khi hiệu chỉnh máy.',
+        'Kiểm tra dao, độ sắc, chiều dài nhô và tình trạng lưỡi theo hướng dẫn.',
+        'Chỉ hiệu chỉnh thông số hình học sau khi xác định sai số không đến từ vật liệu hoặc quá trình trải.'
+      ],
+      safe:'Không đưa tay vào vùng dao để kiểm tra chiều dài nhô khi máy còn nguồn. Thực hiện thử nghiệm trên mẫu và giới hạn chiều cao trong mức cho phép của máy.',
+      source:'Giả lập kỹ thuật từ bài test QUAD và mô tả khả năng cắt nhiều lớp; giới hạn chiều cao / vacuum phải xác minh theo đúng cấu hình máy.'
+    },{
+      id:'bearing-guide-friction',code:'LINEAR-GUIDE-FRICTION',state:'hypothesis',
+      title:'Cơ cấu trượt nặng, có tiếng rít hoặc rung theo từng đoạn',
+      summary:'Chuyển động trục không đều, có điểm nặng lặp lại theo hành trình hoặc xuất hiện tiếng bất thường.',
+      causes:[
+        'Bạc đạn tuyến tính hoặc ray dẫn hướng bẩn / mòn.',
+        'Bôi trơn không đúng hoặc bụi vải bám vào bề mặt dẫn hướng.',
+        'Ray song song không chuẩn hoặc gá lắp bị lệch.',
+        'Khớp nối / dây đai gây lực ngang lên cơ cấu trượt.'
+      ],
+      checks:[
+        'Ghi nhận vị trí hành trình xuất hiện điểm nặng và xem có lặp lại ở cùng vị trí không.',
+        'Cô lập nguồn và kiểm tra bằng phương pháp bảo trì cho phép; không cưỡng bức kéo trượt nếu cơ cấu có phanh / servo.',
+        'Kiểm tra bụi bẩn, dấu mòn, bôi trơn và tình trạng phớt.',
+        'Đo / kiểm tra độ song song và độ rơ theo tài liệu cơ khí nếu có.',
+        'Sau vệ sinh / bảo trì, kiểm tra chuyển động toàn hành trình và theo dõi nhiệt / tiếng ồn.'
+      ],
+      safe:'Không tự ý tra dầu mỡ không đúng chủng loại. Cô lập nguồn và chống chuyển động bất ngờ trước khi thao tác trên ray hoặc bạc đạn.',
+      source:'Giả lập từ bạc đạn tuyến tính Bosch Rexroth 0601-308-10 / Bullmer 052208 trong parts list; quy trình bôi trơn phải theo tài liệu bảo trì của cụm.',
+      parts:['linear-bushing']
+    }
   ]
 }];
 
