@@ -48,12 +48,12 @@ jobs:
           download_pdf manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf \
             "https://inno-motion.files.svdcdn.com/production/downloads/02.%20AC%20Servo%20system/02.%20Manual/Manual%20ASDA_A2.pdf?dm=1737073833" \
             "https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf"
-          download_pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf \
-            "https://manuals.plus/m/e828e6f77dd009e31d2217d6e2226c34eecc8f8bd84a4ff89d723a95b8f72068.pdf" \
-            "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-A2/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf"
+          download_pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf \
+            "https://inno-motion.files.svdcdn.com/production/downloads/02.%20AC%20Servo%20system/01.%20Catalog/Catalog_ASDA-A2.pdf?dm=1743036512" \
+            "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-A2/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf
+          git add manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Archive original Delta ASDA-A2 PDFs"
             git push
