@@ -97,13 +97,79 @@ const MACHINES=[{
   model:'Máy cắt vải tự động (cầu cắt CNC)',
   desc:'Máy cắt vải tự động của Topcut-Bullmer. Tài liệu gốc: Manual NextGen GA-CU-0809-01-EN (208 trang). Pán bệnh dưới đây được ghi sẵn từ manual và danh mục linh kiện; ca nào chưa đo thực tế thì ghi rõ là giả lập.',
   datasheets:[
-    {id:'sme8m',name:'Cảm biến từ SME-8M-DS-24V-K2.5-OE',maker:'Festo',pn:'063113',use:'Báo vị trí cuối hành trình của xy-lanh mài (không báo được thì máy chờ và khóa chu trình).',file:'Chưa có file PDF'},
-    {id:'advul',name:'Xy-lanh mài ADVUL-16-65-P-A',maker:'Festo',pn:'060275',use:'Đẩy cụm mài. Hành trình 65 mm.',file:'Chưa có file PDF'},
-    {id:'cpv',name:'Cụm van khí nén Festo CPV',maker:'Festo',pn:'Y2, Y3, Y4, Y5, Y6, Y7, Y9, Y11',use:'Cấp và ngắt khí cho các cơ cấu, gồm cụm mài (van Y5 "Sharp"). Bụi vải, xơ làm van kẹt.',file:'Chưa có file PDF'},
-    {id:'motor',name:'Mô-tơ mài DC 90W (×2)',maker:'—',pn:'054509',use:'Quay đá mài trong cụm mài dao.',file:'Chưa có file PDF'},
-    {id:'blade',name:'Đá mài kim cương',maker:'—',pn:'105821',use:'Đá mài dùng để mài dao cắt.',file:'Chưa có file PDF'},
-    {id:'e5cn',name:'Bộ điều khiển nhiệt Omron E5CN',maker:'Omron',pn:'—',use:'Hiển thị / điều khiển nhiệt độ trên tủ điện. Chưa có datasheet để xác nhận dải đo và chức năng chính xác.',file:'Chưa có file PDF'}
-  ],
+    {
+      id:'sme8m',name:'Cảm biến từ Festo SME-8M-DS-24V-K2.5-OE',maker:'Festo',pn:'Bullmer 063113 · Festo current order code 543862 (cùng cấu hình được tra cứu)',use:'Cảm biến từ gắn rãnh xy-lanh ADVUL, phản hồi vị trí hành trình cụm mài.',
+      status:'Tài liệu hãng cho dòng SME-8M; mã Bullmer 063113 đối chiếu theo danh mục phụ tùng, mã Festo hiện hành cần xác minh trên tem cảm biến.',
+      specs:['Nguyên lý: cảm biến từ kiểu reed switch.','Nguồn hoạt động: 5–30 VDC (phiên bản SME-8M-DS-24V).','Ngõ ra: tiếp điểm thường mở theo trang sản phẩm 543862; cấu hình DS/ZS và sơ đồ dây phải kiểm tra đúng biến thể.','LED vàng báo trạng thái đóng cắt.','Cấp bảo vệ: IP65 / IP68 theo catalogue SME-8M.','Nhiệt độ môi trường: −40…+70 °C (cấu hình cáp linh hoạt có giới hạn riêng).'],
+      links:[{label:'Datasheet Festo SME-8M (PDF, tiếng Việt)',url:'https://www.festo.com/media/catalog/305310_documentation.pdf'},{label:'Trang sản phẩm Festo 543862',url:'https://www.festo.com/vn/vi/a/543862'}],
+      caution:'Không tự áp sơ đồ dây của cảm biến 3 dây cho biến thể 2 dây. Mã phụ tùng Bullmer 063113 là mã trong parts list; Festo hiện công bố 543862 cho SME-8M-DS-24V-K-2,5-OE. Hãy đọc tem thực tế và kiểm tra pinout trước khi thay.',
+      source:'Parts list Bullmer D8002S: 063113 SME-8M-DS-24V-K2.5-OE. Festo catalogue SME-8M và trang sản phẩm 543862.'
+    },
+    {
+      id:'advul',name:'Xy-lanh compact Festo ADVUL-16-65-P-A',maker:'Festo',pn:'Bullmer 060275 · model ADVUL-16-65-P-A',use:'Đẩy / thu cụm động cơ mài dao. Cảm biến SME-8M lắp trong rãnh thân xy-lanh.',
+      status:'Dòng và mã model được liệt kê trong parts list; datasheet hãng là tài liệu dòng ADVUL, không phải bản chứng nhận riêng cho cấu hình máy.',
+      specs:['Kiểu: xy-lanh compact tác động kép, có cơ cấu chống xoay.','Đường kính piston: 16 mm theo mã model ADVUL-16.','Hành trình: 65 mm theo mã cấu hình “-65”; cần đối chiếu nhãn / đo thực tế khi thay.','Áp suất làm việc dòng ADVUL, piston Ø12–20: 1,5–10 bar.','Môi chất: khí nén theo ISO 8573-1:2010 [7:4:4].','Cổng khí Ø16: M5.','Nhiệt độ môi trường bản tiêu chuẩn: −20…+80 °C.','Có thể nhận biết vị trí bằng cảm biến tiệm cận SME/SMT-8.'],
+      links:[{label:'Datasheet Festo ADVUL (PDF)',url:'https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Documentation/2023/EN/ADVUL_EN.PDF'},{label:'Mục phụ tùng Bullmer 060275 (tham khảo)',url:'https://onetex.com.vn/xilanh-bo-mai-may-cat-tu-dong-bullmer-ma-060275-70145053'}],
+      caution:'Một số trang bán hàng ghi kích thước piston / hành trình không nhất quán. Ưu tiên mã model trên thân xy-lanh và catalogue Festo; không lấy số đo từ trang bán hàng làm chuẩn thay thế.',
+      source:'Bullmer parts list: 060275 PN-Cylinder ADVUL-16-65-P-A. Festo ADVUL catalogue: type code, bore và pressure range.'
+    },
+    {
+      id:'cpv',name:'Cụm van điện từ Festo CPV – Compact Performance',maker:'Festo',pn:'Trong manual / sơ đồ máy: Y2, Y3, Y4, Y5, Y6, Y7, Y9, Y11',use:'Cụm phân phối khí cho các cơ cấu; van Y5 được ghi “Sharp” trong ghi chú cụm mài.',
+      status:'Đã có catalogue hãng cho họ CPV; chưa xác định được kích cỡ CPV10 / CPV14 / CPV18 và mã cấu hình chính xác của cụm lắp trên máy.',
+      specs:['Điện áp vận hành catalogue: 24 VDC (+10/−15%).','Lưu lượng danh định tối đa theo phiên bản: CPV10 400 l/min; CPV14 800 l/min; CPV18 1600 l/min.','Chiều rộng van: CPV10 10 mm; CPV14 14 mm; CPV18 18 mm.','Cấu trúc: van con trượt / piston điều khiển điện từ.','Có LED chẩn đoán và manual override; thao tác override có thể làm cơ cấu thật chuyển động.','Cấp bảo vệ IP65 khi lắp đúng cấu hình được catalogue mô tả.'],
+      links:[{label:'Catalogue / datasheet Festo CPV (PDF)',url:'https://www.festo.com/media/pim/225/D15000100123225.pdf'}],
+      caution:'Không lấy thông số lưu lượng hoặc sơ đồ chân của CPV10 áp cho CPV14/18. Cần chụp tem terminal, xác định mã van từng station và kiểu kết nối điện trước khi đo hoặc thay.',
+      source:'Manual Bullmer ghi các ngõ Y trong cụm khí nén. Catalogue Festo CPV là tài liệu họ sản phẩm; kích cỡ cụ thể trên máy chưa xác nhận.'
+    },
+    {
+      id:'grla',name:'Van tiết lưu một chiều Festo GRLA-M5-QS-6-D',maker:'Festo',pn:'Bullmer 052525 / 70145047 · Festo 193139',use:'Điều chỉnh tốc độ xy-lanh bằng tiết lưu khí xả; xuất hiện trong parts list cụm mài.',
+      status:'Khớp model GRLA-M5-QS-6-D và mã Festo 193139 theo catalogue hãng; đối chiếu mã Bullmer trong parts list.',
+      specs:['Chức năng: tiết lưu một chiều đường khí xả.','Đầu nối: QS-6 và ren M5.','Lưu lượng danh định hướng tiết lưu: 115 l/min.','Áp suất làm việc: 0,2–10 bar.','Nhiệt độ môi trường / môi chất: −10…+60 °C.','Khối lượng: khoảng 13 g.','Điều chỉnh bằng vít rãnh; mô-men siết danh định phụ thuộc bản catalogue.'],
+      links:[{label:'Datasheet Festo GRLA-M5-QS-6-D (PDF)',url:'https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Datasheet/EN_GB/193139.pdf'},{label:'Trang sản phẩm Festo 193139',url:'https://www.festo.com/fi/en/a/193139'}],
+      caution:'Không vặn tiết lưu quá mức để ép xy-lanh chạy nhanh. Đánh dấu vị trí ban đầu trước khi chỉnh; kiểm tra tốc độ ở cả hành trình đi và về.',
+      source:'Bullmer parts list: 052525 / 70145047 GRLA-M5-QS-6-D. Festo datasheet order code 193139.'
+    },
+    {
+      id:'motor',name:'Động cơ mài dao DC 35SYK71-30-72-90',maker:'Chưa xác định nhà sản xuất gốc',pn:'Bullmer 054509 / 70133029',use:'Quay đĩa mài trong cụm sharpening; parts list ghi 2 động cơ.',
+      status:'Thông số thu thập từ nhà cung cấp phụ tùng, chưa tìm thấy datasheet chính hãng của nhà sản xuất motor.',
+      specs:['Điện áp danh định được nhà cung cấp công bố: 30 VDC.','Công suất công bố: 90 W.','Tốc độ công bố: 7200 rpm.','Mã model tham chiếu: 35SYK71-30-72-90.','Một số nhà cung cấp nêu chiều dài trục khác nhau (13 / 17 mm hoặc 14 / 17 mm); cần đo motor thực tế.','Đường kính trục được một nhà cung cấp ghi 6 mm; chưa có bản vẽ hãng để xác nhận.'],
+      links:[{label:'Thông tin phụ tùng 054509 – Onetex (nhà cung cấp)',url:'https://onetex.com.vn/054509-motor-dao-may-cat-vai-tu-dong-bullmer'},{label:'Thông tin motor mài Bullmer – iTex',url:'https://itex.vn/products/motor-mai-may-cat-bullmer'}],
+      caution:'Không thay motor chỉ dựa vào 30V/90W. Phải so chiều dài trục, đường kính trục, đầu nối, chiều quay, kiểu gá và dòng làm việc của motor cũ; kiểm tra driver tương thích.',
+      source:'Bullmer parts list ghi motor 054509 / 70133029. Điện áp, công suất và tốc độ là dữ liệu nhà cung cấp, không phải datasheet OEM.'
+    },
+    {
+      id:'bearing61900',name:'Vòng bi rãnh sâu 61900-2RS (10×22×6)',maker:'SKF – mã tham khảo 61900-2RS1',pn:'Bullmer 060570',use:'Vòng bi trong cụm truyền động / cụm mài; parts list ghi kích thước 10×22×6.',
+      status:'Kích thước được đối chiếu theo mã phụ tùng; SKF 61900-2RS1 là mã tham khảo cùng kích thước, không khẳng định là vòng bi OEM đã lắp.',
+      specs:['Đường kính trong d: 10 mm.','Đường kính ngoài D: 22 mm.','Bề rộng B: 6 mm.','Tải trọng động cơ bản SKF: 2,7 kN.','Tải trọng tĩnh cơ bản SKF: 1,27 kN.','Tốc độ giới hạn SKF công bố: 20.000 rpm.','2RS1: phớt tiếp xúc hai bên theo mã SKF.'],
+      links:[{label:'Thông số SKF 61900-2RS1',url:'https://www.skf.com/ca/en/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61900-2RS1'},{label:'Mã Bullmer 060570 – kích thước 10×22×6',url:'https://www.autocutterparts.com/sale-14265406-spare-parts-for-bullmer-pn-060570-ball-bearing-textile-machine-parts.html'}],
+      caution:'Kiểm tra hậu tố phớt, khe hở trong, cấp chính xác và tốc độ yêu cầu. Cùng kích thước chưa đủ để kết luận tương đương.',
+      source:'Bullmer parts list: 060570 deep groove ball bearing 10×22×6. SKF 61900-2RS1 dùng làm đối chiếu kích thước và thông số.'
+    },
+    {
+      id:'linear-bushing',name:'Bạc đạn tuyến tính Bosch Rexroth 0601-308-10',maker:'Bosch Rexroth',pn:'Bullmer 052208 / 70124037 · 0601-308-10',use:'Dẫn hướng tuyến tính cho cơ cấu trượt của cụm mài.',
+      status:'Mã và kích thước tra được qua catalogue / nhà phân phối; chưa có datasheet riêng đúng phiên bản lắp trên máy.',
+      specs:['Kích thước danh nghĩa: 8×16×25 mm (đường kính trục × đường kính ngoài × chiều dài).','Loại: bạc đạn tuyến tính bi dạng kín tiêu chuẩn.','Mã Rexroth tương ứng trong danh mục: R060130810.','Cần kiểm tra loại có / không có phớt, vật liệu lồng bi và khe hở trước khi thay.'],
+      links:[{label:'Danh mục Bosch Rexroth 0601-308-10 – nhà phân phối',url:'https://www.ish-kugellager.de/category/Industrietechnik/Lineartechnik/Wellenfuehrungen/Kugelbuchsen-Standardausfuehrung/page/4'},{label:'Thông tin phụ tùng Bullmer 052208',url:'https://www.cutter-spareparts.com/sale-14384536-apparel-machinery-parts-70124037-052208-linear-motion-ball-bearings-0601-308-10-for-bullmer-cutter.html'}],
+      caution:'Đo đường kính trục dẫn hướng và kiểm tra độ rơ / độ trượt trước khi đặt mua. Không thay bằng bạc có cùng kích thước nhưng khác kết cấu hoặc cấp khe hở nếu chưa xác minh.',
+      source:'Bullmer parts list ghi 052208 / 70124037 linear motion ball bearing 0601-308-10; catalogue phân phối Rexroth cho kích thước 8×16×25.'
+    },
+    {
+      id:'e5cn',name:'Bộ điều khiển nhiệt độ Omron E5CN',maker:'Omron',pn:'Model suffix chưa xác định trên máy',use:'Bộ điều khiển nhiệt độ trong tủ điện (cần xác nhận đúng model và chức năng thực tế trên sơ đồ).',
+      status:'Có tài liệu hãng cho họ E5CN; chưa xác định mã đầy đủ (E5CN-…); không dùng thông số này để đấu thay khi chưa đọc tem.',
+      specs:['Nguồn cấp có biến thể 100–240 VAC hoặc 24 VAC/VDC, tùy mã.','Ngõ vào tùy biến thể: thermocouple / Pt100 / tín hiệu analog.','Ngõ ra tùy mã: relay, voltage pulse 12 VDC điều khiển SSR hoặc 4–20 mA / 0–20 mA.','Ngõ ra relay tiêu chuẩn: tối đa 250 VAC, 3 A tải thuần trở theo thông số họ sản phẩm.','Cần đối chiếu hậu tố model để biết loại cảm biến, ngõ ra, nguồn và option truyền thông.'],
+      links:[{label:'Datasheet Omron E5CN/E5CN-U (PDF)',url:'https://files.omron.eu/downloads/latest/datasheet/en/h04e_e5cn%28-u%29_basic-type_digital_temperature_controller_datasheet_en.pdf'},{label:'Hướng dẫn Omron E5CN (PDF)',url:'https://www.omron.com.au/data_pdf/closed/mnu/e5cn_inst-2109742-4a.pdf?id=165'},{label:'Trang sản phẩm Omron E5CN',url:'https://www.omron.com.vn/products/family/165/download/catalog.html'}],
+      caution:'E5CN có nhiều biến thể nguồn / input / output. Không suy ra chân terminal hoặc điện áp nguồn chỉ từ chữ E5CN; phải đọc đầy đủ mã trên tem và sơ đồ đấu dây.',
+      source:'Tài liệu hãng Omron E5CN/E5CN-U. Mã model đầy đủ lắp trên Bullmer chưa được xác minh.'
+    },
+    {
+      id:'grinding-wheel',name:'Đá mài kim cương Bullmer 105821',maker:'Bullmer / phụ tùng tương thích',pn:'105821',use:'Đĩa mài kim cương dùng trong cụm mài dao.',
+      status:'Có mã phụ tùng trong tài liệu Bullmer; chưa tìm được datasheet kỹ thuật chính hãng cho vật liệu / cấp hạt của đúng lô.',
+      specs:['Mã nhận dạng trong tài liệu Bullmer: 105821 (diamond grinding disc).','Manual mô tả đĩa kim cương tạo bề mặt mài mịn hơn so với đĩa borax.','Kích thước và cấp hạt từ nhà cung cấp thay thế không đồng nhất; phải kiểm tra mẫu thực tế và catalog OEM trước khi đặt.'],
+      links:[{label:'Thông tin mã đá mài 105821 – nhà cung cấp phụ tùng',url:'https://nhamaypro.com/product/da-mai-dao-may-cat-bullmer-105821/'},{label:'Manual Bullmer tham chiếu mã 105821',url:'https://www.silmaq.com.br/wp-content/uploads/downloads/MANUAIS/BULLMER/Manual%20de%20Instru%C3%A7%C3%A3o/d2502-instruction-book.pdf'}],
+      caution:'Không trộn lẫn đĩa kim cương 105821 với đĩa borax 060588. Xác nhận đường kính, bề dày, lỗ gá và loại phủ trước khi lắp; kiểm tra tốc độ cho phép của đĩa.',
+      source:'Tài liệu Bullmer về cụm mài liệt kê 105821 là diamond disc. Trang nhà cung cấp chỉ là tham khảo thông số thương mại, không thay thế datasheet OEM.'
+    }
+  ]
   manuals:[
     {id:'nextgen',title:'Bullmer D8002S – Manual NextGen',sub:'GA-CU-0809-01-EN · Topcut-Bullmer · 208 trang',note:'Bản gốc tiếng Bồ Đào Nha (in kèm tiếng Anh). Đã dịch tiếng Việt: bảng thuật ngữ, Chương I (an toàn), Chương II (hệ thống), Chương VI mục 8–10 (mài dao), Chương VII (bảo trì, kiểm tra, dữ liệu kỹ thuật). Chưa dịch: Chương III, IV, V và phần còn lại của Chương VI.',act:'D8002S-ban-dich-tieng-Viet.html',actLabel:'Mở bản dịch tiếng Việt',status:'Đã dịch 1 phần'}
   ],
@@ -701,7 +767,13 @@ function renderMachine(m,tab){
     ).join('')+'</div>':'<div class="empty">Chưa có manual cho máy này.</div>';
   }else if(tab==='datasheets'){
     body=m.datasheets.length?'<div class="grid">'+m.datasheets.map(d=>
-      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.use)+'</p></div><span class="tag dim">'+esc(d.file||'Chưa có file')+'</span></div></div>'
+      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.use)+'</p></div><span class="tag info">Thông số tham khảo</span></div>'+
+      (d.status?'<p class="meta" style="margin:10px 0">'+esc(d.status)+'</p>':'')+
+      (d.specs&&d.specs.length?'<h3 style="margin-top:12px">Thông số kỹ thuật</h3><ul style="margin:0;padding-left:20px">'+d.specs.map(x=>'<li style="margin:5px 0;font-size:13.5px">'+esc(x)+'</li>').join('')+'</ul>':'')+
+      (d.links&&d.links.length?'<div class="chips">'+d.links.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>').join('')+'</div>':'')+
+      (d.caution?'<div class="panel safe" style="margin:12px 0 0;padding:12px 14px"><h3>Lưu ý khi thay / đo</h3><p style="margin:0;font-size:13px">'+esc(d.caution)+'</p></div>':'')+
+      (d.source?'<p class="meta" style="margin-top:10px">Căn cứ: '+esc(d.source)+'</p>':'')+
+      '</div>'
     ).join('')+'</div>':'<div class="empty">Chưa có datasheet cho máy này.</div>';
   }else{
     body='<div class="search"><input id="fq" placeholder="Lọc pán bệnh trong máy này... (không cần dấu)" autocomplete="off"></div><div class="flist" id="flist"></div>';
