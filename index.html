@@ -124,7 +124,7 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
  .menu-panel{position:fixed;top:58px;right:8px;width:min(290px,calc(100vw - 16px))}
 }
 \n@media(max-width:760px){.top{padding:0 10px;height:58px}.brand span{display:none}.wrap{padding:20px 15px 50px}.cols{grid-template-columns:1fr}.fcard{flex-direction:column;gap:8px}h1{font-size:22px}}
-.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}</style>
+.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}.pdf-viewer-panel{margin-top:16px}.pdf-viewer-panel iframe{display:block;width:100%;height:min(78vh,900px);min-height:560px;border:1px solid #566575;border-radius:8px;background:#fff;margin-top:14px}.pdf-viewer-panel[hidden]{display:none!important}.pdf-fallback{font-size:12px;margin-top:10px}.pdf-fallback a{color:#a9d4f5;text-decoration:underline}</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
@@ -1462,13 +1462,14 @@ function renderModule(m,tab){
  crumb('<a href="#/modules">Danh sách module</a> / <b>'+esc(m.name)+'</b>');
  let body='';
  if(tab==='manuals'){
-  const viPath='manuals/DELTA-ASDA-'+(m.id==='asda-b2'?'B2':'A2')+'-VI.md';
   const docs=[
-   {title:'User Manual gốc (English)',sub:'Tài liệu chính hãng Delta · giữ nguyên thuật ngữ và mã alarm',url:m.manual,label:'Mở User Manual gốc'},
-   {title:'Catalogue chính hãng',sub:'Đối chiếu dòng sản phẩm, model, công suất và điện áp',url:m.catalog,label:'Mở Catalogue'},
-   {title:'Phần mềm / công cụ',sub:'Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt',url:m.software,label:'Mở trang phần mềm'}
+   {title:'User Manual gốc (English)',sub:'PDF chính hãng Delta · xem trực tiếp trong trang',id:'modulePdfManual'},
+   {title:'Catalogue gốc (English)',sub:'PDF chính hãng Delta · xem trực tiếp trong trang',id:'modulePdfCatalog'}
   ];
-  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt – tra cứu tại chỗ</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Đọc trực tiếp</span></div><div id="moduleManualVi" class="manual-content"><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div><div class="act"><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div></div><div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">Tài liệu</span></div><div class="act"><a class="btn primary" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.label)+' ↗</a></div></div>').join('')+'</div>';
+  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt – tra cứu tại chỗ</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Đọc trực tiếp</span></div><div id="moduleManualVi" class="manual-content"><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div><div class="act"><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div></div>'+
+  '<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem ngay trên web</button></div></div>').join('')+
+  '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div></div>'+
+  '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem nhúng · nguồn PDF chính hãng Delta</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Delta PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a>.</p></div>';
  }else if(tab==='info'){
   body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
   '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
@@ -1482,7 +1483,22 @@ function renderModule(m,tab){
   drawModuleFaults(m,'');
   $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
  }
- if(tab==='manuals')loadModuleManual(m);
+ if(tab==='manuals'){
+  loadModuleManual(m);
+  const manualUrl=m.manual,catalogUrl=m.catalog;
+  const openPdf=(url,title)=>{
+   const panel=$('#modulePdfViewer'),frame=$('#modulePdfFrame');
+   if(!panel||!frame)return;
+   $('#modulePdfTitle').text(title);
+   $('#modulePdfDirect').attr('href',url);
+   frame.attr('src','https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(url));
+   panel.prop('hidden',false);
+   panel[0].scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  $('#modulePdfManual').on('click',()=>openPdf(manualUrl,'User Manual gốc (English)'));
+  $('#modulePdfCatalog').on('click',()=>openPdf(catalogUrl,'Catalogue gốc (English)'));
+  $('#closeModulePdf').on('click',()=>{$('#modulePdfFrame').attr('src','about:blank');$('#modulePdfViewer').prop('hidden',true)});
+ }
 }
 function mdInline(text){
  return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
