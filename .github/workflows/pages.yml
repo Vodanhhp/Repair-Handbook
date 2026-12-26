@@ -131,9 +131,9 @@ jobs:
             "https://amtek.pl/download/pl/serwonapedy/alpha7vv.PDF"
           download_optional manuals/original/FUJI_ALPHA7_Catalog_EN.pdf \
             "https://fujitama.co.id/wp-content/uploads/2024/01/ALPHA7-Catalog_pdf.pdf"
-          download_optional manuals/original/LS_MECAPION_L7NH_Manual_KO.pdf \
-            "https://lsmecapion.com/bbs/download.php?bo_table=manual&no=1&page=1&sca=Servo&wr_id=11232" \\
-            "https://lsmecapion.com/bbs/download.php?bo_table=manual&no=1&wr_id=11232"
+          # LS MECAPION official PDF endpoint has a mismatched TLS certificate; keep the verified publisher page link in index.html.
+          # This optional archive is skipped so an external TLS issue cannot block GitHub Pages deployment.
+          echo "NOTICE: skipping LS L7NH PDF archive; publisher manual page remains linked from the site."
           download_optional manuals/original/SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf \
             "https://products.sanyodenki.com/info/unauth/sanmotion/manual/en/SANMOTION_R_3E_M0010973C.pdf"
           git config user.name "github-actions[bot]"
