@@ -136,7 +136,13 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
       <a class="side-item" id="machineD8002S" href="#/m/d8002s" onclick="closeSidebar()"><span class="side-icon">✂</span><span>Bullmer D8002S</span></a>
     </nav>
   </div>
-  <a class="side-item" id="sideModules" href="#/modules" onclick="closeSidebar()"><span class="side-icon">▦</span><span>Danh sách module</span></a>
+  <div class="side-group">
+    <button class="side-item side-parent" id="modulesToggle" type="button" aria-expanded="true" onclick="toggleSideGroup('modulesSubnav',this)"><span class="side-icon">▦</span><span>Danh sách module</span><span class="side-chevron">⌄</span></button>
+    <nav class="side-subnav" id="modulesSubnav">
+      <a class="side-item" id="moduleASDAB2" href="#/modules/asda-b2" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Delta ASDA-B2</span></a>
+      <a class="side-item" id="moduleASDAA2" href="#/modules/asda-a2" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Delta ASDA-A2</span></a>
+    </nav>
+  </div>
   <a class="side-item" id="sideParts" href="#/parts" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Danh sách linh kiện</span></a>
   <a class="side-item" id="sideAbout" href="#/about" onclick="closeSidebar()"><span class="side-icon">ⓘ</span><span>Giới thiệu</span></a>
   <div class="side-footer">REPAIR HANDBOOK 247<br>Sổ tay kỹ thuật và chẩn đoán sửa chữa</div>
@@ -1376,11 +1382,19 @@ function toggleSideGroup(id,button){
 function syncMenu(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
  const onMachine=p[0]==='m'&&p[1]==='d8002s';
+ const onModule=p[0]==='modules';
+ const b2=onModule&&p[1]==='asda-b2';
+ const a2=onModule&&p[1]==='asda-a2';
  $('#machineD8002S').classList.toggle('active',onMachine);
- $('#sideModules').classList.toggle('active',p[0]==='modules');
+ $('#machinesToggle').classList.toggle('active',onMachine);
+ $('#moduleASDAB2').classList.toggle('active',b2);
+ $('#moduleASDAA2').classList.toggle('active',a2);
+ $('#modulesToggle').classList.toggle('active',onModule);
  $('#sideParts').classList.toggle('active',p[0]==='parts');
  $('#sideAbout').classList.toggle('active',p[0]==='about');
- $('#machinesToggle').classList.toggle('active',onMachine);
+ const mn=$('#machinesSubnav'), md=$('#modulesSubnav');
+ if(onMachine){mn.classList.remove('collapsed');$('#machinesToggle').setAttribute('aria-expanded','true');$('#machinesToggle .side-chevron').textContent='⌄'}
+ if(onModule){md.classList.remove('collapsed');$('#modulesToggle').setAttribute('aria-expanded','true');$('#modulesToggle .side-chevron').textContent='⌄'}
 }
 
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
@@ -1437,22 +1451,50 @@ function drawSearch(q){
 
 function renderModules(){
  crumb('<b>Danh sách module</b>');
- app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY</div><h1>Danh sách module</h1><p class="lead">Tài liệu hãng và tình huống chẩn đoán tham khảo cho các module servo đã được bổ sung.</p><div class="grid machines">'+MODULES.map(m=>'<a class="card" href="#/modules/'+m.id+'"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan giả lập</span><span><b>2</b> tài liệu hãng / catalog</span></div></a>').join('')+'</div>';
+ app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY</div><h1>Danh sách module</h1><p class="lead">Danh mục module theo cùng quy chuẩn với trang máy: tổng quan, pan bệnh, manual và tài liệu kỹ thuật.</p><div class="grid machines">'+MODULES.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>2</b> manual (gốc + Việt)</span><span><b>1</b> catalogue</span></div></a>').join('')+'</div>';
 }
-function renderModule(m){
+function renderModule(m,tab){
+ const tabs=[
+  {id:'faults',label:'Pan bệnh',n:m.cases.length},
+  {id:'manuals',label:'Manual',n:2},
+  {id:'info',label:'Thông tin',n:m.features.length}
+ ];
  crumb('<a href="#/modules">Danh sách module</a> / <b>'+esc(m.name)+'</b>');
- app.innerHTML='<a class="back" href="#/modules">← Quay lại danh sách module</a><div class="eyebrow">'+esc(m.maker)+' · MODULE</div><h1>'+esc(m.name)+'</h1><p class="lead">'+esc(m.summary)+'</p>'+
- '<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">User Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Manual tiếng Việt ↗</a><a href="'+esc(m.catalog)+'" target="_blank" rel="noopener">Catalogue / tài liệu ↗</a><a href="'+esc(m.software)+'" target="_blank" rel="noopener">Phần mềm / tải xuống ↗</a></div></div>'+
- '<div class="panel safe"><h3>Quan trọng trước khi đo kiểm</h3><p>Phải đọc đúng mã đầy đủ trên nhãn drive và motor, điện áp, công suất, hậu tố model và sơ đồ đấu dây của đúng phiên bản. Các tình huống bên dưới là giả lập có căn cứ từ manual, không phải mã lỗi mới do Repair Handbook đặt ra.</p></div>'+
- '<h2 style="margin:20px 0 10px">Các pan bệnh thường gặp / giả lập</h2><div class="flist">'+m.cases.map(c=>'<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(c.summary)+'</p></div><span class="tag warn">Giả lập</span></a>').join('')+'</div>'+
- '<div class="panel"><h3>Nguồn tài liệu</h3><p style="margin:0;font-size:13px;color:var(--m)">Manual Delta là căn cứ chính. Catalogue và trang phần mềm dùng để đối chiếu model / công cụ; khi có khác biệt phải ưu tiên tài liệu đúng revision và đúng mã sản phẩm.</p></div>';
+ let body='';
+ if(tab==='manuals'){
+  const docs=[
+   {title:'User Manual gốc (English)',sub:'Tài liệu chính hãng Delta · giữ nguyên thuật ngữ và mã alarm',url:m.manual,label:'Mở User Manual gốc'},
+   {title:'Manual tiếng Việt',sub:'Bản dịch diễn giải để tra cứu; giữ nguyên keyword gốc, alarm code và parameter',url:m.manualVi,label:'Mở Manual tiếng Việt'},
+   {title:'Catalogue chính hãng',sub:'Đối chiếu dòng sản phẩm, model, công suất và điện áp',url:m.catalog,label:'Mở Catalogue'},
+   {title:'Phần mềm / công cụ',sub:'Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt',url:m.software,label:'Mở trang phần mềm'}
+  ];
+  body='<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">Tài liệu</span></div><div class="act"><a class="btn primary" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.label)+' ↗</a></div></div>').join('')+'</div>';
+ }else if(tab==='info'){
+  body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+  '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
+ }else{
+  body='<div class="search"><input id="mfq" placeholder="Lọc pan bệnh, alarm code, keyword... (không cần dấu)" autocomplete="off"></div><div class="flist" id="moduleFaultList"></div>';
+ }
+ app.innerHTML='<a class="back" href="#/modules">← Quay lại danh sách module</a>'+
+  '<div class="head"><div><div class="eyebrow">'+esc(m.maker)+' · MODULE</div><h1>'+esc(m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.summary)+'</p></div></div>'+
+  '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/modules/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+body;
+ if(tab==='faults'){
+  drawModuleFaults(m,'');
+  $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
+ }
+}
+function drawModuleFaults(m,q){
+ const nq=norm(q);
+ const rows=m.cases.filter(c=>!nq||norm(faultText(c)).includes(nq));
+ $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · Mã theo tài liệu hãng</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(c.summary)+'</p></div><span class="tag warn">Giả lập</span></a>').join(''):'<div class="empty">Không có pan bệnh nào khớp.</div>';
 }
 function renderModuleFault(m,c){
- crumb('<a href="#/modules">Danh sách module</a> / <a href="#/modules/'+m.id+'">'+esc(m.name)+'</a> / <b>'+esc(c.code)+'</b>');
- app.innerHTML='<a class="back" href="#/modules/'+m.id+'">← Quay lại '+esc(m.name)+'</a><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin-bottom:18px"><span class="tag warn">Giả lập – cần đo kiểm</span></p>'+
+ if(!c){renderModule(m,'faults');return}
+ crumb('<a href="#/modules">Danh sách module</a> / <a href="#/modules/'+m.id+'/faults">'+esc(m.name)+'</a> / <b>'+esc(c.code)+'</b>');
+ app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Danh sách pan bệnh '+esc(m.name)+'</a><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin-bottom:18px"><span class="tag warn">Giả lập – cần đo kiểm</span></p>'+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p>'+esc(c.safe)+'</p></div><div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Mở User Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở bản dịch tiếng Việt ↗</a></div></div>'+
- '<p class="muted" style="font-size:13px">Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm trích theo manual khi có nêu; nội dung giả lập chỉ mô tả hướng kiểm tra, không tự tạo mã alarm OEM.</p>';
+ '<p class="muted" style="font-size:13px">Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.</p>';
 }
 function renderSimplePage(title,description,backLabel,backHref){
  crumb('<a href="#/">Danh sách máy</a> / <b>'+esc(title)+'</b>');
@@ -1543,8 +1585,8 @@ function route(){
     if(p[1]){
       const mod=MODULES.find(x=>x.id===p[1]);
       if(!mod){renderModules();return}
-      if(p[2]==='f'&&p[3]){renderModuleFault(mod,mod.cases.find(x=>x.id===p[3])||mod.cases[0]);return}
-      renderModule(mod);return;
+      if(p[2]==='f'&&p[3]){renderModuleFault(mod,mod.cases.find(x=>x.id===p[3]));return}
+      renderModule(mod,['manuals','info'].includes(p[2])?p[2]:'faults');return;
     }
     renderModules();return;
   }
