@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""One-time patch for index.html: fill module/parts pages and add simulated faults from the translated manual."""
-import io, sys
+"""One-time patch for index.html: fill the parts page and add simulated faults from the translated manual."""
+import io
 
 PATH = "index.html"
 html = io.open(PATH, encoding="utf-8").read()
@@ -127,38 +127,7 @@ NEW_FAULTS = r"""    },{
       source:'Căn cứ trực tiếp: Manual Chapter V, mục 5 – Phóng to / lật / xoay: tham số lấy giá trị tại lúc nạp giác mẫu (Personalização273–277, Fator de contorno).'
 """
 
-MODULES_JS = r"""const MODULES=[
-  {name:'Cầu cắt – trục X và Y',role:'Di chuyển đầu cắt trên bàn theo tọa độ; định vị và cắt đường bao. Gồm cơ khí, dẫn hướng, drive và phản hồi vị trí.',faults:['xy-no-move','axis-repeatability','servo-overcurrent','encoder-feedback-intermittent','bearing-guide-friction','gantry-skew-parallelogram','xy-amplifier','xy-scale','cut-path-repeat','interpolation-error-sharp-corner','axis-following-deviation-error','soft-limit-axis-stop'],parts:['linear-bushing','bearing61900']},
-  {name:'Đầu cắt – trục C (góc dao)',role:'Xoay dao theo hướng đường cắt; quyết định góc cắt và tâm xoay dao.',faults:['c-axis','c-axis-angle-repeat','knife-size-not-reset','knife-wear-factor-drift','tool-parameter-mismatch','knife-rotation-center','axis-following-deviation-error'],parts:[]},
-  {name:'Cụm mài dao (Sharpening)',role:'Đưa đá mài vào mài dao theo chu trình; dùng xy-lanh, cụm van và đá mài.',faults:['sharpen','locked','locked-festo','sharp-motor-no-start','sharp-wheel-uneven','sharp-cylinder-no-return','sharpening-side-position','sharpening-interval-wrong','grinding-belt-counter-not-reset','knife-rotation-center'],parts:['motor','grinding-wheel','cpv','advul','sme8m','grla']},
-  {name:'Cụm khí nén (van, xy-lanh)',role:'Cấp khí cho xy-lanh và cơ cấu; van điện từ Y2–Y11 và cảm biến vị trí.',faults:['air','air-cylinder-slow','air-pressure-simultaneous','solenoid-coil-open','do-no-actuation','drill-no-return','sharp-cylinder-no-return','locked-festo'],parts:['cpv','advul','grla','sme8m']},
-  {name:'Bàn hút chân không',role:'Giữ vải phẳng trên bàn cắt; điều khiển và chia vùng hút.',faults:['vacuum-no-ready','vacuum-weak','vacuum-zone-leak','vacuum-filter-restriction','vacuum-tolerance-pause','vacuum-zone-width-mismatch','vacuum-calibration-drift','vacuum-open-contour-drop'],parts:[]},
-  {name:'Bàn cấp vải – trục Z (băng tải lông)',role:'Đưa vải mới vào bàn cắt sau mỗi cửa sổ cắt; cấp bằng băng tải hoặc thanh kẹp.',faults:['z-brush','z-blocked-vacuum','brush-intermittent','clamp-bar-feed-offset','feed-window-margin','feed-step-length-drift','fabric-end-split'],parts:[]},
-  {name:'Đầu khoan M43 và Helpdrill M44',role:'Khoan lỗ và đánh dấu lỗ phụ theo lệnh chương trình.',faults:['drill-m43','helpdrill-m44','drill-no-return','drill-helpdrill-offset'],parts:[]},
-  {name:'Tủ điện – nguồn, I/O và điều khiển',role:'Cấp điện cho máy và NextGen; xử lý ngõ vào/ra số, relay, cầu chì và bộ điều khiển nhiệt độ Omron E5CN (nếu có).',faults:['mains','24v-drop','controller-supply-drop','phase-imbalance','loose-electrical-terminal','control-fuse-open','di-wiring-open','di-static','di-noise-chatter','do-no-actuation','do-load-short','relay-contact-burn','e-stop-not-reset','protective-earth-continuity','cabinet-overheat-electrical','auto-not-start','sensor-flicker'],parts:['e5cn']},
-  {name:'Đèn chỉ điểm và bù dụng cụ',role:'Đèn laser chỉ vị trí cắt; bù trừ dao, bút, mũi khoan, dụng cụ khía và các file mẫu kiểm tra.',faults:['tool-offset','xy-scale','xy-amplifier','notch-file','cut-path-repeat','pen-trace-offset','gantry-skew-parallelogram','drill-helpdrill-offset','feed-step-length-drift'],parts:[]},
-  {name:'Phần mềm NextGen – tham số, tham chiếu, chế độ',role:'Quản lý giác mẫu, hàng đợi, tham chiếu, cấp vải, khớp hoa văn và các chế độ vận hành.',faults:['reference-pattern-shift','zoom-flip-rotate-wrong','interval-mode-pause','fabric-end-split','correspondence-reject','feed-window-margin','auto-not-start','cut-dimension-axis-vs-material','synthetic-fabric-edge-melt','interpolation-error-sharp-corner','soft-limit-axis-stop'],parts:[]}
-];
-
-function renderModules(){
- crumb('<a href="#/">Danh sách máy</a> / <b>Danh sách module</b>');
- let h='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">REPAIR HANDBOOK</div><h1>Danh sách module</h1>'+
-  '<p class="lead">Các cụm chức năng của máy theo manual. Bấm vào tên pán bệnh để mở chi tiết; bấm vào linh kiện để xem datasheet.</p>';
- MACHINES.forEach(m=>{
-  h+='<h3 style="margin:22px 0 10px">'+esc(m.name)+' <span class="muted" style="font-weight:400;font-size:13px">('+MODULES.length+' module)</span></h3>';
-  MODULES.forEach(g=>{
-   const fs=(g.faults||[]).map(id=>m.faults.find(f=>f.id===id)).filter(Boolean);
-   const pp=(g.parts||[]).filter(id=>m.datasheets.some(d=>d.id===id));
-   h+='<div class="panel"><h3>'+esc(g.name)+'</h3><p class="muted" style="margin:0 0 10px;font-size:13.5px">'+esc(g.role)+'</p>'+
-    (fs.length?'<div class="chips">'+fs.map(f=>'<a href="#/m/'+m.id+'/f/'+f.id+'">'+esc(f.title)+'</a>').join('')+'</div>':'<p class="muted" style="margin:0;font-size:13px">Chưa có pán bệnh ghi cho cụm này.</p>')+
-    (pp.length?'<p class="muted" style="margin:12px 0 6px;font-size:12px">Linh kiện / datasheet liên quan</p><div class="chips">'+pp.map(p=>'<a href="#/m/'+m.id+'/datasheets">'+esc(partName(m,p))+'</a>').join('')+'</div>':'')+
-   '</div>';
-  });
- });
- app.innerHTML=h;
-}
-
-function renderParts(){
+PARTS_JS = r"""function renderParts(){
  crumb('<a href="#/">Danh sách máy</a> / <b>Danh sách linh kiện</b>');
  const total=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
  let h='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">REPAIR HANDBOOK</div><h1>Danh sách linh kiện</h1>'+
@@ -185,28 +154,26 @@ def must_replace(src, old, new, label):
 
 changed = False
 
-# 1) new faults
+# 1) new simulated faults from the Bullmer manual translation
 fault_anchor = "    }\n  ]\n}];\n"
 if "id:'gantry-skew-parallelogram'" not in html:
     html = must_replace(html, fault_anchor, NEW_FAULTS + fault_anchor, "faults-array-end")
     changed = True
 
-# 2) modules + render functions
+# 2) parts page
 func_anchor = "function renderSimplePage(title,description,backLabel,backHref){"
-if "const MODULES=" not in html:
-    html = must_replace(html, func_anchor, MODULES_JS + func_anchor, "renderSimplePage")
+if "function renderParts()" not in html:
+    html = must_replace(html, func_anchor, PARTS_JS + func_anchor, "renderSimplePage")
     changed = True
 
-# 3) routes
-old_routes = ("  if(p[0]==='modules'){renderSimplePage('Danh sách module','Danh mục module của các máy sẽ được tổng hợp tại đây.','Về danh sách máy','#/');return}\n"
-              "  if(p[0]==='parts'){renderSimplePage('Danh sách linh kiện','Danh mục linh kiện, mã phụ tùng và tài liệu kỹ thuật sẽ được tổng hợp tại đây.','Về danh sách máy','#/');return}")
-new_routes = ("  if(p[0]==='modules'){renderModules();return}\n"
-              "  if(p[0]==='parts'){renderParts();return}")
-if old_routes in html:
-    html = html.replace(old_routes, new_routes)
+# 3) parts route
+old_route = "  if(p[0]==='parts'){renderSimplePage('Danh sách linh kiện','Danh mục linh kiện, mã phụ tùng và tài liệu kỹ thuật sẽ được tổng hợp tại đây.','Về danh sách máy','#/');return}"
+new_route = "  if(p[0]==='parts'){renderParts();return}"
+if old_route in html:
+    html = html.replace(old_route, new_route)
     changed = True
-elif "if(p[0]==='modules'){renderModules();return}" not in html:
-    raise SystemExit("route anchor not found")
+elif "if(p[0]==='parts'){renderParts();return}" not in html:
+    raise SystemExit("parts route anchor not found")
 
 if changed:
     io.open(PATH, "w", encoding="utf-8").write(html)
