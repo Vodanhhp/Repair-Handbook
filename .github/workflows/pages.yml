@@ -21,18 +21,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Apply pending UI patch
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 .github/fix-ui.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          if ! git diff --cached --quiet; then
-            git commit -m "Update parts page and add simulated faults from manual translation"
-            git push
-          fi
       - name: Download and archive original ASDA-A2 PDFs
         shell: bash
         run: |
@@ -68,46 +56,6 @@ jobs:
           git add manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Archive original Delta ASDA-A2 PDFs"
-            git push
-          fi
-      - name: Download and archive additional servo manuals
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p manuals/original
-          download_pdf() {
-            local target="$1"; shift
-            local ok=0
-            for url in "$@"; do
-              echo "Trying $url"
-              if curl -fL --retry 2 --retry-delay 2 -A "Mozilla/5.0" "$url" -o "$target"; then
-                if head -c 5 "$target" | grep -q '%PDF-'; then ok=1; break; fi
-              fi
-              rm -f "$target"
-            done
-            if [ "$ok" -ne 1 ]; then echo "Could not retrieve valid PDF: $target" >&2; return 1; fi
-            ls -lh "$target"
-          }
-          download_pdf manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf \
-            "https://fa-faq.mitsubishielectric.com/fa/vn_en/download/manual/pdf/drv/servo002.pdf"
-          download_pdf manuals/original/MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf \
-            "https://dl.mitsubishielectric.com/dl/fa/document/catalog/servo/l03058/l03058engj.pdf"
-          download_pdf manuals/original/PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf \
-            "https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6_operation_instruction_pid_en.pdf" \
-            "https://www.nexinstrument.com/assets/images/pdf/minas-a6.pdf"
-          download_pdf manuals/original/PANASONIC_MINAS_A6_Catalogue_EN.pdf \
-            "https://manuals.plus/m/974ae6d4de6feb2180abc146f82ffb48a0a098b4f7fe03d5793219a4d64849a1.pdf"
-          download_pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf \
-            "https://www.yaskawa.com/delegate/getAttachment?cmd=documents&documentId=SIEPS80000155&documentName=SIEPS80000155V_21_0.pdf"
-          download_pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf \
-            "https://documents.mrosupply.com/product_documents/64/86/6486865/SV660N_Troubleshooting_EN_B00_19011908_49lowVG.pdf"
-          download_pdf manuals/original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf \
-            "https://portal-file.inovance.com/owfile/ProdDoc/SC/PS00001761_PDF_EN/C00/SV660N%20Series%20Servo%20Drive%20Commissioning%20Guide-EN-C00.PDF?response-content-disposition=attachment%3Bfilename%3D%22SV660N+Series+Servo+Drive+Commissioning+Guide-EN-C00.PDF%22"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf manuals/original/MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf manuals/original/PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf manuals/original/PANASONIC_MINAS_A6_Catalogue_EN.pdf manuals/original/YASKAWA_SIGMA-7S_Product_Manual_EN.pdf manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf manuals/original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf
-          if ! git diff --cached --quiet; then
-            git commit -m "Archive Mitsubishi Panasonic Yaskawa and Inovance servo manuals"
             git push
           fi
       - name: Setup Pages
