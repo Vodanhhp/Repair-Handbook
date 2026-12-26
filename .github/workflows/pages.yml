@@ -26,10 +26,10 @@ jobs:
       - name: Download and commit original Delta PDFs
         run: |
           mkdir -p manuals/original
-          curl -fL --retry 3 --retry-delay 2 "https://www.artisantg.com/info/delta_electronics_asd_b2_1521_b_manual_2024530134012.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf
-          curl -fL --retry 3 --retry-delay 2 "https://device.report/m/93b9516a9176a729c8fe3ddf615f542f16cf7222a4553c829c41189d08df75c1.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf
-          curl -fL --retry 3 --retry-delay 2 "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-B2/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf
-          curl -fL --retry 3 --retry-delay 2 "https://manuals.plus/m/e828e6f77dd009e31d2217d6e2226c34eecc8f8bd84a4ff89d723a95b8f72068.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf
+          curl -fL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" -e "https://www.deltaww.com/" "https://www.artisantg.com/info/delta_electronics_asd_b2_1521_b_manual_2024530134012.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf
+          curl -fL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" -e "https://www.deltaww.com/" "https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf" -o manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf
+          curl -fL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" -e "https://www.deltaww.com/" "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-B2/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf
+          curl -fL --retry 3 --retry-delay 2 -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" -e "https://www.deltaww.com/" "https://www.deltaww.com/IA/downloadcenter/catalogue/2.Motion/ASDA-A2/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf" -o manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf
           for f in manuals/original/*.pdf; do
             file "$f"
             test "$(head -c 4 "$f")" = "%PDF"
