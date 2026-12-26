@@ -7,7 +7,8 @@ Mở `index.html` hoặc bật GitHub Pages: Settings → Pages → Deploy from 
 
 ## Bản demo 0.1
 - Tổng quan và tìm kiếm tình huống bệnh.
-- Tình huống mẫu: Bullmer D8002S LOCKED, chu trình mài dao, cảm biến DI, nguồn 24VDC.
+- Thư viện 9 hồ sơ linh kiện / datasheet tham khảo: Festo SME-8M, ADVUL, CPV, GRLA; motor mài; vòng bi 61900; bạc đạn tuyến tính Rexroth; Omron E5CN; đá mài 105821.
+- Mỗi hồ sơ có thông số, link tài liệu / nguồn tra cứu, mức độ xác minh và cảnh báo đối chiếu đúng mã biến thể trước khi thay.
 - Kho tài liệu dạng demo.
 - Ghi nhận ca sửa chữa đã xác nhận.
 
