@@ -943,6 +943,211 @@ const MACHINES=[{
       source:'Giả lập từ bạc đạn tuyến tính Bosch Rexroth 0601-308-10 / Bullmer 052208 trong parts list; quy trình bôi trơn phải theo tài liệu bảo trì của cụm.',
       parts:['linear-bushing']
     }
+    ,{
+      id:'knife-size-not-reset',code:'KNIFE-WIDTH-NOT-UPDATED',state:'hypothesis',
+      title:'Thay dao mới nhưng đường cắt vẫn sai hoặc bù dao không chính xác',
+      summary:'Sau khi thay dao, kích thước hoặc quỹ đạo cắt có thể lệch dù cơ cấu trục vẫn chạy bình thường.',
+      causes:[
+        'Thông số Largura da faca (Knife width) vẫn giữ giá trị của dao cũ.',
+        'Đã nhập sai chiều rộng thực tế hoặc nhầm loại dao / dụng cụ đang được chọn.',
+        'Thông số dao phía sau (knife back) không khớp với dao lắp thực tế.'
+      ],
+      checks:[
+        'Xác nhận loại dao đang hoạt động và đo kích thước dao mới theo cách đo được nhà sản xuất quy định.',
+        'Đối chiếu thông số Knife width và Knife back trong nhóm Tool -> Knife với dao thực tế.',
+        'Kiểm tra lại lựa chọn tool; nếu máy có nhiều loại dao, xác nhận bộ thông số tương ứng đang được dùng.',
+        'Lưu giá trị cũ trước khi sửa; chạy mẫu thử nhỏ trên vật liệu phù hợp và đo lại kích thước.'
+      ],
+      safe:'Cô lập nguồn trước khi thay dao hoặc đo gần lưỡi. Không sửa tham số hình học bằng cách đoán; thay đổi sai có thể làm dao va chạm hoặc cắt sai.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, mục 2, PDF tr. 112–113 (PDF pages 113–114): sau khi thay dao, Knife width phải được đặt lại bằng chiều rộng dao mới; phần mềm dùng kích thước dao để tính chuyển động.',
+      parts:['motor']
+    },{
+      id:'knife-wear-factor-drift',code:'KNIFE-WEAR-FACTOR-MISMATCH',state:'hypothesis',
+      title:'Thông số độ rộng dao trên NextGen lệch dần so với dao đo thực tế',
+      summary:'Sau nhiều chu kỳ mài, giá trị chiều rộng dao phần mềm khác với kích thước đo được; có thể dẫn đến bù đường cắt không đúng hoặc cảnh báo thay dao không hợp lý.',
+      causes:[
+        'Knife wear factor (mm/100 chu kỳ mài) chưa được hiệu chỉnh theo tốc độ mòn thực tế của máy.',
+        'Dao hoặc đá mài thay đổi chủng loại, làm tốc độ hao mòn khác trước.',
+        'Giá trị chiều rộng dao ban đầu nhập sai sau lần thay dao gần nhất.'
+      ],
+      checks:[
+        'Đo chiều rộng dao định kỳ theo phương pháp an toàn và ghi số chu kỳ mài tương ứng.',
+        'So sánh kích thước thực với Knife width trên NextGen qua nhiều lần đo, không kết luận từ một lần.',
+        'Nếu sai lệch có xu hướng tăng đều, kiểm tra lại Knife wear factor; manual mô tả cách hiệu chỉnh theo dữ liệu đo thực nghiệm.',
+        'Kiểm tra ngưỡng Minimum permitted knife width để xác định cảnh báo thay dao có được đặt phù hợp hay không.'
+      ],
+      safe:'Không tiếp tục sử dụng dao đã mòn dưới giới hạn cho phép chỉ để tránh cảnh báo. Không tự ý đặt ngưỡng giám sát về 0 nếu chưa có phê duyệt kỹ thuật.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, mục 2, PDF tr. 113–114: Knife wear factor được tính thực nghiệm; cần đo định kỳ và so sánh với thông số phần mềm.',
+      parts:['motor']
+    },{
+      id:'grinding-belt-counter-not-reset',code:'GRINDING-BELT-COUNTER',state:'hypothesis',
+      title:'Đã thay dây mài nhưng NextGen vẫn báo đến hạn thay dây',
+      summary:'Dây mài mới đã lắp nhưng bộ đếm chu kỳ mài chưa được xác nhận thay dây, nên cảnh báo vẫn còn hoặc lịch thay dây bị sai.',
+      causes:[
+        'Sau khi thay dây, chưa xác nhận thao tác Change grinding belt trong Administration.',
+        'Bộ đếm / chức năng giám sát dây mài đang dùng cấu hình khác với tình trạng thực tế.',
+        'Dây mài thay không đúng loại hoặc chưa lắp đúng quy trình.'
+      ],
+      checks:[
+        'Kiểm tra thực tế dây mài đã được thay đúng hay chưa và xác nhận loại phụ tùng.',
+        'Xem thông báo / trạng thái bộ đếm chu kỳ mài trong NextGen.',
+        'Theo manual, sau khi thay dây phải vào Administration -> Acknowledge grinding belt change và xác nhận OK.',
+        'Kiểm tra lại cảnh báo sau khi xác nhận; không xóa cảnh báo bằng cách thay đổi ngẫu nhiên tham số giám sát.'
+      ],
+      safe:'Cô lập nguồn trước khi mở cụm mài. Không chạm dây hoặc đá mài khi còn quay; chỉ dùng vật tư đúng chủng loại.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, mục 2, PDF tr. 114–115: NextGen đếm chu kỳ mài và yêu cầu thay dây; sau khi thay cần xác nhận việc thay dây trong Administration.',
+      parts:['grinding-wheel','motor']
+    },{
+      id:'sharpening-side-position',code:'SHARPENING-SIDE-POSITION',state:'hypothesis',
+      title:'Mài lệch một bên hoặc vị trí dao khi mài không đúng',
+      summary:'Chu trình mài vẫn chạy nhưng tiếp xúc đá mài không cân hoặc vị trí xoay dao sang trái / phải không đúng.',
+      causes:[
+        'Thông số Sharpening position left / right không khớp với vị trí cơ khí thực tế.',
+        'Cụm gá dao, đá mài hoặc cơ cấu xoay có độ rơ / lệch.',
+        'Sau bảo trì, vị trí cơ khí thay đổi nhưng tham số góc chưa được xác minh.'
+      ],
+      checks:[
+        'Ghi lại bên nào mài bất thường và quan sát dấu tiếp xúc trên dao / đá sau khi dừng máy.',
+        'Cô lập nguồn; kiểm tra gá dao, đá mài và độ rơ cơ khí.',
+        'Đối chiếu thông số góc mài trái / phải trong nhóm Knife -> Sharpening với tài liệu cấu hình của đúng máy.',
+        'Chỉ hiệu chỉnh góc khi có giá trị chuẩn hoặc quy trình căn chỉnh được phê duyệt; sau đó thử chu trình có giám sát.'
+      ],
+      safe:'Không mở che chắn hoặc quan sát sát đá mài khi đang quay. Không thay đổi góc mài tùy tiện vì có thể làm dao va vào đá hoặc cơ cấu.',
+      source:'Căn cứ trực tiếp: Manual Chapter VI, mục 9.1, PDF tr. 171–172: có tham số vị trí mài trái / phải và số chu kỳ mài mỗi lần.',
+      parts:['grinding-wheel','motor']
+    },{
+      id:'sharpening-interval-wrong',code:'SHARPENING-INTERVAL-WRONG',state:'hypothesis',
+      title:'Dao bị cùn giữa các đoạn cắt hoặc máy mài quá thường xuyên',
+      summary:'Tần suất mài không phù hợp với vật liệu và điều kiện cắt: dao cùn trước khi đến điểm mài, hoặc máy mài liên tục làm tăng hao mòn.',
+      causes:[
+        'Minimum / Maximum grinding distance cài không phù hợp với vật liệu và cấu hình dao.',
+        'Thông số Knife wear factor không phản ánh mức hao mòn thực tế.',
+        'Chọn sai loại dao nhưng vẫn áp dụng yêu cầu mài của dao cần mài.'
+      ],
+      checks:[
+        'Ghi chiều dài cắt giữa hai lần mài, vật liệu, số lớp và chất lượng mép cắt.',
+        'Kiểm tra Minimum grinding distance và Maximum grinding distance trong nhóm Cutting parameters.',
+        'Đối chiếu loại dao; manual nêu một số loại dao không cần mài thì hai giá trị khoảng cách phải đặt 0 để bỏ yêu cầu mài.',
+        'Không giảm khoảng cách mài hàng loạt để che một vấn đề cơ khí; kiểm tra dao, đá và wear factor trước.'
+      ],
+      safe:'Không thử thay đổi khoảng cách mài khi máy đang chạy đơn hàng. Lưu cấu hình gốc và chỉ điều chỉnh theo quy trình kỹ thuật.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, mục 2, PDF tr. 114–115: khoảng cách mài tối thiểu / tối đa quyết định thời điểm mài; một số loại dao không mài cần đặt 0.',
+      parts:['grinding-wheel','motor']
+    },{
+      id:'synthetic-fabric-edge-melt',code:'SYNTHETIC-CUT-EDGE-MELTING',state:'hypothesis',
+      title:'Mép vải tổng hợp bị nóng chảy hoặc dính sau khi cắt',
+      summary:'Đường cắt trên vật liệu tổng hợp có vết dính / bóng / chảy mép, thường rõ ở đoạn chậm, góc cua hoặc khi tần số dao không phù hợp.',
+      causes:[
+        'Tần số dao quá cao so với tốc độ chạy, làm tăng ma sát và nhiệt.',
+        'Tổ hợp tốc độ cắt và tần số dao chưa phù hợp ở góc cua / đoạn ngắn.',
+        'Lưỡi dao cùn hoặc sai loại làm tăng ma sát.'
+      ],
+      checks:[
+        'Xác nhận vật liệu là loại tổng hợp và ghi vị trí mép bị nóng chảy.',
+        'So sánh đoạn thẳng tốc độ cao với góc cua / đoạn chậm để xem hiện tượng xuất hiện ở điều kiện nào.',
+        'Kiểm tra nhóm Knife frequency: hub_V_min, hub_V_max, V_hub_min và V_hub_max; chỉ đối chiếu, không thay đổi tùy tiện.',
+        'Kiểm tra độ sắc và tình trạng dao; thử trên mẫu nhỏ sau khi người phụ trách xác nhận thông số.'
+      ],
+      safe:'Không tăng tần số dao để thử mò. Thay đổi sai có thể gây nóng, hỏng dao hoặc ảnh hưởng chất lượng cắt; giữ nguyên tham số gốc để có thể phục hồi.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, PDF tr. 110–111 và Chapter VI, mục 8, PDF tr. 170–171: tần số dao phụ thuộc tốc độ; tần số cao làm tăng ma sát / nhiệt và có thể làm nóng chảy mép vật liệu tổng hợp.',
+      parts:['motor']
+    },{
+      id:'tool-parameter-mismatch',code:'ACTIVE-TOOL-PARAMETER-MISMATCH',state:'hypothesis',
+      title:'Đổi loại dao nhưng đường cắt sai do đang dùng bộ thông số của dụng cụ khác',
+      summary:'Sau khi chuyển giữa các loại dụng cụ / đầu cắt, kích thước, phần bù hoặc tốc độ cắt không còn đúng.',
+      causes:[
+        'Tool selection đang chọn sai dụng cụ.',
+        'Máy có nhiều đầu cắt nhưng bộ thông số tương ứng chưa được khai báo / xác minh.',
+        'Người vận hành thay dao nhưng không kiểm tra lại tool selection trước khi chạy.'
+      ],
+      checks:[
+        'Xác định đúng loại dao đang lắp và loại được chọn trong NextGen.',
+        'Kiểm tra nhóm thông số tương ứng: knife width, knife back, front / rear overlap, cutting speed và angle limit.',
+        'Nếu máy có nhiều dụng cụ, kiểm tra các nhóm tham số riêng cho từng loại; không dùng thông số dao thẳng cho loại khác.',
+        'Chạy mẫu thử có kiểm soát và đo kết quả trước khi chạy sản xuất.'
+      ],
+      safe:'Không chạy cắt sản xuất khi chưa xác nhận đúng loại dụng cụ và vùng chuyển động. Không sửa offset để bù cho việc chọn sai tool.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, PDF tr. 110–113: Tool selection xác định bộ tham số được sử dụng; từng loại dao có thông số riêng.',
+      parts:['motor']
+    },{
+      id:'vacuum-tolerance-pause',code:'VACUUM-TOLERANCE-PAUSE',state:'hypothesis',
+      title:'Máy tự Pause khi vacuum tụt dưới ngưỡng trong lúc cắt',
+      summary:'Vacuum ban đầu đạt nhưng giảm dưới mức đặt trong quá trình cắt; NextGen có thể báo lỗi hoặc kích hoạt chức năng Pause.',
+      causes:[
+        'Vacuum tolerance đặt quá chặt so với dao động thực tế của hệ thống.',
+        'Bơm / biến tần không đáp ứng được mức vacuum yêu cầu khi tải thay đổi.',
+        'Rò khí tại vật liệu, mép phủ, đường ống hoặc vùng hút.',
+        'Tín hiệu cảm biến áp suất / đường hiệu chuẩn không chính xác.'
+      ],
+      checks:[
+        'Ghi giá trị vacuum đặt, giá trị thực và thời điểm Pause; không chỉ dựa vào cảm giác lực hút.',
+        'Kiểm tra độ kín của vật liệu phủ, mép bàn, ống hút và các vùng hút.',
+        'Nếu máy có điều khiển vacuum, kiểm tra sensor pressure signal, dải hiệu chuẩn X1/X2-Y1/Y2 và vacuum tolerance theo cấu hình được lưu.',
+        'Đối chiếu tín hiệu cảm biến với thiết bị đo độc lập phù hợp; kiểm tra dây và nguồn cảm biến.',
+        'Không nới vacuum tolerance để che rò khí hoặc bơm yếu; xác định nguyên nhân trước.'
+      ],
+      safe:'Không tháo ống hút khi bơm đang chạy. Không chỉnh tham số hiệu chuẩn / tolerance nếu chưa có bản sao cấu hình và thông số chuẩn.',
+      source:'Căn cứ trực tiếp: Manual Chapter VI, mục 18.1, PDF tr. 184–185: vacuum tolerance thấp hơn ngưỡng có thể tạo lỗi hoặc Pause; có tham số hiệu chuẩn cảm biến áp suất.',
+      parts:['cpv']
+    },{
+      id:'vacuum-zone-width-mismatch',code:'VACUUM-ZONE-WIDTH-MISMATCH',state:'hypothesis',
+      title:'Vùng vacuum bật / tắt sai vị trí theo chiều rộng marker',
+      summary:'Máy chỉ giữ vật liệu ở một phần bàn hoặc bật vùng hút không đúng khu vực làm việc; cần xem máy có trang bị tùy chọn chia vùng vacuum hay không.',
+      causes:[
+        'Thông số Vacuum section width không khớp với kích thước vùng thực tế.',
+        'Một vùng vacuum không được kích hoạt do van / điều khiển / tín hiệu liên quan.',
+        'Cấu hình chia vùng không tương ứng với cách lắp bàn hoặc phiên bản máy.'
+      ],
+      checks:[
+        'Xác minh máy có tùy chọn chia vùng vacuum; nếu không có thì loại trừ ca này.',
+        'Đối chiếu vị trí vùng hút thực tế với tham số Vacuum section width và cấu hình machine.',
+        'Quan sát trạng thái lệnh / phản hồi của từng vùng theo sơ đồ I/O; không đoán địa chỉ van.',
+        'Kiểm tra van, ống nhánh và độ kín từng vùng khi đã cô lập năng lượng phù hợp.',
+        'Thử với marker có chiều rộng khác nhau và ghi nhận vùng nào được kích hoạt.'
+      ],
+      safe:'Không kích hoạt thủ công van vùng hút khi chưa biết vùng máy và trạng thái chuyển động. Cô lập nguồn trước khi tháo đường ống.',
+      source:'Căn cứ trực tiếp: Manual Chapter VI, mục 18.2, PDF tr. 185: một số máy chia nhiều vùng vacuum có thể bật / tắt độc lập; tham số xác định chiều rộng từng vùng.',
+      parts:['cpv']
+    },{
+      id:'vacuum-calibration-drift',code:'VACUUM-SENSOR-CALIBRATION',state:'hypothesis',
+      title:'Giá trị vacuum hiển thị không khớp với đồng hồ đo thực tế',
+      summary:'Màn hình báo vacuum thấp / cao bất thường so với đồng hồ đo, có thể dẫn đến điều khiển bơm sai hoặc Pause không đúng.',
+      causes:[
+        'Đường hiệu chuẩn X1/X2 và Y1/Y2 của cảm biến áp suất bị sai hoặc không tương ứng với cảm biến đang lắp.',
+        'Cảm biến áp suất, dây tín hiệu hoặc nguồn cấp bị lỗi.',
+        'Ống lấy áp bị tắc, rò hoặc lắp sai vị trí.',
+        'Tham số được thay đổi sau bảo trì hoặc thay cảm biến.'
+      ],
+      checks:[
+        'So sánh giá trị hiển thị với đồng hồ vacuum độc lập tại điểm đo phù hợp và cùng điều kiện vận hành.',
+        'Kiểm tra ống lấy áp, đầu nối, dây tín hiệu và nguồn cảm biến.',
+        'Ghi lại các giá trị hiệu chuẩn hiện tại X1/X2/Y1/Y2 trước khi can thiệp.',
+        'Đối chiếu dải điện áp đầu ra cảm biến theo đúng model; không nhập giá trị mặc định từ máy khác.',
+        'Chỉ hiệu chuẩn lại bằng quy trình / thiết bị đo chuẩn và lưu bản tham số gốc.'
+      ],
+      safe:'Không hiệu chuẩn bằng cách đoán điện áp hoặc thay đổi thông số trong khi máy đang chạy. Cần bảo đảm đồng hồ đo phù hợp với dải chân không.',
+      source:'Căn cứ trực tiếp: Manual Chapter VI, mục 18.1, PDF tr. 184–185: có các điểm X1/X2 (mbar) và Y1/Y2 (điện áp cảm biến) để hiệu chuẩn điều khiển vacuum.',
+      parts:['cpv']
+    },{
+      id:'vacuum-open-contour-drop',code:'VACUUM-DROP-OPEN-CONTOUR',state:'hypothesis',
+      title:'Vacuum tụt khi dao cắt qua đường biên hoặc contour mở',
+      summary:'Lực giữ vật liệu giảm rõ tại một số đường cắt mở / gần mép, dù vacuum trước khi cắt vẫn đạt.',
+      causes:[
+        'Không khí lọt vào qua contour mở trong quá trình cắt.',
+        'Giá trị vacuum đặt hoặc khả năng bù tải của bơm chưa phù hợp.',
+        'Vật liệu phủ / mép trải không kín làm tăng lượng khí lọt vào.'
+      ],
+      checks:[
+        'Ghi lại vị trí contour gây tụt vacuum và so sánh với đoạn cắt kín.',
+        'Kiểm tra độ kín của lớp phủ, mép vật liệu và vị trí gần biên bàn.',
+        'Nếu máy có vacuum adjustable, đối chiếu vacuum percentage và phản ứng điều khiển bơm / biến tần.',
+        'Kiểm tra giá trị vacuum thực trong lúc cắt; phân biệt tụt do contour với rò rỉ cố định.',
+        'Thử trên mẫu nhỏ sau khi khắc phục độ kín; không tăng công suất bơm vượt cấu hình.'
+      ],
+      safe:'Không đưa tay hoặc vật dụng vào cửa hút khi hệ thống hoạt động. Không bịt kín đường hút / lỗ thoát theo cách không được nhà sản xuất cho phép.',
+      source:'Căn cứ trực tiếp: Manual Chapter V, PDF tr. 110–111: contour mở có thể làm mất vacuum; máy có tùy chọn sẽ tăng công suất bơm để duy trì áp suất trong quá trình cắt.',
+      parts:['cpv']
+    }
   ]
 }];
 
