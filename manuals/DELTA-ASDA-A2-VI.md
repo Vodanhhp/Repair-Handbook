@@ -124,7 +124,7 @@ Delta FAQ xác nhận P1-57 đặt ngưỡng torque và P1-58 đặt thời gian
 
 ## 7. Tài liệu chính hãng
 - [Delta ASDA-A2 User Manual 2024-01-11 (PDF)](https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf)
-- [Delta ASDA-A2 Catalogue (PDF)](https://filecenter.deltaww.com/Products/download/06/060201/Catalogue/DELTA_IA-ASDA_ASDA-A2_C_EN_20211015.pdf)
+- [Delta ASDA-A2 Catalogue (PDF, revision 2023-02-14)](https://filecenter.deltaww.com/Products/download/06/060201/Catalogue/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf)
 - [Delta FAQ — ALE05 / Regenerative resistor](https://www.deltaww.com/en-US/service-support/faq/209)
 - [Delta FAQ — AL030 / P1-57 / P1-58](https://www.deltaww.com/en-US/service-support/faq/212)
 - [Delta FAQ — Electronic gear ratio P1-44 / P1-45](https://www.deltaww.com/en-US/service-support/faq/213)
