@@ -1,0 +1,40 @@
+# SANYO DENKI SANMOTION R 3E — ghi chú kỹ thuật tiếng Việt
+
+> Phạm vi: SANMOTION R 3E. Không nhầm với SANMOTION R ADVANCED MODEL hoặc SANMOTION G vì phần cứng, mã alarm và parameter khác nhau.
+
+## Nhận dạng
+- Ghi model amplifier và motor, điện áp, công suất và loại feedback.
+- Xác định rotary hay linear motor; manual R 3E có các phần hướng dẫn riêng.
+- Kiểm tra giao diện lệnh và loại encoder trước khi đối chiếu wiring.
+
+## Nội dung manual phục vụ sửa chữa
+Manual R 3E bao gồm: specifications, installation, wiring, operation, servo tuning, digital operator, maintenance/troubleshooting, STO, lựa chọn motor và regenerative resistor.
+
+## Nhóm pan thường gặp cần khoanh vùng
+- Alarm overcurrent / power module: kiểm tra U/V/W, chạm đất, motor cable, tải và amplifier.
+- Alarm overvoltage / regeneration: kiểm tra nguồn, regenerative resistor, tải quán tính và giảm tốc.
+- Overload: kiểm tra tải, phanh, ma sát, motor sizing và duty cycle.
+- Encoder / feedback: kiểm tra connector, cáp, loại encoder và tiếp địa.
+- Vibration / positioning: kiểm tra nền máy, coupling, tải, inertia và tuning.
+- EtherCAT/command communication (chỉ với đúng biến thể có giao tiếp tương ứng): kiểm tra trạng thái link và cấu hình master.
+
+> Không gán số alarm chung cho toàn bộ SANMOTION R; phải tra alarm code theo amplifier type và revision cụ thể.
+
+## Quy trình
+1. Ghi model amplifier, motor, mã alarm và trạng thái hiển thị.
+2. Kiểm tra cơ khí, nguồn, cáp motor/encoder và regenerative resistor theo sơ đồ đúng model.
+3. Cô lập nguồn và xác nhận DC bus an toàn trước khi tháo dây.
+4. Sao lưu parameter; xem monitor trước khi tuning.
+5. Tuning theo trình tự manual, tải được cố định và hành trình an toàn.
+6. Xác nhận STO, phanh và liên động trước khi đưa máy về sản xuất.
+
+## An toàn
+- Ngắt nguồn và xác nhận hết điện trước khi chạm terminal.
+- Không tráo dây motor, không tháo encoder đang có điện.
+- Điện trở tái sinh và heatsink có thể nóng.
+- Không bypass STO hoặc interlock; không tuning khi tải có nguy cơ rơi/va chạm.
+
+## Nguồn
+- SANYO DENKI, *SANMOTION R 3E Model Instruction Manual*, M0010973C.
+- [PDF gốc lưu trong repo](original/SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf).
+- [Trang tài liệu SANMOTION](https://products.sanyodenki.com/info/download/en/sanmotion/manuals/)
