@@ -132,14 +132,15 @@ jobs:
           download_optional manuals/original/FUJI_ALPHA7_Catalog_EN.pdf \
             "https://fujitama.co.id/wp-content/uploads/2024/01/ALPHA7-Catalog_pdf.pdf"
           download_optional manuals/original/LS_MECAPION_L7NH_Manual_KO.pdf \
-            "https://lsmecapion.com/bbs/download.php?bo_table=manual&no=1&page=1&sca=Servo&wr_id=11232"
+            "https://lsmecapion.com/bbs/download.php?bo_table=manual&no=1&page=1&sca=Servo&wr_id=11232" \\
+            "https://lsmecapion.com/bbs/download.php?bo_table=manual&no=1&wr_id=11232"
           download_optional manuals/original/SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf \
             "https://products.sanyodenki.com/info/unauth/sanmotion/manual/en/SANMOTION_R_3E_M0010973C.pdf"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manuals/original/OMRON_1S_Series_Users_Manual_I586_EN.pdf manuals/original/SIEMENS_SINAMICS_V90_PTI_Operating_Instructions_EN.pdf manuals/original/SIEMENS_SINAMICS_V90_PN_Operating_Instructions_EN.pdf manuals/original/FUJI_ALPHA7_VC_Users_Manual_EN.pdf manuals/original/FUJI_ALPHA7_Catalog_EN.pdf manuals/original/LS_MECAPION_L7NH_Manual_KO.pdf manuals/original/SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf 2>/dev/null || true
+          git add -A manuals/original/
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Omron Siemens Fuji LS and Sanyo servo manuals"
+            git commit -m "Archive Omron Siemens Fuji LS and Sanyo servo manuals [skip ci]"
             git push
           fi
       - name: Setup Pages
