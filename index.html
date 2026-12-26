@@ -358,6 +358,269 @@ const MACHINES=[{
       source:'Manual Chapter VII, mục 4 – Technical Data (PDF tr. 206): tiêu thụ khí khi cắt 200 lít/phút ở 6 bar; cần xác minh theo phiên bản máy.',
       parts:['cpv']
     }
+    ,
+    {
+      id:'vacuum-no-ready',code:'VACUUM-NOT-READY',state:'hypothesis',
+      title:'Vacuum không đạt điều kiện – máy không cho bắt đầu chu trình cắt',
+      summary:'Người vận hành bật hút chân không nhưng máy vẫn không chuyển sang trạng thái sẵn sàng hoặc không cho chạy chu trình.',
+      causes:[
+        'Nguồn cấp hoặc bộ điều khiển bơm vacuum chưa hoạt động.',
+        'Rò rỉ ở ống, đầu nối, bàn hút hoặc bề mặt vật liệu khiến mức hút không đạt.',
+        'Lọc bụi / đường hút bị tắc làm lưu lượng giảm.',
+        'Tín hiệu phản hồi hoặc điều kiện cho phép vacuum chưa chuyển trạng thái.'
+      ],
+      checks:[
+        'Ghi lại trạng thái máy, thông báo trên màn hình và thời điểm bật vacuum.',
+        'Kiểm tra trực quan đường ống, đầu nối, lọc và bề mặt bàn hút; tìm tiếng rò hoặc vị trí hở.',
+        'Đối chiếu sơ đồ điện để xác định tín hiệu phản hồi vacuum; quan sát DI nếu máy có đưa tín hiệu này vào PLC.',
+        'Đo kiểm nguồn và thiết bị điều khiển theo sơ đồ, bởi người đủ chuyên môn.',
+        'Chỉ chạy thử khi vacuum ổn định và vật liệu được giữ chắc trên bàn.'
+      ],
+      safe:'Không đưa tay vào vùng dao khi máy có thể tự khởi động. Cô lập nguồn trước khi mở tủ hoặc tháo đường ống; không câu tắt công tắc / cảm biến vacuum.',
+      source:'Suy luận kỹ thuật từ điều kiện vacuum được manual nêu cho chuyển động Z và quy trình vận hành máy. Manual không mô tả mã lỗi VACUUM-NOT-READY cụ thể.'
+    },
+    {
+      id:'vacuum-weak',code:'VACUUM-WEAK',state:'hypothesis',
+      title:'Lực hút yếu – vật liệu bị xê dịch trong lúc cắt',
+      summary:'Vật liệu không được giữ phẳng, mép vải / lớp vật liệu dịch chuyển hoặc đường cắt sai lệch khi máy đang chạy.',
+      causes:[
+        'Rò khí tại ống hút, đầu nối, gioăng hoặc vùng bàn hút không được che kín.',
+        'Lọc hút / đường hút bẩn hoặc tắc.',
+        'Bơm vacuum suy giảm hiệu suất hoặc nguồn cấp không ổn định.',
+        'Vật liệu / lớp trải che phủ bàn hút không phù hợp làm thất thoát chân không.'
+      ],
+      checks:[
+        'Dừng chu trình theo quy trình vận hành nếu vật liệu đang dịch chuyển.',
+        'Kiểm tra độ kín của ống, đầu nối, gioăng và vùng bàn hút.',
+        'Kiểm tra lọc và đường hút theo hướng dẫn bảo trì; không tháo khi hệ thống còn đang hoạt động.',
+        'Đo / đọc mức chân không tại điểm đo được nhà sản xuất bố trí và so sánh với thông số của đúng cấu hình.',
+        'Chạy thử trên vật liệu thử, xác nhận vật liệu được giữ ổn định trước khi đưa vào sản xuất.'
+      ],
+      safe:'Không tiếp tục cắt khi vật liệu không được giữ chắc. Cô lập nguồn trước khi bảo trì bơm hoặc đường hút.',
+      source:'Giả thuyết chẩn đoán theo nguyên lý bàn hút chân không; thông số vacuum cụ thể phải lấy từ manual / nameplate đúng phiên bản.'
+    },
+    {
+      id:'z-blocked-vacuum',code:'Z-VACUUM-INTERLOCK',state:'manual',
+      title:'Trục Z không dịch chuyển dù nhập đúng tọa độ',
+      summary:'Trong cửa sổ Manual Positioning, lệnh dịch chuyển Z không tạo chuyển động của băng chổi.',
+      causes:[
+        'Vacuum chưa bật hoặc điều kiện vacuum chưa được máy công nhận.',
+        'Giá trị Z nhập ngoài giới hạn cho phép.',
+        'Trục / drive Z chưa sẵn sàng hoặc có liên động khác chưa thỏa mãn.',
+        'Lỗi cơ khí hoặc tín hiệu điều khiển Z.'
+      ],
+      checks:[
+        'Kiểm tra vacuum đang bật và trạng thái máy đã công nhận điều kiện này.',
+        'Xác nhận trục Z là chuyển động băng chổi, không nhầm với trục dao.',
+        'Kiểm tra giá trị yêu cầu nằm trong giới hạn cho phép.',
+        'Quan sát DI / trạng thái drive theo sơ đồ I/O của máy.',
+        'Nếu điều kiện vacuum hợp lệ mà Z vẫn không chạy, kiểm tra drive, dây và cơ cấu sau khi cô lập nguồn.'
+      ],
+      safe:'Không đưa tay vào băng chổi hoặc truyền động. Không cố ép trục chạy khi chưa rõ nguyên nhân liên động.',
+      source:'Manual Chapter VII, mục 1.1 (PDF tr. 196–197) nêu Z là chuyển động băng chổi và chỉ định vị khi vacuum bật.'
+    },
+    {
+      id:'drill-m43',code:'DRILL-M43',state:'manual',
+      title:'Chức năng Drill M43 không thực hiện chu trình',
+      summary:'Gọi chức năng khoan M43 nhưng đầu khoan không hoạt động, hoặc máy không hoàn tất thao tác.',
+      causes:[
+        'Chưa gọi đúng chức năng / chế độ theo cấu hình phần mềm.',
+        'Điều kiện cho phép vận hành đầu khoan chưa thỏa mãn.',
+        'Tín hiệu vị trí / trạng thái đầu khoan không phản hồi.',
+        'Cơ cấu khí nén, động cơ hoặc đường điều khiển có vấn đề.'
+      ],
+      checks:[
+        'Xác nhận máy đang ở trạng thái cho phép thao tác và ghi lại thông báo trên màn hình.',
+        'Manual liệt kê Ctrl+F1 cho Drill M43; xác nhận phím tắt đúng với phiên bản / cấu hình đang dùng.',
+        'Theo dõi DI và đối chiếu tên tín hiệu với sơ đồ điện; không suy đoán chân I/O.',
+        'Kiểm tra nguồn, khí nén, dây và cơ cấu đầu khoan theo tài liệu linh kiện.',
+        'Thử lại theo quy trình của nhà sản xuất sau khi đã xác định nguyên nhân.'
+      ],
+      safe:'Không đưa tay vào đầu khoan. Cô lập điện và xả khí trước khi tháo hoặc kiểm tra cơ cấu; không ép DO khi chưa biết tải được điều khiển.',
+      source:'Manual Chapter VII, mục 1.4 (PDF tr. 200) liệt kê Ctrl+F1 – Drill M43. Các nguyên nhân là giả thuyết chẩn đoán.'
+    },
+    {
+      id:'helpdrill-m44',code:'HELPDRILL-M44',state:'manual',
+      title:'Helpdrill M44 không hoạt động hoặc dừng giữa chừng',
+      summary:'Chức năng Helpdrill được gọi nhưng cơ cấu không thực hiện đủ thao tác hoặc máy chờ không kết thúc.',
+      causes:[
+        'Lệnh Helpdrill không được gọi đúng theo cấu hình máy.',
+        'Điều kiện vị trí / liên động của cơ cấu chưa thỏa mãn.',
+        'Tín hiệu cảm biến hành trình không chuyển hoặc không hồi về.',
+        'Cơ cấu khí nén / cơ khí bị kẹt hoặc thiếu áp.'
+      ],
+      checks:[
+        'Ghi lại bước cụ thể mà chu trình dừng và thông báo đi kèm.',
+        'Manual liệt kê Ctrl+F2 cho Helpdrill M44; xác nhận chức năng này có trên cấu hình máy.',
+        'Quan sát trạng thái DI trước, trong và sau thao tác; đối chiếu sơ đồ I/O.',
+        'Kiểm tra cơ cấu, đường khí và cảm biến theo sơ đồ / datasheet tương ứng.',
+        'Chỉ chạy thử lại khi vùng thao tác trống và mọi che chắn an toàn đã được lắp đúng.'
+      ],
+      safe:'Không thao tác gần đầu khoan khi máy còn nguồn. Xả khí trước khi tháo ống hoặc xy-lanh; không vô hiệu hóa interlock.',
+      source:'Manual Chapter VII, mục 1.4 (PDF tr. 200) liệt kê Ctrl+F2 – Helpdrill M44. Chẩn đoán nguyên nhân là giả thuyết.'
+    },
+    {
+      id:'drill-no-return',code:'DRILL-NOT-RETURN',state:'hypothesis',
+      title:'Đầu khoan đi xuống nhưng không hồi về vị trí ban đầu',
+      summary:'Cơ cấu khoan đã thực hiện chuyển động đi xuống nhưng máy tiếp tục chờ, không cho chạy bước tiếp theo.',
+      causes:[
+        'Cảm biến vị trí trên / vị trí gốc không phát tín hiệu khi cơ cấu hồi về.',
+        'Van điều khiển hoặc xy-lanh hồi chậm / bị kẹt.',
+        'Áp suất khí nén giảm khi có tải.',
+        'Dây tín hiệu hoặc đầu nối cảm biến bị lỏng.'
+      ],
+      checks:[
+        'Dừng máy theo quy trình và xác định cơ cấu đã dừng ở vị trí nào.',
+        'Kiểm tra áp suất khí cấp khi cơ cấu hoạt động và tìm rò rỉ.',
+        'Quan sát cảm biến hành trình và trạng thái DI; xác định tín hiệu nào không trở về trạng thái ban đầu theo sơ đồ.',
+        'Cô lập nguồn, xả khí rồi kiểm tra hành trình cơ khí, xy-lanh và van.',
+        'Sau sửa chữa, thử chu trình không tải theo hướng dẫn vận hành.'
+      ],
+      safe:'Không dùng tay đẩy đầu khoan về vị trí gốc khi hệ thống còn áp hoặc có thể tự khởi động. Không câu tắt cảm biến hành trình.',
+      source:'Giả thuyết kỹ thuật dựa trên chu trình cơ cấu khí nén và chức năng Drill / Helpdrill trong Chapter VII; manual không nêu mã lỗi này.'
+    },
+    {
+      id:'auto-not-start',code:'AUTO-CYCLE-INHIBIT',state:'hypothesis',
+      title:'Nhấn Start nhưng máy không bắt đầu chu trình tự động',
+      summary:'Máy đang bật nguồn nhưng lệnh Start không làm chương trình cắt chạy.',
+      causes:[
+        'Một điều kiện an toàn / liên động chưa được thỏa mãn.',
+        'Máy chưa ở đúng chế độ vận hành hoặc chưa hoàn tất bước chuẩn bị.',
+        'Vacuum, khí nén hoặc trạng thái cơ cấu chưa sẵn sàng.',
+        'Một tín hiệu đầu vào chưa xác nhận trạng thái ban đầu.'
+      ],
+      checks:[
+        'Ghi lại toàn bộ thông báo trên màn hình, không chỉ ghi nhận hiện tượng không chạy.',
+        'Kiểm tra E-stop, cửa / che chắn và các điều kiện an toàn theo hướng dẫn máy.',
+        'Xác nhận chế độ vận hành, chương trình và trạng thái chuẩn bị trước khi Start.',
+        'Quan sát DI để tìm điều kiện không chuyển; đối chiếu từng tín hiệu với sơ đồ điện.',
+        'Chỉ cho chạy lại sau khi xác định và khắc phục điều kiện chưa thỏa mãn.'
+      ],
+      safe:'Không câu tắt E-stop, cửa an toàn hoặc bất kỳ liên động nào để ép máy chạy. Không thử DO khi chưa đánh giá vùng nguy hiểm.',
+      source:'Suy luận kỹ thuật từ cấu trúc điều khiển, Digital Inputs và quy trình vận hành; manual Chapter VII hướng dẫn quan sát DI nhưng không liệt kê mã AUTO-CYCLE-INHIBIT.'
+    },
+    {
+      id:'e-stop-not-reset',code:'ESTOP-NOT-RESET',state:'hypothesis',
+      title:'Nhả nút Emergency Stop nhưng máy vẫn không cho chạy',
+      summary:'Nút dừng khẩn đã được nhả nhưng máy vẫn ở trạng thái không sẵn sàng hoặc không nhận lệnh vận hành.',
+      causes:[
+        'Một nút E-stop khác trong hệ thống vẫn đang bị nhấn.',
+        'Mạch an toàn chưa được reset theo đúng trình tự của máy.',
+        'Tiếp điểm, dây dẫn hoặc relay an toàn có vấn đề.',
+        'Một liên động độc lập khác vẫn đang mở.'
+      ],
+      checks:[
+        'Kiểm tra tất cả vị trí E-stop theo sơ đồ và hướng dẫn vận hành của máy.',
+        'Thực hiện đúng trình tự reset do nhà sản xuất quy định; không tự ý thay đổi trình tự.',
+        'Nếu vẫn không reset, cô lập nguồn và kiểm tra tiếp điểm / dây / relay an toàn bởi người có chuyên môn.',
+        'Đối chiếu trạng thái phản hồi an toàn với sơ đồ; không chỉ dựa vào một đèn báo.',
+        'Xác nhận chức năng dừng khẩn vẫn hoạt động đúng sau khi sửa chữa.'
+      ],
+      safe:'Tuyệt đối không nối tắt mạch E-stop hoặc relay an toàn. Không vận hành máy nếu chức năng dừng khẩn chưa được xác nhận.',
+      source:'Tình huống giả lập theo nguyên tắc an toàn máy và mạch liên động; manual yêu cầu không vô hiệu hóa thiết bị an toàn. Không phải mã lỗi OEM.'
+    },
+    {
+      id:'do-no-actuation',code:'DO-NO-ACTION',state:'hypothesis',
+      title:'Lệnh đầu ra DO thay đổi nhưng cơ cấu không hoạt động',
+      summary:'Trên màn hình Digital Outputs, trạng thái lệnh có thay đổi nhưng van / motor / cơ cấu tương ứng không đáp ứng.',
+      causes:[
+        'Không có nguồn cấp cho tải hoặc cầu chì nhánh bị đứt.',
+        'Dây từ module DO đến tải bị đứt / lỏng.',
+        'Cuộn van, contactor hoặc tải bị hỏng.',
+        'Đã chọn nhầm kênh DO hoặc chưa xác minh đúng chức năng đầu ra trên sơ đồ.'
+      ],
+      checks:[
+        'Không kích hoạt DO ngay; trước hết xác định chính xác kênh và tải được điều khiển từ sơ đồ điện.',
+        'Kiểm tra trạng thái nguồn và bảo vệ nhánh khi đã áp dụng quy trình an toàn.',
+        'Cô lập nguồn, kiểm tra dây dẫn, terminal và tình trạng cuộn tải bằng phương pháp phù hợp.',
+        'Chỉ đo điện áp khi cần thiết, do người đủ chuyên môn và có biện pháp phòng tránh chuyển động bất ngờ.',
+        'Nếu tải và dây tốt nhưng đầu ra không cấp đúng, kiểm tra module DO / cấu hình.'
+      ],
+      safe:'Manual override DO có thể làm cơ cấu thật hoạt động. Không thử khi chưa cô lập vùng nguy hiểm; không ép đầu ra của E-stop hoặc interlock; phải bỏ override sau thử nghiệm.',
+      source:'Manual Chapter VII, mục 1.3 (PDF tr. 198–199) mô tả Digital Outputs và cảnh báo thao tác manual override có thể kích hoạt cơ cấu. Chẩn đoán là giả thuyết.'
+    },
+    {
+      id:'air-cylinder-slow',code:'PNEUMATIC-SLOW',state:'hypothesis',
+      title:'Xy-lanh khí nén chạy chậm, giật hoặc không hết hành trình',
+      summary:'Một cơ cấu khí nén hoạt động chậm hơn bình thường, chuyển động giật cục hoặc dừng giữa hành trình.',
+      causes:[
+        'Áp suất / lưu lượng khí cấp không đủ khi tải hoạt động.',
+        'Bộ lọc, điều áp hoặc ống dẫn bị tắc / gập.',
+        'Van điện từ kẹt do bụi bẩn hoặc cuộn van không được điều khiển đúng.',
+        'Xy-lanh hoặc cơ cấu cơ khí bị ma sát, lệch hoặc kẹt.'
+      ],
+      checks:[
+        'Xác định cơ cấu nào bị chậm và thời điểm hiện tượng xuất hiện.',
+        'Kiểm tra áp suất tại điểm cấp khi cơ cấu hoạt động; so với yêu cầu của đúng cụm.',
+        'Kiểm tra rò khí, ống gập, lọc và bộ điều áp.',
+        'Quan sát trạng thái DI phản hồi hành trình; kiểm tra lệnh điều khiển theo sơ đồ.',
+        'Cô lập nguồn và xả áp trước khi tháo van / xy-lanh để kiểm tra cơ khí.'
+      ],
+      safe:'Xả hết áp trước khi tháo đường ống hoặc xy-lanh. Không đứng trong hướng chuyển động của cơ cấu khi cấp khí thử.',
+      source:'Giả thuyết kỹ thuật dựa trên hệ thống khí nén và các cụm van / xy-lanh được liệt kê trong danh mục linh kiện máy; thông số áp suất phải xác minh theo máy thực tế.',
+      parts:['cpv','advul']
+    },
+    {
+      id:'brush-intermittent',code:'BRUSH-INTERMITTENT',state:'hypothesis',
+      title:'Băng chổi chạy lúc được lúc không',
+      summary:'Băng chổi trục Z có lúc di chuyển, có lúc dừng hoặc phản hồi không ổn định khi định vị.',
+      causes:[
+        'Điều kiện vacuum không ổn định nên điều kiện cho phép Z thay đổi.',
+        'Tín hiệu phản hồi / công tắc giới hạn chập chờn.',
+        'Đầu nối, dây động lực hoặc dây tín hiệu bị lỏng.',
+        'Cơ cấu truyền động băng chổi bị bẩn, căng hoặc kẹt.'
+      ],
+      checks:[
+        'Ghi nhận trạng thái vacuum tại thời điểm Z chạy và thời điểm Z dừng.',
+        'Quan sát DI liên quan và đối chiếu sơ đồ để xác định tín hiệu chập chờn.',
+        'Kiểm tra giắc, terminal và dây dẫn sau khi cô lập nguồn.',
+        'Kiểm tra cơ khí băng chổi, truyền động và vật cản.',
+        'Thử lại nhiều lần trong điều kiện an toàn, ghi nhận xem lỗi phụ thuộc tải / vị trí hay không.'
+      ],
+      safe:'Không kiểm tra băng chổi khi truyền động có thể khởi động. Cô lập nguồn trước khi vệ sinh hoặc kiểm tra cơ khí.',
+      source:'Suy luận từ chức năng Z và điều kiện vacuum trong Manual Chapter VII, mục 1.1 (PDF tr. 196–197); nguyên nhân cần đo kiểm.'
+    },
+    {
+      id:'notch-file',code:'NOTCH-PATTERN',state:'test',
+      title:'Đường cắt notch / rãnh khuyết sai hình dạng',
+      summary:'Mẫu cắt có rãnh khuyết không đúng hình dạng / vị trí mong đợi hoặc không xuất hiện như thiết kế.',
+      causes:[
+        'File / chương trình thử không đúng hoặc dữ liệu đường cắt không được nạp đầy đủ.',
+        'Thông số dao, bù dao hoặc hướng đặt vật liệu không phù hợp.',
+        'Sai lệch chuyển động X/Y hoặc góc dao C.',
+        'Vật liệu dịch chuyển do giữ vacuum không đủ.'
+      ],
+      checks:[
+        'Xác nhận đúng file thử NOTCH.ISO và đúng phiên bản chương trình.',
+        'Kiểm tra hiển thị đường chạy / điểm bắt đầu trước khi cho máy cắt.',
+        'Thử trên giấy hoặc vật liệu thử theo quy trình, không dùng ngay vật liệu sản xuất.',
+        'So sánh hình dạng thực tế với dữ liệu thiết kế; phân biệt sai vị trí, sai kích thước và sai góc dao.',
+        'Nếu lỗi lặp lại, kiểm tra lần lượt bù dao, trục X/Y/C và độ giữ vật liệu; chỉ chỉnh tham số khi đã lưu giá trị ban đầu.'
+      ],
+      safe:'Thử trên vật liệu phù hợp và vùng máy trống. Không đo / chỉnh cơ cấu dao khi máy đang có khả năng chuyển động.',
+      source:'Manual Chapter VII, mục 1.6 (PDF tr. 202–204) liệt kê NOTCH.ISO trong các file kiểm tra. Phân tích nguyên nhân là giả thuyết.'
+    },
+    {
+      id:'cut-path-repeat',code:'CUT-PATH-REPEAT',state:'hypothesis',
+      title:'Cắt cùng một file nhưng vị trí đường cắt bị lệch giữa các lần chạy',
+      summary:'Một chương trình cắt cho kết quả vị trí khác nhau giữa các lần chạy dù không chủ động thay đổi file.',
+      causes:[
+        'Điểm gốc / điểm bắt đầu chưa được xác lập nhất quán.',
+        'Vật liệu bị xê dịch do vacuum hoặc cách trải vật liệu.',
+        'Trục truyền động có độ rơ / trượt hoặc phản hồi vị trí không ổn định.',
+        'Thông số bù dao hoặc cấu hình máy bị thay đổi giữa các lần chạy.'
+      ],
+      checks:[
+        'Dùng cùng file thử và cùng vật liệu; đánh dấu điểm gốc để so sánh.',
+        'Kiểm tra trạng thái vacuum và độ giữ vật liệu trước mỗi lần chạy.',
+        'Đo độ lệch theo X và Y, ghi riêng hướng và độ lớn của sai lệch.',
+        'Kiểm tra cơ khí truyền động và phản hồi vị trí theo hướng dẫn bảo trì.',
+        'Kiểm tra lịch sử thay đổi tham số; không hiệu chỉnh scale / compensation trước khi xác định nguyên nhân.'
+      ],
+      safe:'Không chạy lặp khi vật liệu có thể bị xê dịch hoặc vùng cắt chưa an toàn. Sao lưu / ghi lại tham số trước mọi điều chỉnh.',
+      source:'Giả thuyết kỹ thuật kết hợp các bài kiểm tra QUAD200.ISO, QUAD400.ISO và kiểm tra bù dao trong Manual Chapter VII, mục 1.6 (PDF tr. 202–203).'
+    }
+
   ]
 }];
 
