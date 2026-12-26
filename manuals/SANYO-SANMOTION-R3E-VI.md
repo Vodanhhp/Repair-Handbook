@@ -1,14 +1,14 @@
-# SANYO DENKI SANMOTION R 3E — ghi chú kỹ thuật tiếng Việt
+# SANYO DENKI SANMOTION R 3E — ghi chú kỹ thuật tiếng Việt (linear motor)
 
-> Phạm vi: SANMOTION R 3E. Không nhầm với SANMOTION R ADVANCED MODEL hoặc SANMOTION G vì phần cứng, mã alarm và parameter khác nhau.
+> Phạm vi: SANMOTION R 3E Type S, AC 200 V, analog/pulse, linear motor theo manual M0010973C. Không áp dụng cho rotary motor, EtherCAT variant, SANMOTION R ADVANCED MODEL hoặc SANMOTION G.
 
 ## Nhận dạng
 - Ghi model amplifier và motor, điện áp, công suất và loại feedback.
-- Xác định rotary hay linear motor; manual R 3E có các phần hướng dẫn riêng.
+- Manual đang lưu là bản cho linear motor; nếu máy dùng rotary motor phải lấy manual đúng mã RS3_…A_ trước khi thao tác.
 - Kiểm tra giao diện lệnh và loại encoder trước khi đối chiếu wiring.
 
 ## Nội dung manual phục vụ sửa chữa
-Manual R 3E bao gồm: specifications, installation, wiring, operation, servo tuning, digital operator, maintenance/troubleshooting, STO, lựa chọn motor và regenerative resistor.
+Manual R 3E M0010973C bao gồm: specifications, installation, wiring, operation, servo tuning, digital operator, maintenance/troubleshooting, STO, lựa chọn linear motor và regenerative resistor.
 
 ## Nhóm pan thường gặp cần khoanh vùng
 - Alarm overcurrent / power module: kiểm tra U/V/W, chạm đất, motor cable, tải và amplifier.
