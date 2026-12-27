@@ -242,6 +242,7 @@ let gateMessage = '';
 let repairSubscription = null;
 let isRepairSuperAdmin = false;
 let adminActionBound = false;
+let accessRefreshCounter = 0;
 
 function formatRepairDate(value) {
   if (!value) return 'Không hết hạn';
@@ -304,7 +305,7 @@ window.renderRepairAdmin = async function() {
   const cards = (rows || []).map(r => {
     const st = statusOf(r);
     const badge = st === 'Đã khóa' || st === 'Hết hạn' ? 'warn' : st === 'Vĩnh viễn' ? 'ok' : 'info';
-    return '<section class="admin-card"><div class="admin-card-head"><div><div class="admin-email">'+adminEsc(r.email)+'</div><div class="admin-meta">Bắt đầu dùng thử: '+formatRepairDate(r.trial_started_at)+' · Hạn dùng: '+formatRepairDate(r.expires_at)+'</div><div class="admin-meta">Cập nhật gần nhất: '+formatRepairDate(r.updated_at)+'</div></div><span class="tag '+badge+'">'+st+'</span></div><div class="admin-actions">'+
+    return '<section class="admin-card"><div class="admin-card-head"><div><div class="admin-email">'+adminEsc(r.email)+'</div><div class="admin-meta">Ngày bắt đầu: '+formatRepairDate(r.trial_started_at)+' · Hạn dùng: '+formatRepairDate(r.expires_at)+'</div><div class="admin-meta">Cập nhật gần nhất: '+formatRepairDate(r.updated_at)+'</div></div><span class="tag '+badge+'">'+st+'</span></div><div class="admin-actions">'+
       ['3days','1month','1year','lifetime'].map((plan,i)=>'<button class="btn" type="button" data-renew-plan="'+plan+'" data-user-id="'+r.user_id+'">'+['Gia hạn 3 ngày','Gia hạn 1 tháng','Gia hạn 1 năm','Trọn đời'][i]+'</button>').join('')+
       '<button class="btn" type="button" data-block-user="'+r.user_id+'" data-blocked="'+(r.status === 'blocked' ? 'false' : 'true')+'">'+(r.status === 'blocked' ? 'Mở khóa' : 'Khóa tài khoản')+'</button></div></section>';
   }).join('');
@@ -415,6 +416,10 @@ async function activateSession(session, claimNewDevice) {
     watchId = setInterval(async () => {
       if (!ready || document.visibilityState === 'hidden') return;
       try {
+        if (++accessRefreshCounter % 3 === 0) {
+          const { data: latestSubscription, error: subscriptionError } = await supabase.rpc('repair_ensure_subscription');
+          if (!subscriptionError && latestSubscription) repairSubscription = latestSubscription;
+        }
         if (!subscriptionHasAccess()) {
           lockExpiredRepair(repairSubscription?.status === 'blocked' ? 'Tài khoản Repair đã bị quản trị viên khóa.' : 'Thời hạn sử dụng Repair đã hết. Vui lòng liên hệ quản trị viên để gia hạn.');
           return;
