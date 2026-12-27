@@ -69,3 +69,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Tài liệu chính hãng chỉ được dùng cho đúng model/series; pan do tổng hợp đều ở trạng thái **Chưa kiểm chứng**. Chưa có tài liệu hãng đáng tin cậy thì không thêm model đó.
 
 - Bổ sung 4 hồ sơ: Panasonic DP-100 (áp suất), Omron E2K-L (mức chất lỏng), Omron E52 (Pt100/thermocouple) và Omron E8F2 (áp suất, đã discontinued – chỉ tham khảo bảo trì). Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Thêm 12 pan tổng hợp, tất cả chưa kiểm chứng.
+
+- Bổ sung 3 profile linh kiện: Omron E8FC-25 (cảm biến lưu lượng), SMC PF3W (công tắc lưu lượng nước), SMC IS10 (công tắc áp suất cơ). Thêm 10 pan bệnh ban đầu; riêng E8FC có mã OEM Err/oUL, Err/dAL, Err/545x, Err/tUnE tham chiếu manual. Xem [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
