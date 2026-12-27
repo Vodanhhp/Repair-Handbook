@@ -351,3 +351,27 @@ Tiếp tục dịch **trang PDF 76–90**. Sau đó xử lý phần trang 91–9
 
 ### Bước kế tiếp duy nhất
 Thực hiện rà soát chất lượng bản dịch từ đầu đến cuối bằng cách đối chiếu các phần dịch với PDF gốc; ưu tiên xác minh các điểm đã đánh dấu trước, sau đó kiểm tra bảng mã lỗi và các tham số/giá trị hex. Chưa chuyển sang dịch manual khác hoặc thêm họ thiết bị mới cho đến khi pilot này được kiểm định.
+
+
+## 20. Đính chính số trang vật lý và kiểm tra danh sách mã – 27/12/2026
+
+Trong lượt rà soát, phát hiện dấu ngắt trang đầu file text tạo một chunk rỗng trước trang PDF đầu tiên. Các nhãn trang của phần Fault Codes (mục 6–10) trước đó bị lệch +1 so với số trang PDF vật lý. Đã hiệu chỉnh toàn bộ nhãn trang trong file dịch theo số trang PDF thực.
+
+### Đính chính quan trọng
+- PDF có **93 trang vật lý**.
+- File text extraction có văn bản ở trang PDF **1–92**; chunk cuối tương ứng trang PDF 93 không có văn bản trích xuất. Chưa kết luận trang 93 là trang trắng vì chưa xem ảnh trang đó.
+- Phạm vi dịch hiện xác nhận là **toàn bộ văn bản trích xuất trang PDF 1–92/93**; trang 93 cần kiểm tra hình gốc.
+- File dịch sau hiệu chỉnh: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`.
+- Commit hiệu chỉnh số trang: `a660f86f25f411779bc8f6bcd8d22e74354a57f6`.
+- Commit README: `f8baad124246f1954f0a3b0b018266bdb89bde26`.
+- Commit inventory: `430d6431f49f9cbc0172641ffa18d122929a76d8`.
+- Số từ ước lượng sau đính chính: **27.919**.
+
+### Kiểm tra tự động danh sách mã
+Đã trích danh sách mã từ nguồn và đối chiếu sự hiện diện trong bản dịch: **136/136 mã nhận dạng được trong text nguồn đều có mặt trong file dịch**. Đây mới là kiểm tra sự hiện diện của mã, không thay thế kiểm tra ý nghĩa, giá trị tham số hoặc nội dung bảng.
+
+### Bước kế tiếp
+1. Kiểm tra hình PDF trang 93 để xác định có nội dung cần dịch hay không.
+2. Đối chiếu các điểm nguồn đã đánh dấu: E140.1/E140.2, E400.0, EB03.1 và biểu tượng an toàn.
+3. Rà soát lại các bảng mã lỗi và mã hex 603Fh/203Fh.
+4. Chỉ sau các bước trên mới chuyển trạng thái tài liệu sang “đã kiểm định”.
