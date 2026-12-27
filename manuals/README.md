@@ -50,3 +50,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - [Sổ tay chẩn đoán máy nén khí công nghiệp](./COMPRESSED-AIR-COMPRESSOR-DIAGNOSTICS-VI.md): tài liệu hướng dẫn hiện trường tổng hợp, **không phải bản dịch toàn văn manual OEM**.
 - Danh mục web hiện có các nhóm Atlas Copco GA, Ingersoll Rand R/UP, Hitachi OSP/NEXT, Kobelco SG/VS và Fusheng SA/SAV.
 - Các pan mới mặc định **Chưa kiểm chứng** và không đại diện cho mã alarm chính thức. Khi có máy cụ thể, phải bổ sung manual, wiring diagram, parts list và alarm list đúng model/serial trước khi ghi mã lỗi hoặc thông số.
+
+- Bổ sung thêm Kaeser CSD/ASD/ASK/BSD, Sullair LS/ES, ELGi EG/EN và Quincy QR/QT piston; có thêm tình huống máy piston và máy trục vít không dầu. Tất cả pan vẫn **Chưa kiểm chứng** cho đến khi có manual đúng model và hồ sơ sửa chữa thực tế.
