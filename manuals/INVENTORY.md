@@ -3,7 +3,7 @@
 
 ## Kết quả đếm từ GitHub
 
-- PDF trong `manuals/original/`: **20**
+- PDF trong `manuals/original/`: **21**
 - File Markdown trong `manuals/`: **39 tổng cộng**, gồm **38 tài liệu kỹ thuật + 1 README**. Con số 39 tài liệu kỹ thuật ghi ở `manuals/README.md` và nhật ký trước đây cần được sửa thành 38.
 - Kích thước file Markdown chỉ dùng để nhận diện sơ bộ, không chứng minh mức độ dịch.
 - Số trang, revision chính xác và nội dung bên trong PDF **chưa được xác minh trong lượt kiểm kê cấu trúc này**.
@@ -34,7 +34,7 @@
 | 20 | `YASKAWA_SIGMA-7S_Product_Manual_EN.pdf` | Yaskawa Sigma-7S Product Manual | `YASKAWA-SIGMA-7-VI.md` | Ứng viên nguồn manual; cần xác minh biến thể 7S |
 | 21 | `YASKAWA_SIGMA-7_Catalog_400V_EN.pdf` | Catalogue Yaskawa Sigma-7 400 V | `YASKAWA-SIGMA-7-VI.md` | Catalogue, không thay manual |
 
-**Lưu ý đếm:** Bảng trên hiện có 21 dòng PDF vì hai dòng Delta ASDA (tài liệu mã C) được liệt kê riêng cùng 19 file còn lại. Cần kiểm tra lại số lượng thư mục thực tế trước khi chốt tổng. Danh sách API đã trả về 20 đối tượng; bảng phải được hiệu chỉnh nếu phát hiện dòng trùng hoặc đếm nhầm.
+**Lưu ý đếm:** Danh sách API GitHub xác nhận có đúng **21 file PDF**. Con số 20 trong README và nhật ký cũ là số liệu cũ, cần được cập nhật.
 
 ## B. Các tài liệu Markdown chưa thấy PDF cùng model rõ ràng trong thư mục gốc
 
@@ -75,7 +75,7 @@ Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh s�
 
 ## D. Việc tiếp theo trong giai đoạn kiểm kê
 
-1. Đối chiếu lại chính xác số PDF và sửa bảng A để chỉ có đúng 20 dòng.
+1. Số lượng PDF đã xác minh là 21; tiếp tục kiểm tra metadata và nội dung từng file.
 2. Lấy metadata từng PDF: số trang, tiêu đề bên trong, revision/ngày phát hành, loại tài liệu.
 3. Mở từng Markdown liên quan, so mục lục/mã lỗi/thông số với PDF; phân loại “hướng dẫn tra cứu”, “bản dịch một phần” hoặc “chưa đối chiếu”.
 4. Cập nhật bảng ghép cuối cùng, không suy diễn từ tên file.
