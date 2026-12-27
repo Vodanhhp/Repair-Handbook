@@ -131,3 +131,58 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 - Tên series trùng nhau không có nghĩa phạm vi áp dụng trùng nhau. Đặc biệt với Fuji ALPHA7 VC, SANYO DENKI R 3E linear/rotary/EtherCAT và Mitsubishi MR-JE-A/B/C.
 - Các trang tải hãng có thể hiển thị phiên bản mới hơn file đang lưu trong repo. Khi khác revision, phải ghi rõ bản lưu và bản hãng hiện hành; không âm thầm thay nội dung.
 - Kết quả ở mục này là đối chiếu metadata qua trang hãng, chưa phải kiểm tra nội dung toàn bộ PDF trong repo.
+
+
+## H. Rà soát nội dung 38 tài liệu Markdown – 27/12/2026
+
+Đã đọc phần mở đầu, tiêu đề mục và đếm từ của cả **38 file kỹ thuật** trong thư mục `manuals/`. Số từ là phép đếm theo văn bản Markdown hiện tại (tách theo khoảng trắng), chỉ dùng để đánh giá quy mô tài liệu; không chứng minh độ chính xác hoặc mức độ tương ứng với PDF gốc.
+
+| File Markdown | Số từ xấp xỉ | Phân loại theo nội dung tự mô tả |
+|---|---:|---|
+| `AVR-EXCITATION-DIAGNOSTICS-VI.md` | 886 | Sổ tay chẩn đoán/tra cứu |
+| `CUMMINS-ONAN-HDKAG-HDKAX-VI.md` | 268 | Ghi chú chẩn đoán, có liên kết manual hãng |
+| `DELTA-ASDA-A2-VI.md` | 1.639 | Diễn giải chọn lọc nội dung manual; chưa ghi phạm vi trang đầy đủ |
+| `DELTA-ASDA-B2-VI.md` | 1.431 | Diễn giải chọn lọc nội dung manual; chưa ghi phạm vi trang đầy đủ |
+| `DELTA-MS300-VI.md` | 473 | Ghi chú kỹ thuật/tra cứu |
+| `DELTA-PLC-VI.md` | 505 | Hướng dẫn chẩn đoán thực địa |
+| `DSE-GENSET-CONTROLLER-VI.md` | 211 | Ghi chú tra cứu bộ điều khiển |
+| `FUJI-ALPHA7-VI.md` | 465 | Ghi chú kỹ thuật/tra cứu |
+| `FUJI-FRENIC-MINI-C2-VI.md` | 355 | Ghi chú tra cứu |
+| `INOVANCE-SV660N-VI.md` | 431 | Ghi chú kỹ thuật dựa trên commissioning/troubleshooting guide |
+| `INVT-GD10-VI.md` | 301 | Tóm lược tra cứu |
+| `INVT-GD20-VI.md` | 336 | Ghi chú kỹ thuật/tra cứu |
+| `INVT-GD200A-VI.md` | 285 | Ghi chú tra cứu |
+| `INVT-GD27-VI.md` | 171 | Tóm lược tra cứu |
+| `INVT-GD350-VI.md` | 400 | Tóm lược tra cứu |
+| `LEADSHINE-EL7-VI.md` | 480 | Ghi chú kỹ thuật/tra cứu |
+| `LEROY-SOMER-LSA-VI.md` | 169 | Sổ tay khoanh vùng đầu phát |
+| `LS-IG5A-VI.md` | 339 | Ghi chú tra cứu |
+| `LS-L7NH-VI.md` | 401 | Ghi chú kỹ thuật/tra cứu |
+| `LS-XGB-XGT-VI.md` | 464 | Hướng dẫn chẩn đoán thực địa |
+| `MECC-ALTE-ECO-ECP-VI.md` | 171 | Sổ tay khoanh vùng đầu phát |
+| `MITSUBISHI-FR-D700-VI.md` | 320 | Ghi chú kỹ thuật/tra cứu |
+| `MITSUBISHI-MELSEC-VI.md` | 559 | Hướng dẫn chẩn đoán thực địa |
+| `MITSUBISHI-MR-J4-VI.md` | 460 | Ghi chú kỹ thuật dựa trên troubleshooting guide/catalogue |
+| `MITSUBISHI-MR-JE-VI.md` | 497 | Ghi chú kỹ thuật/tra cứu |
+| `OMRON-1S-VI.md` | 348 | Ghi chú kỹ thuật/tra cứu theo manual I586 |
+| `OMRON-SYSMAC-VI.md` | 543 | Hướng dẫn chẩn đoán thực địa |
+| `PANASONIC-MINAS-A6-VI.md` | 498 | Ghi chú kỹ thuật diễn giải chọn lọc |
+| `SANYO-SANMOTION-R3E-VI.md` | 414 | Ghi chú kỹ thuật theo đúng phạm vi linear motor Type S |
+| `SCHNEIDER-ATV320-VI.md` | 338 | Ghi chú kỹ thuật/tra cứu |
+| `SCHNEIDER-LEXIUM-28E-VI.md` | 485 | Ghi chú kỹ thuật/tra cứu |
+| `SCHNEIDER-MODICON-VI.md` | 475 | Hướng dẫn chẩn đoán thực địa |
+| `SIEMENS-G120C-VI.md` | 291 | Ghi chú kỹ thuật/tra cứu |
+| `SIEMENS-S7-VI.md` | 644 | Hướng dẫn chẩn đoán thực địa |
+| `SIEMENS-V90-VI.md` | 468 | Ghi chú kỹ thuật/tra cứu |
+| `STAMFORD-AVK-ALTERNATORS-VI.md` | 222 | Ghi chú tra cứu đầu phát |
+| `YASKAWA-GA500-VI.md` | 302 | Ghi chú tra cứu |
+| `YASKAWA-SIGMA-7-VI.md` | 432 | Ghi chú kỹ thuật/tra cứu |
+
+### Kết luận rà soát
+
+1. **Chưa có cơ sở xác nhận bất kỳ file nào là bản dịch đầy đủ.** Hầu hết tự mô tả là ghi chú, tóm lược hoặc hướng dẫn khoanh vùng; các file Delta ASDA-A2/B2 tự mô tả là diễn giải chọn lọc, nhưng chưa ghi rõ phạm vi trang/chương để kiểm chứng.
+2. 38 tài liệu kỹ thuật hiện tại có quy mô từ khoảng 169 đến 1.639 từ. Đây là tài liệu tra cứu ngắn, không thể thay thế các manual hàng trăm trang.
+3. Những file có liên kết manual hãng nhưng không có PDF gốc lưu trong repo vẫn phải xếp riêng là “có nguồn tham chiếu ngoài repo”, không phải “đã đối chiếu PDF gốc trong repo”.
+4. Bước rà soát này mới xác nhận được cấu trúc và nội dung Markdown; chưa xác minh được bìa, revision, mã tài liệu, số trang hoặc nội dung từng trang của 21 PDF. Kết nối hiện tại đọc được danh sách/tên/kích thước/đường dẫn PDF trên GitHub nhưng chưa trích xuất được phần văn bản bên trong PDF. Vì vậy, không tự điền metadata còn thiếu.
+5. Khi có thể đọc trực tiếp PDF, ưu tiên đối chiếu Delta ASDA-A2 User Manual (ứng viên manual dài, có phần troubleshooting) để chọn bản dịch mẫu; trước khi dịch phải xác nhận mã tài liệu và revision trên chính file PDF trong repo.
+
