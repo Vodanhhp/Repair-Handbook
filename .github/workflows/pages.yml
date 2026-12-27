@@ -178,6 +178,48 @@ jobs:
             git commit -m "Archive Mitsubishi MR-JE Leadshine EL7 and Schneider Lexium 28E manuals [skip ci]"
             git push
           fi
+      - name: Download and archive five inverter manuals
+        shell: bash
+        run: |
+          set -u
+          mkdir -p manuals/original
+          download_optional() {
+            local target="$1"; shift
+            for url in "$@"; do
+              echo "Trying $url"
+              if curl -fL --retry 1 --connect-timeout 20 --max-time 300 -A "Mozilla/5.0" "$url" -o "$target"; then
+                if head -c 5 "$target" | grep -q '%PDF-'; then
+                  echo "Verified PDF: $target"
+                  return 0
+                fi
+              fi
+              rm -f "$target"
+            done
+            echo "NOTICE: PDF unavailable for $target; check publisher link in module metadata."
+            return 0
+          }
+          download_optional manuals/original/DELTA_MS300_User_Manual_EN_20240430.pdf \
+            "https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20240430.pdf"
+          download_optional manuals/original/MITSUBISHI_FR-D700_Basic_Instruction_Manual_IB-0600426ENG.pdf \
+            "https://www.mitsubishielectric.com/dl/fa/document/manual/inv/ib0600426eng/ib0600426engd.pdf" \
+            "https://sharifvfds.com/pdf/mitsubishi-d700-basic-en"
+          download_optional manuals/original/MITSUBISHI_FR-D700_Applied_Instruction_Manual_IB-0600438ENG.pdf \
+            "https://www.mitsubishielectric.com/dl/fa/document/manual/inv/ib0600438eng/ib0600438engh.pdf"
+          download_optional manuals/original/MITSUBISHI_FR-D700_Safety_Stop_IB-0600366ENG.pdf \
+            "https://www.mitsubishielectric.com/dl/fa/document/manual/inv/ib0600366eng/ib0600366engk.pdf"
+          download_optional manuals/original/SCHNEIDER_ATV320_Programming_Manual_NVE41295-06_EN.pdf \
+            "https://download.se.com/files?p_Doc_Ref=NVE41295"
+          download_optional manuals/original/SIEMENS_SINAMICS_G120C_Operating_Instructions_EN_0226.pdf \
+            "https://cache.industry.siemens.com/dl/files/116/109818116/att_1354200/v1/G120C_op_instr_0226_en-US.pdf?download=true"
+          download_optional manuals/original/INVT_GOODRIVE20_Operation_Manual_EN_V2.1.pdf \
+            "https://files.invt.com/upload/download/2026-10/GD20_Manual_%20EN_V2.1.pdf"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A manuals/original/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive original inverter manuals [skip ci]"
+            git push
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
