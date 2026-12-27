@@ -58,21 +58,7 @@ p{margin:0 0 10px}
 .tag.info{background:#263f55;color:#a9d4f5}
 .tag.warn{background:#4b3d25;color:#f5d18e}
 .tag.dim{background:#343e48;color:#c0cad3}
-<<<<<<< HEAD
 .tabs{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;display:flex;gap:6px;overflow-x:auto;margin:0 -14px 14px;padding:8px 14px;background:#1a2129f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
-=======
-.tag.ok{background:transparent;color:#8fe0ae;border:0;padding:0;font-size:11px}
-.tag.warn{background:transparent;color:#d9bd83;border:0;padding:0;font-size:11px}
-.verification{margin:10px 0 16px;padding:0;border:0;background:transparent;box-shadow:none}
-.verification h3{margin:0 0 5px;font-size:12px;font-weight:600;color:var(--m)}
-.verification-status{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:12px;line-height:1.4}
-.verification-check,.verification-pending{display:inline;color:#79d99c;font-size:13px;font-weight:800}
-.verification-pending{color:#cdb47f}
-.verification p{margin:3px 0!important;font-size:11.5px;line-height:1.5;color:var(--m)}
-.verification-evidence{margin-top:4px;padding:0;border:0;color:#c7d1da;font-size:11.5px;line-height:1.5}
-.verification-hint{margin:4px 0 0!important;color:#cdb47f;font-size:11px!important;line-height:1.45}
-.tabs{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:0 0 18px;padding:0 8px;border:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
->>>>>>> f4dc7d3816c2d4dce56f52554da233753f872f67
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #52606d;background:#28323c;color:#c4ced7;font-size:13.5px;font-weight:650;white-space:nowrap}
 .tab.on{background:linear-gradient(180deg,#d7e0e7,#9aa8b5);border-color:#b9c6d0;color:#1c252d}
@@ -115,6 +101,16 @@ p{margin:0 0 10px}
 .pdf-viewer-panel iframe{display:block;width:100%;height:68vh;min-height:400px;border:1px solid #566575;border-radius:10px;background:#fff;margin-top:12px}
 .pdf-fallback{font-size:12.5px;margin-top:10px}
 .pdf-fallback a{color:#a9d4f5;text-decoration:underline}
+.verification{margin:10px 0 16px;padding:14px;border:1px solid #79633b;border-radius:12px;background:linear-gradient(145deg,#2a261f,#202831);box-shadow:inset 0 1px #ffffff08}
+.verification.is-verified{border-color:#438c65;background:linear-gradient(145deg,#203d32,#202831)}
+.verification.is-unverified{border-color:#79633b}
+.verification h3{margin:0 0 5px;font-size:12px;font-weight:600;color:var(--m);letter-spacing:1px;text-transform:uppercase}
+.verification-status{display:flex;align-items:center;gap:9px;margin:2px 0 10px;font-size:16px}
+.verification-check,.verification-pending{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font-weight:900}
+.verification-check{background:#245b3d;color:#9cf0ba;border:1px solid #4a9b6c}
+.verification-pending{background:#514126;color:#f5d18e;border:1px solid #927747}
+.verification-evidence{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff20;color:#c7d1da;font-size:13px}
+.verification-hint{margin:10px 0 0!important;color:#e3c88e;font-size:12.5px}
 @media(max-width:719px){.item{flex-direction:column;align-items:stretch;gap:8px}.item .go{align-self:flex-end;margin-top:-4px}.item .tag{align-self:flex-start}.doc{flex-direction:column;gap:8px}.doc .tag{align-self:flex-start}.panel{padding:14px}.hero h1{font-size:22px}}
 </style>
 </head>
@@ -1695,10 +1691,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const machine=id=>MACHINES.find(m=>m.id===id);
 const mod=id=>MODULES.find(m=>m.id===id);
 const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag '+s.c+'">'+esc(s.t)+'</span>'};
-<<<<<<< HEAD
 const partName=(m,pid)=>{const d=(m.datasheets||[]).find(x=>x.id===pid);return d?d.name:pid};
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-=======
 function verificationPanel(item){
  const verified=item.state==='confirmed';
  const heading=verified?'Đã kiểm chứng':'Chưa kiểm chứng';
@@ -1706,44 +1700,8 @@ function verificationPanel(item){
   ?'Tình huống đã được ghi nhận từ sửa chữa thực tế.'
   :'Tình huống tham khảo từ manual, datasheet hoặc giả lập; chưa được xác nhận trên máy thực tế.';
  const source=item.source||'Chưa có nguồn/căn cứ được ghi nhận.';
- return '<section class="verification"><h3>Xác thực</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">○</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Cần ghi nhận hiện tượng, bước đo kiểm, nguyên nhân và kết quả sửa chữa thực tế để xác thực.</p>')+'</section>';
+ return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Để chuyển sang “Đã kiểm chứng”, cần bổ sung ca sửa chữa thực tế: hiện tượng, bước đo kiểm, nguyên nhân tìm được và kết quả sau sửa chữa.</p>')+'</section>';
 }
-const partName=(m,pid)=>{const d=m.datasheets.find(x=>x.id===pid);return d?d.name:pid};
-
-function crumb(html){$('#crumb').innerHTML=html;syncMenu()}
-function toggleSidebar(){
- const open=$('#sidebar').classList.toggle('open');
- $('#sideBackdrop').classList.toggle('open',open);
- $('#sideToggle').setAttribute('aria-expanded',open?'true':'false');
-}
-function closeSidebar(){
- $('#sidebar').classList.remove('open');
- $('#sideBackdrop').classList.remove('open');
- $('#sideToggle').setAttribute('aria-expanded','false');
-}
-function toggleSideGroup(id,button){
- const nav=document.getElementById(id);
- const collapsed=nav.classList.toggle('collapsed');
- button.setAttribute('aria-expanded',collapsed?'false':'true');
- button.querySelector('.side-chevron').textContent=collapsed?'›':'⌄';
-}
-function syncMenu(){
- const p=location.hash.replace('#/','').split('/').filter(Boolean);
- let href='#/';
- if(p[0]==='modules'){
-  const mod=MODULES.find(x=>x.id===p[1]);
-  href=(p[1]==='inverters'||mod?.category==='inverter')?'#/modules/inverters':'#/modules/servo';
- }else if(p[0]==='machines'||p[0]==='m') href='#/machines';
- else if(p[0]==='parts') href='#/parts';
- else if(p[0]==='about') href='#/about';
- document.querySelectorAll('#sidebar a.side-item').forEach(a=>a.classList.remove('active'));
- const active=Array.from(document.querySelectorAll('#sidebar a.side-item')).find(a=>a.getAttribute('href')===href);
- active?.classList.add('active');
-}
-
-function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
-
->>>>>>> f4dc7d3816c2d4dce56f52554da233753f872f67
 function faultText(f){return [f.title,f.code,f.summary,(f.causes||[]).join(' '),(f.checks||[]).join(' '),f.source].join(' ')}
 
 const CATS=[
@@ -1926,6 +1884,7 @@ function renderModuleFault(m,c){
  if(!c){renderModule(m,'faults');return}
  topbar(m.name+' · '+c.code,'#/modules/'+m.id+'/faults');
  app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(c.state)+'</p></div>'+
+ verificationPanel(c)+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  (c.fixes&&c.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+c.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(c.safe)+'</p></div>'+
@@ -1971,6 +1930,7 @@ function renderFault(m,f){
  app.innerHTML=
   '<a class="back" href="#/m/'+m.id+'">← Pan lỗi của '+esc(m.name)+'</a>'+
   '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(f.state)+'</p></div>'+
+  verificationPanel(f)+
   '<div class="cols">'+
    '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
    '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
