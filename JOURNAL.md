@@ -495,3 +495,16 @@ Tạo tài liệu manuals/PLC-ADDITIONAL-PLATFORMS-VI.md để ghi phần mềm,
 **Quy tắc xác thực:** 12 pan mới đều đặt state `hypothesis` / **Chưa kiểm chứng**. Không tự tạo mã lỗi OEM, ngưỡng đo, pinout hay tham số. Chỉ xác thực khi có manual đúng model/firmware và hồ sơ sửa chữa thực tế có bằng chứng.
 
 **Quy mô:** danh mục PLC từ 6 lên 12 hồ sơ nền tảng; tổng cộng thêm 12 tình huống tham khảo. Cần tiếp tục ưu tiên lấy manual gốc của các CPU đang gặp tại xưởng để phát triển pan có mã lỗi và quy trình cụ thể.
+
+
+## 27. Mở rộng pan điện PLC theo manual gốc – 27/12/2026
+
+Đã bổ sung một nhóm pan điện PLC riêng gồm **9 tình huống**: nguồn 24 VDC sụt khi tải đóng; nguồn quá tải/chập nhánh; DI không nhận cảm biến; DI tự ON do rò/nhiễu; DO có lệnh nhưng tải không chạy; relay output có LED nhưng tiếp điểm không cấp tải; transistor output không đóng/chập ON; analog AI dao động; terminal nóng/lỏng.
+
+Nguồn manual gốc tham khảo: Siemens S7-1200 System Manual V4.6 (11/2022), mục 4.4 Wiring guidelines, PDF tr.54–55. Dùng làm căn cứ cho nguyên tắc nối đất, bảo vệ quá dòng, tách dây tín hiệu khỏi dây công suất, shielding và kiểm tra connector. Không dùng manual Siemens để suy ra pinout/ngưỡng/định mức cho PLC hãng khác.
+
+Tất cả 9 pan mới được đặt state hypothesis / **Chưa kiểm chứng**. Đây là tình huống chẩn đoán theo nguyên lý điện, không phải mã lỗi OEM và không phải kết luận đã được manual xác nhận cho mọi PLC. Mỗi pan yêu cầu tra manual đúng CPU/module trước khi đo hoặc thay thế.
+
+Đã thêm nhóm tra cứu trên giao diện, tạo manuals/PLC-ELECTRICAL-TROUBLESHOOTING-VI.md và liên kết từ manuals/README.md.
+
+**Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Omron, Delta, Schneider, Rockwell… để bổ sung sơ đồ/đặc tính đúng mã module. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.
