@@ -1831,27 +1831,21 @@ function renderHome(){
 }
 
 function drawSearch(q){
-  const box=$('#sRes');
-  if(!q){box.innerHTML='';document.getElementById('machines').style.display='';return}
-  document.getElementById('machines').style.display='none';
-  const nq=norm(q);
-  let rows='',n=0;
-  MACHINES.forEach(m=>{
-    m.faults.forEach(f=>{
-      if(norm(faultText(f)).includes(nq)){
-        n++;
-        rows+='<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>';
-      }
-    });
-    m.datasheets.forEach(d=>{
-      if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq)){
-        n++;
-        rows+='<a class="fcard" href="#/m/'+m.id+'/datasheets"><div><b>'+esc(d.name)+'</b><span class="meta">'+esc(m.name)+' · datasheet · '+esc(d.pn)+'</span></div><span class="tag dim">Datasheet</span></a>';
-      }
-    });
-  });
-  box.innerHTML='<p class="muted" style="font-size:13px">'+(n?'Tìm thấy '+n+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+
-    (rows?'<div class="flist">'+rows+'</div><hr>':'');
+ const box=$('#sRes'),home=document.getElementById('homeCategories');
+ if(!q){box.innerHTML='';if(home)home.style.display='';return}
+ if(home)home.style.display='none';
+ const nq=norm(q);let rows='',n=0;
+ MACHINES.forEach(m=>{
+  m.faults.forEach(f=>{if(norm(faultText(f)).includes(nq)){n++;rows+='<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>'}});
+  m.datasheets.forEach(d=>{if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/m/'+m.id+'/datasheets"><div><b>'+esc(d.name)+'</b><span class="meta">'+esc(m.name)+' · datasheet · '+esc(d.pn)+'</span></div><span class="tag dim">Datasheet</span></a>'}});
+ });
+ MODULES.forEach(m=>{
+  if(norm([m.name,m.maker,m.summary].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/faults"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.maker)+' · '+(m.category==='inverter'?'Biến tần':'Servo')+'</span></div><span class="tag dim">Model</span></a>'}
+  m.cases.forEach(c=>{if(norm([c.title,c.code,c.summary,(c.causes||[]).join(' '),(c.checks||[]).join(' ')].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(c.code)+'</span></div>'+tagOf(c.state)+'</a>'}});
+  (m.datasheets||[]).forEach(d=>{if(norm([d.name,d.title,d.pn,d.maker,d.use].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/datasheets"><div><b>'+esc(d.name||d.title)+'</b><span class="meta">'+esc(m.name)+' · Datasheet</span></div><span class="tag dim">Datasheet</span></a>'}});
+  (m.relatedParts||m.parts||[]).forEach(p=>{if(norm([p.name,p.title,p.pn,p.maker,p.use,p.compatibility].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/parts"><div><b>'+esc(p.name||p.title)+'</b><span class="meta">'+esc(m.name)+' · Linh kiện</span></div><span class="tag dim">Phụ kiện</span></a>'}});
+ });
+ box.innerHTML='<p class="muted" style="font-size:13px">'+(n?'Tìm thấy '+n+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+(rows?'<div class="flist">'+rows+'</div>':'');
 }
 
 function renderModules(category){
@@ -1984,7 +1978,7 @@ function loadModuleManual(m){
 function drawModuleFaults(m,q){
  const nq=norm(q);
  const rows=m.cases.filter(c=>!nq||norm(faultText(c)).includes(nq));
- $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · Mã theo tài liệu hãng</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(c.summary)+'</p></div><span class="tag warn">Giả lập</span></a>').join(''):'<div class="empty">Không có pan bệnh nào khớp.</div>';
+ $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · '+esc(STATES[c.state]?.t||'Cần đối chiếu manual')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(c.summary)+'</p></div>'+tagOf(c.state)+'</a>').join(''):'<div class="empty">Không có pan lỗi nào khớp.</div>';
 }
 function renderModuleFault(m,c){
  if(!c){renderModule(m,'faults');return}
@@ -1993,7 +1987,7 @@ function renderModuleFault(m,c){
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  (c.fixes&&c.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+c.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p>'+esc(c.safe)+'</p></div><div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Mở User Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở bản dịch tiếng Việt ↗</a></div></div>'+
- '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
+ '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':c.state==='test'?'Bài kiểm tra được xây dựng theo quy trình trong manual; không thay thế đo kiểm trên thiết bị thực tế.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
 }
 function renderParts(){
  crumb('<a href="#/">Danh sách máy</a> / <b>Danh sách linh kiện</b>');
