@@ -57,7 +57,7 @@ jobs:
             "backgroundColor": "#171c22",
             "plugins": {
               "SplashScreen": {
-                "launchAutoHide": false,
+                "launchAutoHide": true,
                 "backgroundColor": "#171c22",
                 "showSpinner": false
               },
