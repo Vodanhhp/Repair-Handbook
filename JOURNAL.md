@@ -433,3 +433,18 @@ Chờ GitHub Actions chạy xong, kiểm tra website thực tế trên Android C
 - Nâng cache Service Worker lên v2 và thêm hai icon vào app shell để thiết bị tải lại biểu tượng mới.
 
 Lưu ý: SVG là định dạng vector; Chromium hiện đại hỗ trợ SVG manifest icons. Chưa xác nhận trực tiếp trên mọi launcher Android; cần kiểm tra sau deploy.
+
+
+## 23. Rà soát kỹ thuật pilot SV660N – 27/12/2026
+
+Đã tiếp tục kiểm tra bản dịch với nguồn text xuất trực tiếp từ PDF gốc (Data Code 19011908, B00 – 04/2023).
+
+### Kết quả đã kiểm tra
+- Đối chiếu bảng mã lỗi ở các trang PDF 87–91: tên mã, cấp độ, khả năng reset, Error Code (603Fh) và Aux. Code (203Fh) trong các bảng dịch đã khớp với dữ liệu trích xuất nguồn ở các dòng đã rà soát.
+- Xác nhận trang PDF 92 có mã tài liệu `19011908B00`; trang PDF 93 không có text trích xuất. Chưa kiểm tra được ảnh trang 93 nên chưa kết luận trang này hoàn toàn trống.
+- Giữ nguyên các điểm bất nhất trong nguồn: E140.1/E140.2; nhãn “undervoltage level” ở mô tả E400.0; câu giải pháp EB03.1; E650.0 tham chiếu E650.5 trong lịch sử lỗi; tiêu đề E765.0 nói quá nhiệt hoặc quá tốc nhưng phần mô tả chỉ nói nhiệt độ.
+- Kiểm tra lại các điều kiện nguy hiểm liên quan đến H0A.00, H0A.12 và H09.54: bản dịch có ghi chú không dùng thao tác vô hiệu hóa/ẩn bảo vệ để che lỗi thực tế.
+- Chỉnh cách diễn đạt E630.0 thành “Bảo vệ quá nhiệt khi động cơ bị kẹt” để sát cụm “Motor stall overtemperature protection”.
+
+### Trạng thái
+Bản dịch đã hoàn thành phần text extraction trang PDF 1–92/93; bảng mã lỗi trang 87–91 đã được rà soát đối chiếu ở lượt này. Đây vẫn là **bản dịch đang QA**, chưa được gắn nhãn hoàn tất/đã kiểm định. Việc còn lại: kiểm tra ảnh trang 93, rà soát tiếp các bảng thông số và giá trị trong những chương hướng dẫn xử lý, đối chiếu các cảnh báo an toàn và hoàn tất checklist kỹ thuật.
