@@ -248,3 +248,17 @@ Chưa có PDF manual máy nén khí gốc được lưu trong manuals/original/ 
 | Sullair LS / ES | Nhóm trục vít ngâm dầu trong web | Pan giả thuyết; manual đúng model/controller còn cần bổ sung |
 | ELGi EG / EN / OF / AB | Nhóm trục vít ngâm dầu và không dầu trong web | Phải phân biệt công nghệ; pan giả thuyết |
 | Quincy QR / QT | Nhóm piston trong web | Pan giả thuyết; cần manual đúng model/duty cycle |
+
+
+## PLC bổ sung trong đợt mở rộng
+
+| Hãng / nền tảng | Phạm vi | Trạng thái |
+|---|---|---|
+| Rockwell Allen-Bradley Micro800 / CompactLogix / ControlLogix | Controller fault, remote I/O và EtherNet/IP | Pan giả thuyết; cần manual theo catalog number/firmware |
+| KEYENCE KV-8000 / KV-7000 / KV-5000 / KV Nano | CPU diagnostic và Ethernet/serial | Pan giả thuyết; cần manual đúng CPU |
+| Panasonic FP0H / FP-XH / FP7 / FP-X | CPU/program và digital I/O | Pan giả thuyết; cần manual đúng CPU/unit |
+| ABB AC500 / AC500-eCo | CPU diagnostic và fieldbus/remote I/O | Pan giả thuyết; cần manual đúng CPU/firmware |
+| Beckhoff CX / IPC / EtherCAT | TwinCAT runtime và EtherCAT terminal | Pan giả thuyết; cần hardware manual và TwinCAT build tương ứng |
+| WAGO PFC / 750 Series | Controller runtime và 750 I/O bus | Pan giả thuyết; cần manual đúng controller/coupler/module |
+
+Tài liệu tổng hợp: [PLC-ADDITIONAL-PLATFORMS-VI.md](./PLC-ADDITIONAL-PLATFORMS-VI.md). Không coi các tình huống này là mã lỗi chính thức hoặc pan đã sửa thực tế.

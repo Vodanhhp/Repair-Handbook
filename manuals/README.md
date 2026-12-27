@@ -52,3 +52,9 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Các pan mới mặc định **Chưa kiểm chứng** và không đại diện cho mã alarm chính thức. Khi có máy cụ thể, phải bổ sung manual, wiring diagram, parts list và alarm list đúng model/serial trước khi ghi mã lỗi hoặc thông số.
 
 - Bổ sung thêm Kaeser CSD/ASD/ASK/BSD, Sullair LS/ES, ELGi EG/EN và Quincy QR/QT piston; có thêm tình huống máy piston và máy trục vít không dầu. Tất cả pan vẫn **Chưa kiểm chứng** cho đến khi có manual đúng model và hồ sơ sửa chữa thực tế.
+
+
+## Các nền tảng PLC bổ sung
+
+- [Sổ tay chẩn đoán PLC bổ sung](./PLC-ADDITIONAL-PLATFORMS-VI.md): Rockwell Allen-Bradley, KEYENCE KV, Panasonic FP, ABB AC500, Beckhoff TwinCAT/EtherCAT và WAGO PFC/750. Đây là tài liệu tham khảo tổng hợp, không phải bản dịch manual OEM.
+- Danh mục web có thêm 6 hồ sơ; mỗi hồ sơ gồm hai tình huống khoanh vùng ban đầu. Tất cả pan ở trạng thái **Chưa kiểm chứng**; không có mã alarm hoặc ngưỡng đo OEM tự đặt.

@@ -1,0 +1,81 @@
+# Sổ tay chẩn đoán tham khảo – các nền tảng PLC bổ sung
+
+> **Phạm vi:** tài liệu hiện trường tổng hợp để định hướng thu thập dữ liệu và khoanh vùng ban đầu. Đây **không phải bản dịch manual OEM**, không phải danh sách mã lỗi chính thức và không thay thế tài liệu đúng mã CPU, firmware, module hoặc project.
+
+## Nguyên tắc trước khi chẩn đoán
+
+1. Chụp nhãn CPU/controller: hãng, model đầy đủ, catalog/order number, series, firmware và module đi kèm.
+2. Ghi hiện tượng nguyên văn, thời điểm, chế độ máy, LED, mã lỗi và lịch sử event trước khi reset.
+3. Backup project, parameter, cấu hình mạng và dữ liệu chẩn đoán trước khi ghi/nạp bất cứ thứ gì.
+4. Tách lỗi nguồn, phần cứng I/O, cấu hình, chương trình, truyền thông và thiết bị ngoại vi.
+5. Không áp mã lỗi, vùng nhớ, địa chỉ I/O, terminal pinout hoặc thao tác reset giữa các đời PLC.
+6. Chỉ force/monitor tín hiệu khi đã đánh giá tác động thực tế và có người phụ trách máy xác nhận trạng thái an toàn.
+
+## Các nền tảng bổ sung trong danh mục
+
+### Rockwell Automation – Micro800 / CompactLogix / ControlLogix
+
+- **Phần mềm:** Connected Components Workbench cho Micro800; Studio 5000 Logix Designer cho CompactLogix/ControlLogix theo model.
+- **Cần lưu:** catalog number, series, firmware, controller mode, Major/Minor Fault, extended fault information, I/O tree, module revision và AOP.
+- **Pan tham khảo:** controller fault/không RUN; mất remote I/O hoặc EtherNet/IP.
+- **Không làm:** xóa fault trước khi lưu dữ liệu; inhibit module/force tag để che lỗi; tải project hoặc firmware không khớp controller.
+
+### KEYENCE – KV-8000 / KV-7000 / KV-5000 / KV Nano
+
+- **Phần mềm:** KV STUDIO; phải xác nhận phiên bản hỗ trợ đúng CPU.
+- **Cần lưu:** mã CPU, LED RUN/ERR, error history, program location, unit status, cấu hình Ethernet/serial.
+- **Pan tham khảo:** CPU error/không RUN; mất kết nối HMI hoặc thiết bị ngoại vi.
+- **Không làm:** dùng chung mã lỗi, địa chỉ device hoặc system setting giữa các đời KV khi chưa có manual đối chiếu.
+
+### Panasonic – FP0H / FP-XH / FP7 / FP-X
+
+- **Phần mềm:** FPWIN GR/FPWIN Pro tùy thế hệ.
+- **Cần lưu:** model CPU, loại I/O, system register, error code, expansion unit và phiên bản project.
+- **Pan tham khảo:** PLC báo lỗi/không RUN; input không được nhận hoặc output không tác động.
+- **Không làm:** áp system register hoặc sơ đồ terminal của FP7 cho FP-X/FP0H.
+
+### ABB – AC500 / AC500-eCo
+
+- **Phần mềm:** Automation Builder theo CPU/firmware.
+- **Cần lưu:** CPU type, firmware, diagnostic buffer, task/application state, S500 I/O và fieldbus diagnostics.
+- **Pan tham khảo:** CPU diagnostic/STOP; mất remote I/O hoặc fieldbus.
+- **Không làm:** thay đổi logic/parameter safety hoặc download application khi chưa có backup, thẩm quyền và quy trình an toàn.
+
+### Beckhoff – CX / IPC / EtherCAT
+
+- **Phần mềm:** TwinCAT 2 hoặc TwinCAT 3; ghi rõ build, runtime và license.
+- **Cần lưu:** TwinCAT state, PLC task exception, Event Logger, EtherCAT master/slave state, AL status, topology và terminal order.
+- **Pan tham khảo:** runtime/PLC task STOP; EtherCAT mất slave hoặc lỗi state.
+- **Không làm:** activate configuration, restart IPC, scan topology hoặc tháo/lắp terminal trên máy đang chạy nếu chưa có kế hoạch bảo trì và xác nhận an toàn.
+
+### WAGO – PFC / 750 Series
+
+- **Phần mềm:** CODESYS/e!COCKPIT tùy controller và thế hệ.
+- **Cần lưu:** controller order number, firmware/runtime, coupler, thứ tự module 750, field supply và process image.
+- **Pan tham khảo:** application/controller STOP; mất module I/O hoặc coupler báo lỗi bus.
+- **Không làm:** mặc định các controller/coupler dùng chung runtime, protocol hoặc cấu hình; tháo terminal khi chưa cô lập nguồn.
+
+## Checklist hồ sơ cho mỗi ca sửa chữa
+
+- [ ] Ảnh nhãn CPU/controller và toàn bộ module liên quan.
+- [ ] Model, firmware, phần mềm và phiên bản project.
+- [ ] Ảnh LED và mã lỗi nguyên văn trước reset.
+- [ ] File backup project/parameter (nếu được phép).
+- [ ] Sơ đồ nguồn, I/O, network và thiết bị ngoại vi.
+- [ ] Kết quả đo có điểm đo, điều kiện tải, thiết bị đo và người thực hiện.
+- [ ] Nguyên nhân đã xác nhận, hành động sửa, kết quả chạy thử và thời gian theo dõi.
+
+## Trạng thái xác thực
+
+Các pan trong tài liệu và ứng dụng là **giả thuyết chẩn đoán – Chưa kiểm chứng**. Chỉ chuyển sang “Đã kiểm chứng” khi có hồ sơ sửa chữa thực tế, bằng chứng đo/kiểm tra, nguyên nhân được xác nhận và kết quả vận hành sau sửa. Không tự động xác thực chỉ vì đã ghi chú cách sửa.
+
+## Cổng tài liệu chính hãng
+
+- [Rockwell Automation – Literature Library](https://www.rockwellautomation.com/en-us/support/documentation.html)
+- [KEYENCE – User Support](https://www.keyence.com/support/user/)
+- [Panasonic Industry – Downloads](https://industrial.panasonic.com/ww/downloads)
+- [ABB – AC500 PLC](https://new.abb.com/plc)
+- [Beckhoff – Download Finder](https://www.beckhoff.com/en-en/support/download-finder/)
+- [WAGO – Downloads](https://www.wago.com/global/service/downloads)
+
+**Lưu ý:** cổng tài liệu là điểm bắt đầu tìm manual. Trước khi ghi mã alarm, trị số điện áp/dòng, thời gian watchdog, terminal hoặc quy trình thay module vào sổ tay riêng, phải tải và kiểm tra đúng tài liệu theo model/serial/revision.

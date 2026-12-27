@@ -478,3 +478,20 @@ Mỗi hồ sơ có các pan khởi động/điều khiển, nhiệt độ, áp s
 **Quy mô danh mục:** 9 hồ sơ thiết bị máy nén khí trong web; bao gồm các dòng trục vít ngâm dầu, trục vít có nhóm không dầu và piston. Chưa bổ sung hồ sơ ly tâm riêng vì cần manual về surge/anti-surge, rung và hệ thống điều khiển chuyên biệt.
 
 Ghi chú triển khai: các thay đổi danh mục máy nén khí trong đợt này đã được gom hoàn tất ở commit nội dung; chờ workflow Pages chạy trên commit cuối cùng.
+
+
+## 26. Mở rộng danh mục PLC – 27/12/2026
+
+Bổ sung 6 nền tảng PLC/PAC vào ứng dụng, mỗi nền tảng có 2 tình huống chẩn đoán ban đầu:
+- Rockwell Automation Allen-Bradley Micro800 / CompactLogix / ControlLogix.
+- KEYENCE KV-8000 / KV-7000 / KV-5000 / KV Nano.
+- Panasonic FP0H / FP-XH / FP7 / FP-X.
+- ABB AC500 / AC500-eCo.
+- Beckhoff CX / IPC / TwinCAT EtherCAT.
+- WAGO PFC / 750 Series.
+
+Tạo tài liệu manuals/PLC-ADDITIONAL-PLATFORMS-VI.md để ghi phần mềm, dữ liệu cần thu thập, hướng khoanh vùng và giới hạn an toàn cho từng nền tảng. Các liên kết hiện tại là cổng tài liệu chính hãng để tra manual, không được mô tả là bản dịch manual.
+
+**Quy tắc xác thực:** 12 pan mới đều đặt state `hypothesis` / **Chưa kiểm chứng**. Không tự tạo mã lỗi OEM, ngưỡng đo, pinout hay tham số. Chỉ xác thực khi có manual đúng model/firmware và hồ sơ sửa chữa thực tế có bằng chứng.
+
+**Quy mô:** danh mục PLC từ 6 lên 12 hồ sơ nền tảng; tổng cộng thêm 12 tình huống tham khảo. Cần tiếp tục ưu tiên lấy manual gốc của các CPU đang gặp tại xưởng để phát triển pan có mã lỗi và quy trình cụ thể.
