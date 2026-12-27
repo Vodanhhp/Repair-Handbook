@@ -461,3 +461,18 @@ Tạo tài liệu hướng dẫn hiện trường manuals/COMPRESSED-AIR-COMPRES
 **Quy tắc kỹ thuật:** các pan mới đều ở trạng thái hypothesis / **Chưa kiểm chứng**. Chúng là tình huống chẩn đoán tổng hợp, không được coi là mã alarm OEM hay hướng dẫn thay thế manual. Chưa đưa ra mã lỗi, ngưỡng nhiệt/áp, trị số đo hoặc tham số cài đặt khi chưa có manual đúng model/serial.
 
 **Việc cần làm tiếp:** lấy manual chính hãng theo từng model/serial thực tế; ưu tiên máy trục vít đang vận hành trong nhà xưởng, sau đó bổ sung dòng piston công nghiệp và máy không dầu theo tài liệu riêng. Kiểm tra GitHub Actions và giao diện danh mục sau deploy.
+
+
+## 25. Mở rộng danh mục máy nén khí – 27/12/2026
+
+Bổ sung thêm 4 hồ sơ thiết bị vào danh mục máy nén khí của web:
+- Kaeser CSD / ASD / ASK / BSD – trục vít ngâm dầu, chú ý bộ điều khiển SIGMA CONTROL.
+- Sullair LS / ES – trục vít ngâm dầu, chú ý các cấu hình điều khiển công suất.
+- ELGi EG / EN / OF – phân biệt máy ngâm dầu và không dầu.
+- Quincy QR / QT – máy nén piston một cấp/hai cấp.
+
+Mỗi hồ sơ có các pan khởi động/điều khiển, nhiệt độ, áp suất/lưu lượng hoặc chất lượng khí phù hợp với nhóm máy. Đã bổ sung thêm phần piston và không dầu trong tài liệu chẩn đoán tổng hợp.
+
+**Phân loại kỹ thuật:** các pan mới đều ở trạng thái hypothesis / **Chưa kiểm chứng**. Tài liệu hãng được liên kết hiện là trang sản phẩm chính thức để nhận diện series, chưa phải manual bảo trì đầy đủ. Không tạo mã alarm hoặc trị số cài đặt khi chưa có tài liệu đúng model/serial.
+
+**Quy mô danh mục:** 9 hồ sơ thiết bị máy nén khí trong web; bao gồm các dòng trục vít ngâm dầu, trục vít có nhóm không dầu và piston. Chưa bổ sung hồ sơ ly tâm riêng vì cần manual về surge/anti-surge, rung và hệ thống điều khiển chuyên biệt.
