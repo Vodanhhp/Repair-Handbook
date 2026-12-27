@@ -178,6 +178,16 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 .repair-auth-note{display:block;margin-top:18px;color:var(--m);font-size:12px;line-height:1.5}
 #repairLogout{flex:0 0 40px;width:40px;height:40px;margin-left:0;border:1px solid #53616e;border-radius:8px;background:#303b46;color:#e8edf2;font-size:20px}
 
+#repairAdminNav{min-height:38px;padding:7px 10px;font-size:12px;border-radius:8px;white-space:nowrap}
+.admin-card{background:#232d37;border:1px solid #485563;border-radius:12px;padding:14px;margin:10px 0}
+.admin-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.admin-email{font-weight:750;overflow-wrap:anywhere}
+.admin-meta{font-size:12.5px;color:var(--m);margin-top:5px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.admin-actions .btn{min-height:38px;padding:7px 10px;font-size:12px}
+.admin-history{font-size:12.5px;color:var(--m);padding:8px 0;border-bottom:1px solid #485563}
+.admin-history:last-child{border-bottom:0}
+
 </style>
 </head>
 <body>
@@ -229,6 +239,110 @@ let ready = false;
 let busy = false;
 let watchId = null;
 let gateMessage = '';
+let repairSubscription = null;
+let isRepairSuperAdmin = false;
+let adminActionBound = false;
+
+function formatRepairDate(value) {
+  if (!value) return 'Không hết hạn';
+  return new Date(value).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+}
+function subscriptionHasAccess() {
+  if (isRepairSuperAdmin) return true;
+  if (!repairSubscription || repairSubscription.status === 'blocked') return false;
+  return !repairSubscription.expires_at || new Date(repairSubscription.expires_at).getTime() > Date.now();
+}
+async function loadRepairAccess(session) {
+  const { data, error } = await supabase.rpc('repair_ensure_subscription');
+  if (error) throw error;
+  repairSubscription = data;
+  const { data: adminRow, error: adminError } = await supabase
+    .from('repair_admins').select('role').eq('user_id', session.user.id).maybeSingle();
+  if (adminError) throw adminError;
+  isRepairSuperAdmin = adminRow?.role === 'super_admin';
+  return subscriptionHasAccess();
+}
+function addAdminButton() {
+  if (!isRepairSuperAdmin || document.getElementById('repairAdminNav')) return;
+  const link = document.createElement('a');
+  link.id = 'repairAdminNav';
+  link.className = 'btn';
+  link.href = '#/admin';
+  link.textContent = 'Quản trị';
+  document.querySelector('.topbar')?.appendChild(link);
+}
+function removeAdminButton() {
+  document.getElementById('repairAdminNav')?.remove();
+  isRepairSuperAdmin = false;
+}
+function lockExpiredRepair(message) {
+  supabase.auth.signOut({ scope: 'local' });
+  gateMessage = message;
+  showGate(message);
+  document.getElementById('repairLogout')?.remove();
+  removeAdminButton();
+}
+window.renderRepairAdmin = async function() {
+  const app = document.getElementById('app');
+  if (!isRepairSuperAdmin) {
+    topbar('Quản trị', '#/');
+    app.innerHTML = '<div class="empty">Tài khoản không có quyền quản trị.</div>';
+    return;
+  }
+  topbar('Quản trị tài khoản', '#/');
+  app.innerHTML = '<div class="hero"><div class="eyebrow">SUPER ADMIN</div><h1>Quản lý tài khoản Repair</h1><p class="muted">Gia hạn, khóa/mở khóa và theo dõi lịch sử sử dụng.</p></div><div class="empty">Đang tải danh sách tài khoản…</div>';
+  const [{ data: rows, error }, { data: events, error: eventError }] = await Promise.all([
+    supabase.from('repair_subscriptions').select('user_id,email,status,trial_started_at,expires_at,created_at,updated_at').order('created_at', { ascending: false }),
+    supabase.from('repair_subscription_events').select('id,user_id,admin_id,plan,previous_expiry,new_expiry,note,created_at').order('created_at', { ascending: false }).limit(100)
+  ]);
+  if (error || eventError) {
+    app.innerHTML = '<div class="empty">Không tải được dữ liệu quản trị. '+adminEsc((error || eventError).message)+'</div>';
+    return;
+  }
+  const byUser = new Map((rows || []).map(r => [r.user_id, r.email]));
+  const statusOf = r => r.status === 'blocked' ? 'Đã khóa' : r.status === 'lifetime' ? 'Vĩnh viễn' : (r.expires_at && new Date(r.expires_at).getTime() <= Date.now()) ? 'Hết hạn' : r.status === 'trial' ? 'Dùng thử' : 'Đang hoạt động';
+  const cards = (rows || []).map(r => {
+    const st = statusOf(r);
+    const badge = st === 'Đã khóa' || st === 'Hết hạn' ? 'warn' : st === 'Vĩnh viễn' ? 'ok' : 'info';
+    return '<section class="admin-card"><div class="admin-card-head"><div><div class="admin-email">'+adminEsc(r.email)+'</div><div class="admin-meta">Bắt đầu dùng thử: '+formatRepairDate(r.trial_started_at)+' · Hạn dùng: '+formatRepairDate(r.expires_at)+'</div><div class="admin-meta">Cập nhật gần nhất: '+formatRepairDate(r.updated_at)+'</div></div><span class="tag '+badge+'">'+st+'</span></div><div class="admin-actions">'+
+      ['3days','1month','1year','lifetime'].map((plan,i)=>'<button class="btn" type="button" data-renew-plan="'+plan+'" data-user-id="'+r.user_id+'">'+['Gia hạn 3 ngày','Gia hạn 1 tháng','Gia hạn 1 năm','Trọn đời'][i]+'</button>').join('')+
+      '<button class="btn" type="button" data-block-user="'+r.user_id+'" data-blocked="'+(r.status === 'blocked' ? 'false' : 'true')+'">'+(r.status === 'blocked' ? 'Mở khóa' : 'Khóa tài khoản')+'</button></div></section>';
+  }).join('');
+  const history = (events || []).map(e => '<div class="admin-history"><b>'+adminEsc(byUser.get(e.user_id) || e.user_id)+'</b> · '+adminEsc(e.plan)+' · '+formatRepairDate(e.created_at)+'<br>Hạn trước: '+formatRepairDate(e.previous_expiry)+' → Hạn mới: '+formatRepairDate(e.new_expiry)+(e.note ? '<br>Ghi chú: '+adminEsc(e.note) : '')+'</div>').join('');
+  app.innerHTML = '<div class="hero"><div class="eyebrow">SUPER ADMIN</div><h1>Quản lý tài khoản Repair</h1><p class="muted">Tổng số tài khoản: '+(rows || []).length+'. Hạn dùng được tính tự động theo thời gian máy chủ.</p></div>'+
+    (cards || '<div class="empty">Chưa có tài khoản nào.</div>')+
+    '<div class="panel"><h2>Lịch sử gia hạn / khóa tài khoản</h2><p class="admin-meta">100 thao tác gần nhất</p>'+(history || '<p class="muted">Chưa có lịch sử.</p>')+'</div>';
+  if (!adminActionBound) {
+    adminActionBound = true;
+    app.addEventListener('click', async event => {
+      const renew = event.target.closest('[data-renew-plan]');
+      const block = event.target.closest('[data-block-user]');
+      if (!renew && !block) return;
+      const button = renew || block;
+      button.disabled = true;
+      try {
+        let result;
+        if (renew) {
+          result = await supabase.rpc('repair_admin_extend_subscription', {
+            p_user_id: renew.dataset.userId, p_plan: renew.dataset.renewPlan, p_note: null
+          });
+        } else {
+          result = await supabase.rpc('repair_admin_set_blocked', {
+            p_user_id: block.dataset.blockUser, p_blocked: block.dataset.blocked === 'true', p_note: null
+          });
+        }
+        if (result.error) throw result.error;
+        await window.renderRepairAdmin();
+      } catch (err) {
+        alert('Không thực hiện được: ' + (err?.message || 'Lỗi không xác định'));
+        button.disabled = false;
+      }
+    });
+  }
+};
+function adminEsc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
 
 function showGate(message) {
   ready = false;
@@ -257,6 +371,7 @@ function addLogoutButton() {
     button.remove();
   });
   document.querySelector('.topbar')?.appendChild(button);
+  addAdminButton();
 }
 async function validateDevice() {
   const { data, error } = await supabase.rpc('repair_validate_device', { p_device_id: deviceId });
@@ -280,6 +395,17 @@ async function activateSession(session, claimNewDevice) {
         return;
       }
     }
+    const hasAccess = await loadRepairAccess(session);
+    if (!hasAccess) {
+      const expired = repairSubscription?.expires_at && new Date(repairSubscription.expires_at).getTime() <= Date.now();
+      await supabase.auth.signOut({ scope: 'local' });
+      gateMessage = repairSubscription?.status === 'blocked'
+        ? 'Tài khoản Repair đã bị quản trị viên khóa.'
+        : expired ? 'Thời hạn sử dụng Repair đã hết. Vui lòng liên hệ quản trị viên để gia hạn.'
+        : 'Tài khoản chưa được cấp quyền truy cập Repair.';
+      showGate(gateMessage);
+      return;
+    }
     ready = true;
     gate.hidden = true;
     document.body.classList.add('repair-auth-ready');
@@ -289,6 +415,10 @@ async function activateSession(session, claimNewDevice) {
     watchId = setInterval(async () => {
       if (!ready || document.visibilityState === 'hidden') return;
       try {
+        if (!subscriptionHasAccess()) {
+          lockExpiredRepair(repairSubscription?.status === 'blocked' ? 'Tài khoản Repair đã bị quản trị viên khóa.' : 'Thời hạn sử dụng Repair đã hết. Vui lòng liên hệ quản trị viên để gia hạn.');
+          return;
+        }
         if (!(await validateDevice())) {
           await supabase.auth.signOut({ scope: 'local' });
           gateMessage = 'Phiên Repair đã được chuyển sang thiết bị khác. Thiết bị này đã bị khóa.';
@@ -341,6 +471,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     gateMessage = gateMessage || 'Bạn đã đăng xuất khỏi Repair.';
     showGate(gateMessage);
     document.getElementById('repairLogout')?.remove();
+    removeAdminButton();
   }
 });
 
@@ -2850,6 +2981,7 @@ function route(){
  if(!p.length){renderHome();return}
  if(p[0]==='c'&&p[1]){renderCategory(p[1]);return}
  if(p[0]==='parts'){renderCategory('parts');return}
+ if(p[0]==='admin'){if(window.renderRepairAdmin){window.renderRepairAdmin()}else{renderHome()}return}
  if(p[0]==='about'){renderAbout();return}
  if(p[0]==='modules'){
   if(!p[1]){renderHome();return}
