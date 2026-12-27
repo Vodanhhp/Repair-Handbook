@@ -229,3 +229,17 @@ Báo cáo tự động: [PDF-SOURCE-AUDIT.md](PDF-SOURCE-AUDIT.md). GitHub Actio
 ### Pilot được chọn
 
 Đã bắt đầu pilot **Inovance SV660N Troubleshooting Guide (93 trang)**. File `INOVANCE-SV660N-VI.md` khoảng 431 từ vẫn là ghi chú cũ; bản dịch theo trang nằm riêng tại `INOVANCE-SV660N-TROUBLESHOOTING-VI.md`, đã dịch phần văn bản trích xuất trang PDF **1–92/93**; trang 93 chưa xác nhận bằng hình ảnh. Cần rà soát toàn văn trước khi gắn nhãn bản dịch kiểm định. Phần còn lại phải tiếp tục dịch theo chương, giữ nguyên mã lỗi, điều kiện xuất hiện, bước kiểm tra, giải pháp, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân ngoài nguồn.
+
+
+## Tài liệu máy nén khí mới bổ sung
+
+| Tài liệu / nhóm thiết bị | Phân loại | Trạng thái |
+|---|---|---|
+| COMPRESSED-AIR-COMPRESSOR-DIAGNOSTICS-VI.md | Sổ tay chẩn đoán hiện trường tổng hợp | Hướng dẫn tham khảo; không phải bản dịch manual OEM |
+| Atlas Copco GA / GA+ / VSD | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
+| Ingersoll Rand R / UP | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
+| Hitachi OSP / NEXT | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
+| Kobelco SG / VS | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
+| Fusheng SA / SAV | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
+
+Chưa có PDF manual máy nén khí gốc được lưu trong manuals/original/ ở lượt bổ sung này. Không coi trang sản phẩm hãng là manual bảo trì. Cần lấy đúng manual theo model/serial trước khi phát triển mã alarm, thông số và quy trình sửa chữa chi tiết.
