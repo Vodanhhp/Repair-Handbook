@@ -664,3 +664,16 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Các tài khoản thường giữ nguyên logic trial/hạn sử dụng/gia hạn/khóa.
 - Các commit triển khai: giao diện `a8cccc7b369032f01de17af9349ec007d0f98fdb`; migration lưu trong repo `6c02a0cfa7d22b59b489f12d98d67dc98e196a94`. Migration đã được áp dụng trực tiếp vào Supabase.
 - Cần kiểm tra trạng thái GitHub Pages deployment sau các commit. Chưa xác nhận giao diện thực tế trên trình duyệt cho đến khi deployment hoàn tất.
+
+
+## 36. Khắc phục lỗi đăng nhập Google – RLS gói vĩnh viễn của Super Admin – 27/12/2026
+
+- Người dùng báo đăng nhập Google xong bị thông báo “Không xác minh được phiên đăng nhập”.
+- Đối chiếu Supabase logs xác nhận Google OAuth/PKCE thành công (HTTP 200), nhận diện thiết bị thành công (RPC `repair_claim_device` HTTP 200), nhưng RPC `repair_ensure_subscription` trả HTTP 403.
+- Lỗi PostgreSQL cụ thể: `new row violates row-level security policy for table repair_subscriptions`. Nguyên nhân: hàm `repair_ensure_subscription` mới ghi trạng thái `lifetime` cho Super Admin, trong khi policy INSERT cũ chỉ cho phép tự tạo bản ghi `trial`.
+- Đã áp dụng migration `repair_subscriptions_super_admin_lifetime_rls` trên Supabase: bổ sung policy INSERT chỉ cho phép người dùng đã xác thực tạo bản ghi của chính mình khi đồng thời có role `super_admin`, `status='lifetime'`, `expires_at IS NULL`. Không cấp quyền lifetime cho tài khoản thường và không thay đổi quyền SELECT dữ liệu người khác.
+- Kiểm thử trực tiếp với JWT role `authenticated` của tài khoản Super Admin trong transaction: `repair_ensure_subscription()` trả về `status=lifetime`, `expires_at=null`; transaction đã rollback sau kiểm thử. Không cần xóa tài khoản, xóa phiên Google hay tạo lại dữ liệu.
+- Đã lưu migration tại `supabase/migrations/202612270002_repair_subscriptions_super_admin_lifetime_rls.sql`.
+- Đây là lỗi do policy RLS bị thiếu khi thay đổi logic Super Admin ở mục 35; không phải lỗi Google OAuth hoặc do người dùng thao tác sai.
+- Cần xác nhận lại đăng nhập trên website sau khi triển khai commit sửa lỗi. Không kết luận hoàn tất trước khi kiểm tra đăng nhập thực tế.
+- Theo quyết định trước đó của người dùng, workflow build APK được chuyển sang chỉ chạy thủ công (`workflow_dispatch`), không tự build APK theo mỗi lần push. GitHub Pages vẫn tự triển khai website.
