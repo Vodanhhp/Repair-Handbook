@@ -571,3 +571,16 @@ Nguồn: Omron E8FC-25 Instruction Manual 3129431-7F và trang sản phẩm; SMC
 
 **Lưu ý kỹ thuật:** E8FC pin 2 thay đổi chức năng theo mode; không nối pin 2 vào IO-Link master khi đang dùng analog current output. PF3W rated range khác display/set range. IS10 là tiếp điểm reed thụ động, cần đối chiếu tải input PLC với contact rating.
 >>>>>>> bea32fa2639db2eab3694ab9b1e3807e5248f702
+
+
+## 29. Mở rộng pan điện Biến tần (VFD) theo manual gốc – 27/12/2026
+
+Đã bổ sung một nhóm pan điện Biến tần riêng gồm **18 tình huống**: quá dòng theo giai đoạn (OC1/OC2/OC3/OCF); quá áp DC bus (OV/OU/OUt); thấp áp DC bus (UV/LU/Lvt/USF); cham dat/dong ro (GF/EF/ETH/SCF3); quá tải motor (OL1/OLF/OLT); quá tải bien tan (OL2/OLU/IOL); quá nhiet (OH/OHF/OHT); mat pha dau vao (COL/SPI/Lin); mat pha dau ra (SPO/OPL/OPF); dien tro ham qua nhiet (dbH); cable motor qua dai/AC reactor; ngan mach/IGBT (SCF1/SCF3/SCF4); mat phan hoi PID (CoF/PIDE); loi EEPROM/tham so/keypad (EEP/Er); loi phat hien dong (ItE); loi quat (FAn); loi truyen thong (CE/Err); terminal/contactor.
+
+Nguon manual gốc tham khao: Delta MS300 User Manual (2024); Fuji FRENIC-Mini C2; Mitsubishi FR-D700 (IB-0600426ENG/IB-0600438ENG/IB-0600366ENG); LS SV-iG5A; Schneider ATV320 Programming Manual NVE41295 V06; INVT Goodrive10/20/200A/27/350.
+
+Tat ca 18 pan moi duoc dat state hypothesis / **Chua kiem chung**. Day la tinh huong chan doan theo nguyen ly dien, khong phai ma loi OEM va khong phai ket luan da duoc manual xac nhan cho moi bien tan. Moi pan yeu cau tra manual dung model/revision truoc khi do hoac thay the.
+
+Da them nhom tra cuu tren giao dien (category Bien tan), tao `manuals/INVERTER-ELECTRICAL-TROUBLESHOOTING-VI.md` va lien ket tu `manuals/README.md`.
+
+**Viec tiep theo:** ra soat manual goc cu the cua tung hang (Delta, Fuji, Mitsubishi, LS, Schneider, INVT) de bo sung so do/dac tinh dung ma drive. Khong nang trang thai pan khi chua co bien ban sua chua thuc te.
