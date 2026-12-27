@@ -647,3 +647,20 @@ Khi người dùng yêu cầu tiếp tục, ưu tiên nghiên cứu theo thứ t
 Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi profile phải ghi rõ mã model/suffix, nguyên lý, thông số và cách đấu nối theo tài liệu; không suy rộng thông số giữa các biến thể. Mỗi pan mới tiếp tục để **Chưa kiểm chứng** cho đến khi có bằng chứng sửa chữa thực tế. Không tự tạo mã lỗi OEM, ngưỡng đo hoặc quy trình hiệu chuẩn.
 
 **Trạng thái phiên:** Đã tạm dừng theo yêu cầu. Không tự động tiếp tục mở rộng; chờ người dùng quay lại và yêu cầu làm tiếp.
+
+
+## 35. Super Admin vĩnh viễn – 27/12/2026
+
+- Người dùng xác nhận dự án cần xử lý là Repair-Handbook (ZPE Handbook).
+- Kiểm tra ban đầu phát hiện giao diện quản trị hiển thị nút gia hạn và khóa tài khoản cho mọi subscription; client chỉ có bypass hết hạn sau khi gọi RPC. Các RPC SQL cũ chưa bảo vệ riêng role `super_admin`.
+- Đã xác định Supabase project đang dùng bởi Repair-Handbook là Loto Lab (`dwugmvuzmsclqxqlsldz`), không phải BAOTRI Mini.
+- Đã áp dụng migration `repair_super_admin_lifetime_access`:
+  - `repair_ensure_subscription`: nhận diện `repair_admins.role='super_admin'`, tự bảo đảm subscription `lifetime` và `expires_at=NULL` trước khi trả kết quả.
+  - `repair_admin_extend_subscription`: chỉ Super Admin được gọi và từ chối gia hạn tài khoản Super Admin.
+  - `repair_admin_set_blocked`: chỉ Super Admin được gọi và từ chối khóa tài khoản Super Admin.
+- Đã sửa `index.html`: xác định vai trò trước khi gọi RPC; thẻ tài khoản Super Admin hiển thị “Super Admin · Vĩnh viễn”, không có nút gia hạn/khóa.
+- Đã lưu migration tại `supabase/migrations/202612270001_repair_super_admin_lifetime_access.sql`.
+- Kiểm thử SQL trong transaction rollback: RPC trả subscription lifetime; thao tác khóa và gia hạn chính tài khoản Super Admin đều bị từ chối; dữ liệu sau rollback vẫn `status=lifetime`, `expires_at=NULL`.
+- Các tài khoản thường giữ nguyên logic trial/hạn sử dụng/gia hạn/khóa.
+- Các commit triển khai: giao diện `a8cccc7b369032f01de17af9349ec007d0f98fdb`; migration lưu trong repo `6c02a0cfa7d22b59b489f12d98d67dc98e196a94`. Migration đã được áp dụng trực tiếp vào Supabase.
+- Cần kiểm tra trạng thái GitHub Pages deployment sau các commit. Chưa xác nhận giao diện thực tế trên trình duyệt cho đến khi deployment hoàn tất.
