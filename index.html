@@ -1884,12 +1884,18 @@ function renderMachineLibrary(){
 
 function renderModule(m,tab){
  const docsCount=(m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length;
+ const datasheets=m.datasheets||[];
+ const relatedParts=m.relatedParts||m.parts||[];
  const tabs=[
-  {id:'faults',label:'Pan bệnh',n:m.cases.length},
+  {id:'faults',label:'Pan lỗi',n:m.cases.length},
   {id:'manuals',label:'Manual',n:docsCount},
+  {id:'datasheets',label:'Datasheet',n:datasheets.length},
+  {id:'parts',label:'Linh kiện',n:relatedParts.length},
   {id:'info',label:'Thông tin',n:m.features.length}
  ];
- crumb('<a href="#/modules">Danh sách module</a> / <b>'+esc(m.name)+'</b>');
+ const category=m.category==='inverter'?'inverters':'servo';
+ const categoryTitle=category==='inverters'?'Biến tần':'Servo';
+ crumb('<a href="#/modules/'+category+'">'+categoryTitle+'</a> / <b>'+esc(m.name)+'</b>');
  let body='';
  let docs=[];
  if(tab==='manuals'){
@@ -1897,19 +1903,24 @@ function renderModule(m,tab){
    {title:m.manualTitle||'User Manual gốc (English)',sub:m.manualSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfManual',url:m.manual},
    ...(m.catalog?[{title:m.catalogTitle||'Catalogue gốc (English)',sub:m.catalogSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfCatalog',url:m.catalog}]:[])
   ].concat((m.extraDocs||[]).map((d,i)=>({title:d.title,sub:d.sub,id:'modulePdfExtra'+i,url:d.url}))).filter(d=>d.url);
-  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
-  '<div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem ngay trên web</button></div></div>').join('')+
-  '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div></div>'+
-  '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem PDF nhúng · file gốc trong GitHub</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Servo manual PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a> hoặc <a id="modulePdfDownload">tải PDF về máy</a>.</p></div>';
+  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi||'#')+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
+  '<div class="mobile-section-title">TÀI LIỆU GỐC VÀ PDF LIÊN QUAN</div><div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem PDF trên web</button></div></div>').join('')+
+  (m.software?'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div>':'')+'</div>';
+ }else if(tab==='datasheets'){
+  docs=datasheets.filter(d=>d.url).map((d,i)=>({title:d.title||d.name||'Datasheet '+(i+1),sub:d.sub||d.maker||'Tài liệu thông số kỹ thuật',id:'modulePdfDatasheet'+i,url:d.url}));
+  body=datasheets.length?'<div class="grid">'+datasheets.map((d,i)=>'<div class="card"><b>'+esc(d.title||d.name||'Datasheet')+'</b><span class="meta">'+esc(d.maker||d.sub||'')+(d.pn?' · Part No: '+esc(d.pn):'')+'</span>'+(d.use||d.note?'<p class="muted" style="font-size:13px;margin:8px 0">'+esc(d.use||d.note)+'</p>':'')+(d.specs&&d.specs.length?'<ul>'+d.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(d.url?'<div class="act"><button class="btn primary" id="modulePdfDatasheet'+i+'" type="button">Xem PDF trên web</button><a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">Mở trực tiếp ↗</a></div>':'')+(d.source?'<p class="meta">Nguồn: '+esc(d.source)+'</p>':'')+'</div>').join('')+'</div>':'<div class="empty">Chưa có datasheet được xác minh cho model này. Khi bổ sung sẽ ghi rõ mã model, revision, thông số định mức và nguồn tài liệu hãng.</div>';
+ }else if(tab==='parts'){
+  body=relatedParts.length?'<div class="grid">'+relatedParts.map(p=>'<div class="card"><b>'+esc(p.name||p.title||'Linh kiện / phụ kiện')+'</b><span class="meta">'+esc(p.maker||p.type||'')+(p.pn?' · Part No: '+esc(p.pn):'')+'</span>'+(p.use||p.compatibility?'<p class="muted" style="font-size:13px;margin:8px 0">'+esc(p.use||p.compatibility)+'</p>':'')+(p.specs&&p.specs.length?'<ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(p.links&&p.links.length?'<div class="chips">'+p.links.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>').join('')+'</div>':'')+(p.source?'<p class="meta">Nguồn: '+esc(p.source)+'</p>':'')+(p.caution?'<div class="panel safe" style="margin-top:10px"><p>'+esc(p.caution)+'</p></div>':'')+'</div>').join('')+'</div>':'<div class="empty">Chưa có danh sách linh kiện / phụ kiện được xác minh cho model này. Khi bổ sung sẽ ghi mã part number, model tương thích, thông số và nguồn hãng để tránh chọn nhầm.</div>';
  }else if(tab==='info'){
   body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
   '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
  }else{
-  body='<div class="search"><input id="mfq" placeholder="Lọc pan bệnh, alarm code, keyword... (không cần dấu)" autocomplete="off"></div><div class="flist" id="moduleFaultList"></div>';
+  body='<div class="search"><input id="mfq" placeholder="Lọc pan lỗi, alarm code, keyword..." autocomplete="off"></div><div class="flist" id="moduleFaultList"></div>';
  }
- app.innerHTML='<a class="back" href="#/modules">← Quay lại danh sách module</a>'+
-  '<div class="head"><div><div class="eyebrow">'+esc(m.maker)+' · MODULE</div><h1>'+esc(m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.summary)+'</p></div></div>'+
-  '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/modules/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+body;
+ const viewer=(tab==='manuals'||tab==='datasheets')?'<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem PDF nhúng</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Technical document PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a> hoặc <a id="modulePdfDownload">tải PDF về máy</a>.</p></div>':'';
+ app.innerHTML='<a class="back" href="#/modules/'+category+'">← Quay lại '+categoryTitle+'</a>'+
+  '<div class="head"><div><div class="eyebrow">'+esc(m.maker)+' · '+(m.category==='inverter'?'BIẾN TẦN':'SERVO')+'</div><h1>'+esc(m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.summary)+'</p></div></div>'+
+  '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/modules/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+body+viewer;
  if(tab==='faults'){
   drawModuleFaults(m,'');
   $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
@@ -1924,25 +1935,24 @@ function renderModule(m,tab){
    viButton.textContent=willShow?'Thu gọn bản dịch tiếng Việt':'Xem bản dịch tiếng Việt';
    if(willShow&&!viLoaded){loadModuleManual(m);viLoaded=true;}
   });
+ }
+ if(tab==='manuals'||tab==='datasheets'){
   const openPdf=(url,title)=>{
-   const panel=document.querySelector('#modulePdfViewer');
-   const frame=document.querySelector('#modulePdfFrame');
+   const panel=document.querySelector('#modulePdfViewer'),frame=document.querySelector('#modulePdfFrame');
    if(!panel||!frame)return;
    document.querySelector('#modulePdfTitle').textContent=title;
    document.querySelector('#modulePdfDirect').href=url;
-   const downloadLink=document.querySelector('#modulePdfDownload');
-   downloadLink.href=url;downloadLink.download=url.split('/').pop();
-   frame.src=url;
-   panel.hidden=false;
-   panel.scrollIntoView({behavior:'smooth',block:'start'});
+   const dl=document.querySelector('#modulePdfDownload');dl.href=url;dl.download=url.split('/').pop();
+   frame.src=url;panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
   };
   docs.forEach(d=>document.querySelector('#'+d.id)?.addEventListener('click',()=>openPdf(d.url,d.title)));
-  document.querySelector('#closeModulePdf').addEventListener('click',()=>{
+  document.querySelector('#closeModulePdf')?.addEventListener('click',()=>{
    document.querySelector('#modulePdfFrame').src='about:blank';
    document.querySelector('#modulePdfViewer').hidden=true;
   });
  }
 }
+
 function mdInline(text){
  return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
 }
