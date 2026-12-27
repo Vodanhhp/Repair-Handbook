@@ -149,7 +149,7 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 | `FUJI-ALPHA7-VI.md` | 465 | Ghi chú kỹ thuật/tra cứu |
 | `FUJI-FRENIC-MINI-C2-VI.md` | 355 | Ghi chú tra cứu |
 | `INOVANCE-SV660N-VI.md` | 431 | Ghi chú kỹ thuật dựa trên commissioning/troubleshooting guide |
-| `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` | 27.919 | Bản dịch theo trang Troubleshooting Guide 19011908 B00; đã dịch phần văn bản trích xuất trang PDF 1–92/93, trang 93 chưa kiểm tra hình gốc; đang chờ rà soát kỹ thuật cuối |
+| `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` | 27.920 | Bản dịch theo trang Troubleshooting Guide 19011908 B00; đã dịch text trang PDF 1–92/93; bảng mã lỗi trang 87–91 đã rà soát đối chiếu; trang 93 chưa kiểm tra hình gốc; QA toàn văn còn tiếp tục |
 | `INVT-GD10-VI.md` | 301 | Tóm lược tra cứu |
 | `INVT-GD20-VI.md` | 336 | Ghi chú kỹ thuật/tra cứu |
 | `INVT-GD200A-VI.md` | 285 | Ghi chú tra cứu |
