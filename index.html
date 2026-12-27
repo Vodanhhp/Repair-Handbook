@@ -1729,6 +1729,7 @@ const GENERATOR_MACHINES=[
  desc:'Nhóm tổ máy Cummins Onan có service manual chính hãng. HDKAG và HDKAX là hai họ model khác nhau; luôn đọc đúng model, serial và revision manual trước khi đo. Tình huống dưới đây là hướng dẫn khoanh vùng theo tài liệu, chưa phải ca sửa thực tế đã xác nhận.',
  datasheets:[],
  manuals:[
+  {title:'Sổ tay chẩn đoán tiếng Việt – Cummins Onan',sub:'Bản tổng hợp nội bộ · tình huống chưa kiểm chứng thực tế',note:'Hướng dẫn khoanh vùng lỗi dựa trên service manual gốc.',status:'Bản tiếng Việt',act:'manuals/CUMMINS-ONAN-HDKAG-HDKAX-VI.md',actLabel:'Mở sổ tay tiếng Việt'},
   {title:'HDKAG – Service Manual 0981-0516 (PDF)',sub:'Cummins chính hãng · troubleshooting, control, generator set và basic wiring diagrams',note:'Tài liệu dịch vụ theo model HDKAG. Manual nêu rõ có dữ liệu troubleshooting và sơ đồ dây cơ bản; cần đối chiếu nameplate trước khi áp dụng.',status:'PDF hãng',act:'https://www.cummins.com/sites/default/files/2024-10/0981-0516-i9-hdkag-service-manual.pdf',actLabel:'Mở service manual'},
   {title:'HDKAX – Service Manual 0981-0522 (PDF)',sub:'Cummins chính hãng · service information và safety instructions',note:'Tài liệu riêng cho HDKAX. Không dùng sơ đồ hoặc thông số HDKAG thay cho HDKAX nếu chưa xác nhận cấu hình.',status:'PDF hãng',act:'https://www.cummins.com/sites/default/files/2024-10/0981-0522-i32-hdkax-service-manual.pdf',actLabel:'Mở service manual'},
   {title:'Cummins – Manuals & Technical Documents',sub:'Cổng tra cứu tài liệu theo model / ESN',note:'Một số tài liệu Power Generation cần đăng ký QuickServe Online và tra theo số serial.',status:'Cổng hãng',act:'https://www.cummins.com/en-apac/support/manuals',actLabel:'Tra cứu tài liệu'}
@@ -1744,6 +1745,7 @@ const GENERATOR_MACHINES=[
  desc:'Nhóm đầu phát STAMFORD / AvK thường ghép với động cơ diesel thành tổ máy phát. Hãng có kho tải xuống theo model, bao gồm owner manuals, AVR manuals, data sheets và bản vẽ. Cần nhận dạng chính xác series, frame, số cực, kiểu ổ bi và hệ kích từ trên nameplate.',
  datasheets:[],
  manuals:[
+  {title:'Sổ tay chẩn đoán tiếng Việt – STAMFORD / AvK',sub:'Bản tổng hợp nội bộ · tình huống chưa kiểm chứng thực tế',note:'Tóm tắt nhận dạng đầu phát, kích từ và hướng khoanh vùng pan.',status:'Bản tiếng Việt',act:'manuals/STAMFORD-AVK-ALTERNATORS-VI.md',actLabel:'Mở sổ tay tiếng Việt'},
   {title:'STAMFORD | AvK – Official Downloads',sub:'Trang hãng · Owner Manuals, AVR Manuals, GA drawings, rotor drawings, ratings books',note:'Chọn đúng model / series đầu phát và loại AVR. Kho tài liệu có thể yêu cầu lọc theo mã model.',status:'Cổng tài liệu hãng',act:'https://www.stamford-avk.com/downloads',actLabel:'Mở kho tài liệu'},
   {title:'AGN 030 – Service and Maintenance (PDF)',sub:'Cummins Generator Technologies · hướng dẫn bảo dưỡng đầu phát',note:'Tài liệu hướng dẫn chung về kiểm tra và bảo dưỡng; manual riêng của từng alternator vẫn là tài liệu ưu tiên.',status:'PDF hãng',act:'https://stamford-avk.com/sites/stamfordavk/files/AGN030_C.pdf',actLabel:'Mở PDF'}
  ],
@@ -1758,6 +1760,7 @@ const GENERATOR_MACHINES=[
  desc:'Nhóm đầu phát LSA công nghiệp. Trang hãng có thư viện manual theo series; LSA 52.3 có Installation and Maintenance manual PDF. Phải kiểm tra chính xác model, điện áp, số cực, winding và loại AVR.',
  datasheets:[],
  manuals:[
+  {title:'Sổ tay chẩn đoán tiếng Việt – Leroy-Somer LSA',sub:'Bản tổng hợp nội bộ · tình huống chưa kiểm chứng thực tế',note:'Tóm tắt kiểm tra kích từ, điện áp, nhiệt và cơ khí.',status:'Bản tiếng Việt',act:'manuals/LEROY-SOMER-LSA-VI.md',actLabel:'Mở sổ tay tiếng Việt'},
   {title:'LSA 52.3 – Installation and Maintenance (PDF)',sub:'Leroy-Somer chính hãng · tài liệu lắp đặt và bảo dưỡng',note:'Tài liệu cụ thể cho LSA 52.3; không áp toàn bộ thông số sang LSA 40 hoặc 42.3.',status:'PDF hãng',act:'https://www.leroy-somer.com/documentation_pdf/5245_en.pdf',actLabel:'Mở PDF'},
   {title:'Leroy-Somer – Technical Manuals & Installation Guides',sub:'Trang hãng · manual theo model và hệ kích từ',note:'Có hướng dẫn chung alternator/AVR, PMG, các họ LSA và các cấu hình khác.',status:'Cổng tài liệu hãng',act:'https://www.leroy-somer.com/_iframe/en/epg/downloads/manuals/search.php',actLabel:'Tra cứu manual'}
  ],
@@ -1772,6 +1775,7 @@ const GENERATOR_MACHINES=[
  desc:'Mecc Alte có manual ECO-ECP và manual ECP-C theo các họ ECP 3/4/28/30/32/34. Tài liệu gồm vận hành, bảo dưỡng, đấu nối và phụ lục bộ điều áp. Xác định đúng series và revision.',
  datasheets:[],
  manuals:[
+  {title:'Sổ tay chẩn đoán tiếng Việt – Mecc Alte ECO/ECP',sub:'Bản tổng hợp nội bộ · tình huống chưa kiểm chứng thực tế',note:'Tóm tắt chẩn đoán AVR, kích từ, sụt áp và mất cân bằng pha.',status:'Bản tiếng Việt',act:'manuals/MECC-ALTE-ECO-ECP-VI.md',actLabel:'Mở sổ tay tiếng Việt'},
   {title:'ECO / ECP – Operating and Maintenance Instructions (PDF)',sub:'Mecc Alte chính hãng · manual đa ngôn ngữ',note:'Tài liệu hướng dẫn sử dụng, đấu nối, bảo dưỡng và phụ lục DSR regulator cho nhóm ECO-ECP.',status:'PDF hãng',act:'https://www.meccalte.com/downloads/iManual_ECO_ECP_rev03.pdf',actLabel:'Mở PDF'},
   {title:'ECP-C Series – User Manual (PDF)',sub:'Mecc Alte chính hãng · ECP 3/4/28/30/32/34',note:'Manual riêng cho họ ECP-C; kiểm tra revision và model trước khi dùng sơ đồ đấu nối.',status:'PDF hãng',act:'https://www.meccalte.com/downloads/Serie_ECP_C_EN.pdf',actLabel:'Mở PDF'},
   {title:'Mecc Alte – Download Area',sub:'Trang hãng · AVR DSR/DER, alternator manuals, datasheets và controller docs',note:'Tra cứu thêm ECO-C, ECP-C, NPE-C, AVR DSR/DER và tài liệu theo mã đầu phát.',status:'Cổng tài liệu hãng',act:'https://www.meccalte.com/en/download-area',actLabel:'Mở kho tài liệu'}
@@ -1787,6 +1791,7 @@ const GENERATOR_MACHINES=[
  desc:'Bộ điều khiển không phải đầu phát hay động cơ; đây là lớp điều khiển và bảo vệ tổ máy. DSE có operator manual, installation instructions, software manual và typical wiring diagram tải từ trang từng model.',
  datasheets:[],
  manuals:[
+  {title:'Sổ tay chẩn đoán tiếng Việt – DSE genset controller',sub:'Bản tổng hợp nội bộ · tình huống chưa kiểm chứng thực tế',note:'Tóm tắt chẩn đoán nguồn DC, lệnh đề, sensor và shutdown.',status:'Bản tiếng Việt',act:'manuals/DSE-GENSET-CONTROLLER-VI.md',actLabel:'Mở sổ tay tiếng Việt'},
   {title:'DSE6110 MKIII / DSE6120 MKIII – Operator Manual & Typical Wiring Diagram',sub:'DSE chính hãng · manual, installation instructions, wiring diagram và software',note:'Trang tải tài liệu theo model. DSE6110 và DSE6120 khác nhau về ứng dụng; chọn đúng mã trên mặt module.',status:'Tài liệu hãng',act:'https://www.deepseaelectronics.com/genset/manual-auto-start-control-modules/dse6110-mkiii/downloads',actLabel:'Mở trang tài liệu'},
   {title:'DSE7410 / DSE7420 – Operator Manual & Typical Wiring Diagram',sub:'DSE chính hãng · manual và tài liệu cấu hình',note:'Có operator manual, wiring diagram CAD và tài liệu cấu hình / phần mềm.',status:'Tài liệu hãng',act:'https://www.deepseaelectronics.com/genset/manual-auto-start-control-modules/dse7410/downloads',actLabel:'Mở trang tài liệu'},
   {title:'DSE Document Hub',sub:'Cổng tra cứu tài liệu toàn bộ bộ điều khiển genset',note:'Tra thêm các dòng DSE G4500, 4510, 7210, 8600 và các bộ điều khiển hòa đồng bộ.',status:'Cổng tài liệu hãng',act:'https://www.deepseaelectronics.com/documenthub',actLabel:'Mở Document Hub'}
