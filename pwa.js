@@ -1,6 +1,24 @@
 (() => {
   'use strict';
 
+  // Ứng dụng đã cài (APK Capacitor) không hiện lời nhắc cài PWA.
+  function isNativeRepairApp() {
+    try {
+      if (window.__REPAIR_NATIVE_APP__ === true) return true;
+      const cap = window.Capacitor;
+      if (cap) {
+        if (typeof cap.isNativePlatform === 'function' && cap.isNativePlatform() === true) return true;
+        const platform = typeof cap.getPlatform === 'function' ? cap.getPlatform() : cap.platform;
+        if (platform && platform !== 'web') return true;
+      }
+    } catch (_) {}
+    try {
+      if (/Capacitor/i.test(navigator.userAgent || '')) return true;
+    } catch (_) {}
+    return false;
+  }
+  if (isNativeRepairApp()) return;
+
   const isAndroid = /Android/i.test(navigator.userAgent);
   if (!isAndroid) return;
 
@@ -52,6 +70,7 @@
   });
 
   function showPrompt() {
+    if (isNativeRepairApp()) { hide(); return; }
     if (shown || read(INSTALLED_KEY) === '1' || isStandalone()) return;
     if (Number(read(SNOOZE_KEY) || 0) > Date.now()) return;
     shown = true;
@@ -63,6 +82,7 @@
   }
 
   function startAfterInteraction() {
+    if (isNativeRepairApp()) return;
     if (interactionStarted) return;
     interactionStarted = true;
     // Chỉ mời sau khi người dùng đã thao tác và có thời gian trải nghiệm.
@@ -106,7 +126,7 @@
     snooze();
   });
 
-  if ('serviceWorker' in navigator && window.isSecureContext) {
+  if (!isNativeRepairApp() && 'serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(error => {
         console.warn('Không đăng ký được service worker:', error);

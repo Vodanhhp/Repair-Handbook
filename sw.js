@@ -1,4 +1,4 @@
-const CACHE_NAME = 'repair-handbook-shell-v2';
+const CACHE_NAME = 'repair-handbook-shell-v3';
 const SHELL_FILES = [
   './',
   './index.html',
