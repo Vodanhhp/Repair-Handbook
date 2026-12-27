@@ -55,7 +55,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add manuals/original/DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf manuals/original/DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf
           if ! git diff --cached --quiet; then
-            git commit -m "Archive original Delta ASDA-A2 PDFs"
+            git commit -m "Archive original Delta ASDA-A2 PDFs [skip ci]"
             git push
           fi
       - name: Download and archive additional servo manuals
@@ -97,7 +97,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A manuals/original/
           if ! git diff --cached --quiet; then
-            git commit -m "Archive Mitsubishi Panasonic Yaskawa and Inovance servo manuals"
+            git commit -m "Archive Mitsubishi Panasonic Yaskawa and Inovance servo manuals [skip ci]"
             git push
           fi
       - name: Download and archive five additional servo manuals
