@@ -240,3 +240,138 @@ Workflow run #165 (`52064214775`) hoàn tất **success**. Artifact `sv660n-trou
 Lưu ý kỹ thuật: text extraction không thể hiện đầy đủ một số biểu tượng hình ảnh ở trang an toàn; bản dịch giữ định nghĩa bằng chữ và không tự gán nhãn biểu tượng chưa đọc được. Các mã, tham số, thời gian và điều kiện trong phần dịch được giữ theo nguồn gốc.
 
 **Nguyên tắc:** giữ file `INOVANCE-SV660N-VI.md` làm ghi chú tra cứu cũ; file mới là bản dịch theo từng trang, chỉ gắn nhãn “bản dịch đầy đủ” sau khi hoàn tất và đối chiếu đủ toàn bộ tài liệu.
+
+
+## 15. Mở rộng bản dịch pilot SV660N đến trang 30 – 27/12/2026
+
+Đã tiếp tục dịch trực tiếp từ file text trích xuất của PDF gốc và cập nhật:
+- `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`: hoàn thành phần 1, trang PDF 1–15 và phần 2, trang PDF 16–30.
+- Nội dung mới bao gồm các mã cảnh báo E108.0–E108.4, E120.3, E121.0, E122.0, E600.0, E601.0–E601.2, E730.0, E900.0, E901.0, E902.0–E902.3, E908.0, E909.0, E910.0, E920.0, E922.0, E924.0, E941.0, E942.0, E950.0, E952.0, E980.0 và EA41.0.
+- Một câu trong bảng kiểm tra E600.0 ở trang PDF 19 bị lỗi bố cục khi trích xuất text; đã đánh dấu cần kiểm tra hình gốc, không tự tạo ngưỡng kỹ thuật.
+- Giữ nguyên file `INOVANCE-SV660N-VI.md` làm ghi chú cũ; không ghi đè hoặc gọi nhầm nó là bản dịch toàn văn.
+- Cập nhật `manuals/README.md` và `manuals/INVENTORY.md`: hiện có 42 file Markdown trong thư mục, gồm 39 tài liệu kỹ thuật, README, inventory và PDF audit report.
+
+Commits:
+- `7da476fdee16bdb372c6e2f7d61918f7aa32625b` — dịch cảnh báo SV660N trang 16–30.
+- `0c24be69bf9baa4499f63c1f689630873f32edfb` — cập nhật danh mục và tiến độ dịch.
+- `c76b5a695cc2c88e79f57f51af7100758d06f5d9` — cập nhật inventory và số lượng file.
+
+### Việc tiếp theo duy nhất
+
+Tiếp tục dịch **trang PDF 31–45**, thuộc chương Fault Codes. Giữ bảng nguyên nhân/cách xác nhận/giải pháp, ghi rõ tham số và trang gốc; khi gặp nội dung text extraction không rõ thì đánh dấu để kiểm tra hình PDF, không suy đoán. PWA install prompt vẫn để sau giai đoạn tài liệu.
+
+
+## 16. Bản dịch pilot SV660N mở rộng đến trang 45 – 27/12/2026
+
+Đã tiếp tục đọc trực tiếp nội dung PDF gốc từ artifact text của workflow và dịch phần đầu chương **Fault Codes**, trang PDF 31–45.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `d45d26449ff23d3dbc4e9e9f9c3cdf553b4e9ad6`
+- Đã bổ sung các mã: E101.0, E101.1, E101.2, E101.9, E102.0, E102.1, E102.8, E104.1, E104.2, E104.4, E120.0, E120.1, E120.2, E120.5, E120.6, E120.7, E120.8, E122.1, E122.3, E136.0, E136.1, E140.0, E140.1, E140.2, E150.0–E150.4, E201.0, E201.1, E201.2 và E201.4.
+- Giữ nguyên tên tham số, giá trị cài đặt, mã chức năng, ngưỡng và tên tín hiệu theo tài liệu.
+- Đánh dấu sự không nhất quán trong mô tả E140.1/E140.2 của chính tài liệu gốc; không tự hoán đổi nội dung.
+- Bổ sung cảnh báo về đo cách điện: phải cô lập và tháo tách khỏi bộ servo; tuyệt đối không megger trực tiếp đầu ra U/V/W hoặc đo qua encoder/bo điện tử. Không vô hiệu hóa STO, không tự nạp firmware MCU/FPGA.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–45/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 13.446 từ và tiến độ 1–45/93.
+- Commit README: `9d734dbdfb966b3db16290dd912745bb1d13c47f`.
+- Commit inventory: `18f3039e4550ebfff41e5c5de3357ac9033428fb`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 46–60** từ Fault Codes, không mở thêm họ thiết bị mới. Sau mỗi phần, cập nhật tiến độ, đối chiếu các bảng và kiểm tra lỗi dịch thuật trước khi coi là hoàn tất.
+
+
+## 17. Bản dịch pilot SV660N mở rộng đến trang 60 – 27/12/2026
+
+Đã dịch tiếp trực tiếp từ văn bản trích xuất PDF gốc, trang PDF 46–60, tiếp tục chương Fault Codes.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `86c90000d26da6e72cd57c5c60bf7f8c8103d44d`
+- Bổ sung và hoàn thiện các mục: E201.4 (phần tiếp), E208.2, E208.4, E210.0, E234.0, E320.0, E400.0, E410.0, E410.1, E420.0, E430.0, E500.0, E500.1, E500.2, E602.0, E602.2, E605.0, E620.0 và phần đầu E630.0.
+- Giữ nguyên tham số, object dictionary, giá trị điện áp, cấp điện áp và tên chế độ điều khiển như CSP/PP/HM/PV/CSV.
+- Đánh dấu lỗi diễn đạt trong nguồn E400.0: bảng gọi 420 V/760 V là “undervoltage level” dù mã lỗi là quá áp; không tự sửa thành dữ kiện đã xác minh.
+- Ghi rõ E630.0 còn tiếp tục từ trang PDF 61.
+- Bổ sung cảnh báo về điện áp bus/tụ DC, điện trở tái sinh, không ẩn runaway hoặc vô hiệu hóa phát hiện mất pha chỉ để máy chạy lại.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–60/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 17.879 từ và tiến độ 1–60/93.
+- Commit README: `ca9b57459d5bf4a670de0dcc4eb7ac8bab370bca`.
+- Commit inventory: `d33b31ddc2577fdeaf5cc08f782e13b9c6af6da9`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 61–75**, bắt đầu bằng phần tiếp theo của E630.0. Đối chiếu kỹ các ngưỡng điện áp và cảnh báo; nếu văn bản nguồn tự mâu thuẫn thì phải đánh dấu, không âm thầm sửa.
+
+
+## 18. Bản dịch pilot SV660N mở rộng đến trang 75 – 27/12/2026
+
+Đã dịch tiếp trang PDF 61–75, hoàn thành thêm các mã lỗi và phần tiếp nối bảng nguyên nhân/kiểm tra/giải pháp.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `972d3331c5bf117491f6f69b493311dd42bd8711`
+- Bổ sung/hoàn thiện: E630.0 (phần tiếp), E640.0, E640.1, E650.0, E660.0, E661.0, E662.0, E664.0, E731.0, E733.0, E735.0, E740.0, E740.2, E740.3, E740.6, E760.0, E765.0, E939.0, EA33.0, EB00.0, EB00.1, EB01.1, EB01.2 và EB01.3.
+- Giữ nguyên các tham số H0A/H0b/H08/H09, object dictionary 60FD/6065h/6091h và các ngưỡng được ghi trong manual.
+- Bổ sung lưu ý không reset liên tục lỗi quá nhiệt, không tắt bảo vệ để che lỗi; kiểm tra homing/tọa độ trước khi xóa lỗi encoder nhiều vòng; xem xét lệnh PLC/host controller khi có sai lệch vị trí/quá tốc/tràn tham chiếu.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–75/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 21.433 từ và tiến độ 1–75/93.
+- Commit README: `224ef4da7a11bb5739be954c84d17b224f2caed4`.
+- Commit inventory: `e48eb91c663c88dc7cd0663ed29b8a6098eb38f9`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 76–90**. Sau đó xử lý phần trang 91–93, đối chiếu mục lục và toàn bộ mã lỗi để hoàn thành bản dịch; chưa gắn nhãn toàn văn cho đến khi rà soát xong.
+
+
+## 19. Hoàn tất dịch theo trang SV660N đến hết PDF – 27/12/2026
+
+Đã dịch tiếp trang PDF 76–90 và hoàn thiện các bảng tổng hợp ở trang 91–93.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit trang 76–90: `2fbd2e1d06c5d9d27fc3a1efef2b4bb8e08f7391`
+- Commit bảng cuối và trạng thái 1–93/93: `6aa79addedfb635643120aa57a8874919844c649`
+- Bổ sung các lỗi EB01.4, EB03.0, EB03.1; nhóm EtherCAT EE08–EE16; bảng danh sách cảnh báo; bảng mã lỗi No.1 và No.2; các mã reset, error code 603Fh và auxiliary code 203Fh.
+- Phần bảng No.2 từ trang 91–92 đã được bổ sung. Trang 93 xác nhận mã tài liệu 19011908B00.
+- Các lỗi và chỗ mơ hồ trong nguồn tiếp tục được đánh dấu, gồm E400.0, EB03.1, E140.1/E140.2; không tự suy diễn cách sửa.
+- Bổ sung cảnh báo khi cấu hình EtherCAT, ESI/XML, PDO, SYNC, watchdog; không thay đổi cấu hình bảo vệ để che cảnh báo.
+
+### Cập nhật chỉ mục
+- `manuals/README.md`: ghi nhận đã dịch theo trang 1–93/93, đang chờ rà soát kỹ thuật cuối.
+- `manuals/INVENTORY.md`: cập nhật ước lượng 27.804 từ, trạng thái chờ rà soát.
+- Commit README: `5cf6f1dd1ebcd8768e28eb043dd5f5d3cebf4d9b`.
+- Commit inventory: `8b16f1a4d72daf12d5d48549e28a23bd97805148`.
+
+### Trạng thái thực tế
+Đã đi hết 93 trang theo bản text extraction, nhưng **chưa được gọi là bản dịch đã kiểm định**. Còn một lượt rà soát toàn văn với PDF gốc, đặc biệt các bảng mã lỗi/hex, biểu tượng an toàn và các câu nguồn không nhất quán.
+
+### Bước kế tiếp duy nhất
+Thực hiện rà soát chất lượng bản dịch từ đầu đến cuối bằng cách đối chiếu các phần dịch với PDF gốc; ưu tiên xác minh các điểm đã đánh dấu trước, sau đó kiểm tra bảng mã lỗi và các tham số/giá trị hex. Chưa chuyển sang dịch manual khác hoặc thêm họ thiết bị mới cho đến khi pilot này được kiểm định.
+
+
+## 20. Đính chính số trang vật lý và kiểm tra danh sách mã – 27/12/2026
+
+Trong lượt rà soát, phát hiện dấu ngắt trang đầu file text tạo một chunk rỗng trước trang PDF đầu tiên. Các nhãn trang của phần Fault Codes (mục 6–10) trước đó bị lệch +1 so với số trang PDF vật lý. Đã hiệu chỉnh toàn bộ nhãn trang trong file dịch theo số trang PDF thực.
+
+### Đính chính quan trọng
+- PDF có **93 trang vật lý**.
+- File text extraction có văn bản ở trang PDF **1–92**; chunk cuối tương ứng trang PDF 93 không có văn bản trích xuất. Chưa kết luận trang 93 là trang trắng vì chưa xem ảnh trang đó.
+- Phạm vi dịch hiện xác nhận là **toàn bộ văn bản trích xuất trang PDF 1–92/93**; trang 93 cần kiểm tra hình gốc.
+- File dịch sau hiệu chỉnh: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`.
+- Commit hiệu chỉnh số trang: `a660f86f25f411779bc8f6bcd8d22e74354a57f6`.
+- Commit README: `f8baad124246f1954f0a3b0b018266bdb89bde26`.
+- Commit inventory: `430d6431f49f9cbc0172641ffa18d122929a76d8`.
+- Số từ ước lượng sau đính chính: **27.919**.
+
+### Kiểm tra tự động danh sách mã
+Đã trích danh sách mã từ nguồn và đối chiếu sự hiện diện trong bản dịch: **136/136 mã nhận dạng được trong text nguồn đều có mặt trong file dịch**. Đây mới là kiểm tra sự hiện diện của mã, không thay thế kiểm tra ý nghĩa, giá trị tham số hoặc nội dung bảng.
+
+### Bước kế tiếp
+1. Kiểm tra hình PDF trang 93 để xác định có nội dung cần dịch hay không.
+2. Đối chiếu các điểm nguồn đã đánh dấu: E140.1/E140.2, E400.0, EB03.1 và biểu tượng an toàn.
+3. Rà soát lại các bảng mã lỗi và mã hex 603Fh/203Fh.
+4. Chỉ sau các bước trên mới chuyển trạng thái tài liệu sang “đã kiểm định”.

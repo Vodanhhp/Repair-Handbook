@@ -5,7 +5,7 @@
 Các file `.md` trong thư mục này hiện **không đồng nghĩa với bản dịch toàn văn manual gốc**. Phần lớn là ghi chú tra cứu, tóm tắt mã lỗi hoặc hướng dẫn khoanh vùng do biên soạn từ tài liệu hãng. Không được hiểu chúng là bản dịch đầy đủ nếu chưa có đối chiếu trang-mục với PDF gốc.
 
 Tôi đã rà soát danh mục hiện có:
-- Có 40 file Markdown tổng cộng, gồm 38 tài liệu kỹ thuật, 1 README và 1 file kiểm kê (`INVENTORY.md`).
+- Có **42 file Markdown tổng cộng**: 39 tài liệu kỹ thuật, 1 README, 1 file kiểm kê (`INVENTORY.md`) và 1 báo cáo trích xuất PDF (`PDF-SOURCE-AUDIT.md`).
 - Có 21 PDF trong `manuals/original/`; trong đó có manual, troubleshooting guide và cả catalogue, không phải tất cả đều là manual dịch tương ứng.
 - Nhóm PLC tổng quát (Siemens S7, Mitsubishi MELSEC, Omron SYSMAC, Delta PLC, Schneider Modicon, LS XGB/XGT) trước đây chỉ là ghi chú rất ngắn. Các file này đã được mở rộng thành hướng dẫn chẩn đoán thực địa, nhưng **vẫn không phải bản dịch toàn văn** và hiện chưa có PDF gốc tương ứng được lưu trong thư mục `original`.
 - Nhóm INVT GD10/GD20/GD200A/GD27/GD350 và nhóm AVR/máy phát cũng là tài liệu tóm lược/tra cứu. Cần bổ sung PDF đúng revision và đối chiếu từng chương trước khi gọi là bản dịch.
@@ -28,7 +28,7 @@ Tôi đã rà soát danh mục hiện có:
 5. Không tự tạo giá trị điện trở, điện áp, dòng, thời gian xả tụ, mã lỗi hay ngưỡng hiệu chỉnh. Các giá trị phải trích từ manual đúng model.
 6. Khi có khác biệt giữa các revision, tách riêng hoặc ghi rõ khác biệt; không ghép bảng của nhiều đời máy thành một bảng chung.
 
-## PDF gốc đang lưu trong repository
+## Tiến độ bản dịch theo trang\n\n- `INOVANCE-SV660N-VI.md`: ghi chú kỹ thuật/tra cứu cũ, không phải bản dịch toàn văn.\n- `INOVANCE-SV660N-TROUBLESHOOTING-VI.md`: bản dịch theo nguồn `SV660N Series Servo Drive Troubleshooting Guide`, Data Code 19011908, Revision B00 (04/2023). Đã dịch phần văn bản trích xuất ở trang PDF **1–92/93**; trang 93 không có text trích xuất và cần kiểm tra hình gốc. Bản dịch đang chờ rà soát kỹ thuật cuối.\n- Báo cáo số trang, metadata và mẫu mục lục của PDF: [`PDF-SOURCE-AUDIT.md`](./PDF-SOURCE-AUDIT.md).\n- Bảng ghép và trạng thái đối chiếu: [`INVENTORY.md`](./INVENTORY.md).\n\n## PDF gốc đang lưu trong repository
 
 Mở thư mục [manuals/original](./original/) để xem các PDF đã được đưa vào repo. Một số file là catalogue hoặc tài liệu troubleshooting riêng, nên cần xác định đúng loại tài liệu trước khi dịch.
 

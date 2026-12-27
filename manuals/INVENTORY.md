@@ -4,7 +4,7 @@
 ## Kết quả đếm từ GitHub
 
 - PDF trong `manuals/original/`: **21**
-- File Markdown trong `manuals/`: **40 tổng cộng**, gồm **38 tài liệu kỹ thuật + 1 README + 1 file kiểm kê**. Con số 39 tài liệu kỹ thuật ghi ở `manuals/README.md` và nhật ký trước đây cần được sửa thành 38.
+- File Markdown trong `manuals/`: **42 tổng cộng**, gồm **39 tài liệu kỹ thuật + 1 README + 1 file kiểm kê + 1 báo cáo PDF-SOURCE-AUDIT**.
 - Kích thước file Markdown chỉ dùng để nhận diện sơ bộ, không chứng minh mức độ dịch.
 - Số trang, revision chính xác và nội dung bên trong PDF **đã trích xuất trực tiếp và được ghi trong mục I**.
 
@@ -133,9 +133,9 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 - Kết quả ở mục này là đối chiếu metadata qua trang hãng, chưa phải kiểm tra nội dung toàn bộ PDF trong repo.
 
 
-## H. Rà soát nội dung 38 tài liệu Markdown – 27/12/2026
+## H. Rà soát nội dung 39 tài liệu Markdown – 27/12/2026
 
-Đã đọc phần mở đầu, tiêu đề mục và đếm từ của cả **38 file kỹ thuật** trong thư mục `manuals/`. Số từ là phép đếm theo văn bản Markdown hiện tại (tách theo khoảng trắng), chỉ dùng để đánh giá quy mô tài liệu; không chứng minh độ chính xác hoặc mức độ tương ứng với PDF gốc.
+Đã đọc phần mở đầu, tiêu đề mục và đếm từ của 38 file kỹ thuật ban đầu; sau đó bổ sung file bản dịch pilot SV660N. Tổng hiện tại là **39 file kỹ thuật**. Số từ là phép đếm theo văn bản Markdown hiện tại (tách theo khoảng trắng), chỉ dùng để đánh giá quy mô tài liệu; không chứng minh độ chính xác hoặc mức độ tương ứng với PDF gốc.
 
 | File Markdown | Số từ xấp xỉ | Phân loại theo nội dung tự mô tả |
 |---|---:|---|
@@ -149,6 +149,7 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 | `FUJI-ALPHA7-VI.md` | 465 | Ghi chú kỹ thuật/tra cứu |
 | `FUJI-FRENIC-MINI-C2-VI.md` | 355 | Ghi chú tra cứu |
 | `INOVANCE-SV660N-VI.md` | 431 | Ghi chú kỹ thuật dựa trên commissioning/troubleshooting guide |
+| `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` | 27.919 | Bản dịch theo trang Troubleshooting Guide 19011908 B00; đã dịch phần văn bản trích xuất trang PDF 1–92/93, trang 93 chưa kiểm tra hình gốc; đang chờ rà soát kỹ thuật cuối |
 | `INVT-GD10-VI.md` | 301 | Tóm lược tra cứu |
 | `INVT-GD20-VI.md` | 336 | Ghi chú kỹ thuật/tra cứu |
 | `INVT-GD200A-VI.md` | 285 | Ghi chú tra cứu |
@@ -181,7 +182,7 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 ### Kết luận rà soát
 
 1. **Chưa có cơ sở xác nhận bất kỳ file nào là bản dịch đầy đủ.** Hầu hết tự mô tả là ghi chú, tóm lược hoặc hướng dẫn khoanh vùng; các file Delta ASDA-A2/B2 tự mô tả là diễn giải chọn lọc, nhưng chưa ghi rõ phạm vi trang/chương để kiểm chứng.
-2. 38 tài liệu kỹ thuật hiện tại có quy mô từ khoảng 169 đến 1.639 từ. Đây là tài liệu tra cứu ngắn, không thể thay thế các manual hàng trăm trang.
+2. 38 tài liệu kỹ thuật trước đây chủ yếu là ghi chú/tra cứu ngắn (khoảng 169–1.639 từ). File mới `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` là bản dịch theo trang nhưng đã dịch phần văn bản trích xuất trang PDF 1–92/93; trang 93 không có text trích xuất, chuyển sang rà soát kỹ thuật và xác minh hình trang cuối.
 3. Những file có liên kết manual hãng nhưng không có PDF gốc lưu trong repo vẫn phải xếp riêng là “có nguồn tham chiếu ngoài repo”, không phải “đã đối chiếu PDF gốc trong repo”.
 4. Bước rà soát này mới xác nhận được cấu trúc và nội dung Markdown; chưa xác minh được bìa, revision, mã tài liệu, số trang hoặc nội dung từng trang của 21 PDF. Kết nối hiện tại đọc được danh sách/tên/kích thước/đường dẫn PDF trên GitHub nhưng chưa trích xuất được phần văn bản bên trong PDF. Vì vậy, không tự điền metadata còn thiếu.
 5. Ưu tiên pilot dịch trọn SV660N Troubleshooting Guide (93 trang) vì tập trung fault/warning và có fault table rõ; sau pilot mới mở rộng sang manual dài như Delta ASDA-A2 781 trang.
@@ -227,4 +228,4 @@ Báo cáo tự động: [PDF-SOURCE-AUDIT.md](PDF-SOURCE-AUDIT.md). GitHub Actio
 
 ### Pilot được chọn
 
-Chọn **Inovance SV660N Troubleshooting Guide (93 trang)** để làm pilot dịch sửa lỗi. Đây là tài liệu tập trung vào fault/warning, có mục lục và fault table rõ. File `INOVANCE-SV660N-VI.md` hiện khoảng 431 từ chỉ là ghi chú tóm tắt. Bản pilot phải dịch đủ nội dung của guide, giữ nguyên mã lỗi, điều kiện xuất hiện, bước xử lý, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân không có trong nguồn.
+Đã bắt đầu pilot **Inovance SV660N Troubleshooting Guide (93 trang)**. File `INOVANCE-SV660N-VI.md` khoảng 431 từ vẫn là ghi chú cũ; bản dịch theo trang nằm riêng tại `INOVANCE-SV660N-TROUBLESHOOTING-VI.md`, đã dịch phần văn bản trích xuất trang PDF **1–92/93**; trang 93 chưa xác nhận bằng hình ảnh. Cần rà soát toàn văn trước khi gắn nhãn bản dịch kiểm định. Phần còn lại phải tiếp tục dịch theo chương, giữ nguyên mã lỗi, điều kiện xuất hiện, bước kiểm tra, giải pháp, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân ngoài nguồn.
