@@ -3052,6 +3052,21 @@ function route(){
  }
  renderHome();
 }
+// Trong APK, manual/PDF tiếp tục được tải trực tiếp từ website.
+const REPAIR_REMOTE_MANUAL_BASE = 'https://repair.vieclamhp247.com/';
+function repairRemoteManualPaths(value) {
+ if (Array.isArray(value)) return value.map(repairRemoteManualPaths);
+ if (value && typeof value === 'object') {
+  Object.keys(value).forEach(key => { value[key] = repairRemoteManualPaths(value[key]); });
+  return value;
+ }
+ if (typeof value === 'string' && /^\.?\/?manuals\//.test(value)) {
+  return new URL(value.replace(/^\.\//, ''), REPAIR_REMOTE_MANUAL_BASE).href;
+ }
+ return value;
+}
+[MACHINES, MODULES].forEach(group => group.forEach(item => repairRemoteManualPaths(item)));
+
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 </script>
