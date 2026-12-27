@@ -120,3 +120,15 @@ Commit:
 - Ghi chú cập nhật README: `67d5b837239debe25df8defd8772b04095db5bd0`.
 
 **Việc tiếp theo duy nhất:** tiếp tục xác minh metadata của các PDF còn lại (trang bìa, số trang, revision, loại tài liệu), sau đó mới đối chiếu từng Markdown. Chưa bắt đầu dịch thêm hoặc mở rộng danh mục thiết bị.
+
+
+### Bổ sung metadata tham chiếu trong lượt tiếp tục
+
+- Siemens SINAMICS G120C: xác định được ấn bản Operating Instructions 02/2026, FW V4.7 SP14, mã A5E34263257B AM; chưa ghi số trang vì chưa xác nhận trang cuối của PDF trong repo.
+- Delta ASDA-B2: tìm được tài liệu User Manual bản tham chiếu 2023, 351 trang; cần xác nhận trùng đúng ấn bản file trong repo.
+- Mitsubishi MR-JE: tìm được tài liệu Instruction Manual cùng series có chương Troubleshooting/Alarm list; chưa đủ căn cứ khẳng định trùng đúng file troubleshooting trong repo.
+- Yaskawa Sigma-7S: kết quả tìm kiếm hiện có các manual chuyên biệt theo option/application, chưa đủ căn cứ để ghép với file Product Manual chung trong repo.
+
+Commit kiểm kê bổ sung: `117fd5e0f117f1f9d4297aab789967db7c3ecb1d`.
+
+Tiếp tục chỉ cập nhật metadata khi nguồn khớp đúng model/tài liệu; không tự lấy manual cùng series để thay thế một manual khác.
