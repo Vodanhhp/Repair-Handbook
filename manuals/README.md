@@ -88,3 +88,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 
 
 - Bổ sung 3 profile linh kiện có tài liệu hãng: SMC ISE20A (cảm biến áp suất khí nén), SMC D-M9N/P/B (cảm biến từ xi lanh) và Phoenix Contact MINI MCR-SL-PT100-UI-NC 2864273 (bộ chuyển đổi Pt100 sang analog). Thêm 9 pan tổng hợp, tất cả **Chưa kiểm chứng**; thông số được khóa theo đúng model/suffix trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
+
+- Bổ sung 3 profile linh kiện có tài liệu hãng: Omron E6B2-C incremental encoder, Autonics PRD proximity sensor dùng phát hiện tốc độ/xung, Autonics CT Series programmable counter. Thêm 9 pan tổng hợp, tất cả **Chưa kiểm chứng**; chú ý output/suffix và tần số xung trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
