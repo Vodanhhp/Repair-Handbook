@@ -281,3 +281,26 @@ Tiếp tục dịch **trang PDF 31–45**, thuộc chương Fault Codes. Giữ b
 
 ### Bước kế tiếp
 Tiếp tục dịch **trang PDF 46–60** từ Fault Codes, không mở thêm họ thiết bị mới. Sau mỗi phần, cập nhật tiến độ, đối chiếu các bảng và kiểm tra lỗi dịch thuật trước khi coi là hoàn tất.
+
+
+## 17. Bản dịch pilot SV660N mở rộng đến trang 60 – 27/12/2026
+
+Đã dịch tiếp trực tiếp từ văn bản trích xuất PDF gốc, trang PDF 46–60, tiếp tục chương Fault Codes.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `86c90000d26da6e72cd57c5c60bf7f8c8103d44d`
+- Bổ sung và hoàn thiện các mục: E201.4 (phần tiếp), E208.2, E208.4, E210.0, E234.0, E320.0, E400.0, E410.0, E410.1, E420.0, E430.0, E500.0, E500.1, E500.2, E602.0, E602.2, E605.0, E620.0 và phần đầu E630.0.
+- Giữ nguyên tham số, object dictionary, giá trị điện áp, cấp điện áp và tên chế độ điều khiển như CSP/PP/HM/PV/CSV.
+- Đánh dấu lỗi diễn đạt trong nguồn E400.0: bảng gọi 420 V/760 V là “undervoltage level” dù mã lỗi là quá áp; không tự sửa thành dữ kiện đã xác minh.
+- Ghi rõ E630.0 còn tiếp tục từ trang PDF 61.
+- Bổ sung cảnh báo về điện áp bus/tụ DC, điện trở tái sinh, không ẩn runaway hoặc vô hiệu hóa phát hiện mất pha chỉ để máy chạy lại.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–60/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 17.879 từ và tiến độ 1–60/93.
+- Commit README: `ca9b57459d5bf4a670de0dcc4eb7ac8bab370bca`.
+- Commit inventory: `d33b31ddc2577fdeaf5cc08f782e13b9c6af6da9`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 61–75**, bắt đầu bằng phần tiếp theo của E630.0. Đối chiếu kỹ các ngưỡng điện áp và cảnh báo; nếu văn bản nguồn tự mâu thuẫn thì phải đánh dấu, không âm thầm sửa.
