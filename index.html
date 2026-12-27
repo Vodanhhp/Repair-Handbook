@@ -2,205 +2,113 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a18">
 <meta name="robots" content="noindex">
 <title>Repair Handbook 247 – Sổ tay máy</title>
 <style>
 :root{--bg:#171c22;--p:#232b34;--p2:#303b46;--line:#485563;--t:#e8edf2;--m:#aab5bf;--g:#c0cbd5;--y:#f0bd62;--b:#8fc4ef;--r:#ff8585}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#35414d 0%,#202832 42%,#14191f 100%);background-attachment:fixed;color:var(--t);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#35414d 0%,#202832 42%,#14191f 100%);background-attachment:fixed;color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:#c6d2dc;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:66px;padding:0 max(18px,calc((100vw - 1160px)/2));background:linear-gradient(180deg,#303a45,#202832);border-bottom:1px solid #56616d;box-shadow:0 5px 18px #0005}
-/* Sidebar navigation inspired by BAOTRI Mini; metallic palette retained */
-.sidebar{position:fixed;inset:0 auto 0 0;z-index:40;width:246px;display:flex;flex-direction:column;padding:20px 14px;background:linear-gradient(180deg,#252e38,#1b222a);border-right:1px solid #53606d;box-shadow:8px 0 28px #0003;overflow-y:auto}
-.side-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 25px;color:var(--t);font-weight:800;letter-spacing:.5px}
-.side-brand .logo{flex:0 0 38px}
-.side-label{padding:10px 12px 7px;color:#9eabb7;font-size:10px;font-weight:750;letter-spacing:1.15px}
-.side-item{display:flex;align-items:center;gap:11px;min-height:43px;margin:2px 0;padding:10px 12px;border-radius:8px;color:#c4ced7;font-size:13px;font-weight:550;transition:background .16s,color .16s,transform .16s}
-.side-item:hover{background:#35414d;color:#fff;transform:translateX(2px)}
-.side-item.active{background:#3a4652;color:#fff;box-shadow:inset 3px 0 #c0cbd5}
-.side-item .side-icon{width:19px;flex:0 0 19px;text-align:center;color:#c0cbd5}
-.side-subnav{display:grid;gap:2px;padding:3px 0 8px 19px}.side-parent{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}.side-chevron{margin-left:auto;color:#9eabb7}.side-subnav.collapsed{display:none}
-.side-subnav .side-item{min-height:36px;padding:8px 10px;font-size:12px}.side-subnav .side-category{margin-top:5px;color:#f0c674;font-weight:750;border-bottom:1px solid #46525e;border-radius:6px}.side-subnav .side-category .side-icon{color:#f0c674}
-.side-footer{margin-top:auto;padding:16px 10px 3px;border-top:1px solid #46525e;color:#94a2ae;font-size:10px;line-height:1.5}
-.side-toggle{display:none}
-.side-backdrop{display:none}
-body{padding-left:246px}
-.top{padding:0 24px}
-.wrap{max-width:1160px}
-@media(max-width:760px){
- body{padding-left:0}
- .sidebar{width:min(290px,84vw);padding:16px 14px;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 34px #0008;z-index:60}
- .sidebar.open{transform:translateX(0)}
- .side-backdrop.open{display:block;position:fixed;inset:0;z-index:55;border:0;background:#080e14a8}
- .side-toggle{display:inline-grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #64717e;border-radius:8px;background:#303b46;color:#eef3f7;font-size:19px}
- .top{gap:9px;padding:0 12px;height:58px}
- .brand span:last-child{display:inline}
- .crumb{font-size:11px}
- .wrap{padding:20px 15px 50px}
-}
-.brand{display:flex;align-items:center;gap:10px;color:var(--t);font-weight:800;letter-spacing:.4px}
-.logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(145deg,#e0e7ed,#82909d 55%,#56616d);display:grid;place-items:center;color:#202832;font-size:20px;font-weight:900;border:1px solid #d4dce3;box-shadow:inset 0 1px 2px #fff9,0 3px 8px #0005}
-.crumb{color:var(--m);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.crumb b{color:var(--t)}
-.wrap{max-width:1160px;margin:0 auto;padding:30px 22px 60px}
-.eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
-h1{margin:5px 0 6px;font-size:26px;line-height:1.25}
-h2{margin:0;font-size:17px}
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:linear-gradient(180deg,#303a45,#202832);border-bottom:1px solid #56616d;box-shadow:0 4px 14px #0005}
+.iconbtn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#eef3f7;font-size:24px;line-height:1}
+.iconbtn:active{background:#3a4652}
+.barTitle{flex:1;min-width:0;padding:0 4px;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+.hero{margin-bottom:16px}
+.eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+h1{margin:4px 0 8px;font-size:24px;line-height:1.25}
+h2{font-size:17px;margin:0}
 h3{margin:0 0 8px;font-size:12px;letter-spacing:1px;color:var(--m);text-transform:uppercase}
 p{margin:0 0 10px}
 .muted{color:var(--m)}
-.meta{display:block;color:var(--m);font-size:12.5px}
-.lead{color:var(--m);margin:0 0 22px}
-.back{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;margin:0 0 16px;padding:9px 13px;border:1px solid #8493a2;border-radius:9px;background:linear-gradient(180deg,#465564,#303c48);color:#fff;font-size:14px;font-weight:750;line-height:1.3;box-shadow:0 3px 8px #0003;transition:background .16s,border-color .16s,transform .16s}
-.back:hover{color:#fff;background:linear-gradient(180deg,#4a5968,#35414d);border-color:#c0cbd5;transform:translateY(-1px)}
-.back:active{transform:translateY(0) scale(.98)}
-.back:focus-visible{outline:3px solid #c0cbd5;outline-offset:3px}
-@media(max-width:760px){.back{min-height:42px;padding:9px 13px;font-size:14px;margin-bottom:16px;width:auto;justify-content:center}}
-.card{display:block;background:linear-gradient(145deg,#2a333d,#202831);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--t);box-shadow:inset 0 1px #ffffff0b,0 5px 14px #0002}
-a.card:hover{border-color:#aab8c5;transform:translateY(-1px)}
-.grid{display:grid;gap:13px}
-.machines{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));margin-bottom:26px}
-.machine{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.machine b{font-size:17px}
-.machine .icon{font-size:22px;color:var(--g)}
-.counts{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--m)}
-.counts b{color:var(--t)}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:5px;background:#3b4855;color:#e0e7ed;white-space:nowrap;border:1px solid #596675}
+.meta{display:block;color:var(--m);font-size:13px}
+.lead{color:var(--m);margin:0;font-size:15px}
+.secTitle{font-size:14px;letter-spacing:.6px;text-transform:uppercase;color:var(--g);margin:4px 0 10px}
+.back{display:inline-block;margin:0 0 10px;font-size:13.5px;color:var(--m)}
+.search{position:relative;margin-bottom:14px}
+.search .sIcon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--m);font-size:18px;pointer-events:none}
+.search input{width:100%;height:50px;padding:0 14px 0 42px;font-size:16px;background:#202832;border:1px solid #596674;color:var(--t);border-radius:12px;outline:none;box-shadow:inset 0 2px 5px #0004;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--g)}
+.search input::placeholder{color:#8d99a5}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:720px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cat{display:flex;flex-direction:column;gap:4px;min-height:132px;padding:16px 14px;border-radius:14px;background:linear-gradient(145deg,#303a45,#1f2730);border:1px solid var(--line);box-shadow:inset 0 1px #ffffff10,0 6px 16px #0003;color:var(--t);transition:transform .12s,border-color .12s}
+.cat:active{transform:scale(.98);border-color:#aab8c5}
+.cat .ci{font-size:26px;line-height:1.2;color:var(--g)}
+.cat b{font-size:17px;line-height:1.3}
+.cat .meta{font-size:12px}
+.cat .cnt{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:700;color:#f0c674}
+.footNote{font-size:12.5px;margin-top:18px}
+.list{display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:10px;min-height:64px;padding:13px 14px;border-radius:12px;background:linear-gradient(145deg,#2a333d,#202831);border:1px solid var(--line);box-shadow:0 3px 10px #0002;color:var(--t);transition:transform .1s,border-color .1s}
+.item:active{transform:scale(.99);border-color:#aab8c5}
+.item .txt{flex:1;min-width:0}
+.item b{display:block;font-size:15.5px;line-height:1.35}
+.item p{margin:5px 0 0;font-size:13px;color:var(--m)}
+.item .go{flex:0 0 auto;color:var(--m);font-size:22px;line-height:1}
+.item .tag{align-self:flex-start;flex:0 0 auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;background:#3b4855;color:#e0e7ed;white-space:nowrap;border:1px solid #596675}
 .tag.ok{background:#25483d;color:#9be0c1}
 .tag.info{background:#263f55;color:#a9d4f5}
 .tag.warn{background:#4b3d25;color:#f5d18e}
 .tag.dim{background:#343e48;color:#c0cad3}
-.tag.ok{background:#214b39;color:#a5efc3;border-color:#3e9368}
-.tag.warn{background:#493c27;color:#f4d394;border-color:#8a7040}
-.verification{margin:16px 0;border-width:1px}
-.verification.is-verified{border-color:#438c65;background:linear-gradient(145deg,#203d32,#202831)}
-.verification.is-unverified{border-color:#79633b}
-.verification-status{display:flex;align-items:center;gap:9px;margin:2px 0 10px;font-size:16px}
-.verification-check,.verification-pending{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font-weight:900}
-.verification-check{background:#245b3d;color:#9cf0ba;border:1px solid #4a9b6c}
-.verification-pending{background:#514126;color:#f5d18e;border:1px solid #927747}
-.verification-evidence{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff20;color:#c7d1da;font-size:13px}
-.verification-hint{margin:10px 0 0!important;color:#e3c88e;font-size:12.5px}
-.tabs{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:0 0 18px;padding:0 8px;border:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs{position:sticky;top:calc(56px + env(safe-area-inset-top));z-index:10;display:flex;gap:6px;overflow-x:auto;margin:0 -14px 14px;padding:8px 14px;background:#1a2129f2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;min-height:40px;padding:9px 14px;margin:0 0 -1px;border:1px solid transparent;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;background:transparent;color:var(--m);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.tab:hover{color:#fff;background:#303b46}
-.tab.on{position:relative;z-index:1;color:#e7edf2;background:#232b34;border-color:var(--line);border-bottom-color:#232b34;font-weight:700}
-.tab small{color:var(--m);font-size:11px;font-weight:500;margin-left:2px}
-.search{display:flex;gap:8px;margin-bottom:14px}
-.search input{flex:1;min-width:0;background:#202832;border:1px solid #596674;color:var(--t);padding:11px 13px;border-radius:7px;outline:none;box-shadow:inset 0 2px 5px #0004}
-.search input:focus{border-color:var(--g)}
-.flist{display:grid;gap:10px}
-.fcard{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;background:linear-gradient(145deg,#2a333d,#202831);border:1px solid var(--line);border-radius:9px;padding:15px 16px;color:var(--t);box-shadow:0 3px 10px #0002}
-.fcard:hover{border-color:#aab8c5;transform:translateY(-1px)}
-.fcard b{display:block;font-size:15px;margin-bottom:3px}
-.head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
-.panel{background:linear-gradient(145deg,#29333d,#202831);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:13px;box-shadow:inset 0 1px #ffffff08}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #52606d;background:#28323c;color:#c4ced7;font-size:13.5px;font-weight:650;white-space:nowrap}
+.tab.on{background:linear-gradient(180deg,#d7e0e7,#9aa8b5);border-color:#b9c6d0;color:#1c252d}
+.tab small{font-size:11px;opacity:.75}
+.panel{background:linear-gradient(145deg,#29333d,#202831);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:inset 0 1px #ffffff08}
 .panel ul,.panel ol{margin:0;padding-left:20px}
 .panel li{margin:7px 0}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.cols{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.cols{grid-template-columns:1fr 1fr}}
 .safe{border-color:#5a471c}
 .safe h3{color:var(--y)}
-.doc{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.doc .act{margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #64717e;background:#303b46;color:var(--t);padding:10px 14px;border-radius:8px;font-weight:650;font-size:13px;box-shadow:none;transition:background .16s,border-color .16s,transform .16s}
+.doc{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.doc .txt{flex:1;min-width:0}
+.doc h2{margin-bottom:3px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;border:1px solid #64717e;background:#303b46;color:var(--t);border-radius:10px;font-weight:650;font-size:14px;text-align:center;transition:background .15s,border-color .15s}
+.btn:active{transform:scale(.98)}
 .btn.primary{background:linear-gradient(180deg,#d7e0e7,#9aa8b5);border-color:#b9c6d0;color:#1c252d}
-.btn:hover{border-color:#dce5ec;filter:brightness(1.08);transform:translateY(-1px)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.chips a{font-size:12px;padding:4px 9px;border-radius:20px;border:1px solid var(--line);color:var(--m)}
-.chips a:hover{color:#fff;border-color:#aab8c5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips a{display:inline-flex;align-items:center;min-height:38px;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:#dbe3ea;background:#2a343e}
 .empty{background:var(--p);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--m);text-align:center}
-hr{border:0;border-top:1px solid var(--line);margin:22px 0}
-.foot{color:#71877c;font-size:12px;margin-top:26px}
-
-.navbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;border:1px solid #64717e;background:#303b46;color:#eef3f7;padding:10px 14px;border-radius:8px;font-size:13px;font-weight:650;box-shadow:none;transition:background .16s,border-color .16s}
-.navbtn:hover{background:#465361;border-color:#aab8c5}
-.navbtn:focus-visible,.menu-panel a:focus-visible,.tab:focus-visible{outline:2px solid #c0cbd5;outline-offset:2px}
-.brand{flex-shrink:0}
-.crumb{flex:1}
-.menu-wrap{position:relative;margin-left:auto}
-.menu-panel{display:none;position:absolute;right:0;top:calc(100% + 9px);width:270px;max-height:75vh;overflow:auto;padding:10px;background:#232b34;border:1px solid #485563;border-radius:12px;box-shadow:0 12px 30px #0007}
-.menu-panel.open{display:block;animation:menuIn .14s ease-out}
-@keyframes menuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.menu-panel a{display:flex;align-items:center;gap:9px;min-height:40px;padding:10px 12px;border-radius:8px;color:#e1e8ee;font-size:13px;font-weight:550;transition:background .15s,color .15s}
-.menu-panel a:hover,.menu-panel a:focus-visible{background:#394653;color:#fff}
-.menu-panel a:active{transform:scale(.99)}
-.menu-label{padding:12px 12px 6px;color:#aab5bf;font-size:10px;font-weight:700;letter-spacing:1.2px}
-@media(max-width:760px){
- .top{gap:8px;padding:0 10px;height:58px}
- .brand{gap:7px}.brand span:last-child{display:none}
- .navbtn{padding:8px 9px;font-size:12px}
- .crumb{font-size:11px}
- .menu-panel{position:fixed;top:58px;right:8px;width:min(290px,calc(100vw - 16px))}
-}
-\n@media(max-width:760px){.top{padding:0 10px;height:58px}.brand span{display:none}.wrap{padding:20px 15px 50px}.cols{grid-template-columns:1fr}.fcard{flex-direction:column;gap:8px}h1{font-size:22px}}
-.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}.pdf-viewer-panel{margin-top:16px}.pdf-viewer-panel iframe{display:block;width:100%;height:min(78vh,900px);min-height:560px;border:1px solid #566575;border-radius:8px;background:#fff;margin-top:14px}.pdf-viewer-panel[hidden]{display:none!important}.pdf-fallback{font-size:12px;margin-top:10px}.pdf-fallback a{color:#a9d4f5;text-decoration:underline} 
-/* Android-first library layout */
-body{padding-left:0}
-.sidebar{transform:translateX(-105%);transition:transform .22s ease;z-index:60;width:min(310px,86vw)}
-.sidebar.open{transform:translateX(0)}
-.side-backdrop.open{display:block;position:fixed;inset:0;z-index:55;border:0;background:#080e14b8}
-.side-toggle{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #64717e;border-radius:12px;background:#303b46;color:#eef3f7;font-size:20px}
-.top{height:62px;padding:0 14px;gap:10px}
-.top .crumb{margin-left:auto;max-width:42%;font-size:11px}
-.wrap{max-width:980px;padding:22px 16px calc(48px + env(safe-area-inset-bottom))}
-.card{border-radius:14px;padding:17px}
-.btn,.tab,.side-item{min-height:44px}
-.home-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
-.home-category{display:flex;min-height:126px;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;border:1px solid #536170;border-radius:16px;background:linear-gradient(145deg,#303b46,#202832);color:var(--t);box-shadow:inset 0 1px #ffffff0b,0 5px 14px #0002}
-.home-category:active{transform:scale(.985);background:#3a4652}
-.home-category .category-icon{font-size:27px;color:#f0c674}
-.home-category b{font-size:15px;line-height:1.25}
-.home-category small{color:var(--m);font-size:11px}
-.library-search{position:sticky;top:62px;z-index:12;padding:8px 0;background:linear-gradient(180deg,#202832 75%,transparent)}
-.library-search input{width:100%;min-height:48px;padding:12px 15px;border:1px solid #596674;border-radius:12px;background:#151d25;color:var(--t);font:inherit}
-.mobile-section-title{margin:20px 0 10px;font-size:12px;letter-spacing:1px;color:var(--m);font-weight:800}
-.tabs{gap:7px;margin:14px 0 16px;padding:0 0 8px}
-.tab{min-height:44px;padding:10px 13px;border:1px solid #4c5967;border-radius:10px;background:#27313b}
-.tab.on{border-color:#b0bdc9;background:#3a4652}
-.fcard{min-height:66px;border-radius:12px;padding:13px}
-.panel{border-radius:14px}
-.empty{border-radius:14px}
-@media(min-width:761px){
- .wrap{padding:30px 24px 60px}
- .home-categories{grid-template-columns:repeat(4,minmax(0,1fr))}
- .machines{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:420px){
- .brand{font-size:12px;gap:7px}
- .brand .logo{width:34px;height:34px}
- .top{height:58px;padding:0 10px}
- .top .crumb{max-width:34%}
- .wrap{padding:17px 12px calc(42px + env(safe-area-inset-bottom))}
- .home-category{min-height:116px;padding:14px}
- .home-category b{font-size:14px}
- .tabs{margin-left:-2px;margin-right:-2px}
-}
-
+.links{display:grid;gap:8px;margin-top:4px}
+.links a{justify-content:flex-start;text-align:left}
+.manual-content{margin-top:16px;color:var(--t);border-top:1px solid var(--line);padding-top:6px}
+.manual-content h1{font-size:22px;margin:20px 0 10px}
+.manual-content h2{font-size:18px;margin:22px 0 9px;color:#e5edf4}
+.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd;letter-spacing:0;text-transform:none}
+.manual-content p{margin:8px 0 11px}
+.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}
+.manual-content li{margin:6px 0}
+.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}
+.manual-content a{color:#a9d4f5;text-decoration:underline}
+.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}
+.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}
+.manual-table{width:100%;border-collapse:collapse;font-size:13px}
+.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}
+.manual-table th{background:#35414d;color:#eef3f7}
+.manual-table tr:nth-child(even) td{background:#252f39}
+.pdf-viewer-panel{margin-top:14px}
+.pdf-viewer-panel iframe{display:block;width:100%;height:68vh;min-height:400px;border:1px solid #566575;border-radius:10px;background:#fff;margin-top:12px}
+.pdf-fallback{font-size:12.5px;margin-top:10px}
+.pdf-fallback a{color:#a9d4f5;text-decoration:underline}
+@media(max-width:719px){.item{flex-direction:column;align-items:stretch;gap:8px}.item .go{align-self:flex-end;margin-top:-4px}.item .tag{align-self:flex-start}.doc{flex-direction:column;gap:8px}.doc .tag{align-self:flex-start}.panel{padding:14px}.hero h1{font-size:22px}}
 </style>
 </head>
 <body>
-<aside class="sidebar" id="sidebar">
-  <a class="side-brand" href="#/" title="Trang chủ"><span class="logo">R</span><span>REPAIR HANDBOOK<br><small style="font-size:9px;color:#aab5bf;letter-spacing:1.2px">TRUNG TÂM TRA CỨU</small></span></a>
-  <div class="side-label">DANH MỤC CHÍNH</div>
-  <a class="side-item" href="#/" onclick="closeSidebar()"><span class="side-icon">⌂</span><span>Trang chủ</span></a>
-  <a class="side-item" href="#/modules/servo" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Servo</span></a>
-  <a class="side-item" href="#/modules/inverters" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Biến tần</span></a>
-  <a class="side-item" href="#/machines" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Máy đồng bộ</span></a>
-  <a class="side-item" href="#/parts" onclick="closeSidebar()"><span class="side-icon">◇</span><span>Linh kiện & phụ kiện</span></a>
-  <div class="side-label">KHÁC</div>
-  <a class="side-item" href="#/about" onclick="closeSidebar()"><span class="side-icon">ⓘ</span><span>Giới thiệu</span></a>
-  <div class="side-footer">REPAIR HANDBOOK 247<br>Sổ tay kỹ thuật và chẩn đoán sửa chữa</div>
-</aside>
-<button class="side-backdrop" id="sideBackdrop" aria-label="Đóng menu" onclick="closeSidebar()"></button>
-<header class="top">
-  <button class="side-toggle" id="sideToggle" type="button" aria-label="Mở menu bên trái" aria-expanded="false" onclick="toggleSidebar()">☰</button>
-  <a class="brand" href="#/" title="Về danh sách máy"><span class="logo">R</span><span>REPAIR HANDBOOK 247</span></a>
-  <span class="crumb" id="crumb"></span>
+<header class="topbar">
+  <a class="iconbtn" id="barBack" href="#/" aria-label="Quay lại">‹</a>
+  <span class="barTitle" id="barTitle">Repair Handbook 247</span>
+  <a class="iconbtn" href="#/" aria-label="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
 <script>
@@ -1767,203 +1675,160 @@ const MODULES=[
 {"id":"siemens-g120c","category":"inverter","name":"Siemens SINAMICS G120C","maker":"Siemens","kind":"Variable Frequency Drive (VFD)","summary":"Biến tần compact SINAMICS G120C; cần đối chiếu mã power rating, firmware và revision Operating Instructions/List Manual.","manual":"manuals/original/SIEMENS_SINAMICS_G120C_Operating_Instructions_EN_0226.pdf","manualVi":"manuals/SIEMENS-G120C-VI.md","manualTitle":"SINAMICS G120C Operating Instructions","manualSub":"Siemens · bản EN 02/2026 · PDF gốc","extraDocs":[{"title":"SINAMICS G120C List Manual / Fault Messages","sub":"Bảng fault và warning; phải khớp firmware","url":"https://support.industry.siemens.com/cs/ww/en/view/109751318"}],"software":"https://support.industry.siemens.com/","features":["G120C hiển thị fault dạng Fxxxxx và warning dạng Axxxxx; fault thường làm dừng motor và cần acknowledge sau khi xử lý nguyên nhân.","Manual Operating Instructions EN 02/2026 là revision hiện hành được tìm thấy; list manual là tài liệu riêng để tra đầy đủ fault/warning theo firmware.","Các fault đã đối chiếu: F30004 converter overtemperature; F30005 I2t inverter overload; F30011 line phase failure; F30015 motor cable phase failure; F30021 ground fault.","Không dùng mã lỗi G120/G120D hoặc firmware khác thay cho G120C; kiểm tra mã 6SL… và firmware trên thiết bị."],"cases":[{"id":"g120c-f30021","code":"F30021","state":"manual","title":"G120C Ground fault","summary":"Drive phát hiện lỗi chạm đất ở cáp nguồn/motor hoặc cuộn dây motor.","causes":["Cáp motor hoặc cuộn dây motor chạm đất.","Đầu nối công suất lỏng/hỏng hoặc ẩm.","Lỗi current transformer hoặc phần cứng công suất.","Mạch phanh/đấu nối phanh có dây hỏng theo cấu hình."],"checks":["Ghi F30021 cùng fault history và trạng thái máy.","Cô lập nguồn, chờ DC link xả theo hướng dẫn; xác nhận điện áp an toàn.","Kiểm tra cáp công suất, motor và đầu nối; tách cáp khỏi drive trước khi đo cách điện.","Kiểm tra current transformer và wiring brake chỉ theo đúng sơ đồ cấu hình G120C.","Nếu lỗi tồn tại khi đã tách motor/cáp, chuyển kiểm tra power module theo quy trình Siemens."],"safe":"Không đo cách điện qua power module. Không đóng điện thử khi nghi chạm đất chưa được loại trừ.","source":"Siemens SINAMICS G120C Operating Instructions, Chapter 8.5 List of alarms and faults; F30021 Ground fault."},{"id":"g120c-f30005","code":"F30005","state":"manual","title":"G120C I2t inverter overload","summary":"Bộ biến đổi quá tải nhiệt theo mô hình I2t.","causes":["Dòng tải vượt khả năng drive hoặc duty cycle quá nặng.","Định mức motor và power module không khớp.","Giới hạn dòng/cấu hình điều khiển chưa phù hợp.","Nhiệt độ môi trường hoặc thông gió làm giảm khả năng tải."],"checks":["Ghi F30005, dòng ra, tần số và chu kỳ tải.","Đối chiếu rated current motor và power module.","Kiểm tra tải cơ khí, kẹt trục, ramp và chế độ vận hành.","Kiểm tra quạt, khe gió, nhiệt độ tủ và derating.","Không hạ thấp bảo vệ hoặc tăng current limit nếu chưa có tính toán kỹ thuật."],"safe":"Không thay đổi p0640/p1341 chỉ để xóa fault; xác minh sizing và bảo vệ motor/drive trước.","source":"Siemens SINAMICS G120C Operating Instructions, Chapter 8.5; F30005 I2t inverter overload."},{"id":"g120c-f30011","code":"F30011","state":"manual","title":"G120C Line phase failure","summary":"Mất pha nguồn vào hoặc nguồn cấp không ổn định.","causes":["Cầu chì đầu vào đứt hoặc contactor/terminal lỗi.","Một pha nguồn bị mất hoặc điện áp mất cân bằng.","Đấu nối nguồn không chắc chắn.","Nguồn cấp không phù hợp với cấu hình drive."],"checks":["Ghi fault và đo điện áp ba pha tại nguồn cấp bởi người đủ chuyên môn.","Kiểm tra cầu chì, contactor, terminal và dấu hiệu quá nhiệt.","Đối chiếu nguồn cấp với nameplate và sơ đồ đấu nối.","Kiểm tra motor cable riêng biệt nếu lỗi thực tế là F30015, tránh nhầm input phase và output phase.","Nếu nguồn đủ pha nhưng F30011 còn, kiểm tra mạch đo đầu vào theo hướng dẫn Siemens."],"safe":"Đo nguồn ba pha nguy hiểm; dùng PPE và quy trình LOTO. Không thay cầu chì trước khi tìm nguyên nhân đứt.","source":"Siemens SINAMICS G120C Operating Instructions, Chapter 8.5; F30011 Line phase failure."}]},
 {"id":"invt-gd20","category":"inverter","name":"INVT Goodrive20 (GD20)","maker":"INVT","kind":"Variable Frequency Drive (VFD)","summary":"Biến tần compact đa năng Goodrive20; hỗ trợ SVPWM/SVC, Modbus và các bảo vệ quá dòng, quá áp, thấp áp, quá nhiệt, mất pha, quá tải.","manual":"manuals/original/INVT_GOODRIVE20_Operation_Manual_EN_V2.1.pdf","manualVi":"manuals/INVT-GD20-VI.md","manualTitle":"Goodrive20 Series VFD Operation Manual","manualSub":"INVT · English V2.1 · PDF gốc","software":"https://www.invt.com/","features":["Manual Goodrive20 Series VFD Operation Manual EN V2.1; Chapter 6 Fault tracking, mục 6.2.3 bắt đầu ở trang in 111.","Mã lỗi trong manual: OC1/OC2/OC3 quá dòng theo acceleration/deceleration/constant speed; OV1/OV2/OV3 quá áp; UV thấp áp; OL1 motor overload; OL2 VFD overload; OH1/OH2 quá nhiệt.","Lưu ý mã trên keypad và tên fault có thể khác giữa Goodrive20, GD20-EU, GD200A hoặc revision khác; kiểm tra nameplate trước khi áp dụng.","P07.28…P07.32 lưu lịch sử fault type; P07.33…P07.38 lưu thông tin tần số, điện áp, dòng và bus tại thời điểm lỗi."],"cases":[{"id":"gd20-oc1","code":"OC1 / OC2 / OC3","state":"manual","title":"GD20 Overcurrent theo giai đoạn chạy","summary":"Quá dòng khi tăng tốc, giảm tốc hoặc chạy ổn định; mã phân biệt OC1, OC2, OC3.","causes":["Acceleration/deceleration time quá ngắn.","Điện áp nguồn thấp hoặc drive thiếu công suất so với tải.","Cáp/motor chạm đất, chạm chập hoặc motor quay không trơn.","Tải thay đổi đột ngột hoặc có nhiễu mạnh."],"checks":["Ghi OC1/OC2/OC3, tần số, dòng, bus voltage và giai đoạn phát sinh.","Kiểm tra tải và độ tự do quay; kiểm tra motor/cáp khi đã cô lập nguồn.","Đo nguồn vào và kiểm tra đầu nối, cầu chì, mất pha.","Đối chiếu công suất và dòng định mức motor/drive.","Kiểm tra parameter liên quan sau khi backup; không tăng ngưỡng bảo vệ để che lỗi."],"safe":"Không đo cách điện qua drive. Không reset liên tục nếu lỗi xuất hiện ngay khi chạy.","source":"INVT Goodrive20 Operation Manual EN V2.1, Chapter 6.2.3 Faults and solutions, trang in 111–112; OC1/OC2/OC3."},{"id":"gd20-ov2","code":"OV1 / OV2 / OV3","state":"manual","title":"GD20 Overvoltage theo giai đoạn chạy","summary":"DC bus quá áp khi tăng tốc, giảm tốc hoặc chạy ổn định.","causes":["Nguồn đầu vào cao hoặc dao động.","Tải có năng lượng tái sinh; giảm tốc quá nhanh.","Braking components thiếu hoặc không hoạt động khi ứng dụng yêu cầu.","Motor bị tải kéo hoặc drive khởi động khi motor đang quay."],"checks":["Ghi OV1/OV2/OV3 và giai đoạn phát sinh.","Đo nguồn vào; kiểm tra độ ổn định và cấu hình điện áp.","Kiểm tra tải quán tính/tái sinh và thời gian deceleration.","Kiểm tra braking unit/resistor theo đúng mã drive và bảng chọn của hãng.","Đối chiếu tham số và history; chỉ thay đổi sau khi backup và tính toán đúng."],"safe":"Điện trở hãm nóng và có điện áp nguy hiểm. Không tự ý thay trị số hoặc đấu tắt mạch hãm.","source":"INVT Goodrive20 Operation Manual EN V2.1, Chapter 6.2.3, trang in 112; OV1/OV2/OV3."},{"id":"gd20-ol1-ol2","code":"OL1 / OL2","state":"manual","title":"GD20 Motor overload / VFD overload","summary":"OL1 là motor overload; OL2 là VFD overload theo bảng fault của Goodrive20.","causes":["Tải motor quá lớn hoặc bị kẹt.","Rated current motor cài đặt không đúng nameplate.","Tăng tốc quá nhanh hoặc nguồn cấp thấp.","Drive thiếu công suất hoặc thông gió không đạt."],"checks":["Phân biệt OL1 với OL2 và ghi dòng/tần số/thời gian tải.","Kiểm tra cơ khí, tải và chu kỳ vận hành.","Đối chiếu motor rated current và thông số motor.","Kiểm tra nguồn cấp, quạt và điều kiện lắp đặt.","Xác minh sizing drive; không tăng overload threshold hoặc vô hiệu bảo vệ."],"safe":"Không bypass electronic thermal protection. Đảm bảo tải được giữ an toàn trước khi tháo cơ cấu.","source":"INVT Goodrive20 Operation Manual EN V2.1, Chapter 6.2.3, trang in 112–113; OL1/OL2."}]}
 ];
-
-
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const machine=id=>MACHINES.find(m=>m.id===id);
+const mod=id=>MODULES.find(m=>m.id===id);
 const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag '+s.c+'">'+esc(s.t)+'</span>'};
-function verificationPanel(item){
- const verified=item.state==='confirmed';
- const heading=verified?'✓ Đã kiểm chứng':'Chưa kiểm chứng';
- const explanation=verified
-  ?'Tình huống này đã được ghi nhận từ sửa chữa thực tế. Kết quả xử lý và căn cứ được lưu bên dưới.'
-  :'Đây là tình huống tham khảo từ manual, datasheet hoặc giả lập chẩn đoán. Chưa có xác nhận rằng pan bệnh đã xảy ra và được xử lý thành công trên máy thực tế.';
- const source=item.source||'Chưa có nguồn/căn cứ được ghi nhận.';
- return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Để chuyển sang “Đã kiểm chứng”, cần bổ sung ca sửa chữa thực tế: hiện tượng, bước đo kiểm, nguyên nhân tìm được và kết quả sau sửa chữa.</p>')+'</section>';
-}
-const partName=(m,pid)=>{const d=m.datasheets.find(x=>x.id===pid);return d?d.name:pid};
-
-function crumb(html){$('#crumb').innerHTML=html;syncMenu()}
-function toggleSidebar(){
- const open=$('#sidebar').classList.toggle('open');
- $('#sideBackdrop').classList.toggle('open',open);
- $('#sideToggle').setAttribute('aria-expanded',open?'true':'false');
-}
-function closeSidebar(){
- $('#sidebar').classList.remove('open');
- $('#sideBackdrop').classList.remove('open');
- $('#sideToggle').setAttribute('aria-expanded','false');
-}
-function toggleSideGroup(id,button){
- const nav=document.getElementById(id);
- const collapsed=nav.classList.toggle('collapsed');
- button.setAttribute('aria-expanded',collapsed?'false':'true');
- button.querySelector('.side-chevron').textContent=collapsed?'›':'⌄';
-}
-function syncMenu(){
- const p=location.hash.replace('#/','').split('/').filter(Boolean);
- let href='#/';
- if(p[0]==='modules'){
-  const mod=MODULES.find(x=>x.id===p[1]);
-  href=(p[1]==='inverters'||mod?.category==='inverter')?'#/modules/inverters':'#/modules/servo';
- }else if(p[0]==='machines'||p[0]==='m') href='#/machines';
- else if(p[0]==='parts') href='#/parts';
- else if(p[0]==='about') href='#/about';
- document.querySelectorAll('#sidebar a.side-item').forEach(a=>a.classList.remove('active'));
- const active=Array.from(document.querySelectorAll('#sidebar a.side-item')).find(a=>a.getAttribute('href')===href);
- active?.classList.add('active');
-}
-
-function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
-
+const partName=(m,pid)=>{const d=(m.datasheets||[]).find(x=>x.id===pid);return d?d.name:pid};
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 function faultText(f){return [f.title,f.code,f.summary,(f.causes||[]).join(' '),(f.checks||[]).join(' '),f.source].join(' ')}
+
+const CATS=[
+ {id:'servo',name:'Servo',icon:'◈',sub:'Servo drive / amplifier',kind:'module'},
+ {id:'inverter',name:'Biến tần',icon:'▤',sub:'Biến tần / VFD',kind:'module'},
+ {id:'machine',name:'Máy đồng bộ',icon:'⚙',sub:'Máy hoàn chỉnh',kind:'machine'},
+ {id:'parts',name:'Linh phụ kiện',icon:'🔧',sub:'Linh kiện, phụ kiện, datasheet',kind:'parts'}
+];
+const catItems=c=>c.id==='servo'?MODULES.filter(m=>m.category!=='inverter'):c.id==='inverter'?MODULES.filter(m=>m.category==='inverter'):c.id==='machine'?MACHINES:[];
+const catFaultCount=c=>c.id==='parts'?0:catItems(c).reduce((n,x)=>n+((x.faults||x.cases||[]).length),0);
+const allParts=()=>{const r=[];MACHINES.forEach(m=>(m.datasheets||[]).forEach(d=>r.push({m,d})));return r};
+const docsOf=m=>[{title:m.manualTitle||'User Manual gốc (English)',sub:m.manualSub||'PDF gốc · xem trực tiếp trong trang',url:m.manual}]
+ .concat(m.catalog?[{title:m.catalogTitle||'Catalogue gốc (English)',sub:m.catalogSub||'PDF gốc · xem trực tiếp trong trang',url:m.catalog}]:[])
+ .concat((m.extraDocs||[]).map(d=>({title:d.title,sub:d.sub,url:d.url}))).filter(d=>d.url);
+const isPdf=u=>/\.pdf(\?|$)/i.test(u||'');
+
+function topbar(title,backHref){
+ $('#barTitle').textContent=title;
+ const b=$('#barBack');
+ if(backHref){b.href=backHref;b.hidden=false}else{b.hidden=true}
+}
 
 /* ---------- TRANG CHỦ ---------- */
 function renderHome(){
- crumb('<b>Trang chủ</b>');
- const servo=MODULES.filter(m=>m.category!=='inverter').length;
- const inverters=MODULES.filter(m=>m.category==='inverter').length;
- const machineFaults=MACHINES.reduce((n,m)=>n+m.faults.length,0);
- const partCount=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
- app.innerHTML=
-  '<div class="eyebrow">REPAIR KNOWLEDGE BASE</div>'+
-  '<h1>Tra cứu kỹ thuật sửa chữa</h1>'+
-  '<p class="lead">Chọn nhóm thiết bị để tra cứu model, pan lỗi, manual, datasheet và linh kiện liên quan.</p>'+
-  '<div class="search"><input id="q" placeholder="Tìm model, mã lỗi, linh kiện, alarm..." autocomplete="off"></div>'+
+ topbar('Repair Handbook 247',null);
+ const totalF=MODULES.reduce((n,m)=>n+m.cases.length,0)+MACHINES.reduce((n,m)=>n+m.faults.length,0);
+ app.innerHTML='<div class="hero"><div class="eyebrow">REPAIR HANDBOOK 247</div><h1>Sổ tay sửa chữa</h1><p class="lead">Chọn một mục để tra cứu. Vào từng mục sẽ có danh sách các dòng máy, thiết bị và linh kiện.</p></div>'+
+  '<div class="search"><span class="sIcon">⌕</span><input id="q" type="search" placeholder="Tìm mã lỗi, tên máy, linh kiện..." autocomplete="off" enterkeyhint="search"></div>'+
   '<div id="sRes"></div>'+
-  '<div id="homeCategories" class="home-categories">'+
-   '<a class="home-category" href="#/modules/servo"><span class="category-icon">◈</span><span><b>Servo</b><small>'+servo+' dòng thiết bị</small></span></a>'+
-   '<a class="home-category" href="#/modules/inverters"><span class="category-icon">▤</span><span><b>Biến tần</b><small>'+inverters+' dòng thiết bị</small></span></a>'+
-   '<a class="home-category" href="#/machines"><span class="category-icon">⚙</span><span><b>Máy đồng bộ</b><small>'+MACHINES.length+' máy · '+machineFaults+' pan bệnh</small></span></a>'+
-   '<a class="home-category" href="#/parts"><span class="category-icon">◇</span><span><b>Linh kiện & phụ kiện</b><small>'+partCount+' mục đang lưu</small></span></a>'+
-  '</div>'+
-  '<div class="mobile-section-title">TRA CỨU NHANH</div>'+
-  '<div class="panel"><p style="margin:0 0 5px"><b>Thư viện kỹ thuật Repair Handbook</b></p><p class="muted" style="margin:0;font-size:13px">Chọn từng nhóm để mở danh sách model. Trong hồ sơ model có các mục pan bệnh, manual tiếng Việt, PDF gốc, datasheet và linh kiện tương thích. Dữ liệu chưa có sẽ được ghi rõ, không tự điền thông số chưa xác minh.</p></div>'+
-  '<div class="foot">REPAIR HANDBOOK 247 · '+MODULES.length+' module · '+MACHINES.length+' máy</div>';
+  '<div id="homeBody"><h2 class="secTitle">Danh mục</h2><div class="cats">'+CATS.map(c=>{
+    const n=c.kind==='parts'?allParts().length:catItems(c).length;
+    return '<a class="cat" href="#/c/'+c.id+'"><span class="ci">'+c.icon+'</span><b>'+esc(c.name)+'</b><span class="meta">'+esc(c.sub)+'</span><span class="cnt">'+(c.kind==='parts'?n+' linh kiện':n+' dòng · '+catFaultCount(c)+' pan lỗi')+'</span></a>';
+  }).join('')+'</div>'+
+  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện. <a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>';
  const q=$('#q');
  q.oninput=()=>drawSearch(q.value.trim());
- drawSearch('');
 }
 
 function drawSearch(q){
- const box=$('#sRes'),home=document.getElementById('homeCategories');
- if(!q){box.innerHTML='';if(home)home.style.display='';return}
- if(home)home.style.display='none';
- const nq=norm(q);let rows='',n=0;
- MACHINES.forEach(m=>{
-  m.faults.forEach(f=>{if(norm(faultText(f)).includes(nq)){n++;rows+='<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>'}});
-  m.datasheets.forEach(d=>{if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/m/'+m.id+'/datasheets"><div><b>'+esc(d.name)+'</b><span class="meta">'+esc(m.name)+' · datasheet · '+esc(d.pn)+'</span></div><span class="tag dim">Datasheet</span></a>'}});
- });
+ const box=$('#sRes'),body=$('#homeBody');
+ if(!q){box.innerHTML='';body.hidden=false;return}
+ body.hidden=true;
+ const nq=norm(q);
+ const rows=[];
  MODULES.forEach(m=>{
-  if(norm([m.name,m.maker,m.summary].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/faults"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.maker)+' · '+(m.category==='inverter'?'Biến tần':'Servo')+'</span></div><span class="tag dim">Model</span></a>'}
-  m.cases.forEach(c=>{if(norm([c.title,c.code,c.summary,(c.causes||[]).join(' '),(c.checks||[]).join(' ')].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(c.code)+'</span></div>'+tagOf(c.state)+'</a>'}});
-  (m.datasheets||[]).forEach(d=>{if(norm([d.name,d.title,d.pn,d.maker,d.use].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/datasheets"><div><b>'+esc(d.name||d.title)+'</b><span class="meta">'+esc(m.name)+' · Datasheet</span></div><span class="tag dim">Datasheet</span></a>'}});
-  (m.relatedParts||m.parts||[]).forEach(p=>{if(norm([p.name,p.title,p.pn,p.maker,p.use,p.compatibility].join(' ')).includes(nq)){n++;rows+='<a class="fcard" href="#/modules/'+m.id+'/parts"><div><b>'+esc(p.name||p.title)+'</b><span class="meta">'+esc(m.name)+' · Linh kiện</span></div><span class="tag dim">Phụ kiện</span></a>'}});
+  if(norm([m.name,m.maker,m.kind,m.summary].join(' ')).includes(nq))rows.push('<a class="item" href="#/modules/'+m.id+'"><div class="txt"><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.maker)+' · '+esc(m.kind)+'</span></div><span class="tag info">Thiết bị</span></a>');
+  m.cases.forEach(c=>{if(norm(faultText(c)).includes(nq))rows.push('<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(c.code)+'</span></div>'+tagOf(c.state)+'</a>')});
  });
- box.innerHTML='<p class="muted" style="font-size:13px">'+(n?'Tìm thấy '+n+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+(rows?'<div class="flist">'+rows+'</div>':'');
+ MACHINES.forEach(m=>{
+  if(norm([m.name,m.model,m.desc].join(' ')).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'"><div class="txt"><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="tag info">Máy</span></a>');
+  m.faults.forEach(f=>{if(norm(faultText(f)).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>')});
+  (m.datasheets||[]).forEach(d=>{if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span></div><span class="tag dim">Linh kiện</span></a>')});
+ });
+ box.innerHTML='<p class="muted" style="font-size:13px">'+(rows.length?'Tìm thấy '+rows.length+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+(rows.length?'<div class="list">'+rows.join('')+'</div>':'');
 }
 
-function renderModules(category){
- const isInverter=category==='inverters';
- const title=isInverter?'Biến tần':'Servo';
- const items=MODULES.filter(m=>isInverter?m.category==='inverter':m.category!=='inverter');
- crumb('<a href="#/">Trang chủ</a> / <b>'+title+'</b>');
- app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN THIẾT BỊ</div><h1>'+title+'</h1><p class="lead">Chọn đúng hãng và model trên nameplate để mở hồ sơ kỹ thuật.</p>'+
- '<div class="library-search"><input id="moduleSearch" placeholder="Tìm hãng, model, mã thiết bị..." autocomplete="off"></div>'+
- '<div class="counts" style="margin:0 0 12px"><span><b>'+items.length+'</b> dòng thiết bị</span><span>Chọn model để xem hồ sơ kỹ thuật</span></div>'+
- '<div class="grid machines" id="moduleCards"></div>';
- const draw=q=>{
-  const nq=norm(q);
-  const rows=items.filter(m=>!nq||norm([m.name,m.maker,m.kind,m.summary].join(' ')).includes(nq));
-  $('#moduleCards').innerHTML=rows.length?rows.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu</span></div></a>').join(''):'<div class="empty">Không tìm thấy model phù hợp.</div>';
- };
- $('#moduleSearch').oninput=e=>draw(e.target.value.trim());
- draw('');
-}
-function renderMachineLibrary(){
- crumb('<a href="#/">Trang chủ</a> / <b>Máy đồng bộ</b>');
- app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN THIẾT BỊ</div><h1>Máy đồng bộ</h1><p class="lead">Danh sách máy và hệ thống đã có hồ sơ kỹ thuật trong Repair Handbook.</p><div class="library-search"><input id="machineSearch" placeholder="Tìm tên máy, model..." autocomplete="off"></div><div id="machineCards" class="grid machines"></div>';
- const draw=q=>{
-  const nq=norm(q),rows=MACHINES.filter(m=>!nq||norm([m.name,m.model,m.desc].join(' ')).includes(nq));
-  $('#machineCards').innerHTML=rows.length?rows.map(m=>'<a class="card" href="#/m/'+m.id+'"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="icon">'+esc(m.icon||'⚙')+'</span></div><p class="muted" style="margin:9px 0 0;font-size:13px">'+esc(m.desc||'')+'</p><div class="counts"><span><b>'+m.faults.length+'</b> pan bệnh</span><span><b>'+m.manuals.length+'</b> manual</span><span><b>'+m.datasheets.length+'</b> datasheet</span></div></a>').join(''):'<div class="empty">Chưa có máy phù hợp.</div>';
- };
- $('#machineSearch').oninput=e=>draw(e.target.value.trim());
- draw('');
+/* ---------- DANH MỤC ---------- */
+function renderCategory(id){
+ const cat=CATS.find(c=>c.id===id);if(!cat)return renderHome();
+ topbar(cat.name,'#/');
+ let inner='';
+ if(cat.kind==='parts'){
+  const parts=allParts();
+  inner=parts.length?'<div class="list">'+parts.map(({m,d})=>'<a class="item" href="#/m/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p>'+esc(d.use||'')+'</p></div><span class="go">›</span></a>').join('')+'</div>':'<div class="empty">Chưa có linh kiện.</div>';
+ }else{
+  const items=catItems(cat);
+  inner=items.length?'<div class="list">'+items.map(x=>x.faults
+   ?'<a class="item" href="#/m/'+x.id+'"><div class="txt"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.model||'')+'</span><p>'+x.faults.length+' pan bệnh · '+x.manuals.length+' manual · '+(x.datasheets||[]).length+' linh kiện</p></div><span class="go">›</span></a>'
+   :'<a class="item" href="#/modules/'+x.id+'"><div class="txt"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.maker)+' · '+esc(x.kind)+'</span><p>'+x.cases.length+' pan bệnh · '+(docsOf(x).length+1)+' tài liệu</p></div><span class="go">›</span></a>'
+  ).join('')+'</div>':'<div class="empty">Danh mục này sẽ được cập nhật.</div>';
+ }
+ app.innerHTML='<div class="hero"><div class="eyebrow">DANH MỤC · '+catItems(cat).length+' DÒNG</div><h1>'+esc(cat.name)+'</h1><p class="lead">'+(cat.kind==='parts'?allParts().length+' linh kiện, phụ kiện có datasheet. Chạm vào một mã để xem thông số, tài liệu và pan bệnh liên quan.':'Chọn một dòng để xem pan lỗi, manual tiếng Việt, manual gốc và tài liệu PDF liên quan.')+'</p></div>'+inner;
 }
 
+/* ---------- MODULE: SERVO / BIẾN TẦN ---------- */
+function docCard(d,id){
+ const pdf=isPdf(d.url);
+ return '<div class="panel docCard"><div class="doc"><div class="txt"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub||'')+'</span></div><span class="tag info">'+(pdf?'PDF':'Liên kết')+'</span></div><div class="act">'+
+  (pdf?'<button class="btn primary" type="button" data-pdf="'+id+'">Xem PDF</button>':'')+
+  '<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+(pdf?'Mở tab mới ↗':'Mở liên kết ↗')+'</a>'+
+  (pdf?'<a class="btn" href="'+esc(d.url)+'" download>Tải về</a>':'')+
+  '</div></div>';
+}
+function pdfViewerHtml(){
+ return '<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div class="txt"><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem PDF · file gốc trong repo</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a> hoặc <a id="modulePdfDownload">tải PDF về máy</a>.</p></div>';
+}
 function renderModule(m,tab){
- const docsCount=(m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length;
- const datasheets=m.datasheets||[];
- const relatedParts=m.relatedParts||m.parts||[];
+ const docs=docsOf(m);
+ const parts=m.datasheets||[];
  const tabs=[
   {id:'faults',label:'Pan lỗi',n:m.cases.length},
-  {id:'manuals',label:'Manual',n:docsCount},
-  {id:'datasheets',label:'Datasheet',n:datasheets.length},
-  {id:'parts',label:'Linh kiện',n:relatedParts.length},
+  {id:'manuals',label:'Manual',n:docs.length},
+  {id:'parts',label:'Linh phụ kiện',n:parts.length},
   {id:'info',label:'Thông tin',n:m.features.length}
  ];
- const category=m.category==='inverter'?'inverters':'servo';
- const categoryTitle=category==='inverters'?'Biến tần':'Servo';
- crumb('<a href="#/modules/'+category+'">'+categoryTitle+'</a> / <b>'+esc(m.name)+'</b>');
+ topbar(m.name,m.category==='inverter'?'#/c/inverter':'#/c/servo');
  let body='';
- let docs=[];
  if(tab==='manuals'){
-  docs=[
-   {title:m.manualTitle||'User Manual gốc (English)',sub:m.manualSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfManual',url:m.manual},
-   ...(m.catalog?[{title:m.catalogTitle||'Catalogue gốc (English)',sub:m.catalogSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfCatalog',url:m.catalog}]:[])
-  ].concat((m.extraDocs||[]).map((d,i)=>({title:d.title,sub:d.sub,id:'modulePdfExtra'+i,url:d.url}))).filter(d=>d.url);
-  body='<div class="panel manual-reader"><div class="doc"><div><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên English keywords, alarm code, parameter và terminal</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi||'#')+'" target="_blank" rel="noopener">Mở file Markdown ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
-  '<div class="mobile-section-title">TÀI LIỆU GỐC VÀ PDF LIÊN QUAN</div><div class="grid">'+docs.map(d=>'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span></div><span class="tag info">PDF</span></div><div class="act"><button class="btn primary" type="button" id="'+d.id+'">Xem PDF trên web</button></div></div>').join('')+
-  (m.software?'<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>Phần mềm / công cụ</b><span class="meta">Liên kết tải xuống tham khảo; kiểm tra nguồn và phiên bản trước khi cài đặt</span></div><span class="tag info">Công cụ</span></div><div class="act"><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div></div>':'')+'</div>';
- }else if(tab==='datasheets'){
-  docs=datasheets.filter(d=>d.url).map((d,i)=>({title:d.title||d.name||'Datasheet '+(i+1),sub:d.sub||d.maker||'Tài liệu thông số kỹ thuật',id:'modulePdfDatasheet'+i,url:d.url}));
-  body=datasheets.length?'<div class="grid">'+datasheets.map((d,i)=>'<div class="card"><b>'+esc(d.title||d.name||'Datasheet')+'</b><span class="meta">'+esc(d.maker||d.sub||'')+(d.pn?' · Part No: '+esc(d.pn):'')+'</span>'+(d.use||d.note?'<p class="muted" style="font-size:13px;margin:8px 0">'+esc(d.use||d.note)+'</p>':'')+(d.specs&&d.specs.length?'<ul>'+d.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(d.url?'<div class="act"><button class="btn primary" id="modulePdfDatasheet'+i+'" type="button">Xem PDF trên web</button><a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">Mở trực tiếp ↗</a></div>':'')+(d.source?'<p class="meta">Nguồn: '+esc(d.source)+'</p>':'')+'</div>').join('')+'</div>':'<div class="empty">Chưa có datasheet được xác minh cho model này. Khi bổ sung sẽ ghi rõ mã model, revision, thông số định mức và nguồn tài liệu hãng.</div>';
+  body='<div class="panel"><div class="doc"><div class="txt"><h2>Manual tiếng Việt</h2><span class="meta">Bản dịch diễn giải · giữ nguyên từ khóa, mã lỗi và tham số tiếng Anh</span></div><span class="tag ok">Bản dịch</span></div><div class="act"><button class="btn primary" type="button" id="toggleModuleManualVi">Xem bản dịch tiếng Việt</button><a class="btn" href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở file .md ↗</a></div><div id="moduleManualVi" class="manual-content" hidden><p class="muted">Đang tải nội dung manual tiếng Việt…</p></div></div>'+
+   '<h2 class="secTitle">Manual gốc &amp; PDF liên quan</h2>'+
+   '<div class="list">'+docs.map((d,i)=>docCard(d,'doc'+i)).join('')+'</div>'+
+   '<div class="panel"><h3>Phần mềm / công cụ</h3><p class="muted" style="margin:0 0 10px;font-size:13px">Liên kết tham khảo; kiểm tra nguồn và phiên bản trước khi cài.</p><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div>'+
+   pdfViewerHtml();
  }else if(tab==='parts'){
-  body=relatedParts.length?'<div class="grid">'+relatedParts.map(p=>'<div class="card"><b>'+esc(p.name||p.title||'Linh kiện / phụ kiện')+'</b><span class="meta">'+esc(p.maker||p.type||'')+(p.pn?' · Part No: '+esc(p.pn):'')+'</span>'+(p.use||p.compatibility?'<p class="muted" style="font-size:13px;margin:8px 0">'+esc(p.use||p.compatibility)+'</p>':'')+(p.specs&&p.specs.length?'<ul>'+p.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(p.links&&p.links.length?'<div class="chips">'+p.links.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>').join('')+'</div>':'')+(p.source?'<p class="meta">Nguồn: '+esc(p.source)+'</p>':'')+(p.caution?'<div class="panel safe" style="margin-top:10px"><p>'+esc(p.caution)+'</p></div>':'')+'</div>').join('')+'</div>':'<div class="empty">Chưa có danh sách linh kiện / phụ kiện được xác minh cho model này. Khi bổ sung sẽ ghi mã part number, model tương thích, thông số và nguồn hãng để tránh chọn nhầm.</div>';
+  body=parts.length?'<div class="list">'+parts.map(d=>'<a class="item" href="#/modules/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p>'+esc(d.use||'')+'</p></div><span class="tag dim">Datasheet</span></a>').join('')+'</div>'
+   :'<div class="empty">Chưa có linh kiện / phụ kiện cho dòng này.</div>';
  }else if(tab==='info'){
   body='<div class="panel"><h3>Đặc điểm / phạm vi tài liệu</h3><ul>'+m.features.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
-  '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
+   '<div class="panel safe"><h3>Quy tắc trước khi đo kiểm</h3><ul><li>Đọc đủ mã drive và motor trên nameplate, bao gồm voltage class, công suất và suffix.</li><li>Đối chiếu sơ đồ đấu dây và revision manual đúng model.</li><li>Ghi lại alarm và lịch sử lỗi trước khi reset.</li><li>Không bypass E-stop/limit, không thay đổi parameter bảo vệ để che lỗi.</li></ul></div>';
  }else{
-  body='<div class="search"><input id="mfq" placeholder="Lọc pan lỗi, alarm code, keyword..." autocomplete="off"></div><div class="flist" id="moduleFaultList"></div>';
+  body='<div class="search"><span class="sIcon">⌕</span><input id="mfq" type="search" placeholder="Lọc pan lỗi, mã alarm..." autocomplete="off"></div><div class="list" id="moduleFaultList"></div>';
  }
- const viewer=(tab==='manuals'||tab==='datasheets')?'<div class="panel pdf-viewer-panel" id="modulePdfViewer" hidden><div class="doc"><div><b id="modulePdfTitle">Tài liệu PDF</b><span class="meta">Trình xem PDF nhúng</span></div><button class="btn" type="button" id="closeModulePdf">Đóng</button></div><iframe id="modulePdfFrame" title="Technical document PDF viewer" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe><p class="muted pdf-fallback">Nếu khung xem không tải được, <a id="modulePdfDirect" target="_blank" rel="noopener">mở PDF trực tiếp</a> hoặc <a id="modulePdfDownload">tải PDF về máy</a>.</p></div>':'';
- app.innerHTML='<a class="back" href="#/modules/'+category+'">← Quay lại '+categoryTitle+'</a>'+
-  '<div class="head"><div><div class="eyebrow">'+esc(m.maker)+' · '+(m.category==='inverter'?'BIẾN TẦN':'SERVO')+'</div><h1>'+esc(m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.summary)+'</p></div></div>'+
-  '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/modules/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+body+viewer;
- if(tab==='faults'){
-  drawModuleFaults(m,'');
-  $('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());
- }
- if(tab==='manuals'){
-  const viButton=document.querySelector('#toggleModuleManualVi');
-  const viPanel=document.querySelector('#moduleManualVi');
-  let viLoaded=false;
-  viButton.addEventListener('click',()=>{
-   const willShow=viPanel.hidden;
-   viPanel.hidden=!willShow;
-   viButton.textContent=willShow?'Thu gọn bản dịch tiếng Việt':'Xem bản dịch tiếng Việt';
-   if(willShow&&!viLoaded){loadModuleManual(m);viLoaded=true;}
-  });
- }
- if(tab==='manuals'||tab==='datasheets'){
-  const openPdf=(url,title)=>{
-   const panel=document.querySelector('#modulePdfViewer'),frame=document.querySelector('#modulePdfFrame');
-   if(!panel||!frame)return;
-   document.querySelector('#modulePdfTitle').textContent=title;
-   document.querySelector('#modulePdfDirect').href=url;
-   const dl=document.querySelector('#modulePdfDownload');dl.href=url;dl.download=url.split('/').pop();
-   frame.src=url;panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
-  };
-  docs.forEach(d=>document.querySelector('#'+d.id)?.addEventListener('click',()=>openPdf(d.url,d.title)));
-  document.querySelector('#closeModulePdf')?.addEventListener('click',()=>{
-   document.querySelector('#modulePdfFrame').src='about:blank';
-   document.querySelector('#modulePdfViewer').hidden=true;
-  });
- }
+ app.innerHTML='<div class="hero"><div class="eyebrow">'+esc(m.maker)+' · '+esc(m.kind)+'</div><h1>'+esc(m.name)+'</h1><p class="muted" style="margin:0">'+esc(m.summary)+'</p></div>'+
+  '<nav class="tabs">'+tabs.map(t=>'<a class="tab'+(t.id===tab?' on':'')+'" href="#/modules/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</nav>'+body;
+ if(tab==='faults'){drawModuleFaults(m,'');$('#mfq').oninput=e=>drawModuleFaults(m,e.target.value.trim());}
+ if(tab==='manuals')bindModuleManuals(m,docs);
 }
-
+function bindPdfViewer(docs){
+ const panel=$('#modulePdfViewer'),frame=$('#modulePdfFrame');
+ if(!panel||!frame)return;
+ docs.forEach((d,i)=>{
+  const btn=document.querySelector('[data-pdf="doc'+i+'"]');
+  if(!btn)return;
+  btn.addEventListener('click',()=>{
+   $('#modulePdfTitle').textContent=d.title;
+   $('#modulePdfDirect').href=d.url;
+   const dl=$('#modulePdfDownload');dl.href=d.url;dl.download=d.url.split('/').pop();
+   frame.src=d.url;panel.hidden=false;
+   panel.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+ });
+ document.querySelector('#closeModulePdf').addEventListener('click',()=>{
+  frame.src='about:blank';panel.hidden=true;
+ });
+}
+function bindModuleManuals(m,docs){
+ const viButton=$('#toggleModuleManualVi'),viPanel=$('#moduleManualVi');
+ let loaded=false;
+ viButton.addEventListener('click',()=>{
+  const show=viPanel.hidden;
+  viPanel.hidden=!show;
+  viButton.textContent=show?'Thu gọn bản dịch tiếng Việt':'Xem bản dịch tiếng Việt';
+  if(show&&!loaded){loadModuleManual(m);loaded=true;}
+ });
+ bindPdfViewer(docs);
+}
 function mdInline(text){
  return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1 ↗</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\x60([^\x60]+)\x60/g,'<code>$1</code>');
 }
@@ -1989,171 +1854,124 @@ function renderMarkdownManual(source){
 }
 function loadModuleManual(m){
  const el=$('#moduleManualVi');if(!el)return;
- const path=m.manualVi;
- fetch(path).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML=renderMarkdownManual(md)}).catch(()=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML='<p class="muted">Chưa tải được bản dịch. Có thể mở file Markdown riêng bằng liên kết bên dưới.</p>'});
+ fetch(m.manualVi).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML=renderMarkdownManual(md)}).catch(()=>{if($('#moduleManualVi'))$('#moduleManualVi').innerHTML='<p class="muted">Chưa tải được bản dịch. Có thể mở file Markdown riêng bằng liên kết bên dưới.</p>'});
 }
 function drawModuleFaults(m,q){
  const nq=norm(q);
  const rows=m.cases.filter(c=>!nq||norm(faultText(c)).includes(nq));
- $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="fcard" href="#/modules/'+m.id+'/f/'+c.id+'"><div><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · '+esc(STATES[c.state]?.t||'Cần đối chiếu manual')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(c.summary)+'</p></div>'+tagOf(c.state)+'</a>').join(''):'<div class="empty">Không có pan lỗi nào khớp.</div>';
+ $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · Mã theo tài liệu hãng</span><p>'+esc(c.summary)+'</p></div>'+tagOf(c.state)+'</a>').join(''):'<div class="empty">Không có pan bệnh nào khớp.</div>';
 }
 function renderModuleFault(m,c){
  if(!c){renderModule(m,'faults');return}
- crumb('<a href="#/modules">Danh sách module</a> / <a href="#/modules/'+m.id+'/faults">'+esc(m.name)+'</a> / <b>'+esc(c.code)+'</b>');
- app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Danh sách pan bệnh '+esc(m.name)+'</a><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin-bottom:18px">'+tagOf(c.state)+'</p>'+
- verificationPanel(c)+
+ topbar(m.name+' · '+c.code,'#/modules/'+m.id+'/faults');
+ app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(c.state)+'</p></div>'+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  (c.fixes&&c.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+c.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
- '<div class="panel safe"><h3>Lưu ý an toàn</h3><p>'+esc(c.safe)+'</p></div><div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Mở User Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Mở bản dịch tiếng Việt ↗</a></div></div>'+
- '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':c.state==='test'?'Bài kiểm tra được xây dựng theo quy trình trong manual; không thay thế đo kiểm trên thiết bị thực tế.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
-}
-function renderParts(){
- crumb('<a href="#/">Trang chủ</a> / <b>Linh kiện & phụ kiện</b>');
- const machineCount=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
- const moduleCount=MODULES.reduce((n,m)=>n+(m.datasheets||[]).length+(m.relatedParts||m.parts||[]).length,0);
- let h='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN PHỤ TÙNG</div><h1>Linh kiện & phụ kiện</h1>'+
-  '<p class="lead">'+(machineCount+moduleCount)+' mục dữ liệu đang có. Luôn đối chiếu part number, revision và model tương thích trước khi đặt hàng hoặc thay thế.</p>'+
-  '<div class="library-search"><input id="partsSearch" placeholder="Tìm tên linh kiện, part number, hãng..." autocomplete="off"></div><div id="partsResults"></div>';
- const rows=[];
- MACHINES.forEach(m=>m.datasheets.forEach(d=>rows.push({owner:m.name,href:'#/m/'+m.id+'/datasheets',name:d.name,maker:d.maker,pn:d.pn,use:d.use,type:'Linh kiện máy'})));
- MODULES.forEach(m=>{
-  (m.datasheets||[]).forEach(d=>rows.push({owner:m.name,href:'#/modules/'+m.id+'/datasheets',name:d.name||d.title,maker:d.maker,pn:d.pn,use:d.use||d.note,type:'Datasheet'}));
-  (m.relatedParts||m.parts||[]).forEach(p=>rows.push({owner:m.name,href:'#/modules/'+m.id+'/parts',name:p.name||p.title,maker:p.maker,pn:p.pn,use:p.use||p.compatibility,type:'Phụ kiện module'}));
- });
- const draw=q=>{
-  const nq=norm(q),found=rows.filter(d=>!nq||norm([d.owner,d.name,d.maker,d.pn,d.use,d.type].join(' ')).includes(nq));
-  $('#partsResults').innerHTML=found.length?'<div class="counts"><b>'+found.length+'</b> mục phù hợp</div><div class="flist">'+found.map(d=>'<a class="fcard" href="'+d.href+'"><div><b>'+esc(d.name||'Linh kiện chưa đặt tên')+'</b><span class="meta">'+esc(d.owner)+' · '+esc(d.type)+' · '+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(d.use||'')+'</p></div><span class="tag dim">'+esc(d.type)+'</span></a>').join('')+'</div>':'<div class="empty">Chưa có dữ liệu phù hợp. Các mã linh kiện sẽ được bổ sung khi có datasheet hoặc parts list xác nhận từ hãng.</div>';
- };
- app.innerHTML=h;
- $('#partsSearch').oninput=e=>draw(e.target.value.trim());
- draw('');
+ '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(c.safe)+'</p></div>'+
+ '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Bản dịch tiếng Việt ↗</a><a href="#/modules/'+m.id+'/manuals">Tất cả tài liệu</a></div></div>'+
+ '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
 }
 
-function renderSimplePage(title,description,backLabel,backHref){
- crumb('<a href="#/">Danh sách máy</a> / <b>'+esc(title)+'</b>');
- app.innerHTML='<a class="back" href="'+backHref+'">← '+backLabel+'</a>'+
-  '<div class="eyebrow">REPAIR HANDBOOK</div><h1>'+title+'</h1>'+
-  '<p class="lead">'+description+'</p>'+
-  '<div class="empty">Danh mục này sẽ được cập nhật trong các phiên bản tiếp theo.</div>';
+/* ---------- MÁY ---------- */
+function renderMachine(m,tab){
+ const parts=m.datasheets||[];
+ const tabs=[
+  {id:'faults',label:'Pan lỗi',n:m.faults.length},
+  {id:'manuals',label:'Manual',n:m.manuals.length},
+  {id:'parts',label:'Linh phụ kiện',n:parts.length}
+ ];
+ topbar(m.name,'#/c/machine');
+ let body='';
+ if(tab==='manuals'){
+  body=m.manuals.length?'<div class="list">'+m.manuals.map(d=>
+   '<div class="panel docCard"><div class="doc"><div class="txt"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.note)+'</p></div><span class="tag '+(d.act?'ok':'dim')+'">'+esc(d.status||'')+'</span></div>'+
+   (d.act?'<div class="act"><a class="btn primary" href="'+esc(d.act)+'" target="_blank" rel="noopener">'+esc(d.actLabel||'Mở tài liệu')+' ↗</a></div>':'')+'</div>'
+  ).join('')+'</div>':'<div class="empty">Chưa có manual cho máy này.</div>';
+ }else if(tab==='parts'){
+  body=parts.length?'<div class="list">'+parts.map(d=>'<a class="item" href="#/m/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p>'+esc(d.use||'')+'</p></div><span class="tag dim">Datasheet</span></a>').join('')+'</div>':'<div class="empty">Chưa có linh kiện cho máy này.</div>';
+ }else{
+  body='<div class="search"><span class="sIcon">⌕</span><input id="fq" type="search" placeholder="Lọc pán bệnh trong máy này..." autocomplete="off"></div><div class="list" id="flist"></div>';
+ }
+ app.innerHTML='<div class="hero"><div class="eyebrow">MÁY ĐỒNG BỘ</div><h1>'+esc(m.name)+'</h1><p class="meta">'+esc(m.model||'')+'</p><p class="muted" style="margin:8px 0 0">'+esc(m.desc||'')+'</p></div>'+
+  '<nav class="tabs">'+tabs.map(t=>'<a class="tab'+(t.id===tab?' on':'')+'" href="#/m/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</nav>'+body;
+ if(tab==='faults'){drawFaults(m,'');$('#fq').oninput=e=>drawFaults(m,e.target.value.trim());}
 }
+function drawFaults(m,q){
+ const nq=norm(q);
+ const list=m.faults.filter(f=>!nq||norm(faultText(f)).includes(nq));
+ $('#flist').innerHTML=list.length?list.map(f=>
+  '<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(f.state==='confirmed'?'Từ kinh nghiệm thực tế':'Ghi sẵn từ manual / datasheet')+'</span><p>'+esc(f.summary)+'</p></div>'+tagOf(f.state)+'</a>'
+ ).join(''):'<div class="empty">Không có pán bệnh nào khớp.</div>';
+}
+function renderFault(m,f){
+ if(!f){renderMachine(m,'faults');return}
+ topbar(m.name+' · '+f.code,'#/m/'+m.id);
+ const parts=(f.parts||[]).filter(p=>(m.datasheets||[]).some(d=>d.id===p));
+ app.innerHTML=
+  '<a class="back" href="#/m/'+m.id+'">← Pan lỗi của '+esc(m.name)+'</a>'+
+  '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(f.state)+'</p></div>'+
+  '<div class="cols">'+
+   '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+   '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
+  '</div>'+
+  (f.fixes&&f.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+f.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
+  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(f.safe)+'</p></div>'+
+  (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="list">'+parts.map(p=>'<a class="item" href="#/m/'+m.id+'/d/'+p+'"><div class="txt"><b>'+esc(partName(m,p))+'</b><span class="meta">Mở datasheet linh kiện</span></div><span class="go">›</span></a>').join('')+'</div></div>':'')+
+  '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
+  '<p class="muted" style="font-size:13px">'+(f.state==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
+}
+
+/* ---------- CHI TIẾT LINH KIỆN / DATASHEET ---------- */
+function renderDatasheet(owner,d,scope){
+ const base=scope==='m'?'#/m/'+owner.id:'#/modules/'+owner.id;
+ topbar(d.name,base+'/parts');
+ const rel=scope==='m'?owner.faults.filter(f=>(f.parts||[]).includes(d.id)):[];
+ app.innerHTML=
+  '<a class="back" href="'+base+'/parts">← Linh phụ kiện · '+esc(owner.name)+'</a>'+
+  '<div class="hero"><div class="eyebrow">'+esc(owner.name)+' · LINH PHỤ KIỆN</div><h1>'+esc(d.name)+'</h1><p class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</p></div>'+
+  (d.use?'<div class="panel"><h3>Sử dụng</h3><p style="margin:0">'+esc(d.use)+'</p></div>':'')+
+  (d.status?'<div class="panel"><h3>Mức độ xác minh</h3><p style="margin:0">'+esc(d.status)+'</p></div>':'')+
+  (d.specs&&d.specs.length?'<div class="panel"><h3>Thông số kỹ thuật</h3><ul>'+d.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+
+  (d.links&&d.links.length?'<div class="panel"><h3>Datasheet &amp; tài liệu liên quan</h3><div class="links">'+d.links.map(x=>'<a class="btn" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>').join('')+'</div></div>':'')+
+  (d.caution?'<div class="panel safe"><h3>Lưu ý khi thay / đo</h3><p style="margin:0">'+esc(d.caution)+'</p></div>':'')+
+  (rel.length?'<div class="panel"><h3>Pan bệnh liên quan</h3><div class="list">'+rel.map(f=>'<a class="item" href="#/m/'+owner.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+'</span></div><span class="go">›</span></a>').join('')+'</div></div>':'')+
+  (d.source?'<p class="muted" style="font-size:13px">Căn cứ: '+esc(d.source)+'</p>':'');
+}
+
+/* ---------- GIỚI THIỆU ---------- */
 function renderAbout(){
- crumb('<b>Giới thiệu</b>');
- app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a>'+
-  '<div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1>'+
+ topbar('Giới thiệu','#/');
+ app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="hero"><div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1></div>'+
   '<div class="panel"><h2>REPAIR HANDBOOK</h2><p class="muted" style="margin:8px 0 0">Sổ tay tra cứu kỹ thuật, module, linh kiện và hỗ trợ chẩn đoán sửa chữa máy móc. Nội dung được xây dựng từ tài liệu kỹ thuật, dữ liệu linh kiện và kinh nghiệm kiểm tra thực tế; các tình huống chưa xác nhận sẽ được ghi rõ là gợi ý tham khảo.</p></div>'+
   '<div class="panel"><h3>Thông tin liên hệ</h3><p>Điện thoại: <a href="tel:0912500396">0912500396</a></p><p style="margin:0">Email: <a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></p></div>';
 }
 
-/* ---------- TRANG MÁY ---------- */
-function renderMachine(m,tab){
-  const tabs=[
-    {id:'faults',label:'Pán bệnh',n:m.faults.length},
-    {id:'manuals',label:'Manual',n:m.manuals.length},
-    {id:'datasheets',label:'Datasheet',n:m.datasheets.length}
-  ];
-  crumb('<a href="#/">Danh sách máy</a> / <b>'+esc(m.name)+'</b>');
-  let body='';
-  if(tab==='manuals'){
-    body=m.manuals.length?'<div class="grid">'+m.manuals.map(d=>
-      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.note)+'</p></div><span class="tag '+(d.act?'ok':'dim')+'">'+esc(d.status||'')+'</span></div>'+
-      (d.act?'<div class="act"><a class="btn primary" href="'+esc(d.act)+'" target="_blank" rel="noopener">'+esc(d.actLabel||'Mở tài liệu')+' →</a></div>':'')+'</div>'
-    ).join('')+'</div>':'<div class="empty">Chưa có manual cho máy này.</div>';
-  }else if(tab==='datasheets'){
-    body=m.datasheets.length?'<div class="grid">'+m.datasheets.map(d=>
-      '<div class="card"><div class="doc"><div style="min-width:0;flex:1"><b>▤ '+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.use)+'</p></div><span class="tag info">Thông số tham khảo</span></div>'+
-      (d.status?'<p class="meta" style="margin:10px 0">'+esc(d.status)+'</p>':'')+
-      (d.specs&&d.specs.length?'<h3 style="margin-top:12px">Thông số kỹ thuật</h3><ul style="margin:0;padding-left:20px">'+d.specs.map(x=>'<li style="margin:5px 0;font-size:13.5px">'+esc(x)+'</li>').join('')+'</ul>':'')+
-      (d.links&&d.links.length?'<div class="chips">'+d.links.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.label)+' ↗</a>').join('')+'</div>':'')+
-      (d.caution?'<div class="panel safe" style="margin:12px 0 0;padding:12px 14px"><h3>Lưu ý khi thay / đo</h3><p style="margin:0;font-size:13px">'+esc(d.caution)+'</p></div>':'')+
-      (d.source?'<p class="meta" style="margin-top:10px">Căn cứ: '+esc(d.source)+'</p>':'')+
-      '</div>'
-    ).join('')+'</div>':'<div class="empty">Chưa có datasheet cho máy này.</div>';
-  }else{
-    body='<div class="search"><input id="fq" placeholder="Lọc pán bệnh trong máy này... (không cần dấu)" autocomplete="off"></div><div class="flist" id="flist"></div>';
-  }
-  app.innerHTML=
-    (tab==='faults'?'<a class="back" href="#/">← Quay lại danh sách máy</a>':'<a class="back" href="#/m/'+m.id+'">← Quay lại pán bệnh</a>')+
-    '<div class="head"><div><div class="eyebrow">'+esc(m.name)+'</div><h1>'+esc(m.model||m.name)+'</h1><p class="muted" style="max-width:760px;margin:0">'+esc(m.desc||'')+'</p></div></div>'+
-    '<div class="tabs">'+tabs.map(t=>'<a class="tab '+(t.id===tab?'on':'')+'" href="#/m/'+m.id+(t.id==='faults'?'':'/'+t.id)+'">'+t.label+'<small>'+t.n+'</small></a>').join('')+'</div>'+
-    body;
-  if(tab==='faults'){
-    drawFaults(m,'');
-    $('#fq').oninput=e=>drawFaults(m,e.target.value.trim());
-  }
-}
-
-function drawFaults(m,q){
-  const nq=norm(q);
-  const list=m.faults.filter(f=>!nq||norm(faultText(f)).includes(nq));
-  $('#flist').innerHTML=list.length?list.map(f=>
-    '<a class="fcard" href="#/m/'+m.id+'/f/'+f.id+'"><div><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(f.state==='confirmed'?'Từ kinh nghiệm thực tế':'Ghi sẵn từ manual / datasheet')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(f.summary)+'</p></div>'+tagOf(f.state)+'</a>'
-  ).join(''):'<div class="empty">Không có pán bệnh nào khớp.</div>';
-}
-
-/* ---------- CHI TIẾT PÁN BỆNH ---------- */
-function renderFault(m,f){
-  if(!f){renderMachine(m,'faults');return}
-  crumb('<a href="#/">Danh sách máy</a> / <a href="#/m/'+m.id+'">'+esc(m.name)+'</a> / <b>'+esc(f.code)+'</b>');
-  const parts=(f.parts||[]).filter(p=>m.datasheets.some(d=>d.id===p));
-  app.innerHTML=
-    '<a class="back" href="#/m/'+m.id+'">← Pán bệnh của '+esc(m.name)+'</a>'+
-    '<div class="eyebrow">'+esc(f.code)+'</div>'+
-    '<h1>'+esc(f.title)+'</h1>'+
-    '<p class="lead">'+esc(f.summary)+'</p>'+
-    '<p style="margin-bottom:18px">'+tagOf(f.state)+'</p>'+
-    verificationPanel(f)+
-    '<div class="cols">'+
-      '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
-      '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
-    '</div>'+
-    (f.fixes&&f.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+f.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
-    '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(f.safe)+'</p></div>'+
-    (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="chips">'+parts.map(p=>'<a href="#/m/'+m.id+'/datasheets">'+esc(partName(m,p))+'</a>').join('')+'</div></div>':'')+
-    '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
-    '<p class="muted" style="font-size:13px">'+(f.state==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
-}
-
 /* ---------- ROUTER ---------- */
-function renderRoute(){
- const p=location.hash.replace('#/','').split('/').filter(Boolean);
- if(p[0]==='modules'){
-  if(p[1]==='servo'||p[1]==='inverters'){renderModules(p[1]);return}
-  if(p[1]){
-   const mod=MODULES.find(x=>x.id===p[1]);
-   if(!mod){renderModules('servo');return}
-   if(p[2]==='f'&&p[3]){renderModuleFault(mod,mod.cases.find(x=>x.id===p[3]));return}
-   renderModule(mod,['manuals','datasheets','parts','info'].includes(p[2])?p[2]:'faults');return;
-  }
-  renderHome();return;
- }
- if(p[0]==='machines'){renderMachineLibrary();return}
- if(p[0]==='parts'){renderParts();return}
+function route(){
+ const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
+ if(!p.length){renderHome();return}
+ if(p[0]==='c'&&p[1]){renderCategory(p[1]);return}
+ if(p[0]==='parts'){renderCategory('parts');return}
  if(p[0]==='about'){renderAbout();return}
+ if(p[0]==='modules'){
+  if(!p[1]){renderHome();return}
+  if(p[1]==='servo'||p[1]==='inverters'){renderCategory(p[1]==='servo'?'servo':'inverter');return}
+  const m=mod(p[1]);
+  if(!m){renderHome();return}
+  if(p[2]==='f'&&p[3]){renderModuleFault(m,m.cases.find(x=>x.id===p[3]));return}
+  if(p[2]==='d'&&p[3]){const d=(m.datasheets||[]).find(x=>x.id===p[3]);if(!d){renderModule(m,'parts');return}renderDatasheet(m,d,'modules');return}
+  renderModule(m,['manuals','info','parts'].includes(p[2])?p[2]:'faults');return;
+ }
  if(p[0]==='m'){
   const m=machine(p[1]);
-  if(!m){renderMachineLibrary();return}
+  if(!m){renderHome();return}
   if(p[2]==='f'&&p[3]){renderFault(m,m.faults.find(f=>f.id===p[3]));return}
-  renderMachine(m,(p[2]==='manuals'||p[2]==='datasheets')?p[2]:'faults');return;
+  if(p[2]==='d'&&p[3]){const d=(m.datasheets||[]).find(x=>x.id===p[3]);if(!d){renderMachine(m,'parts');return}renderDatasheet(m,d,'m');return}
+  if(p[2]==='datasheets'){renderMachine(m,'parts');return}
+  renderMachine(m,['manuals','parts'].includes(p[2])?p[2]:'faults');return;
  }
  renderHome();
 }
-
-
-function route(){
- renderRoute();
- const p=location.hash.replace('#/','').split('/').filter(Boolean);
- document.querySelectorAll('#sidebar a.side-item').forEach(a=>a.classList.remove('active'));
- const set=(href)=>document.querySelector('#sidebar a[href="'+href+'"]')?.classList.add('active');
- if(!p.length)set('#/');
- else if(p[0]==='modules'){
-  let mod=MODULES.find(x=>x.id===p[1]);
-  const cat=p[1]==='inverters'||mod?.category==='inverter'?'inverters':'servo';
-  set('#/modules/'+cat);
- }else if(p[0]==='machines'||p[0]==='m')set('#/machines');
- else if(p[0]==='parts')set('#/parts');
- else if(p[0]==='about')set('#/about');
-}
-
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 </script>
