@@ -82,3 +82,78 @@
 - Không bypass sensor an toàn, cửa bảo vệ, E-stop hoặc interlock.
 - Các pan trên là tình huống suy luận theo nguyên lý và tài liệu tham chiếu; chỉ chuyển thành **Đã kiểm chứng** khi có ghi nhận sửa chữa thực tế và bằng chứng.
 
+
+
+---
+
+## 6. Cảm biến áp suất Panasonic DP-100
+
+**Tài liệu hãng**
+- [DP-100 Ver.2 Specifications](https://industry.panasonic.com/global/en/products/fasys/pressure/pressure/dp-100)
+- [DP-100 Instruction Manual](https://industry.panasonic.eu/storage/download-files/import/mn_63120_2801_en_dp100.pdf)
+
+**Thông tin có căn cứ:** DP-101 là loại áp suất thấp, dải danh định -100 đến +100 kPa; DP-102 là loại áp suất cao, -0.100 đến +1.000 MPa. Nguồn 12–24 VDC ±10%. Output so sánh NPN/PNP open-collector tùy mã, tối đa 100 mA. Một số bản đa chức năng có analog 1–5 V hoặc 4–20 mA; không phải mọi model đều có analog. Môi chất là khí không ăn mòn.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Mất màn hình/không lên nguồn:** kiểm tra nguồn DC, connector/cáp, cực tính và sụt áp.
+2. **Giá trị áp suất sai/không ổn định:** kiểm tra chọn dải low/high, đơn vị, zero, đường lấy áp rò/tắc, xung áp và đối chiếu đồng hồ chuẩn.
+3. **Màn hình có áp nhưng PLC không nhận:** kiểm tra NPN/PNP, NO/NC, threshold, common DI và việc đúng model có analog hay không.
+
+**An toàn:** xả áp trước khi tháo. Không dùng với chất lỏng hoặc khí ăn mòn; không vượt rated/withstand pressure.
+
+## 7. Cảm biến mức chất lỏng Omron E2K-L
+
+**Tài liệu hãng**
+- [E2K-L Specifications](https://www.omron.com.vn/products/family/475/specification.html)
+- [E2K-L Lineup](https://www.omron.com.vn/products/family/475/lineup.html)
+- [E2K-L Instruction Sheet](https://www.omron.com.vn/products/family/475/download/manual.html)
+
+**Thông tin có căn cứ:** cảm biến điện dung lắp ngoài ống bypass phi kim. E2K-L13MC dùng ống đường kính 8–11 mm, thành tối đa 1 mm; E2K-L26MC dùng ống 12–26 mm, thành tối đa 1.5 mm. Nguồn 12–24 VDC (hoạt động 10.8–30 VDC), output NPN open-collector NO/NC tùy mã, tải tối đa 100 mA, IP66. Omron cảnh báo có thể không phát hiện ổn định với chất lỏng có hằng số điện môi/độ dẫn thấp, lượng thay đổi nhỏ, bọt khí, màng nhớt hoặc cặn bám.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Mức thay đổi nhưng sensor không tác động:** kiểm tra vật liệu/đường kính/độ dày ống, loại chất lỏng, lượng thay đổi, vị trí mark và sensitivity.
+2. **Báo mức giả khi có bọt/cặn:** kiểm tra màng bám trong ống, bọt khí, vị trí sensor và độ ổn định gá.
+3. **Đèn sensor sáng nhưng PLC không nhận:** xác định model NO/NC, NPN output, common DI và wiring.
+
+**An toàn:** không tháo ống đang chứa chất lỏng nóng, độc hoặc áp lực; cô lập và xả hệ thống trước thao tác.
+
+## 8. Đầu dò nhiệt Omron E52 – Pt100 / Thermocouple
+
+**Tài liệu hãng**
+- [E52 Temperature Sensor Datasheet CSM_E52_DS_E_22_9](https://files.omron.eu/downloads/latest/datasheet/en/e52_temperature_sensor_datasheet_en.pdf?v=3)
+- [E52 Omron Việt Nam – specifications](https://www.omron.com.vn/products/family/3150/specification.html)
+
+**Thông tin có căn cứ:** series có Pt100 class JIS B, loại 3 dây; thermocouple K (CA), J (IC), R (PR) với cấp chính xác và cấu tạo sheath tùy model. Một số model Pt100 sheathed được ghi dải -196 đến 450°C trong điều kiện dry air; không áp dải này cho toàn bộ series hoặc toàn bộ cụm đầu dò. Cần tra đúng mã, đường kính, vật liệu sheath và kiểu grounded/non-grounded.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **PV báo lỗi/nhảy cực trị:** kiểm tra đứt dây, terminal, loại input và đấu Pt100 3-wire/thermocouple đúng sơ đồ.
+2. **Nhiệt độ lệch/trôi:** kiểm tra lão hóa đầu dò, dây bù, điện trở dây, cực tính thermocouple, vị trí và tiếp xúc nhiệt.
+3. **Đáp ứng chậm/dao động:** kiểm tra đường kính/sheath, độ ngập, tiếp xúc, rung và route dây tín hiệu.
+
+**An toàn:** không đo megger qua đầu dò đang nối module điện tử; không tháo đầu dò khỏi đường ống/bồn nóng hoặc có áp lực.
+
+## 9. Cảm biến áp suất Omron E8F2 – thiết bị đời cũ
+
+**Lưu ý trạng thái:** Omron công bố E8F2 đã ngừng sản xuất từ tháng 09/2024. Nội dung này chỉ phục vụ nhận diện/bảo trì thiết bị đang vận hành, không phải đề xuất mua mới.
+
+**Tài liệu hãng**
+- [E8F2 Datasheet](https://files.omron.eu/downloads/latest/datasheet/en/d086_e8f2_pressure_sensor_datasheet_en.pdf)
+- [E8F2 Instruction Sheet](https://www.omron.com.vn/products/family/506/download/manual.html)
+- [Trang Omron ghi trạng thái discontinued](https://www.omron.com.vn/products/family/506/specification.html)
+
+**Thông tin có căn cứ:** nguồn 12–24 VDC ±10%; A01 dải 0–100 kPa, B10 dải 0–1 MPa, AN0 dải 0 đến -101 kPa. Môi chất non-corrosive, non-flammable gas. Output NPN/PNP open-collector tùy mã, tải tối đa 30 mA; linear 1–5 V chỉ có ở các phiên bản tương ứng. IP50. Áp suất chịu đựng 400 kPa với A01/AN0 và 1.5 MPa với B10.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Mất hiển thị/nguồn chập chờn:** kiểm tra 12–24 VDC, ripple, cáp liền và cực tính.
+2. **Hiển thị sai dải/chiều:** xác định A01/B10/AN0, đơn vị, zero, đường lấy áp và đối chiếu đồng hồ chuẩn.
+3. **Có hiển thị nhưng PLC không nhận:** kiểm tra NPN/PNP, tải tối đa 30 mA, common và phiên bản có analog hay không.
+
+**An toàn:** không vượt áp suất chịu đựng; không thay bằng model khác nếu chưa đối chiếu ren, dải áp, output, logic và kích thước.
+
+## Quy tắc chung cho nhóm áp suất, mức và nhiệt
+
+- Ghi nguyên mã model/suffix, dải đo, loại output và sơ đồ terminal trước khi thay thế.
+- Cảm biến áp suất khí không mặc nhiên dùng được cho chất lỏng; phải kiểm tra môi chất cho phép.
+- Cảm biến mức điện dung lắp ngoài ống cần thử nghiệm với đúng vật liệu ống và chất lỏng thực tế.
+- Pt100 và thermocouple không dùng chung wiring; phải xác định loại phần tử, số dây, cực tính và dây bù.
+- Tất cả pan của bốn profile mới là gợi ý tổng hợp, state hypothesis / **Chưa kiểm chứng**; không phải mã lỗi OEM.
