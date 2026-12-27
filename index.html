@@ -355,6 +355,7 @@ function showGate(message) {
   watchId = null;
 }
 function addLogoutButton() {
+  addAdminButton();
   if (document.getElementById('repairLogout')) return;
   const button = document.createElement('button');
   button.id = 'repairLogout';
