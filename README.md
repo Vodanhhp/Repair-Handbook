@@ -14,3 +14,6 @@ Mở `index.html` hoặc bật GitHub Pages: Settings → Pages → Deploy from 
 
 ## Giới hạn
 Chưa có đăng nhập, lưu trữ máy chủ, đọc PDF/datasheet tự động hoặc tích hợp AI. File chọn trong giao diện hiện chỉ để thử; thông tin mới thêm chỉ nằm trong bộ nhớ trang và mất khi tải lại. Các tình huống mẫu là giả thuyết kỹ thuật, không phải kết luận chẩn đoán. Bước tiếp theo sẽ bổ sung Supabase Storage/Database và AI phân tích có dẫn nguồn/trang tài liệu.
+
+## Nhật ký và lộ trình
+Xem [JOURNAL.md](./JOURNAL.md) để theo dõi định hướng, nguyên tắc biên soạn, tình trạng tài liệu và đầu việc kế tiếp của dự án.
