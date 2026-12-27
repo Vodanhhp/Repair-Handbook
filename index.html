@@ -1834,8 +1834,9 @@ function renderModule(m,tab){
  ];
  crumb('<a href="#/modules">Danh sách module</a> / <b>'+esc(m.name)+'</b>');
  let body='';
+ let docs=[];
  if(tab==='manuals'){
-  const docs=[
+  docs=[
    {title:m.manualTitle||'User Manual gốc (English)',sub:m.manualSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfManual',url:m.manual},
    ...(m.catalog?[{title:m.catalogTitle||'Catalogue gốc (English)',sub:m.catalogSub||'PDF gốc · xem trực tiếp trong trang',id:'modulePdfCatalog',url:m.catalog}]:[])
   ].concat((m.extraDocs||[]).map((d,i)=>({title:d.title,sub:d.sub,id:'modulePdfExtra'+i,url:d.url}))).filter(d=>d.url);
