@@ -1612,3 +1612,441 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 2. Không ẩn lỗi runaway hoặc tắt chức năng bảo vệ cộng hưởng/mất pha chỉ để máy chạy. Phải đánh giá ảnh hưởng đến an toàn và cơ khí trước mọi thay đổi tham số.
 3. Với encoder tuyệt đối, thao tác xóa lỗi đếm nhiều vòng hoặc homing có thể ảnh hưởng tọa độ máy. Phải xác nhận mốc cơ khí và quy trình phục hồi gốc trước khi chạy tự động.
 4. Với các lỗi sai lệch vị trí, quá tốc và tràn tham chiếu, phải kiểm tra cả lệnh từ PLC/host controller, tỷ số electronic gear, chu kỳ đồng bộ và giới hạn hành trình; không chỉ chỉnh gain để che triệu chứng.
+
+
+# 9. Mã lỗi – tiếp theo và bảng tổng hợp
+*Trang PDF 76–90*
+
+## 9.1 EB01.4 – Vị trí đích vượt giới hạn vị trí một vòng cơ khí ở chế độ tuyệt đối một vòng
+*Trang PDF 76*
+
+**Mô tả:** Vị trí đích vượt giới hạn trên/dưới của vị trí một vòng trong chế độ tuyệt đối một vòng.
+
+- **Cách xác nhận:** Kiểm tra vị trí đích đã đặt có nằm trong giới hạn trên/dưới của một vòng không.
+- **Giải pháp:** Đặt vị trí đích trong phạm vi giới hạn trên/dưới.
+
+## 9.2 EB03.0 – Tỷ số electronic gear vượt giới hạn H05.02
+*Trang PDF 76*
+
+**Mô tả:** Tỷ số electronic gear **H05.02** vượt phạm vi:
+
+\[
+0{,}001 \;\text{đến}\; 4000 \times \frac{\text{độ phân giải encoder}}{10000}
+\]
+
+- **Nguyên nhân:** Tỷ số electronic gear sau quy đổi vượt giá trị lớn nhất hoặc nhỏ hơn giá trị nhỏ nhất cho phép.
+- **Cách xác nhận:** Kiểm tra tỷ số electronic gear có nằm trong phạm vi trên không.
+- **Giải pháp:** Điều chỉnh giá trị H05.02.
+
+## 9.3 EB03.1 – Tỷ số electronic gear 1 vượt giới hạn
+*Trang PDF 76*
+
+**Mô tả:** Tỷ số electronic gear thứ nhất vượt phạm vi 0,001 đến 4000 × độ phân giải encoder/10000.
+
+- **Nguyên nhân:** Tỷ số electronic gear 1 vượt giá trị lớn nhất hoặc nhỏ hơn giá trị nhỏ nhất cho phép.
+- **Cách xác nhận:** Kiểm tra tỷ số electronic gear 1 có nằm trong phạm vi quy định không.
+- **Giải pháp:** Tài liệu ghi “The electronic gear ratio 1 is used (H05.07/H05.09)”. Câu này không diễn đạt rõ thao tác cần làm; cần đối chiếu hướng dẫn tham số tương ứng trước khi áp dụng, không tự suy diễn cách cài.
+
+## 9.4 EE08.0 – Mất tín hiệu đồng bộ SYNC
+*Trang PDF 76–77*
+
+**Mô tả:** Tín hiệu SYNC bị tắt khi mạng EtherCAT đang ở trạng thái OP.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Không tạo được tín hiệu SYNC do lỗi phần cứng. | Dùng chức năng oscilloscope trong phần mềm kiểm tra chu kỳ tín hiệu SYNC có bằng 0 không. | Thay bộ servo; liên hệ Inovance để bảo trì. |
+| 2. Dữ liệu slave nhận được bất thường trong truyền thông đồng bộ. | Kiểm tra có dùng cáp xoắn đôi chống nhiễu có shield không; kiểm tra nối đất bộ servo; kiểm tra cổng Ethernet bộ servo có hỏng không. | Dùng cáp xoắn đôi chống nhiễu có shield; đấu cáp theo hướng dẫn; kiểm tra trạng thái kết nối mạng qua đèn LED đầu tiên bên trái. |
+| 3. Dữ liệu master truyền đi bất thường trong truyền thông đồng bộ. | Dùng oscilloscope thực hoặc oscilloscope trong phần mềm đo chu kỳ đồng bộ. Nếu chu kỳ bằng 0, đồng hồ đồng bộ của host controller chưa được kích hoạt. Kiểm tra đồng hồ đồng bộ có sai lệch quá lớn không. | Nếu chu kỳ bằng 0, kiểm tra cáp mạng đi vào cổng IN và đi ra cổng OUT của từng slave; nếu đúng thứ tự, khởi động lại mạng. Nếu chu kỳ khác 0 và nằm trong phạm vi dao động cho phép **2 µs** của bộ servo, tăng ngưỡng mất đồng bộ của slave **H0E.32h**. |
+| 4. Khi Enable servo, trạng thái mạng chuyển từ OP sang non-OP. | Kiểm tra trạng thái mạng có chuyển từ OP sang non-OP không. | Kiểm tra chương trình chuyển đổi trạng thái mạng của host controller. |
+
+## 9.5 EE08.1 – Lỗi chuyển đổi trạng thái
+*Trang PDF 77–78*
+
+**Mô tả:** Khi bộ servo được Enable, trạng thái mạng EtherCAT chuyển từ OP sang trạng thái khác.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Thao tác sai của master hoặc người vận hành. | Kiểm tra master có chuyển trạng thái mạng khi bộ servo được Enable không. | Kiểm tra chương trình chuyển đổi trạng thái mạng của host controller. |
+| 2. Dữ liệu slave nhận được bất thường trong truyền thông đồng bộ. | Kiểm tra cáp xoắn đôi có shield, nối đất bộ servo và cổng Ethernet có hỏng không. | Dùng cáp xoắn đôi có shield, đấu theo hướng dẫn; kiểm tra trạng thái kết nối qua đèn LED đầu tiên bên trái. |
+| 3. Dữ liệu master truyền đi bất thường trong truyền thông đồng bộ. | Đo chu kỳ đồng bộ. Nếu bằng 0, đồng hồ đồng bộ của host controller chưa kích hoạt; nếu có chu kỳ, kiểm tra sai lệch đồng hồ. | Nếu chu kỳ bằng 0, kiểm tra chiều IN/OUT của cáp mạng ở từng slave rồi khởi động lại mạng. Nếu chu kỳ khác 0 và nằm trong phạm vi dao động 2 µs, tăng **H0E.32h**. |
+| 4. Khi Enable servo, mạng chuyển từ OP sang non-OP. | Kiểm tra trạng thái mạng có chuyển từ OP sang non-OP không. | Kiểm tra chương trình chuyển đổi trạng thái mạng của host controller. |
+
+## 9.6 EE08.3 – Cáp mạng kết nối không đúng
+*Trang PDF 78–79*
+
+**Mô tả:** Cáp mạng của bộ servo được kết nối không đúng. Trong **H0E.29**:
+- 16 bit thấp biểu thị số lần mất kết nối cổng IN.
+- 16 bit cao biểu thị số lần mất kết nối cổng OUT.
+
+- **Nguyên nhân:** Kết nối vật lý của đường truyền không ổn định hoặc dữ liệu quá trình bị mất do cắm/rút cáp mạng.
+- **Cách xác nhận:** Kiểm tra đầu nối cáp mạng có chắc không; hiện trường có rung mạnh không; cáp có bị cắm/rút trong khi vận hành không; có dùng cáp do Inovance cung cấp không.
+- **Giải pháp:** Theo dõi sự thay đổi của H0E.29 để kiểm tra kết nối cổng mạng. Dùng cáp mạng mới có khả năng kết nối ổn định.
+
+## 9.7 EE08.4 – Lỗi bảo vệ mất khung dữ liệu
+*Trang PDF 79*
+
+**Mô tả:** Dữ liệu PDO bị hỏng do nhiễu EMC hoặc cáp mạng chất lượng thấp.
+
+- **Nguyên nhân:** Mất dữ liệu do nhiễu EMC, cáp mạng kém chất lượng hoặc kết nối không đúng.
+- **Cách xác nhận:** Kiểm tra 16 bit cao của **H0E-25** có tăng không.
+- **Giải pháp:** Kiểm tra nối đất bộ servo và khắc phục vấn đề EMC; dùng đúng loại cáp mạng Inovance chỉ định; kiểm tra kết nối cáp mạng.
+
+## 9.8 EE08.5 – Lỗi truyền khung dữ liệu
+*Trang PDF 79*
+
+**Mô tả:** Slave phía trên phát hiện khung dữ liệu bị hỏng và đánh dấu lỗi; khung dữ liệu đó tiếp tục được chuyển đến slave phía dưới, gây cảnh báo.
+
+- **Nguyên nhân:** Trạm upstream phát hiện khung dữ liệu lỗi và chuyển tiếp trạng thái lỗi.
+- **Cách xác nhận:** Khi lỗi xuất hiện, kiểm tra có lỗi xử lý dữ liệu do lỗi truyền **H0E.27** hoặc khung không hợp lệ **H0E.28** không; kiểm tra bộ đếm RX-ERR của Port0 có không tăng không.
+- **Giải pháp:** Kiểm tra trạm upstream để xác định nguyên nhân.
+
+## 9.9 EE08.6 – Quá thời gian cập nhật dữ liệu
+*Trang PDF 79–80*
+
+**Mô tả:** Slave đang ở trạng thái OP nhưng không nhận được khung dữ liệu trong thời gian dài.
+
+- **Nguyên nhân:** Khung dữ liệu bị mất/hủy ở slave upstream hoặc hiệu năng master không đáp ứng.
+- **Cách xác nhận:** Dùng phần mềm kiểm tra độ lệch pha giữa SYNC và IRQ có vượt giá trị **H0E.22 × chu kỳ truyền thông** không.
+- **Giải pháp:** Kiểm tra tải CPU của master có quá cao không; tăng thời gian truyền thông hoặc tăng H0E.22. Kiểm tra có mất liên kết ở slave upstream không.
+
+## 9.10 EE09.0 – Lỗi cài đặt giới hạn vị trí phần mềm
+*Trang PDF 80*
+
+**Mô tả:** Giới hạn dưới của vị trí phần mềm lớn hơn hoặc bằng giới hạn trên.
+
+- **Cách xác nhận:** Kiểm tra **607D.01h** và **607D.02h**.
+- **Giải pháp:** Đặt lại 607D.01h và 607D.02h, bảo đảm giới hạn dưới nhỏ hơn giới hạn trên.
+
+## 9.11 EE09.1 – Lỗi cài đặt điểm gốc
+*Trang PDF 80*
+
+**Mô tả:** Home offset vượt giới hạn trên/dưới.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Home offset nằm ngoài giới hạn phần mềm. | Khi encoder làm việc ở chế độ incremental, absolute linear hoặc single-turn absolute, kiểm tra home offset có nằm ngoài giới hạn vị trí phần mềm không. | Đặt home offset nằm trong giới hạn vị trí phần mềm. |
+| 2. Home offset vượt giới hạn trên/dưới ở chế độ quay. | Khi encoder làm việc ở chế độ rotation, kiểm tra home offset có vượt giới hạn trên/dưới của vị trí một vòng cơ khí không. | Đặt home offset trong giới hạn trên/dưới của vị trí một vòng cơ khí. |
+
+## 9.12 EE09.2 – Tỷ số gear vượt giới hạn
+*Trang PDF 80*
+
+**Mô tả:** Tỷ số electronic gear vượt phạm vi **0,001 đến 4000 × độ phân giải encoder/10000**.
+
+- **Cách xác nhận:** Kiểm tra tỷ số **6091.01h/6091.02h** có vượt phạm vi trên không.
+- **Giải pháp:** Cài tỷ số gear trong phạm vi quy định.
+
+## 9.13 EE09.3 – Lỗi cài đặt phương thức homing
+*Trang PDF 80–81*
+
+**Mô tả:** MCU không nhận được tín hiệu đồng bộ khi truyền thông servo chuyển sang trạng thái OP.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Đồng hồ đồng bộ truyền thông được cấu hình không đúng. | Dùng master khác (ví dụ Beckhoff hoặc PLC Omron) để thử và so sánh giữa các master. | Sửa cấu hình truyền thông của master. |
+| 2. Cổng IN và OUT đấu ngược. | Kiểm tra kết nối cổng IN và OUT. | Kết nối IN và OUT đúng thứ tự. |
+| 3. Chip điều khiển slave bị hỏng. | Nếu thay master mà lỗi vẫn còn, dùng oscilloscope đo tín hiệu do IC điều khiển slave tạo ra. Nếu không có tín hiệu, IC điều khiển slave bị hỏng. | Liên hệ Inovance để thay IC điều khiển slave. |
+| 4. Chân MCU bị hỏng. | Dùng oscilloscope kiểm tra tín hiệu từ IC điều khiển slave. Nếu có tín hiệu nhưng MCU không nhận đúng, chân MCU có thể bị hỏng. | Liên hệ Inovance để thay IC MCU. |
+
+## 9.14 EE09.5 – Ánh xạ PDO vượt giới hạn
+*Trang PDF 81*
+
+**Mô tả:** Các object được ánh xạ trong TPDO hoặc RPDO vượt quá **40 byte**.
+
+- **Cách xác nhận:** Trong các tham số xử lý servo của host controller, kiểm tra số lượng sub-index được cấu hình bởi **1600h** hoặc **1A00h**.
+- **Giải pháp:** Tổng object ánh xạ trong TPDO hoặc RPDO không được vượt 40 byte.
+
+## 9.15 EE10.0 – Lỗi cài đặt Mailbox
+*Trang PDF 81–82*
+
+**Mô tả:** Kiểm tra các điều kiện sau:
+- Kênh SM đã được bật chưa.
+- Chiều đọc/ghi đã được cấu hình đúng chưa.
+- Chế độ mailbox có phù hợp không (single buffer mode).
+- Độ dài dữ liệu nhận có nằm trong phạm vi đặt không.
+- Địa chỉ dữ liệu nhận có nằm trong phạm vi đặt không.
+- Vùng nhớ mailbox đọc/ghi có bị chồng lấn không.
+
+- **Nguyên nhân có thể:** Master cấu hình sai hoặc file XML của slave không đúng.
+- **Cách xác nhận:** Keypad hiển thị mã lỗi.
+- **Giải pháp:** Kiểm tra cấu hình các kênh **SM0** và **SM1**.
+
+## 9.16 EE10.1 – Lỗi cài đặt SM2
+*Trang PDF 82*
+
+**Mô tả:** Các điều kiện lỗi có thể gồm:
+- Index object dictionary được ánh xạ PDO vượt phạm vi **0x1600–0x170A**.
+- Khi SM2 chưa bật, độ dài SM hoặc RxPDO khác 0.
+- Độ dài RxPDO không khớp.
+- Không ghi được dữ liệu.
+- Ở trạng thái PREOP, địa chỉ RxPDO nằm ngoài vùng địa chỉ đặt trước; hoặc ở trạng thái khác PREOP, địa chỉ SM2 trùng địa chỉ bắt đầu RxPDO.
+- Bộ nhớ SM2 chồng lấn với SM1 hoặc SM3.
+
+**Nguyên nhân có thể:** Master cấu hình sai hoặc file XML slave sai.
+
+**Cách xác nhận:** Kiểm tra cấu hình SM2; kiểm tra index của object dictionary ánh xạ RxPDO có vượt giới hạn không (tài liệu ghi index tối đa là **0x0A**).
+
+**Giải pháp:** Cấu hình đúng kênh SM2 và bảo đảm index object dictionary ánh xạ RxPDO hợp lệ.
+
+## 9.17 EE10.2 – Lỗi cấu hình SM3
+*Trang PDF 82–83*
+
+**Mô tả:** Các điều kiện lỗi có thể gồm:
+- Index object dictionary được ánh xạ PDO vượt phạm vi **0x1A00–0x1B0A**.
+- Khi SM3 chưa bật, độ dài SM hoặc TxPDO khác 0.
+- Độ dài TxPDO không khớp.
+- Không đọc được dữ liệu.
+- Ở PREOP, địa chỉ TxPDO nằm ngoài vùng địa chỉ cho phép; hoặc ở trạng thái khác PREOP, địa chỉ SM3 trùng địa chỉ bắt đầu TxPDO.
+- Buffer tràn; bộ nhớ SM2 chồng lấn SM3, SM0 hoặc SM1.
+
+**Nguyên nhân có thể:** Master cấu hình sai hoặc file XML slave sai.
+
+**Cách xác nhận:** Kiểm tra cấu hình kênh SM3; kiểm tra index object dictionary ánh xạ TxPDO có vượt giới hạn không (tài liệu ghi index tối đa là **0x1A**).
+
+**Giải pháp:** Cấu hình đúng kênh SM3 và bảo đảm index object dictionary ánh xạ TxPDO hợp lệ.
+
+## 9.18 EE10.3 – Lỗi cài đặt PDO watchdog
+*Trang PDF 83*
+
+**Mô tả:** Watchdog được bật nhưng bộ đếm bằng 0; hoặc watchdog không bật nhưng bộ đếm khác 0.
+
+- **Nguyên nhân:** Cấu hình watchdog không đúng.
+- **Cách xác nhận:** Kiểm tra cài đặt của master.
+- **Giải pháp:** Cấu hình đúng thời gian watchdog.
+
+## 9.19 EE10.4 – Bảo vệ lỗi PLL chưa hoàn tất (không có tín hiệu đồng bộ)
+*Trang PDF 83*
+
+**Mô tả:** Trong quá trình chuyển từ SAFEOP sang OP, DC được bật nhưng không chạy.
+
+- **Nguyên nhân:** Trong SAFEOP_2_OP, DC được bật nhưng không chạy.
+- **Cách xác nhận:** Kiểm tra cài đặt của master.
+- **Giải pháp:** Bảo đảm tín hiệu **SYNC0** được tạo ra.
+
+**Ghi chú của tài liệu:** Khi kết nối hơn **25 bộ servo SV660N** với PLC **Omron NX701**, cần sửa chiều dài cáp được định nghĩa trong master. Tài liệu tính theo chiều dài **36 m cho mỗi bộ servo**.
+
+## 9.20 EE11.0 – Lỗi kiểm tra ESI
+*Trang PDF 83–84*
+
+**Mô tả:** Nạp file XML thất bại trong quá trình truyền thông EtherCAT.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. File cấu hình XML chưa được nạp. | Kiểm tra phiên bản XML hiển thị tại **H0E.96** có bình thường không. | Nạp file XML. |
+| 2. Bộ servo bị lỗi và file XML bị sửa đổi trái phép. | Kiểm tra số phiên bản XML có hiển thị không. | Đặt **H0E.37 = 1** rồi cấp nguồn lại theo hướng dẫn của hãng. |
+
+## 9.21 EE11.1 – Lỗi đọc EEPROM
+*Trang PDF 84*
+
+**Mô tả:** Truyền thông EEPROM của thiết bị EtherCAT bên ngoài bị lỗi.
+
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 9.22 EE11.2 – Cập nhật EEPROM thất bại
+*Trang PDF 84*
+
+**Mô tả:** Truyền thông bình thường nhưng thông điệp trong EEPROM bị sai hoặc bị mất.
+
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 9.23 EE11.3 – ESI không khớp với bộ servo
+*Trang PDF 84*
+
+**Mô tả:** File ESI và bộ servo không tương thích.
+
+- **Nguyên nhân:** File XML được nạp không tương thích với bộ servo; hoặc bộ servo bị lỗi và file XML đã bị sửa đổi trái phép.
+- **Cách xác nhận:** Kiểm tra phiên bản XML hiển thị tại **H0E.96** có bình thường không.
+- **Giải pháp:** Nạp file XML phù hợp.
+
+## 9.24 EE12.0 – Lỗi khởi tạo EtherCAT
+*Trang PDF 84*
+
+**Mô tả:** Khởi tạo thiết bị ngoại vi EtherCAT thất bại sau khi cấp nguồn.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. File cấu hình thiết bị chưa được nạp. | Khi host controller quét slave, Slave ID bị rỗng. | Nạp file cấu hình thiết bị. |
+| 2. Bộ servo bị lỗi. | Xác nhận bộ servo bị lỗi. | Thay bộ servo. |
+
+## 9.25 EE13.0 – Lỗi cài đặt chu kỳ đồng bộ EtherCAT
+*Trang PDF 84*
+
+**Mô tả:** Sau khi hệ thống chuyển sang chế độ chạy, chu kỳ đồng bộ không phải bội số nguyên của **125 µs** hoặc **250 µs**.
+
+- **Cách xác nhận:** Kiểm tra cài đặt chu kỳ đồng bộ trong bộ điều khiển.
+- **Giải pháp:** Sửa chu kỳ đồng bộ thành bội số nguyên của 125 µs hoặc 250 µs.
+
+## 9.26 EE15.0 – Sai lệch chu kỳ đồng bộ EtherCAT quá lớn
+*Trang PDF 85*
+
+**Mô tả:** Sai lệch chu kỳ đồng bộ vượt ngưỡng.
+
+- **Nguyên nhân:** Sai lệch chu kỳ đồng bộ của bộ điều khiển quá lớn.
+- **Cách xác nhận:** Đo chu kỳ đồng bộ của bộ điều khiển bằng oscilloscope số hoặc chức năng oscilloscope trong phần mềm.
+- **Giải pháp:** Tăng giá trị **H0E.32**.
+
+**Ghi chú của tài liệu:** Có thể xóa lỗi hoặc khởi động lại nguồn sau 30 giây kể từ khi xảy ra quá tải.
+
+## 9.27 EE16.0 – Lỗi truyền thông giữa MCU và ESC
+*Trang PDF 85*
+
+**Mô tả:** Truyền thông giữa MCU và ESC bị quá thời gian.
+
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 9.28 Các lỗi nội bộ cần liên hệ Inovance
+*Trang PDF 85*
+
+Tài liệu yêu cầu liên hệ Inovance để được hỗ trợ kỹ thuật khi xuất hiện một trong các lỗi nội bộ sau:
+- **E602.0:** Angle auto-tuning failure.
+- **E220.0:** Phase sequence incorrect.
+- **EA40.0:** Parameter auto-tuning failure.
+- **E111.0:** Internal parameter error.
+
+## 9.29 Danh sách mã cảnh báo (List of Warning Codes)
+*Trang PDF 86–87*
+
+Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp độ, khả năng reset và mã 603Fh/203Fh của tài liệu gốc.
+
+| Mã cảnh báo | Tên cảnh báo | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| E108.0 | Lỗi ghi tham số | No. 3 | Có | 0x5530 | 0x01500150 |
+| E108.1 | Lỗi đọc tham số | No. 3 | Có | 0x5530 | 0x11500150 |
+| E108.2 | Kiểm tra dữ liệu ghi vào EEPROM không hợp lệ | No. 3 | Có | 0x5530 | 0x21500150 |
+| E108.3 | Kiểm tra dữ liệu đọc từ EEPROM không hợp lệ | No. 3 | Có | 0x5530 | 0x31500150 |
+| E108.4 | Một mục dữ liệu bị đọc thường xuyên | No. 3 | Có | 0x0108 | 0x41500150 |
+| E120.3 | Động cơ và bộ servo không khớp công suất | No. 1 | Không | 0x7122 | 0x31200120 |
+| E121.0 | Lệnh S-ON trùng lặp | No. 3 | Có | 0x0121 | 0x01210121 |
+| E122.0 | Lỗi cài đặt encoder tuyệt đối nhiều vòng | No. 3 | Có | 0x6320 | 0x01220122 |
+| E600.0 | Tự động nhận dạng quán tính thất bại | No. 3 | Có | 0x0600 | 0x06000600 |
+| E601.0 | Cảnh báo homing | No. 3 | Có | 0x0601 | 0x06010601 |
+| E601.1 | Lỗi công tắc homing | No. 3 | Có | 0x0601 | 0x16010601 |
+| E601.2 | Lỗi cài đặt chế độ homing | No. 3 | Có | 0x6320 | 0x26010601 |
+| E730.0 | Cảnh báo pin encoder | No. 3 | Có | 0x7305 | 0x07300730 |
+| E900.0 | Phanh khẩn cấp bằng DI | No. 3 | Có | 0x0900 | 0x09000900 |
+| E901.0 | Chế độ dừng không hợp lệ | No. 3 | Có | 0x0901 | 0x09010901 |
+| E902.0 | Cài đặt DI không hợp lệ | No. 3 | Có | 0x6320 | 0x09020902 |
+| E902.1 | Cài đặt DO không hợp lệ | No. 3 | Có | 0x0902 | 0x19020902 |
+| E902.2 | Cài đặt Torque Reach không hợp lệ | No. 3 | Có | 0x0902 | 0x29020902 |
+| E902.3 | Giá trị đích so sánh vị trí không hợp lệ | No. 3 | Có | 0x0902 | 0x39020902 |
+| E908.0 | Nhận dạng model thất bại | No. 3 | Có | 0x0908 | 0x09080908 |
+| E909.0 | Động cơ quá tải | No. 3 | Có | 0x3230 | 0x09090909 |
+| E910.0 | Quá áp mạch điều khiển | No. 3 | Có | 0x3210 | 0x09100910 |
+| E920.0 | Điện trở tái sinh quá tải | No. 3 | Có | 0x3210 | 0x09200920 |
+| E922.0 | Điện trở tái sinh ngoài quá nhỏ | No. 3 | Có | 0x6320 | 0x09220922 |
+| E924.0 | Transistor tái sinh quá nhiệt | No. 3 | Có | 0x3230 | 0x09240924 |
+| E941.0 | Tham số đã sửa sẽ có hiệu lực ở lần cấp nguồn tiếp theo | No. 3 | Có | 0x6320 | 0x09410941 |
+| E942.0 | Lưu tham số quá thường xuyên | No. 3 | Có | 0x7600 | 0x09420942 |
+| E950.0 | Cảnh báo quá hành trình chiều thuận | No. 3 | Có | 0x5443 | 0x09500950 |
+| E952.0 | Cảnh báo quá hành trình chiều ngược | No. 3 | Có | 0x5444 | 0x09520952 |
+| E980.0 | Lỗi thuật toán encoder | No. 3 | Có | 0x0980 | 0x09800980 |
+| EA41.0 | Bù dao động mô-men thất bại | No. 3 | Có | 0x0A41 | 0x0A410A41 |
+
+## 9.30 Bảng mã lỗi (Fault Code Table) – phần 1
+*Trang PDF 88–90*
+
+**Cách đọc bảng:** “No. 1/No. 2” là cấp độ lỗi theo phân loại của Inovance; “Reset được” được giữ theo bảng gốc. Các mã 603Fh và 203Fh phải giữ nguyên khi tích hợp chẩn đoán EtherCAT.
+
+### Bảng 9-1. Lỗi No. 1 không reset được
+
+| Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| E101.0 | Tham số nhóm H02 trở lên bất thường | No. 1 | Không | 0x6320 | 0x01010101 |
+| E101.1 | Lỗi tham số nhóm H00/H01 | No. 1 | Không | 0x6320 | 0x11010101 |
+| E101.2 | Lỗi địa chỉ đọc/ghi sau khi số lượng tham số thay đổi | No. 1 | Không | 0x6320 | 0x21010101 |
+| E101.9 | Lỗi kiểm tra khởi tạo thuộc tính tham số | No. 1 | Không | 0x0101 | 0x91010101 |
+| E102.0 | Lỗi thiết lập truyền thông FPGA | No. 1 | Không | 0x7500 | 0x01020102 |
+| E102.1 | Lỗi khởi động khởi tạo FPGA | No. 1 | Không | 0x7500 | 0x11020102 |
+| E102.8 | Không khớp phiên bản FPGA và MCU | No. 1 | Không | 0x7500 | 0x81020102 |
+| E104.1 | MCU hết thời gian phản hồi (MCU breakdown) | No. 1 | Không | 0x7500 | 0x11040104 |
+| E104.2 | FPGA hết thời gian vận hành | No. 1 | Không | 0x7500 | 0x21040104 |
+| E104.4 | Quá thời gian cập nhật lệnh MCU | No. 1 | Không | 0x7500 | 0x41040104 |
+| E120.0 | Không xác định được model encoder | No. 1 | Không | 0x7122 | 0x01200120 |
+| E120.1 | Không xác định được model động cơ | No. 1 | Không | 0x7122 | 0x11200120 |
+| E120.2 | Không xác định được model bộ servo | No. 1 | Không | 0x7122 | 0x21200120 |
+| E120.5 | Dòng điện động cơ và bộ servo không tương thích | No. 1 | Không | 0x7122 | 0x51200120 |
+| E120.6 | FPGA không tương thích với model động cơ | No. 1 | Không | 0x7122 | 0x61200120 |
+| E120.7 | Lỗi kiểm tra model | No. 1 | Không | 0x0120 | 0x71200120 |
+| E120.8 | Lỗi kiểm tra tham số nhiệt độ mối nối | No. 1 | Không | 0x0120 | 0x81200120 |
+| E136.0 | Lỗi kiểm tra tham số động cơ trong ROM encoder | No. 1 | Không | 0x7305 | 0x01360136 |
+| E136.1 | Lỗi đọc tham số động cơ trong ROM encoder | No. 1 | Không | 0x7305 | 0x11360136 |
+| E140.0 | Lỗi kiểm tra chip mã hóa | No. 1 | Không | 0x0140 | 0x01400140 |
+| E140.1 | Tính toán khóa MCU thất bại | No. 1 | Không | 0x0140 | 0x21400140 |
+| E140.2 | Lỗi phiên bản chip mã hóa | No. 1 | Không | 0x0140 | 0x31400140 |
+| E201.0 | Quá dòng pha P | No. 1 | Không | 0x2312 | 0x02010201 |
+| E201.1 | Quá dòng pha U | No. 1 | Không | 0x2312 | 0x12010201 |
+| E201.2 | Quá dòng pha V | No. 1 | Không | 0x2312 | 0x22010201 |
+| E201.4 | Quá dòng pha N | No. 1 | Không | 0x2312 | 0x42010201 |
+| E210.0 | Đầu ra bị ngắn mạch xuống đất | No. 1 | Không | 0x2330 | 0x02100210 |
+| E234.0 | Động cơ mất kiểm soát tốc độ (Runaway) | No. 1 | Không | 0x0234 | 0x02340234 |
+| E740.0 | Quá thời gian truyền thông encoder tuyệt đối | No. 1 | Không | 0x0740 | 0x07400740 |
+| E740.2 | Lỗi encoder tuyệt đối | No. 1 | Không | 0x7305 | 0x27400740 |
+| E740.3 | Lỗi tính toán vị trí một vòng encoder tuyệt đối | No. 1 | Không | 0x7305 | 0x37400740 |
+| E740.6 | Lỗi ghi encoder | No. 1 | Không | 0x7305 | 0x67400740 |
+| E765.0 | Encoder Nikon quá nhiệt hoặc quá tốc | No. 1 | Không | 0x0765 | 0x07650765 |
+| EA33.0 | Lỗi kiểm tra đọc/ghi encoder | No. 1 | Không | 0x7305 | 0x0A330A33 |
+| EE12.0 | Lỗi khởi tạo EtherCAT | No. 1 | Không | 0x0E12 | 0x0E120E12 |
+| EE16.0 | Lỗi truyền thông MCU và ESC | No. 1 | Không | 0x0E16 | 0x0E160E16 |
+
+### Bảng 9-2. Lỗi No. 1 có thể reset – phần đã có trong trang PDF 89–90
+
+| Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| E150.0 | Trạng thái an toàn STO được kích hoạt | No. 1 | Có | 0x0150 | 0x01500150 |
+| E150.1 | Trạng thái đầu vào STO bất thường | No. 1 | Có | 0x0150 | 0x11500150 |
+| E150.2 | Lỗi nguồn 5 V Buffer | No. 1 | Có | 0x0150 | 0x21500150 |
+| E150.3 | Chẩn đoán phần cứng mạch đầu vào STO thất bại | No. 1 | Có | 0x0150 | 0x31500150 |
+| E150.4 | Chẩn đoán phần cứng PWM Buffer thất bại | No. 1 | Có | 0x0150 | 0x41500150 |
+| E208.2 | Quá thời gian truyền thông encoder | No. 1 | Có | 0x0208 | 0x22080208 |
+| E208.4 | Quá thời gian vận hành vòng dòng điện FPGA | No. 1 | Có | 0x0208 | 0x42080208 |
+| E320.0 | Điện trở tái sinh quá tải | No. 1 | Có | 0x0320 | 0x03200320 |
+| E400.0 | Quá áp mạch chính | No. 1 | Có | 0x3210 | 0x04000400 |
+| E410.0 | Thấp áp mạch chính | No. 1 | Có | 0x3220 | 0x04100410 |
+| E410.1 | Mất điện mạch chính | No. 1 | Có | 0x0410 | 0x14100410 |
+| E500.0 | Động cơ quá tốc | No. 1 | Có | 0x8400 | 0x05000500 |
+| E500.1 | Tràn giá trị phản hồi tốc độ | No. 1 | Có | 0x8400 | 0x15000500 |
+| E500.2 | Xung phản hồi vị trí FPGA quá tốc | No. 1 | Có | 0x0500 | 0x25000500 |
+| E602.0 | Tự động chỉnh góc thất bại | No. 1 | Có | 0x0602 | 0x06020602 |
+| E602.2 | Đảo thứ tự pha U/V/W | No. 1 | Có | 0x0602 | 0x26020602 |
+| E605.0 | Tốc độ quá cao khi bật S-ON | No. 1 | Có | 0x8400 | 0x06050605 |
+| E620.0 | Động cơ quá tải | No. 1 | Có | 0x3230 | 0x06200620 |
+| E630.0 | Bảo vệ quá nhiệt do động cơ bị kẹt | No. 1 | Có | 0x7121 | 0x06300630 |
+| E640.0 | Quá nhiệt mối nối IGBT | No. 1 | Có | 0x4210 | 0x06400640 |
+| E640.1 | Quá nhiệt diode hồi tiếp | No. 1 | Có | 0x0640 | 0x16400640 |
+| E650.0 | Quá nhiệt bộ tản nhiệt | No. 1 | Có | 0x4210 | 0x06500650 |
+| E660.0 | Nhiệt độ động cơ quá cao | No. 1 | Có | 0x4210 | 0x06600660 |
+| E939.0 | Cáp nguồn động cơ bị ngắt | No. 1 | Có | 0x0939 | 0x09390939 |
+
+### Bảng 9-3. Lỗi No. 2 có thể reset – phần đã có trong trang PDF 90
+
+| Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| E122.1 | Nhiều DI được gán cùng một chức năng | No. 2 | Có | 0x6320 | 0x11220122 |
+| E122.3 | Giới hạn trên ở chế độ quay quá cao | No. 2 | Có | 0x6320 | 0x31220122 |
+| E420.0 | Mất pha mạch chính | No. 2 | Có | 0x3130 | 0x04200420 |
+| E430.0 | Thấp áp nguồn mạch điều khiển | No. 2 | Có | 0x3120 | 0x04300430 |
+| E661.0 | STune thất bại | No. 2 | Có | 0x0661 | 0x06610661 |
+| E662.0 | ETune thất bại | No. 2 | Có | 0x0662 | 0x06620662 |
+| E664.0 | Cộng hưởng quá mạnh | No. 2 | Có | 0x0664 | 0x06640664 |
+| E731.0 | Lỗi pin encoder | No. 2 | Có | 0x7305 | 0x07310731 |
+
+> Bảng mã lỗi ở trang PDF 91–93 còn tiếp tục danh sách No. 2 và No. 3. Chưa dịch phần đó trong mục này; sẽ bổ sung cùng phần còn lại trước khi kết luận bảng mã lỗi đã đầy đủ.
+
+---
+
+## Đối chiếu nguồn và tiến độ
+
+- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Data Code: **19011908**
+- Revision: **B00 (04/2023)**
+- Phạm vi đã dịch: **trang PDF 1–90/93**.
+- Phần còn lại: **trang PDF 91–93**, hoàn thiện bảng Fault Code Table, sau đó rà soát toàn văn.
+
+### Lưu ý khi cấu hình EtherCAT và bảo vệ
+
+1. Không tự ý tăng ngưỡng mất đồng bộ, watchdog hoặc thay đổi SM/PDO chỉ để xóa cảnh báo. Phải kiểm tra chu kỳ SYNC, cáp, nối đất, cấu hình ESI/XML và tải CPU master.
+2. Không đổi chiều cổng IN/OUT khi hệ thống đang hoạt động; phải dừng và cô lập theo quy trình.
+3. Không nạp XML/ESI hoặc thay đổi tham số EtherCAT nếu chưa xác nhận đúng phiên bản bộ servo và cấu hình PLC.
+4. Những mã trong bảng tổng hợp có cấp độ/reset khác nhau; không suy luận rằng mọi lỗi đều có thể reset chỉ vì keypad cho phép thao tác reset.
