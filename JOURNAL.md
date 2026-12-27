@@ -259,3 +259,25 @@ Commits:
 ### Việc tiếp theo duy nhất
 
 Tiếp tục dịch **trang PDF 31–45**, thuộc chương Fault Codes. Giữ bảng nguyên nhân/cách xác nhận/giải pháp, ghi rõ tham số và trang gốc; khi gặp nội dung text extraction không rõ thì đánh dấu để kiểm tra hình PDF, không suy đoán. PWA install prompt vẫn để sau giai đoạn tài liệu.
+
+
+## 16. Bản dịch pilot SV660N mở rộng đến trang 45 – 27/12/2026
+
+Đã tiếp tục đọc trực tiếp nội dung PDF gốc từ artifact text của workflow và dịch phần đầu chương **Fault Codes**, trang PDF 31–45.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `d45d26449ff23d3dbc4e9e9f9c3cdf553b4e9ad6`
+- Đã bổ sung các mã: E101.0, E101.1, E101.2, E101.9, E102.0, E102.1, E102.8, E104.1, E104.2, E104.4, E120.0, E120.1, E120.2, E120.5, E120.6, E120.7, E120.8, E122.1, E122.3, E136.0, E136.1, E140.0, E140.1, E140.2, E150.0–E150.4, E201.0, E201.1, E201.2 và E201.4.
+- Giữ nguyên tên tham số, giá trị cài đặt, mã chức năng, ngưỡng và tên tín hiệu theo tài liệu.
+- Đánh dấu sự không nhất quán trong mô tả E140.1/E140.2 của chính tài liệu gốc; không tự hoán đổi nội dung.
+- Bổ sung cảnh báo về đo cách điện: phải cô lập và tháo tách khỏi bộ servo; tuyệt đối không megger trực tiếp đầu ra U/V/W hoặc đo qua encoder/bo điện tử. Không vô hiệu hóa STO, không tự nạp firmware MCU/FPGA.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–45/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 13.446 từ và tiến độ 1–45/93.
+- Commit README: `9d734dbdfb966b3db16290dd912745bb1d13c47f`.
+- Commit inventory: `18f3039e4550ebfff41e5c5de3357ac9033428fb`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 46–60** từ Fault Codes, không mở thêm họ thiết bị mới. Sau mỗi phần, cập nhật tiến độ, đối chiếu các bảng và kiểm tra lỗi dịch thuật trước khi coi là hoàn tất.
