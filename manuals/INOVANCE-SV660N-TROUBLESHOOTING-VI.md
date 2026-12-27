@@ -1312,3 +1312,303 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 2. Điện trở tái sinh và bus DC có thể còn điện áp nguy hiểm sau khi ngắt nguồn. Chờ thời gian xả theo tài liệu phần cứng, xác nhận điện áp đã về mức an toàn trước khi chạm vào terminal.
 3. Không ẩn E234.0 (runaway) hoặc vô hiệu hóa phát hiện mất pha chỉ để máy chạy lại. Chỉ thay đổi tham số bảo vệ khi đúng model, đúng điều kiện hãng cho phép và đã đánh giá đầy đủ rủi ro.
 4. Không đổi thứ tự pha U/V/W, không tháo/đấu cáp động cơ hoặc encoder khi bộ servo đang có điện.
+
+
+# 8. Mã lỗi – tiếp theo
+*Trang PDF 61–75*
+
+## 8.1 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt (tiếp theo)
+*Trang PDF 61*
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 3. Nhiễu truyền thông lệnh. | Kiểm tra lệnh gửi từ bộ điều khiển chủ có bị rung/gián đoạn không; kiểm tra truyền thông EtherCAT có bị nhiễu không. | Kiểm tra đường truyền thông giữa bộ điều khiển chủ và bộ servo có bị nhiễu không. |
+| 4. Động cơ bị kẹt do nguyên nhân cơ khí. | Dùng phần mềm hoặc keypad kiểm tra tham chiếu và tốc độ động cơ **H0b.00**. Theo chế độ: vị trí **H0b.13**; tốc độ **H0b.01**; mô-men **H0b.02**. Kiểm tra tham chiếu khác 0 nhưng tốc độ bằng 0 rpm; kiểm tra dạng sóng phản hồi dòng điện/lệnh mô-men. | Kiểm tra các bộ phận cơ khí có bị kẹt hoặc lệch tâm không; loại bỏ nguyên nhân cơ khí. |
+
+**Nhắc lại ghi chú của hãng:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất 30 giây trước khi thao tác tiếp theo.
+
+## 8.2 E640.0 – Quá nhiệt mối nối IGBT
+*Trang PDF 61–62*
+
+**Mô tả:** Nhiệt độ IGBT đạt ngưỡng lỗi được xác định bởi **H0A.18**.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nhiệt độ môi trường quá cao. | Đo nhiệt độ môi trường; xem lịch sử lỗi bằng cách đặt **H0b.33** và đọc **H0b.34** để kiểm tra có lỗi/cảnh báo quá tải E620.0, E630.0, E650.0, E909.0, E920.0 hoặc E922.0 không. | Cải thiện làm mát bộ servo để giảm nhiệt độ môi trường. |
+| 2. Bộ servo bị khởi động lại nhiều lần để reset lỗi quá tải. | Xem lịch sử lỗi H0b.33/H0b.34 để kiểm tra các lỗi/cảnh báo quá tải nêu trên. | Thay đổi phương pháp reset lỗi. Sau khi quá tải, chờ 30 giây rồi mới reset. Tăng công suất bộ servo và động cơ; tăng thời gian tăng/giảm tốc và giảm tải. |
+| 3. Quạt bị hỏng. | Kiểm tra quạt có hoạt động bình thường khi máy chạy không. | Thay bộ servo. |
+| 4. Lắp bộ servo sai hướng hoặc khoảng hở giữa các bộ servo không phù hợp. | Kiểm tra vị trí lắp đặt bộ servo. | Lắp đặt theo đúng yêu cầu. |
+| 5. Bộ servo bị lỗi. | Tắt nguồn 5 phút rồi cấp nguồn lại; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 8.3 E640.1 – Quá nhiệt diode hồi tiếp (Flywheel diode)
+*Trang PDF 62–63*
+
+**Mô tả:** Nhiệt độ diode hồi tiếp đạt ngưỡng lỗi được xác định bởi **H0A.18**.
+
+Các nguyên nhân, cách xác nhận và giải pháp giống nhóm xử lý quá nhiệt E640.0:
+- **Nhiệt độ môi trường quá cao:** đo nhiệt độ môi trường; kiểm tra lịch sử lỗi H0b.33/H0b.34. Cải thiện điều kiện làm mát.
+- **Reset lỗi quá tải nhiều lần:** kiểm tra các lỗi E620.0, E630.0, E650.0, E909.0, E920.0, E922.0. Sau khi quá tải, chờ 30 giây trước khi reset; cân nhắc công suất bộ servo/động cơ, thời gian tăng/giảm tốc và tải.
+- **Quạt hỏng:** kiểm tra hoạt động của quạt; giải pháp theo tài liệu là thay bộ servo.
+- **Lắp đặt sai hướng hoặc khoảng hở không đúng:** lắp bộ servo theo yêu cầu.
+- **Bộ servo bị lỗi:** nếu lỗi còn sau khi tắt nguồn 5 phút rồi bật lại, thay bộ servo.
+
+## 8.4 E650.0 – Quá nhiệt bộ tản nhiệt
+*Trang PDF 63–64*
+
+**Mô tả:** Nhiệt độ module công suất của bộ servo cao hơn ngưỡng quá nhiệt.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nhiệt độ môi trường quá cao. | Đo nhiệt độ môi trường. | Cải thiện điều kiện làm mát bộ servo để hạ nhiệt độ môi trường. |
+| 2. Bộ servo bị khởi động lại nhiều lần để reset lỗi quá tải. | Xem nhật ký lỗi bằng **H0b.33/H0b.34**; kiểm tra có các lỗi/cảnh báo quá tải E620.0, E630.0, E650.5, E909.0, E920.0 hoặc E922.0 không. | Thay đổi phương pháp reset lỗi; sau khi quá tải, chờ 30 giây rồi mới reset. Tăng công suất bộ servo và động cơ, tăng thời gian tăng/giảm tốc và giảm tải. |
+| 3. Quạt bị hỏng. | Kiểm tra quạt có hoạt động bình thường khi máy chạy không. | Thay bộ servo. |
+| 4. Lắp bộ servo sai hướng hoặc khoảng hở giữa các bộ servo không phù hợp. | Kiểm tra việc lắp đặt. | Lắp bộ servo theo đúng yêu cầu. |
+| 5. Bộ servo bị lỗi. | Tắt nguồn 5 phút rồi cấp nguồn lại; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+**Ghi chú của tài liệu:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất 30 giây trước khi thao tác tiếp.
+
+## 8.5 E660.0 – Nhiệt độ động cơ quá cao
+*Trang PDF 64*
+
+**Mô tả:** Nhiệt độ của động cơ làm mát bằng không khí quá cao.
+
+- **Nguyên nhân:** Nhiệt độ động cơ làm mát bằng không khí quá cao.
+- **Cách xác nhận:** Đo và kiểm tra nhiệt độ động cơ.
+- **Giải pháp:** Để động cơ nguội xuống.
+
+## 8.6 E661.0 – STune thất bại
+*Trang PDF 64–65*
+
+**Mô tả:** Trong quá trình điều chỉnh, gain giảm xuống giới hạn dưới.
+
+Tài liệu nêu các giới hạn khi ETune:
+- Gain vòng vị trí < **5**.
+- Gain vòng tốc độ < **5**.
+- Gain vòng model < **10**.
+
+**Cách xác nhận:** Kiểm tra hệ thống có triệt được cộng hưởng rung không. Biên độ dao động mô-men có vượt giá trị đặt **H09.11** không.
+
+**Giải pháp theo tài liệu:**
+1. Cài notch filter thủ công.
+2. Thay đổi tỷ số electronic gear để cải thiện độ phân giải lệnh; tăng hằng số thời gian bộ lọc lệnh trong giao diện cấu hình tham số.
+3. Kiểm tra máy có dao động tuần hoàn không.
+4. Đặt **H09.58 = 1** để xóa các tham số ức chế cộng hưởng, sau đó thực hiện lại STune.
+
+## 8.7 E662.0 – ETune thất bại
+*Trang PDF 65–66*
+
+**Mô tả:** Cần kiểm tra hiện tượng cộng hưởng xuất hiện trong quá trình ETune có phải không thể triệt được hay không.
+
+- **Cách xác nhận:** Kiểm tra có tiếng ồn bất thường hoặc dao động mô-men trong quá trình vận hành không.
+- **Giải pháp theo tài liệu:**
+  1. Nếu không thể tự động triệt rung, cài notch filter thủ công.
+  2. Thay đổi tỷ số electronic gear để cải thiện độ phân giải lệnh; tăng hằng số thời gian bộ lọc lệnh trong giao diện cấu hình tham số.
+  3. Tăng giá trị **H09.11** ở mức phù hợp.
+  4. Kiểm tra máy có dao động tuần hoàn không.
+  5. Kiểm tra ngưỡng định vị có đặt quá thấp không; tăng thời gian tăng/giảm tốc của lệnh tham chiếu.
+
+## 8.8 E664.0 – Cộng hưởng quá mạnh
+*Trang PDF 66*
+
+**Mô tả:** Hệ thống servo xuất hiện cộng hưởng và biên độ dao động mô-men lớn hơn ngưỡng **H09.54**.
+
+**Cách xác nhận:** Kiểm tra có tiếng ồn bất thường hoặc dao động mô-men trong khi vận hành không.
+
+**Giải pháp theo tài liệu:**
+1. Kiểm tra tỷ số quán tính hoặc các tham số gain vòng điều khiển đã được đặt đúng chưa.
+2. Kiểm tra các tham số cộng hưởng đã được cài đúng chưa.
+3. Tăng giá trị **H09.54**, hoặc đặt **H09.54 = 0** để vô hiệu hóa chức năng này.
+
+> Đặt H09.54 = 0 là vô hiệu hóa chức năng giám sát/ức chế liên quan theo mô tả của tài liệu, không phải khắc phục nguyên nhân cộng hưởng. Không tắt chức năng nếu chưa đánh giá ảnh hưởng đến máy và chất lượng điều khiển.
+
+## 8.9 E731.0 – Lỗi pin encoder
+*Trang PDF 66–67*
+
+**Mô tả:** Điện áp pin của encoder tuyệt đối thấp hơn **2,9 V**.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Pin không được kết nối khi tắt nguồn. | Kiểm tra pin có được kết nối trong thời gian mất nguồn không. | Đặt **H0d.20 = 1** để xóa lỗi. |
+| 2. Điện áp pin encoder quá thấp. | Đo điện áp pin. | Dùng pin mới có điện áp phù hợp. |
+
+## 8.10 E733.0 – Lỗi đếm nhiều vòng encoder
+*Trang PDF 67*
+
+**Mô tả:** Xảy ra lỗi đếm nhiều vòng của encoder.
+
+- **Nguyên nhân:** Encoder bị lỗi.
+- **Cách xác nhận:** Đặt **H0d.20 = 2** để xóa lỗi; nếu E733.0 vẫn xuất hiện sau khi khởi động lại.
+- **Giải pháp:** Thay động cơ.
+
+## 8.11 E735.0 – Tràn bộ đếm nhiều vòng encoder
+*Trang PDF 67*
+
+**Mô tả:** Bộ đếm nhiều vòng của encoder tuyệt đối bị tràn.
+
+- **Nguyên nhân:** Số vòng quay thuận vượt **32767** hoặc số vòng quay ngược vượt **32768**.
+- **Cách xác nhận:** Khi bộ servo chạy ở chế độ vị trí tuyến tính tuyệt đối (**H02.01 = 1**), kiểm tra **H0b.70 (Number of absolute encoder revolutions)** có bằng 32767 hoặc 32768 không.
+- **Giải pháp:** Đặt **H0d.20 = 2**, cấp nguồn lại. Thực hiện homing nếu cần thiết.
+
+## 8.12 E740.0 – Quá thời gian truyền thông encoder tuyệt đối
+*Trang PDF 67*
+
+**Mô tả:** Truyền thông giữa bộ servo và encoder tuyệt đối bị quá thời gian.
+
+- **Nguyên nhân:** Truyền thông giữa bộ servo và encoder bị timeout.
+- **Cách xác nhận:** Kiểm tra đấu dây encoder và cấp nguồn lại cho bộ servo.
+- **Giải pháp theo tài liệu:**
+  1. Kiểm tra phiên bản encoder **H00.04** đã cài đúng chưa.
+  2. Kiểm tra phiên bản phần mềm bộ servo **H01.00**.
+  3. Kiểm tra các kết nối cáp encoder.
+  4. Thay động cơ servo.
+
+## 8.13 E740.2 – Lỗi encoder tuyệt đối
+*Trang PDF 68*
+
+**Mô tả:** Xảy ra lỗi truyền thông ở phía RX của encoder.
+
+- **Nguyên nhân:** Truyền thông giữa bộ servo và encoder bị lỗi.
+- **Cách xác nhận:** Kiểm tra **H0b.28** có khác 0 không.
+- **Giải pháp theo tài liệu:**
+  1. Kiểm tra **H00.00 (Motor code)** đã cài đúng chưa.
+  2. Kiểm tra cáp encoder đấu đúng chưa.
+  3. Kiểm tra bộ servo và động cơ đã nối đất đúng chưa. Có thể quấn vòng từ (magnetic ring) trên cáp encoder để giảm nhiễu theo hướng dẫn của hãng.
+
+## 8.14 E740.3 – Lỗi tính toán vị trí một vòng encoder tuyệt đối
+*Trang PDF 68*
+
+**Mô tả:** Encoder bị lỗi.
+
+- **Cách xác nhận:** Kiểm tra **bit 7 của H0b.28** có được đặt bằng 1 không.
+- **Giải pháp theo tài liệu:**
+  1. Kiểm tra phiên bản encoder **H00.04** có phù hợp không.
+  2. Kiểm tra cáp encoder có đúng loại và tình trạng tốt không.
+  3. Thay động cơ.
+
+## 8.15 E740.6 – Lỗi ghi encoder
+*Trang PDF 68–69*
+
+**Mô tả:** Thao tác ghi dữ liệu vào encoder thất bại.
+
+**Nguyên nhân:** Lỗi xảy ra khi ghi độ lệch vị trí sau quá trình angle auto-tuning.
+
+**Cách xác nhận:**
+- Thay bằng cáp encoder mới. Nếu thay cáp xong lỗi không còn, cáp cũ bị hỏng.
+- Giữ động cơ ở một vị trí cố định, cấp nguồn hệ thống nhiều lần và quan sát **H0b.17 (Electrical angle)**.
+- Khi vị trí động cơ không thay đổi, độ lệch góc điện phải nằm trong **±30°**.
+
+**Giải pháp:** Thay cáp encoder mới. Nếu thay cáp mà lỗi vẫn còn, encoder có thể bị lỗi; khi đó thay động cơ servo.
+
+## 8.16 E760.0 – Encoder quá nhiệt
+*Trang PDF 69*
+
+**Mô tả:** Nhiệt độ encoder tuyệt đối quá cao.
+
+- **Cách xác nhận:** Đo nhiệt độ encoder hoặc động cơ.
+- **Giải pháp:** Tắt tín hiệu **S-ON** và chờ encoder nguội xuống.
+
+## 8.17 E765.0 – Encoder Nikon quá nhiệt hoặc quá tốc
+*Trang PDF 69*
+
+**Mô tả trong tài liệu:** Nhiệt độ encoder Nikon quá cao.
+
+- **Nguyên nhân:** Nhiệt độ động cơ quá cao.
+- **Cách xác nhận:** Kiểm tra nhiệt độ môi trường hoặc tỷ lệ tải trung bình có quá cao không.
+- **Giải pháp:** Tắt tín hiệu S-ON và chờ encoder nguội xuống.
+
+## 8.18 E939.0 – Cáp nguồn động cơ bị ngắt
+*Trang PDF 69*
+
+**Mô tả:** Cáp ba pha động cơ bị đứt.
+
+- **Cách xác nhận:** Kiểm tra đấu dây nguồn U/V/W.
+- **Giải pháp:** 1) Kiểm tra cáp nguồn có bị ngắt hoặc tiếp xúc kém không; kết nối lại cáp. 2) Thay động cơ servo.
+
+## 8.19 EA33.0 – Lỗi kiểm tra đọc/ghi encoder
+*Trang PDF 69–70*
+
+**Mô tả:** Các tham số encoder bất thường.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp encoder tăng dần loại serial bị ngắt hoặc lỏng. | Kiểm tra đấu dây. | Kiểm tra đấu nhầm, đứt dây hoặc tiếp xúc kém. Đi cáp động cơ và cáp encoder theo hai tuyến riêng. |
+| 2. Lỗi khi đọc/ghi tham số encoder tăng dần loại serial. | Tắt/bật nguồn bộ servo nhiều lần; nếu lỗi vẫn còn. | Thay động cơ servo. |
+
+## 8.20 EB00.0 – Sai lệch vị trí quá lớn
+*Trang PDF 70–71*
+
+**Mô tả:** Ở chế độ điều khiển vị trí, sai lệch vị trí lớn hơn giá trị **6065h**.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Mất pha đầu ra U/V/W hoặc sai thứ tự pha tại bộ servo. | Chạy thử động cơ không tải và kiểm tra đấu dây. | Đấu lại theo sơ đồ đúng hoặc thay cáp. |
+| 2. Cáp U/V/W của bộ servo hoặc cáp encoder bị ngắt. | Kiểm tra đấu dây. | Đấu lại đúng thứ tự; cáp nguồn bộ servo phải đúng thứ tự ở cả hai đầu. Thay cáp nếu cần và bảo đảm kết nối chắc chắn. |
+| 3. Động cơ bị kẹt do nguyên nhân cơ khí. | Dùng phần mềm/keypad kiểm tra tham chiếu và tốc độ **H0b.00**. Tham chiếu theo chế độ: vị trí **H0b.13**, tốc độ **H0b.01**, mô-men **H0b.02**. Kiểm tra tham chiếu khác 0 nhưng tốc độ bằng 0 rpm. | Loại bỏ nguyên nhân cơ khí. |
+| 4. Gain quá thấp. | Kiểm tra gain vòng vị trí và vòng tốc độ: bộ gain thứ nhất **H08.00–H08.02**, bộ gain thứ hai **H08.03–H08.05**. | Điều chỉnh gain thủ công hoặc thực hiện gain auto-tuning. |
+| 5. Mức tăng tham chiếu vị trí quá lớn. | Ở CSP: kiểm tra tỷ số gear **6091.01h/6091.02h** và mức tăng vị trí trong mỗi chu kỳ đồng bộ. Ở PP: kiểm tra tỷ số gear và **6081h (Profile velocity)**. Ở HM: kiểm tra tỷ số gear và **6099.01h/6099.02h**. | CSP: giảm mức tăng tham chiếu vị trí mỗi chu kỳ đồng bộ; bộ điều khiển chủ phải bao phủ đường dốc vị trí khi tạo tham chiếu. PP: giảm 6081h hoặc tăng thời gian tăng/giảm tốc 6083h/6084h. HM: giảm 6099.01h/6099.02h hoặc tăng đường dốc 609Ah. Giảm tỷ số gear theo điều kiện thực tế. |
+| 6. Giá trị 6065h không đủ cho điều kiện vận hành. | Kiểm tra giá trị đặt của **6065h** có quá thấp không. | Tăng giá trị đặt 6065h. |
+| 7. Bộ servo hoặc động cơ bị lỗi. | Dùng chức năng oscilloscope trong phần mềm theo dõi dạng sóng tham chiếu vị trí, phản hồi vị trí, tham chiếu tốc độ và tham chiếu mô-men. | Nếu tham chiếu vị trí khác 0 nhưng phản hồi vị trí luôn bằng 0, thay bộ servo hoặc động cơ. |
+
+## 8.21 EB00.1 – Tràn sai lệch vị trí
+*Trang PDF 71–73*
+
+**Mô tả:** Sai lệch vị trí quá lớn.
+
+Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, gồm:
+1. Mất pha đầu ra U/V/W hoặc sai thứ tự pha: chạy thử không tải và kiểm tra đấu dây; đấu lại theo sơ đồ hoặc thay cáp.
+2. Cáp U/V/W hoặc cáp encoder bị ngắt: kiểm tra đấu dây, đúng thứ tự ở cả hai đầu và thay cáp nếu cần.
+3. Động cơ bị kẹt cơ khí: kiểm tra H0b.00 và các giá trị tham chiếu H0b.13/H0b.01/H0b.02; loại bỏ nguyên nhân cơ khí.
+4. Gain quá thấp: kiểm tra gain vòng vị trí/tốc độ ở **H08.00–H08.02** và **H08.03–H08.05**; điều chỉnh thủ công hoặc gain auto-tuning.
+5. Mức tăng tham chiếu vị trí quá lớn: kiểm tra tỷ số gear và các tham số tương ứng theo CSP/PP/HM như mục EB00.0; giảm mức tăng tham chiếu hoặc điều chỉnh đường dốc/tỷ số gear phù hợp.
+6. Bộ servo hoặc động cơ bị lỗi: dùng oscilloscope theo dõi tham chiếu vị trí, phản hồi vị trí, tham chiếu tốc độ và mô-men. Nếu tham chiếu vị trí khác 0 nhưng phản hồi vị trí luôn bằng 0, thay bộ servo hoặc động cơ.
+
+## 8.22 EB01.1 – Mức tăng tham chiếu vị trí trong một lần quá lớn
+*Trang PDF 73–74*
+
+**Mô tả:** Mức tăng vị trí đích quá lớn.
+
+- **Cách xác nhận:** Dùng phần mềm kiểm tra mức thay đổi giữa hai vị trí đích liền kề.
+- **Giải pháp theo tài liệu:**
+  1. Kiểm tra tốc độ tối đa của động cơ có đáp ứng yêu cầu ứng dụng không. Nếu đáp ứng, giảm mức tăng tham chiếu vị trí đích để giảm tốc độ tham chiếu profile. Nếu không đáp ứng, thay động cơ servo.
+  2. Trước khi chuyển chế độ hoặc Enable bộ servo, kiểm tra vị trí đích có khớp với phản hồi vị trí hiện tại không.
+  3. Trình tự truyền thông của bộ điều khiển chủ có thể bất thường, gây dữ liệu slave sai. Kiểm tra lại trình tự truyền thông của bộ điều khiển chủ.
+
+## 8.23 EB01.2 – Mức tăng tham chiếu vị trí liên tục quá lớn
+*Trang PDF 74–75*
+
+**Mô tả:** Mức tăng vị trí đích quá lớn và tình trạng này tiếp tục xảy ra.
+
+**Cách xác nhận:** Dùng phần mềm kiểm tra mức thay đổi giữa hai vị trí đích liền kề.
+
+**Giải pháp theo tài liệu:**
+1. Kiểm tra tốc độ tối đa của động cơ có đáp ứng yêu cầu ứng dụng không. Nếu đáp ứng, giảm mức tăng tham chiếu vị trí đích để giảm tốc độ tham chiếu profile. Nếu không đáp ứng, thay động cơ servo.
+2. Trước khi chuyển chế độ hoặc Enable bộ servo, kiểm tra vị trí đích có khớp với phản hồi vị trí hiện tại không.
+3. Kiểm tra trình tự truyền thông của bộ điều khiển chủ; trình tự bất thường có thể gây dữ liệu slave sai.
+
+## 8.24 EB01.3 – Tràn tham chiếu
+*Trang PDF 75*
+
+**Mô tả:** Vị trí đích vẫn đang được truyền đi khi tín hiệu giới hạn servo hoặc giới hạn vị trí phần mềm được kích hoạt và giới hạn trên/dưới 32-bit đã đạt tới.
+
+- **Nguyên nhân:** Bộ điều khiển chủ tiếp tục gửi lệnh vị trí sau khi tín hiệu giới hạn servo hoặc giới hạn vị trí phần mềm đã tác động, làm giá trị chạm giới hạn 32-bit.
+- **Cách xác nhận:** Kiểm tra bộ điều khiển chủ có tiếp tục gửi lệnh sau khi bộ servo báo cảnh báo quá hành trình không.
+- **Giải pháp theo tài liệu:**
+  1. Bộ điều khiển chủ nên đọc tín hiệu giới hạn servo; tài liệu khuyến nghị dùng bit 0 và bit 1 của **60FD**.
+  2. Khi phát hiện tín hiệu giới hạn servo đang tác động, bộ điều khiển chủ phải ngừng gửi lệnh theo hướng giới hạn đó.
+
+---
+
+## Đối chiếu nguồn và tiến độ
+
+- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Data Code: **19011908**
+- Revision: **B00 (04/2023)**
+- Phạm vi đã dịch: **trang PDF 1–75/93**.
+- Phần tiếp theo: **trang PDF 76–90**, tiếp tục chương Fault Codes.
+
+### Cảnh báo kỹ thuật bổ sung
+
+1. Các mã quá nhiệt yêu cầu kiểm tra tải, thông gió, quạt và nhiệt độ; không reset liên tục để tiếp tục chạy khi nguyên nhân quá nhiệt chưa được xử lý.
+2. Không ẩn lỗi runaway hoặc tắt chức năng bảo vệ cộng hưởng/mất pha chỉ để máy chạy. Phải đánh giá ảnh hưởng đến an toàn và cơ khí trước mọi thay đổi tham số.
+3. Với encoder tuyệt đối, thao tác xóa lỗi đếm nhiều vòng hoặc homing có thể ảnh hưởng tọa độ máy. Phải xác nhận mốc cơ khí và quy trình phục hồi gốc trước khi chạy tự động.
+4. Với các lỗi sai lệch vị trí, quá tốc và tràn tham chiếu, phải kiểm tra cả lệnh từ PLC/host controller, tỷ số electronic gear, chu kỳ đồng bộ và giới hạn hành trình; không chỉ chỉnh gain để che triệu chứng.
