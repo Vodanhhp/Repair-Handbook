@@ -2369,9 +2369,20 @@ function renderHome(){
     const n=c.kind==='parts'?allParts().length:catItems(c).length;
     return '<a class="cat" href="#/c/'+c.id+'"><span class="ci">'+c.icon+'</span><b>'+esc(c.name)+'</b><span class="meta">'+esc(c.sub)+'</span><span class="cnt">'+(c.kind==='parts'?n+' linh kiện':n+' dòng · '+catFaultCount(c)+' pan lỗi')+'</span></a>';
   }).join('')+'</div>'+
-  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện. <a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>';
+  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện. <a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>'+
+  '<section class="panel visitor-counter" id="visitorCounter" aria-live="polite"><h3>Lượt khách xem</h3><p class="visitor-count"><span id="visitorCount">—</span> lượt</p><p class="muted" style="font-size:12px;margin:0">Số lượt được lưu trên máy chủ, đếm mỗi phiên truy cập.</p></section>';
  const q=$('#q');
  q.oninput=()=>drawSearch(q.value.trim());
+ const vc=$('#visitorCount');
+ const COUNTER_KEY='repair-handbook-247/home';
+ const SESSION_FLAG='rh247_counted';
+ const counted=sessionStorage.getItem(SESSION_FLAG)==='1';
+ const url=counted?'https://abacus.jasoncameron.dev/get/'+COUNTER_KEY:'https://abacus.jasoncameron.dev/hit/'+COUNTER_KEY;
+ fetch(url).then(r=>r.ok?r.json():null).then(d=>{
+   if(!vc||!d||typeof d.value==='undefined')return;
+   vc.textContent=Number(d.value).toLocaleString('vi-VN');
+   if(!counted)sessionStorage.setItem(SESSION_FLAG,'1');
+ }).catch(()=>{});
 }
 
 function drawSearch(q){
