@@ -571,3 +571,17 @@ Nguồn: Omron E8FC-25 Instruction Manual 3129431-7F và trang sản phẩm; SMC
 
 **Lưu ý kỹ thuật:** E8FC pin 2 thay đổi chức năng theo mode; không nối pin 2 vào IO-Link master khi đang dùng analog current output. PF3W rated range khác display/set range. IS10 là tiếp điểm reed thụ động, cần đối chiếu tải input PLC với contact rating.
 >>>>>>> bea32fa2639db2eab3694ab9b1e3807e5248f702
+
+
+## 31. Mở rộng Linh phụ kiện – áp suất thủy lực, phao mức, lưu lượng khí – 27/12/2026
+
+Bổ sung 3 profile có tài liệu hãng:
+- Danfoss MBS 3000 / MBS 3050: transmitter áp suất thủy lực. Đã ghi range 0–1 đến 0–600 bar, output và nguồn theo từng loại, gauge/absolute, AISI 316L; phân biệt MBS3050 có pulse-snubber với MBS3000 tiêu chuẩn.
+- Gems LS-7: công tắc phao mức đơn điểm lắp bên hông bồn. Đã ghi rõ thông số thay đổi theo part number; PN 139276 chỉ dùng làm ví dụ, không khái quát cho cả series.
+- SMC PFMB7: cảm biến lưu lượng khí nén cho dry air/N₂. Đã ghi rated range PFMB7501/7102/7202, pressure range, nguồn và output theo suffix; cảnh báo PFMB7201 discontinued 09/2021, không nhầm với PFMB7202.
+
+Bổ sung 9 pan tham khảo (3 mỗi dòng). Tất cả trạng thái hypothesis / Chưa kiểm chứng; không bịa alarm code OEM cho các model không công bố.
+
+Nguồn: Danfoss datasheet AI308930736185en-000201; Gems LS-7 official product page and PN 139276 details; SMC PFMB7 catalogue CAT130-SW-PFMB and official web catalogue. Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL.
+
+**Điểm kỹ thuật cần nhớ:** MBS3000 output/nguồn tùy suffix; LS-7 contact rating và specific gravity tùy part number; PFMB7201 (cũ) khác PFMB7202 (catalogue PFMB7 hiện hành).
