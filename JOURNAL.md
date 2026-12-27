@@ -23,7 +23,7 @@ Người dùng muốn xây dựng **sổ tay sửa chữa máy thực dụng**, 
 
 - Repo: [Vodanhhp/Repair-Handbook](https://github.com/Vodanhhp/Repair-Handbook)
 - Thư mục tài liệu: [manuals/](https://github.com/Vodanhhp/Repair-Handbook/tree/main/manuals)
-- Đã có 39 file Markdown kỹ thuật và 20 PDF trong `manuals/original/` theo lần rà soát gần nhất.
+- Đã có 40 file Markdown trong `manuals/` (38 tài liệu kỹ thuật, 1 README và 1 file kiểm kê) và 21 PDF trong `manuals/original/` theo lần rà soát gần nhất.
 - Đã nhận ra nhiều file tiếng Việt trước đây chỉ là bản tóm tắt/hướng dẫn ngắn, không tương xứng với manual gốc. Không được tiếp tục giới thiệu các file đó là bản dịch đầy đủ.
 - Đã mở rộng 6 hướng dẫn PLC (Siemens, Mitsubishi, Omron, Delta, Schneider, LS) theo hướng tra cứu thực địa. **Đây vẫn là hướng dẫn biên soạn, chưa phải bản dịch toàn văn manual.**
 - Đã tạo `manuals/README.md` để giải thích trạng thái và quy tắc tài liệu.
@@ -66,4 +66,120 @@ Trợ lý được chủ động đề xuất và phản biện, không chỉ đ
 
 ## 6. Việc kế tiếp
 
-**Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 20 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
+**Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 21 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
+
+
+## 7. Ý tưởng sản phẩm – lời mời cài đặt PWA trên Android (27/12/2026)
+
+Đã thống nhất đưa vào danh sách cải tiến sau, **chưa triển khai ngay** vì ưu tiên hiện tại vẫn là kiểm kê và đối chiếu tài liệu gốc.
+
+- Khi người dùng truy cập Repair Handbook bằng Android và đã sử dụng trang một lúc, hiển thị lời mời cài đặt PWA.
+- Không bật ngay khi vừa vào trang. Dự kiến chờ khoảng 30–45 giây và ưu tiên chỉ hiện sau khi người dùng có tương tác/tra cứu.
+- Lời mời dạng nhỏ, không che nội dung: “Cài Repair Handbook – Tra cứu tài liệu và lỗi máy nhanh hơn”.
+- Có lựa chọn “Cài đặt” và “Để sau”. Nếu từ chối, tạm ẩn khoảng 7 ngày; nếu đã cài thì không hiện lại.
+- Dùng sự kiện cài đặt PWA của trình duyệt (ví dụ `beforeinstallprompt` khi được hỗ trợ), không tự tải APK.
+- Nếu trình duyệt không cung cấp lời mời cài đặt trực tiếp, có thể hiển thị hướng dẫn thêm vào màn hình chính.
+- Chỉ hiển thị khi trang đáp ứng điều kiện cài đặt PWA và không làm phiền người dùng; cần kiểm tra trên Android Chrome thực tế.
+
+
+## 8. Tiến độ kiểm kê cấu trúc repo – 27/12/2026
+
+Đã truy vấn trực tiếp danh sách file trên nhánh `main` của GitHub và xác nhận lại số lượng:
+
+- **21 PDF** trong `manuals/original/` (không phải 20 như số liệu cũ).
+- **39 file Markdown tổng cộng**, gồm **38 tài liệu kỹ thuật và 1 README** (không phải 39 tài liệu kỹ thuật).
+- Đã tạo `manuals/INVENTORY.md` với danh sách PDF và ghép sơ bộ theo model/series với các file Markdown.
+- Đã cập nhật `manuals/README.md` và nhật ký theo số lượng chính xác.
+- Ghép theo tên model chỉ là ứng viên, chưa chứng minh nội dung Markdown đã được dịch từ PDF đó.
+- Chưa xác minh số trang, tiêu đề bên trong PDF, revision chính xác và mức độ tương ứng theo từng chương. Chưa có cơ sở gọi file Markdown nào là bản dịch đầy đủ.
+
+**Nhận xét quan trọng:** trong 21 PDF có catalogue, tài liệu commissioning, operating instructions, troubleshooting và product/user manuals. Phải phân loại đúng loại tài liệu trước khi chọn bản dịch mẫu.
+
+### Việc tiếp theo duy nhất
+
+Tiếp tục Giai đoạn A: lấy metadata và mục lục của 21 PDF (số trang, tiêu đề, model, revision/ngày phát hành, loại tài liệu), sau đó so sánh nội dung từng file Markdown với nguồn phù hợp. Không bắt đầu dịch mới ở bước này.
+
+
+## 9. Tiếp tục kiểm kê nguồn tài liệu – 27/12/2026
+
+Đã tiếp tục triển khai trên GitHub nhánh `main`:
+
+- Xác nhận lại: 21 PDF gốc; 40 Markdown trong `manuals/` (38 tài liệu kỹ thuật + 1 README + 1 file kiểm kê).
+- Sửa tiêu đề bảng kiểm kê bị ghi nhầm “20 PDF” thành “21 PDF”.
+- Bổ sung metadata tham chiếu có căn cứ cho 4 tài liệu:
+  - Delta ASDA-A2 User Manual: 781 trang, ấn bản 11/01/2024.
+  - Inovance SV660N Commissioning Guide: Data code 19011433, revision A02, 192 trang.
+  - Leadshine EL7 User Manual: Rev 1.0, ngày 13/04/2022; mục xử lý alarm từ trang 108.
+  - Panasonic MINAS A6 Operating Instructions (Overall): nguồn tham chiếu công khai 560 trang.
+- Các metadata trên vẫn phải được xác nhận là trùng đúng file PDF đang lưu trong repo; chưa được coi là kiểm tra trực tiếp toàn bộ PDF.
+- Đã liên kết `manuals/INVENTORY.md` từ README gốc.
+
+Commit:
+- `72a084481aa51f9750fe24586bf1f7c276004baa` — sửa số lượng và trạng thái metadata.
+- `253349d8881e8c37e58cefe59d5cd72044b5f34a` — bổ sung metadata tham chiếu.
+- Ghi chú cập nhật README: `67d5b837239debe25df8defd8772b04095db5bd0`.
+
+**Việc tiếp theo duy nhất:** tiếp tục xác minh metadata của các PDF còn lại (trang bìa, số trang, revision, loại tài liệu), sau đó mới đối chiếu từng Markdown. Chưa bắt đầu dịch thêm hoặc mở rộng danh mục thiết bị.
+
+
+### Bổ sung metadata tham chiếu trong lượt tiếp tục
+
+- Siemens SINAMICS G120C: xác định được ấn bản Operating Instructions 02/2026, FW V4.7 SP14, mã A5E34263257B AM; chưa ghi số trang vì chưa xác nhận trang cuối của PDF trong repo.
+- Delta ASDA-B2: tìm được tài liệu User Manual bản tham chiếu 2023, 351 trang; cần xác nhận trùng đúng ấn bản file trong repo.
+- Mitsubishi MR-JE: tìm được tài liệu Instruction Manual cùng series có chương Troubleshooting/Alarm list; chưa đủ căn cứ khẳng định trùng đúng file troubleshooting trong repo.
+- Yaskawa Sigma-7S: kết quả tìm kiếm hiện có các manual chuyên biệt theo option/application, chưa đủ căn cứ để ghép với file Product Manual chung trong repo.
+
+Commit kiểm kê bổ sung: `117fd5e0f117f1f9d4297aab789967db7c3ecb1d`.
+
+Tiếp tục chỉ cập nhật metadata khi nguồn khớp đúng model/tài liệu; không tự lấy manual cùng series để thay thế một manual khác.
+
+
+## 10. Tiếp tục xác minh nguồn manual – 27/12/2026
+
+Đã tra cứu danh mục tải tài liệu chính hãng và cập nhật mục G trong `manuals/INVENTORY.md`.
+
+- Fuji ALPHA7 VC: hãng xác nhận manual VC riêng, mã 24C7-E-0147; cần đối chiếu mã trên PDF repo.
+- SANYO DENKI SANMOTION R 3E: tìm được manual M0010973C cho Type S, AC 200 V, analog/pulse, linear motor. Không áp dụng nhầm cho biến thể rotary/EtherCAT.
+- Mitsubishi MR-JE: tìm được mã troubleshooting SH-030166 Ver.G và positioning mode SH-030150 Ver.D trên danh mục hãng; cần xác nhận PDF repo trùng mã/phiên bản.
+- Panasonic MINAS A6: trang hãng liệt kê Operating Instructions (Overall), tiếng Anh, 63.0 MB, cập nhật 27/04/2026; dung lượng gần file repo nhưng vẫn cần xác minh revision.
+- Yaskawa Sigma-7S: Product Manual có nhiều tài liệu riêng theo option/application; file tên chung hiện chưa ghép được.
+- Siemens V90 PN: kết quả hiện có là V-ASSISTANT Online Help/Information Guide, không phải Operating Instructions; giữ trạng thái chưa xác minh.
+
+Commit kiểm kê: `f8694663b76ba703145b06676796498e5579ea3d`.
+
+**Việc tiếp theo:** đọc metadata ngay trên bìa/trang revision của các PDF repo để chốt mã tài liệu và revision; không suy diễn theo tên series.
+
+
+## 11. Rà soát toàn bộ 38 tài liệu kỹ thuật – 27/12/2026
+
+Đã tiếp tục kiểm tra trực tiếp trên nhánh `main`:
+
+- Xác nhận thư mục `manuals/` hiện có **40 file Markdown**: 38 tài liệu kỹ thuật, 1 README và 1 bảng kiểm kê `INVENTORY.md`. Thư mục `manuals/original/` có **21 PDF**.
+- Sửa các số liệu cũ trong `manuals/INVENTORY.md`, `manuals/README.md` và nhật ký: trước đó đã bỏ sót file kiểm kê khi đếm Markdown; đồng thời sửa chỗ còn ghi 20 PDF thành 21 PDF.
+- Đọc phần mở đầu, tiêu đề mục và đếm từ của đủ 38 file kỹ thuật. Đã thêm bảng rà soát ở mục H trong `manuals/INVENTORY.md`.
+- Kết quả: nội dung hiện có chủ yếu là ghi chú kỹ thuật, tóm lược mã lỗi và hướng dẫn chẩn đoán thực địa. Delta ASDA-A2/B2 tự mô tả là diễn giải chọn lọc manual, nhưng chưa có phạm vi trang/chương đầy đủ. Chưa có cơ sở xác nhận file nào là bản dịch toàn văn.
+- Đã phân biệt rõ “có nguồn tham chiếu ngoài repo” với “đã đối chiếu PDF gốc lưu trong repo”. Không coi liên kết manual hãng hoặc tên file tương tự là bằng chứng đã dịch đúng nguồn.
+- Chưa thể kiểm tra trực tiếp bìa, revision, mã tài liệu, số trang và mục lục của 21 PDF trong lượt này: công cụ GitHub hiện chỉ cung cấp được danh sách và metadata file PDF, chưa trích xuất được phần văn bản bên trong file nhị phân. Không điền số liệu theo phỏng đoán.
+
+Các commit trong lượt này:
+- `ee67da8a8a1585a1006ace80c220def4c0b313ac` — sửa số lượng file trong inventory.
+- `dea10cc3feb3b91b0805fd98b3ca1eee35e863de` — sửa số lượng trong manuals README.
+- `9071292013b655567d4f4df2dbb7a8880a06f478` — cập nhật số liệu trong nhật ký.
+- `b160530eb1e73e667a80e2075271e2c68b9160b1` — rà soát đủ 38 tài liệu kỹ thuật và bổ sung bảng phân loại/số từ vào inventory.
+
+### Kết luận và việc tiếp theo
+
+Giai đoạn kiểm kê cấu trúc và rà soát sơ bộ 38 Markdown đã hoàn thành. **Giai đoạn A chưa thể đóng** vì còn thiếu bước đọc trực tiếp 21 PDF để xác nhận metadata và ghép nội dung theo trang.
+
+Khi có khả năng trích xuất PDF, tiếp tục đối chiếu từng file gốc; ưu tiên xác nhận Delta ASDA-A2 User Manual để làm ứng viên bản dịch mẫu. Không mở thêm dòng thiết bị, không dịch hàng loạt và không triển khai lời mời cài PWA ở thời điểm này.
+
+
+## 12. Sửa lỗi workflow GitHub Pages tự hủy – 27/12/2026
+
+Trong lúc kiểm tra các lần deploy sau khi cập nhật inventory, phát hiện workflow `.github/workflows/pages.yml` có hai bước tự tải PDF rồi commit ngược về `main`, nhưng message commit không có `[skip ci]`. Vì workflow dùng `concurrency.cancel-in-progress: true`, commit do chính workflow tạo có thể kích hoạt lượt chạy mới và hủy lượt deploy đang thực hiện.
+
+Đã sửa cả hai message commit đầu tiên để thêm `[skip ci]`, thống nhất với các bước archive phía sau. Mục tiêu là để workflow hiện tại tiếp tục đến bước upload/deploy, không tự kích hoạt vòng chạy mới chỉ vì nó lưu thêm PDF vào repo.
+
+Commit sửa workflow: `0f3e2a69f7e8005516e8659f7825ee8a52cf1cf6`.
+
+Các lần chạy trước đó đã có trạng thái `cancelled`; sau khi sửa, phải chờ một lượt chạy mới hoàn tất và kiểm tra `conclusion: success` mới xác nhận deploy thành công. Không được suy ra website đã cập nhật chỉ từ việc commit đã lên GitHub.

@@ -17,3 +17,8 @@ Chưa có đăng nhập, lưu trữ máy chủ, đọc PDF/datasheet tự độn
 
 ## Nhật ký và lộ trình
 Xem [JOURNAL.md](./JOURNAL.md) để theo dõi định hướng, nguyên tắc biên soạn, tình trạng tài liệu và đầu việc kế tiếp của dự án.
+
+
+## Kiểm kê tài liệu
+
+Xem [bảng kiểm kê PDF gốc và tài liệu tiếng Việt](./manuals/INVENTORY.md) để biết nguồn nào đã ghép sơ bộ, metadata nào đã xác minh và phần nào còn thiếu.
