@@ -211,7 +211,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const REPAIR_SUPABASE_URL = 'https://dwugmvuzmsclqxqlsldz.supabase.co';
 const REPAIR_SUPABASE_KEY = 'sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ';
 const supabase = createClient(REPAIR_SUPABASE_URL, REPAIR_SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+  auth: { storageKey: 'repair-handbook-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
 });
 
 const gate = document.getElementById('repairAuthGate');
