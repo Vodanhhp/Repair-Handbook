@@ -85,3 +85,6 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Mã lỗi tham khao tu manual: Delta MS300, Fuji FRENIC-Mini C2, Mitsubishi FR-D700, LS iG5A, Schneider ATV320, INVT GD10/20/200A/27/350.
 - Tat ca pan o trang thai **Chua kiem chung**; khong tu tao ma loi OEM, nguong do, pinout hay tham so.
 - Bổ sung 3 profile: Danfoss MBS 3000/3050 (áp suất thủy lực), Gems LS-7 (công tắc mức phao) và SMC PFMB7 (lưu lượng khí nén). Thêm 9 pan tham khảo, tất cả chưa kiểm chứng. Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
+
+
+- Bổ sung 3 profile linh kiện có tài liệu hãng: SMC ISE20A (cảm biến áp suất khí nén), SMC D-M9N/P/B (cảm biến từ xi lanh) và Phoenix Contact MINI MCR-SL-PT100-UI-NC 2864273 (bộ chuyển đổi Pt100 sang analog). Thêm 9 pan tổng hợp, tất cả **Chưa kiểm chứng**; thông số được khóa theo đúng model/suffix trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
