@@ -508,3 +508,16 @@ Tất cả 9 pan mới được đặt state hypothesis / **Chưa kiểm chứng
 Đã thêm nhóm tra cứu trên giao diện, tạo manuals/PLC-ELECTRICAL-TROUBLESHOOTING-VI.md và liên kết từ manuals/README.md.
 
 **Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Omron, Delta, Schneider, Rockwell… để bổ sung sơ đồ/đặc tính đúng mã module. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.
+
+
+## 28. Mở rộng pan điện Servo theo manual gốc – 27/12/2026
+
+Đã bổ sung một nhóm pan điện Servo riêng gồm **15 tình huống**: nguồn AC chính sụt/reset khi đóng contactor; nguồn điều khiển L1c/L2c sụt; cáp U/V/W chập/chạm đất; lỗi cáp encoder/feedback; encoder chập chờn do nhiễu; điện trở tái sinh quá áp DC bus; mất pha nguồn; nối đất/shield không đúng; không nhận xung lệnh/chạy sai quãng đường; ngõ ra DO/relay không tác động; contactor chính không đóng/dính; quá nhiệt drive/motor; suy giảm cách điện motor/cáp; nhiễu EMC; terminal nóng/lỏng.
+
+Nguồn manual gốc tham khảo: Delta ASDA-B2 User Manual (2023), Chapter 3 Wiring; Chapter 5 Trial Operation; Chapter 7 alarm list; Chapter 9 Troubleshooting. PDF lưu trong repo: `manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf`.
+
+Tất cả 15 pan mới được đặt state hypothesis / **Chưa kiểm chứng**. Đây là tình huống chẩn đoán theo nguyên lý điện, không phải mã lỗi OEM và không phải kết luận đã được manual xác nhận cho mọi servo drive. Mỗi pan yêu cầu tra manual đúng model/revision trước khi đo hoặc thay thế.
+
+Đã thêm nhóm tra cứu trên giao diện (category Servo), tạo `manuals/SERVO-ELECTRICAL-TROUBLESHOOTING-VI.md` và liên kết từ `manuals/README.md`.
+
+**Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Yaskawa, Panasonic, Schneider, Inovance, Leadshine… để bổ sung sơ đồ/đặc tính đúng mã drive. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.

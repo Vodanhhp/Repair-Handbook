@@ -60,3 +60,10 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Danh mục web có thêm 6 hồ sơ; mỗi hồ sơ gồm hai tình huống khoanh vùng ban đầu. Tất cả pan ở trạng thái **Chưa kiểm chứng**; không có mã alarm hoặc ngưỡng đo OEM tự đặt.
 
 - [Pan điện PLC – nguồn, DI/DO và module](./PLC-ELECTRICAL-TROUBLESHOOTING-VI.md) – 9 tình huống tham khảo, đều chưa kiểm chứng.
+
+
+## Pan điện Servo
+
+- [Sổ tay pan điện Servo](./SERVO-ELECTRICAL-TROUBLESHOOTING-VI.md): tài liệu hướng dẫn hiện trường tổng hợp cho servo drive, **không phải bản dịch toàn văn manual OEM**.
+- Gồm 15 tình huống pan điện theo triệu chứng: nguồn AC/điều khiển, cáp U/V/W, encoder/feedback, tái sinh, nối đất/shield, xung lệnh, I/O, contactor, quá nhiệt, cách điện, EMC và terminal.
+- Tất cả pan ở trạng thái **Chưa kiểm chứng**; không tự tạo mã lỗi OEM, ngưỡng đo, pinout hay tham số. Cần manual đúng model/revision và hồ sơ sửa chữa thực tế để nâng trạng thái.
