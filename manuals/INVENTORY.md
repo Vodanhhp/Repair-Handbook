@@ -149,7 +149,7 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 | `FUJI-ALPHA7-VI.md` | 465 | Ghi chú kỹ thuật/tra cứu |
 | `FUJI-FRENIC-MINI-C2-VI.md` | 355 | Ghi chú tra cứu |
 | `INOVANCE-SV660N-VI.md` | 431 | Ghi chú kỹ thuật dựa trên commissioning/troubleshooting guide |
-| `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` | 21.433 | Bản dịch theo trang của Troubleshooting Guide 19011908 B00; hiện đã dịch trang PDF 1–75/93, chưa hoàn tất |
+| `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` | 27.804 | Bản dịch theo trang Troubleshooting Guide 19011908 B00; đã đi hết trang PDF 1–93, đang chờ rà soát kỹ thuật cuối |
 | `INVT-GD10-VI.md` | 301 | Tóm lược tra cứu |
 | `INVT-GD20-VI.md` | 336 | Ghi chú kỹ thuật/tra cứu |
 | `INVT-GD200A-VI.md` | 285 | Ghi chú tra cứu |
@@ -182,7 +182,7 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 ### Kết luận rà soát
 
 1. **Chưa có cơ sở xác nhận bất kỳ file nào là bản dịch đầy đủ.** Hầu hết tự mô tả là ghi chú, tóm lược hoặc hướng dẫn khoanh vùng; các file Delta ASDA-A2/B2 tự mô tả là diễn giải chọn lọc, nhưng chưa ghi rõ phạm vi trang/chương để kiểm chứng.
-2. 38 tài liệu kỹ thuật trước đây chủ yếu là ghi chú/tra cứu ngắn (khoảng 169–1.639 từ). File mới `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` là bản dịch theo trang nhưng hiện đã hoàn thành 75/93 trang.
+2. 38 tài liệu kỹ thuật trước đây chủ yếu là ghi chú/tra cứu ngắn (khoảng 169–1.639 từ). File mới `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` là bản dịch theo trang nhưng đã hoàn thành bản dịch theo trang 93/93, chuyển sang rà soát kỹ thuật.
 3. Những file có liên kết manual hãng nhưng không có PDF gốc lưu trong repo vẫn phải xếp riêng là “có nguồn tham chiếu ngoài repo”, không phải “đã đối chiếu PDF gốc trong repo”.
 4. Bước rà soát này mới xác nhận được cấu trúc và nội dung Markdown; chưa xác minh được bìa, revision, mã tài liệu, số trang hoặc nội dung từng trang của 21 PDF. Kết nối hiện tại đọc được danh sách/tên/kích thước/đường dẫn PDF trên GitHub nhưng chưa trích xuất được phần văn bản bên trong PDF. Vì vậy, không tự điền metadata còn thiếu.
 5. Ưu tiên pilot dịch trọn SV660N Troubleshooting Guide (93 trang) vì tập trung fault/warning và có fault table rõ; sau pilot mới mở rộng sang manual dài như Delta ASDA-A2 781 trang.
@@ -228,4 +228,4 @@ Báo cáo tự động: [PDF-SOURCE-AUDIT.md](PDF-SOURCE-AUDIT.md). GitHub Actio
 
 ### Pilot được chọn
 
-Đã bắt đầu pilot **Inovance SV660N Troubleshooting Guide (93 trang)**. File `INOVANCE-SV660N-VI.md` khoảng 431 từ vẫn là ghi chú cũ; bản dịch theo trang nằm riêng tại `INOVANCE-SV660N-TROUBLESHOOTING-VI.md`, hiện hoàn thành trang PDF **1–75/93**. Phần còn lại phải tiếp tục dịch theo chương, giữ nguyên mã lỗi, điều kiện xuất hiện, bước kiểm tra, giải pháp, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân ngoài nguồn.
+Đã bắt đầu pilot **Inovance SV660N Troubleshooting Guide (93 trang)**. File `INOVANCE-SV660N-VI.md` khoảng 431 từ vẫn là ghi chú cũ; bản dịch theo trang nằm riêng tại `INOVANCE-SV660N-TROUBLESHOOTING-VI.md`, đã dịch hết trang PDF **1–93/93**; cần rà soát toàn văn trước khi gắn nhãn bản dịch kiểm định. Phần còn lại phải tiếp tục dịch theo chương, giữ nguyên mã lỗi, điều kiện xuất hiện, bước kiểm tra, giải pháp, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân ngoài nguồn.
