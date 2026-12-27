@@ -22,3 +22,10 @@ Xem [JOURNAL.md](./JOURNAL.md) để theo dõi định hướng, nguyên tắc b
 ## Kiểm kê tài liệu
 
 Xem [bảng kiểm kê PDF gốc và tài liệu tiếng Việt](./manuals/INVENTORY.md) để biết nguồn nào đã ghép sơ bộ, metadata nào đã xác minh và phần nào còn thiếu.
+
+
+## Cài đặt như ứng dụng
+
+Trên Android, mở website bằng trình duyệt tương thích và sử dụng một lúc. Sau lần tương tác đầu tiên khoảng 40 giây, trang có thể hiện lời mời cài Repair Handbook ra màn hình chính. Nếu trình duyệt không hiện hộp cài đặt tự động, mở menu trình duyệt (⋮) và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính” nếu có.
+
+PWA hiện lưu bộ khung trang chính để hỗ trợ mở lại khi mất mạng; nội dung manual/PDF chưa được tải offline toàn bộ.
