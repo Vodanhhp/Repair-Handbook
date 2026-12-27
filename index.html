@@ -2370,7 +2370,7 @@ function renderHome(){
     return '<a class="cat" href="#/c/'+c.id+'"><span class="ci">'+c.icon+'</span><b>'+esc(c.name)+'</b><span class="meta">'+esc(c.sub)+'</span><span class="cnt">'+(c.kind==='parts'?n+' linh kiện':n+' dòng · '+catFaultCount(c)+' pan lỗi')+'</span></a>';
   }).join('')+'</div>'+
   '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện. <a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>'+
-  '<section class="panel visitor-counter" id="visitorCounter" aria-live="polite"><h3>Lượt khách xem</h3><p class="visitor-count"><span id="visitorCount">—</span> lượt</p><p class="muted" style="font-size:12px;margin:0">Số lượt được lưu trên máy chủ, đếm mỗi phiên truy cập.</p></section>';
+  '<p class="muted footNote" aria-live="polite">Lượt khách xem: <span id="visitorCount">—</span></p>';
  const q=$('#q');
  q.oninput=()=>drawSearch(q.value.trim());
  const vc=$('#visitorCount');
