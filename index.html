@@ -111,6 +111,31 @@ p{margin:0 0 10px}
 .verification-pending{background:#514126;color:#f5d18e;border:1px solid #927747}
 .verification-evidence{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff20;color:#c7d1da;font-size:13px}
 .verification-hint{margin:10px 0 0!important;color:#e3c88e;font-size:12.5px}
+
+.verification-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.verify-open{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 13px;border:1px solid #71808d;border-radius:8px;background:#34414d;color:#edf3f7;font-size:13px;font-weight:650;cursor:pointer}
+.verify-record-count{font-size:12px;color:var(--m)}
+.verify-modal[hidden]{display:none}
+.verify-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:#080d12c9;backdrop-filter:blur(5px)}
+.verify-dialog{width:min(100%,620px);max-height:min(90vh,780px);overflow:auto;background:#202a34;border:1px solid #657482;border-radius:16px;padding:18px;box-shadow:0 24px 80px #0009}
+.verify-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.verify-dialog-head h2{font-size:19px;margin:0 0 5px}
+.verify-dialog-head p{font-size:12.5px;color:var(--m);margin:0}
+.verify-close{width:36px;height:36px;border:1px solid #52606d;border-radius:9px;background:#303b46;color:#fff;font-size:20px;cursor:pointer}
+.verify-field{display:grid;gap:6px;margin:12px 0}
+.verify-field label{font-size:13px;font-weight:650;color:#dce5ec}
+.verify-field input,.verify-field textarea{width:100%;box-sizing:border-box;border:1px solid #586876;border-radius:9px;background:#151e27;color:#f2f6f9;padding:11px 12px;font:inherit;font-size:14px}
+.verify-field textarea{min-height:150px;resize:vertical;line-height:1.5}
+.verify-dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.verify-save{min-height:42px;padding:9px 16px;border:1px solid #7cae91;border-radius:9px;background:#28563e;color:#e5fff0;font-weight:700;cursor:pointer}
+.verify-cancel{min-height:42px;padding:9px 14px;border:1px solid #64717e;border-radius:9px;background:#303b46;color:#e6edf3;cursor:pointer}
+.verify-history{border-top:1px solid #ffffff20;margin-top:16px;padding-top:13px}
+.verify-history h3{font-size:13px;margin:0 0 9px}
+.verify-entry{padding:10px 11px;margin:8px 0;background:#17212a;border:1px solid #465461;border-radius:9px}
+.verify-entry time{font-size:11px;color:#9eacb8}
+.verify-entry p{white-space:pre-wrap;font-size:13px;margin:6px 0 0;line-height:1.5}
+.verify-entry .verify-result{color:#a9dcbc}
+
 @media(max-width:719px){.item{flex-direction:column;align-items:stretch;gap:8px}.item .go{align-self:flex-end;margin-top:-4px}.item .tag{align-self:flex-start}.doc{flex-direction:column;gap:8px}.doc .tag{align-self:flex-start}.panel{padding:14px}.hero h1{font-size:22px}}
 </style>
 </head>
@@ -1758,15 +1783,53 @@ const mod=id=>MODULES.find(m=>m.id===id);
 const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag '+s.c+'">'+esc(s.t)+'</span>'};
 const partName=(m,pid)=>{const d=(m.datasheets||[]).find(x=>x.id===pid);return d?d.name:pid};
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
-function verificationPanel(item){
+
+function verificationKey(scope,item){return 'repair-handbook:verification:'+scope+':'+item.id}
+function readVerificationRecords(scope,item){
+ try{const raw=localStorage.getItem(verificationKey(scope,item));const rows=raw?JSON.parse(raw):[];return Array.isArray(rows)?rows:[]}catch(e){return []}
+}
+function verificationPanel(item,scope){
  const verified=item.state==='confirmed';
  const heading=verified?'Đã kiểm chứng':'Chưa kiểm chứng';
- const explanation=verified
-  ?'Tình huống đã được ghi nhận từ sửa chữa thực tế.'
-  :'Tình huống tham khảo từ manual, datasheet hoặc giả lập; chưa được xác nhận trên máy thực tế.';
+ const explanation=verified?'Tình huống đã được ghi nhận từ sửa chữa thực tế.':'Tình huống tham khảo từ manual, datasheet hoặc giả lập; chưa được xác nhận trên máy thực tế.';
  const source=item.source||'Chưa có nguồn/căn cứ được ghi nhận.';
- return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Để chuyển sang “Đã kiểm chứng”, cần bổ sung ca sửa chữa thực tế: hiện tượng, bước đo kiểm, nguyên nhân tìm được và kết quả sau sửa chữa.</p>')+'</section>';
+ const records=readVerificationRecords(scope,item),count=records.length;
+ const modalId='verify-modal-'+scope.replace(/[^a-z0-9_-]/gi,'-')+'-'+item.id;
+ const history=count?records.slice().reverse().map(r=>'<article class="verify-entry"><time>'+esc(r.date||'Chưa ghi ngày')+'</time><p>'+esc(r.notes||'')+'</p>'+(r.result?'<p class="verify-result"><b>Kết quả:</b> '+esc(r.result)+'</p>':'')+'</article>').join(''):'<p class="muted" style="font-size:12.5px;margin:0">Chưa có ghi nhận sửa chữa thực tế.</p>';
+ return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Chỉ chuyển sang “Đã kiểm chứng” sau khi có ghi nhận sửa chữa thực tế và được rà soát.</p>')+
+ '<div class="verification-actions"><button class="verify-open" type="button" data-verify-open>✎ Kiểm chứng</button><span class="verify-record-count">'+(count?'Đã lưu '+count+' lần sửa chữa':'Chưa có ghi nhận thực tế')+'</span></div>'+
+ '<div class="verify-modal" id="'+esc(modalId)+'" hidden><section class="verify-dialog" role="dialog" aria-modal="true" aria-labelledby="'+esc(modalId)+'-title"><div class="verify-dialog-head"><div><h2 id="'+esc(modalId)+'-title">Ghi nhận sửa chữa thực tế</h2><p>'+esc(item.code||item.id)+' · '+esc(item.title||'')+'</p></div><button type="button" class="verify-close" data-verify-close aria-label="Đóng">×</button></div>'+
+ '<form data-verify-form><div class="verify-field"><label>Ngày sửa chữa</label><input name="date" type="date" required value="'+new Date().toISOString().slice(0,10)+'"></div>'+
+ '<div class="verify-field"><label>Nội dung đã sửa chữa thực tế</label><textarea name="notes" required placeholder="Mô tả hiện tượng thực tế, bước đo kiểm, nguyên nhân xác định, thao tác đã sửa chữa và linh kiện đã thay (nếu có)..."></textarea></div>'+
+ '<div class="verify-field"><label>Kết quả sau sửa chữa</label><textarea name="result" rows="3" placeholder="Máy đã hoạt động ổn định chưa? Đã chạy thử bao lâu / qua bao nhiêu chu kỳ? Còn lỗi gì không?"></textarea></div>'+
+ '<div class="verify-dialog-actions"><button type="button" class="verify-cancel" data-verify-close>Đóng</button><button type="submit" class="verify-save">Lưu ghi nhận</button></div></form>'+
+ '<div class="verify-history"><h3>Lịch sử ghi nhận ('+count+')</h3>'+history+'</div></section></div></section>';
 }
+function bindVerificationDialog(item,scope){
+ const modal=document.querySelector('.verify-modal');
+ const opener=document.querySelector('.verify-open');
+ if(!modal||!opener)return;
+ const close=()=>{modal.hidden=true};
+ opener.addEventListener('click',()=>{modal.hidden=false;const field=modal.querySelector('[name="notes"]');if(field)field.focus()});
+ modal.querySelectorAll('[data-verify-close]').forEach(b=>b.addEventListener('click',close));
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ modal.querySelector('[data-verify-form]').addEventListener('submit',e=>{
+  e.preventDefault();
+  const form=e.currentTarget,data=new FormData(form),notes=String(data.get('notes')||'').trim();
+  if(!notes){form.querySelector('[name="notes"]').focus();return}
+  const rows=readVerificationRecords(scope,item);
+  rows.push({date:String(data.get('date')||''),notes,result:String(data.get('result')||'').trim(),savedAt:new Date().toISOString()});
+  try{localStorage.setItem(verificationKey(scope,item),JSON.stringify(rows));modal.hidden=true;renderVerificationUpdated(item,scope)}
+  catch(err){alert('Không thể lưu ghi nhận trên trình duyệt này. Hãy kiểm tra quyền lưu trữ hoặc dung lượng trình duyệt.')}
+ });
+}
+function renderVerificationUpdated(item,scope){
+ const m=scope.startsWith('machine:')?machine(scope.slice(8)):mod(scope.slice(7));
+ if(!m)return;
+ if(scope.startsWith('machine:'))renderFault(m,item);
+ else renderModuleFault(m,item);
+}
+
 function faultText(f){return [f.title,f.code,f.summary,(f.causes||[]).join(' '),(f.checks||[]).join(' '),f.source].join(' ')}
 
 const PLC_MODULES=[{"id":"siemens-s7","category":"plc","name":"Siemens SIMATIC S7-1200 / S7-1500","maker":"Siemens","kind":"PLC / Programmable Logic Controller","summary":"Nhóm PLC S7-1200 CPU 1211C/1212C/1214C/1215C, S7-1500; tra cứu thêm S7-300/400. Xác định chính xác mã CPU, firmware, module mở rộng và kiểu nguồn/ngõ ra trước khi tra lỗi.","manual":"https://support.industry.siemens.com/cs/document/109741593/simatic-s7-1200-programmable-controller-system-manual?dti=0&lc=en-WW","manualVi":"manuals/SIEMENS-S7-VI.md","manualTitle":"SIMATIC S7-1200 System Manual","manualSub":"Siemens · tài liệu chính hãng","software":"https://support.industry.siemens.com/","features":["S7-1200/1500 dùng TIA Portal; S7-300/400 đời cũ có thể dùng STEP 7 Classic tùy CPU.","Đọc RUN/STOP, ERROR, MAINT, SF/BF; mở Online & diagnostics và Diagnostic buffer.","PROFINET/PROFIBUS, module signal và firmware phải đối chiếu project với order number trên CPU.","Không dùng chung mã diagnostic cho mọi CPU/firmware."],"cases":[{"id":"s7-stop","code":"RUN / STOP / ERROR","state":"manual","title":"CPU S7 không RUN hoặc tự chuyển STOP","summary":"Phân biệt lỗi nguồn, thẻ nhớ, cấu hình phần cứng, firmware và lỗi chương trình bằng LED và Diagnostic buffer.","causes":["Nguồn 24VDC thiếu/sụt hoặc đấu sai cực.","CPU vào STOP do lỗi chương trình, cấu hình hoặc diagnostic event.","Memory card/firmware/project không tương thích.","CPU hoặc module I/O có lỗi."],"checks":["Ghi order number, firmware và trạng thái LED.","Đo nguồn 24VDC tại terminal CPU khi có tải.","TIA Portal → Online & diagnostics → Diagnostic buffer; lưu event và timestamp.","Đối chiếu cấu hình device, module và firmware."],"fixes":["Khắc phục nguồn/đấu nối hoặc cấu hình theo kết quả chẩn đoán.","Nạp project chỉ sau khi backup và xác nhận đúng CPU/version.","Khoanh vùng module theo quy trình hãng."],"safe":"Backup chương trình và parameter. Không force output, ép RUN hoặc bypass E-stop/interlock khi chưa bảo đảm máy ở trạng thái an toàn.","source":"Siemens S7-1200 System Manual; TIA Portal diagnostics. Event phụ thuộc CPU/firmware."},{"id":"s7-profinet","code":"SF / BF / PROFINET","state":"manual","title":"S7 báo SF/BF hoặc mất remote I/O","summary":"Khoanh vùng topology, device name, IP/subnet, cáp và module remote I/O.","causes":["Mất nguồn ET200/remote I/O hoặc switch.","Tên PROFINET device/IP không khớp project.","Cáp, switch hoặc topology lỗi.","GSDML/cấu hình module/firmware không khớp."],"checks":["Ghi LED SF/BF; đọc Diagnostic buffer.","Kiểm tra nguồn remote I/O và link LED switch.","Dùng Accessible devices/Online diagnostics so device name, IP, subnet.","Kiểm tra GSDML, order number và firmware."],"fixes":["Khôi phục nguồn/mạng; sửa device name/IP theo thiết kế.","Thay module/cáp sau khi xác định node lỗi; kiểm tra toàn bộ I/O."],"safe":"Backup chương trình và parameter. Không force output, ép RUN hoặc bypass E-stop/interlock khi chưa bảo đảm máy ở trạng thái an toàn.","source":"Siemens S7-1200 System Manual và TIA Portal diagnostics; SF/BF là chỉ báo tổng quát."}]},
@@ -2454,12 +2517,13 @@ function renderModuleFault(m,c){
  if(!c){renderModule(m,'faults');return}
  topbar(m.name+' · '+c.code,'#/modules/'+m.id+'/faults');
  app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(c.state)+'</p></div>'+
- verificationPanel(c)+
+ verificationPanel(c,'module:'+m.id)+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
  (fixesOf(c).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[c.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+fixesOf(c).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(c.safe)+'</p></div>'+
  '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Bản dịch tiếng Việt ↗</a><a href="#/modules/'+m.id+'/manuals">Tất cả tài liệu</a></div></div>'+
  '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
+ bindVerificationDialog(c,'module:'+m.id);
 }
 
 /* ---------- MÁY ---------- */
@@ -2500,7 +2564,7 @@ function renderFault(m,f){
  app.innerHTML=
   '<a class="back" href="#/m/'+m.id+'">← Pan lỗi của '+esc(m.name)+'</a>'+
   '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(f.state)+'</p></div>'+
-  verificationPanel(f)+
+  verificationPanel(f,'machine:'+m.id)+
   '<div class="cols">'+
    '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
    '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
@@ -2510,6 +2574,7 @@ function renderFault(m,f){
   (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="list">'+parts.map(p=>'<a class="item" href="#/m/'+m.id+'/d/'+p+'"><div class="txt"><b>'+esc(partName(m,p))+'</b><span class="meta">Mở datasheet linh kiện</span></div><span class="go">›</span></a>').join('')+'</div></div>':'')+
   '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
   '<p class="muted" style="font-size:13px">'+(f.state==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
+ bindVerificationDialog(f,'machine:'+m.id);
 }
 
 /* ---------- CHI TIẾT LINH KIỆN / DATASHEET ---------- */
