@@ -24,7 +24,7 @@ button{cursor:pointer}
 .side-item.active{background:#3a4652;color:#fff;box-shadow:inset 3px 0 #c0cbd5}
 .side-item .side-icon{width:19px;flex:0 0 19px;text-align:center;color:#c0cbd5}
 .side-subnav{display:grid;gap:2px;padding:3px 0 8px 19px}.side-parent{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}.side-chevron{margin-left:auto;color:#9eabb7}.side-subnav.collapsed{display:none}
-.side-subnav .side-item{min-height:36px;padding:8px 10px;font-size:12px}
+.side-subnav .side-item{min-height:36px;padding:8px 10px;font-size:12px}.side-subnav .side-category{margin-top:5px;color:#f0c674;font-weight:750;border-bottom:1px solid #46525e;border-radius:6px}.side-subnav .side-category .side-icon{color:#f0c674}
 .side-footer{margin-top:auto;padding:16px 10px 3px;border-top:1px solid #46525e;color:#94a2ae;font-size:10px;line-height:1.5}
 .side-toggle{display:none}
 .side-backdrop{display:none}
@@ -139,7 +139,8 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
   <div class="side-group">
     <button class="side-item side-parent" id="modulesToggle" type="button" aria-expanded="true" onclick="toggleSideGroup('modulesSubnav',this)"><span class="side-icon">▦</span><span>Modules</span><span class="side-chevron">⌄</span></button>
     <nav class="side-subnav" id="modulesSubnav">
-      <a class="side-item" id="moduleASDAB2" href="#/modules/asda-b2" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Delta ASDA-B2</span></a>
+      <a class="side-item side-category" id="servoCategory" href="#/modules/servo" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Servo</span></a>
+      <a class="side-item" id="moduleASDAB2" href="#/modules/asda-b2" onclick="closeSidebar()"><span class="side-icon">·</span><span>Delta ASDA-B2</span></a>
       <a class="side-item" id="moduleASDAA2" href="#/modules/asda-a2" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Delta ASDA-A2</span></a>
       <a class="side-item" href="#/modules/mr-j4" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Mitsubishi MR-J4</span></a>
       <a class="side-item" href="#/modules/minas-a6" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Panasonic MINAS A6</span></a>
@@ -152,7 +153,8 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
       <a class="side-item" href="#/modules/sanmotion-r3e" onclick="closeSidebar()"><span class="side-icon">◈</span><span>SANYO DENKI R 3E</span></a>
       <a class="side-item" href="#/modules/mr-je" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Mitsubishi MR-JE</span></a>
       <a class="side-item" href="#/modules/leadshine-el7" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Leadshine EL7</span></a>
-      <a class="side-item" href="#/modules/lexium-28e" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Schneider Lexium 28E</span></a>
+      <a class="side-item" href="#/modules/lexium-28e" onclick="closeSidebar()"><span class="side-icon">·</span><span>Schneider Lexium 28E</span></a>
+      <a class="side-item side-category" id="inverterCategory" href="#/modules/inverters" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Biến tần</span></a>
     </nav>
   </div>
   <a class="side-item" id="sideParts" href="#/parts" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Danh sách linh kiện</span></a>
@@ -1760,7 +1762,7 @@ function syncMenu(){
  $('#machineD8002S').classList.toggle('active',onMachine);
  $('#machinesToggle').classList.toggle('active',onMachine);
  $('#moduleASDAB2').classList.toggle('active',b2);
- $('#moduleASDAA2').classList.toggle('active',a2);
+ $('#moduleASDAA2').classList.toggle('active',a2);\n $('#servoCategory').classList.toggle('active',onModule&&p[1]==='servo');\n $('#inverterCategory').classList.toggle('active',onModule&&p[1]==='inverters');
  $('#modulesToggle').classList.toggle('active',onModule);
  $('#sideParts').classList.toggle('active',p[0]==='parts');
  $('#sideAbout').classList.toggle('active',p[0]==='about');
@@ -1821,9 +1823,12 @@ function drawSearch(q){
     (rows?'<div class="flist">'+rows+'</div><hr>':'');
 }
 
-function renderModules(){
- crumb('<b>Danh sách module</b>');
- app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY</div><h1>Danh sách module</h1><p class="lead">Danh mục module theo cùng quy chuẩn với trang máy: tổng quan, pan bệnh, manual và tài liệu kỹ thuật.</p><div class="grid machines">'+MODULES.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>1</b> ghi chú tiếng Việt</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu gốc</span></div></a>').join('')+'</div>';
+function renderModules(category){
+ const isInverter=category==='inverters';
+ const title=isInverter?'Biến tần':'Servo';
+ const items=isInverter?[]:MODULES;
+ crumb('<a href="#/modules">Modules</a> / <b>'+title+'</b>');
+ app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY · '+(isInverter?'INVERTER':'SERVO')+'</div><h1>'+title+'</h1><p class="lead">'+(isInverter?'Khu vực tra cứu biến tần. Danh mục sẽ được bổ sung theo cùng quy chuẩn: thông số, pan bệnh, hướng dẫn kiểm tra và manual gốc.':'Danh mục servo drive hiện có, gồm tổng quan, pan bệnh, manual và tài liệu kỹ thuật.')+'</p>'+(items.length?'<div class="grid machines">'+items.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>1</b> ghi chú tiếng Việt</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu gốc</span></div></a>').join('')+'</div>':'<div class="panel"><h3>Chưa có dòng biến tần</h3><p class="muted">Khu vực này đã được tạo sẵn. Khi bổ sung từng dòng biến tần, tài liệu OEM và pan bệnh sẽ được tổ chức tại đây.</p></div>');
 }
 function renderModule(m,tab){
  const docsCount=(m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length;
