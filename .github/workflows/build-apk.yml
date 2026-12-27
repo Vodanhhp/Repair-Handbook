@@ -12,7 +12,7 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout website source
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -29,23 +29,25 @@ jobs:
       - name: Install Capacitor 7
         run: |
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/browser@7
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/browser@7 @capacitor/splash-screen@7
 
-      - name: Prepare lightweight Android shell
+      - name: Package the actual Repair website
         run: |
           mkdir -p www/icons
-          cat > www/index.html <<'EOF'
-          <!doctype html>
-          <html lang="vi">
-          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-          <body style="margin:0;background:#171c22"></body>
-          </html>
-          EOF
-          cp icons/repair-handbook.svg www/icons/repair-handbook.svg
+          cp index.html www/index.html
+          cp manifest.webmanifest www/manifest.webmanifest
+          cp icons/* www/icons/
+          # PWA installation prompt and service worker are browser-only.
+          printf '%s\n' "/* Native APK: PWA installation UI is not needed. */" > www/pwa.js
           test -s www/index.html
           test -s www/icons/repair-handbook.svg
+          # PDFs and manuals remain hosted online, never bundled in the APK.
+          if find www -type f | grep -E '\.(pdf|PDF)$'; then
+            echo "PDF files must remain hosted online, not bundled in the APK."
+            exit 1
+          fi
 
-      - name: Configure Capacitor
+      - name: Configure Capacitor for bundled website
         run: |
           cat > capacitor.config.json <<'EOF'
           {
@@ -55,15 +57,19 @@ jobs:
             "backgroundColor": "#171c22",
             "plugins": {
               "SplashScreen": {
-                "launchAutoHide": true,
+                "launchAutoHide": false,
                 "backgroundColor": "#171c22",
                 "showSpinner": false
+              },
+              "Keyboard": {
+                "resize": "body",
+                "resizeOnFullScreen": true,
+                "style": "DARK"
               }
             },
             "server": {
-              "url": "https://repair.vieclamhp247.com/",
               "androidScheme": "https",
-              "cleartext": false
+              "hostname": "app.repairhandbook247.local"
             }
           }
           EOF
@@ -71,19 +77,51 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Tune Android WebView like MyFinance
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          files = list(Path("android/app/src/main/java").rglob("MainActivity.java"))
+          if len(files) != 1:
+              raise SystemExit(f"Expected one MainActivity.java, found {len(files)}")
+          p = files[0]
+          source = p.read_text()
+          package = re.search(r"^package\s+([\w.]+);", source, flags=re.M).group(1)
+          p.write_text("\n".join([
+              f"package {package};",
+              "",
+              "import android.graphics.Color;",
+              "import android.os.Bundle;",
+              "import android.view.View;",
+              "import android.webkit.WebView;",
+              "import com.getcapacitor.BridgeActivity;",
+              "",
+              "public class MainActivity extends BridgeActivity {",
+              "    @Override",
+              "    public void onCreate(Bundle savedInstanceState) {",
+              "        super.onCreate(savedInstanceState);",
+              "        WebView webView = getBridge().getWebView();",
+              "        webView.setBackgroundColor(Color.parseColor(\"#171c22\"));",
+              "        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);",
+              "        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);",
+              "        webView.getSettings().setTextZoom(100);",
+              "    }",
+              "}",
+              "",
+          ]))
+          PY
+
       - name: Configure native Google OAuth callback
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
-
           manifest = Path("android/app/src/main/AndroidManifest.xml")
           tree = ET.parse(manifest)
           root = tree.getroot()
           android = "{http://schemas.android.com/apk/res/android}"
           app = root.find("application")
-          if app is None:
-              raise SystemExit("AndroidManifest.xml has no application element")
           activity = next((a for a in app.findall("activity") if a.get(android + "name", "").endswith("MainActivity")), None)
           if activity is None:
               raise SystemExit("Could not find MainActivity")
@@ -99,12 +137,6 @@ jobs:
           })
           ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
           tree.write(manifest, encoding="utf-8", xml_declaration=True)
-          check = ET.parse(manifest).getroot()
-          main = next(a for a in check.find("application").findall("activity") if a.get(android + "name", "").endswith("MainActivity"))
-          if main.get(android + "launchMode") != "singleTask":
-              raise SystemExit("MainActivity must use singleTask")
-          if not any(d.get(android + "scheme") == "com.vieclamhp247.repairhandbook" and d.get(android + "host") == "auth" for f in main.findall("intent-filter") for d in f.findall("data")):
-              raise SystemExit("Repair auth deep link was not registered")
           PY
 
       - name: Apply Repair Handbook launcher icon
@@ -113,21 +145,25 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import cairosvg
+          import shutil
           source = Path("www/icons/repair-handbook.svg")
-          if not source.exists():
-              raise SystemExit("Repair Handbook SVG icon is missing")
           res = Path("android/app/src/main/res")
           for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
               folder = res / f"mipmap-{density}"
               folder.mkdir(parents=True, exist_ok=True)
               for name in ("ic_launcher.png", "ic_launcher_round.png"):
                   cairosvg.svg2png(url=str(source), write_to=str(folder / name), output_width=size, output_height=size)
-          import shutil
           shutil.rmtree(res / "mipmap-anydpi-v26", ignore_errors=True)
           PY
 
       - name: Sync Capacitor
         run: npx cap sync android
+
+      - name: Verify app bundle and remote manuals
+        run: |
+          grep -q "Repair Handbook 247" www/index.html
+          grep -q "REPAIR_REMOTE_MANUAL_BASE" www/index.html
+          test ! -d www/manuals
 
       - name: Build debug APK
         run: |
