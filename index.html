@@ -2402,7 +2402,8 @@ function renderHome(){
     const n=c.kind==='parts'?allParts().length:catItems(c).length;
     return '<a class="cat" href="#/c/'+c.id+'"><span class="ci">'+c.icon+'</span><b>'+esc(c.name)+'</b><span class="meta">'+esc(c.sub)+'</span><span class="cnt">'+(c.kind==='parts'?n+' linh kiện':n+' dòng · '+catFaultCount(c)+' pan lỗi')+'</span></a>';
   }).join('')+'</div>'+
-  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện. <a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>'+
+  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện.</p>'+
+  '<p class="muted footNote"><a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>'+
   '<p class="muted footNote" aria-live="polite">Lượt khách xem: <span id="visitorCount">—</span></p>';
  const q=$('#q');
  q.oninput=()=>drawSearch(q.value.trim());
