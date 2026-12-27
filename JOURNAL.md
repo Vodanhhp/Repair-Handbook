@@ -132,3 +132,19 @@ Commit:
 Commit kiểm kê bổ sung: `117fd5e0f117f1f9d4297aab789967db7c3ecb1d`.
 
 Tiếp tục chỉ cập nhật metadata khi nguồn khớp đúng model/tài liệu; không tự lấy manual cùng series để thay thế một manual khác.
+
+
+## 10. Tiếp tục xác minh nguồn manual – 27/12/2026
+
+Đã tra cứu danh mục tải tài liệu chính hãng và cập nhật mục G trong `manuals/INVENTORY.md`.
+
+- Fuji ALPHA7 VC: hãng xác nhận manual VC riêng, mã 24C7-E-0147; cần đối chiếu mã trên PDF repo.
+- SANYO DENKI SANMOTION R 3E: tìm được manual M0010973C cho Type S, AC 200 V, analog/pulse, linear motor. Không áp dụng nhầm cho biến thể rotary/EtherCAT.
+- Mitsubishi MR-JE: tìm được mã troubleshooting SH-030166 Ver.G và positioning mode SH-030150 Ver.D trên danh mục hãng; cần xác nhận PDF repo trùng mã/phiên bản.
+- Panasonic MINAS A6: trang hãng liệt kê Operating Instructions (Overall), tiếng Anh, 63.0 MB, cập nhật 27/04/2026; dung lượng gần file repo nhưng vẫn cần xác minh revision.
+- Yaskawa Sigma-7S: Product Manual có nhiều tài liệu riêng theo option/application; file tên chung hiện chưa ghép được.
+- Siemens V90 PN: kết quả hiện có là V-ASSISTANT Online Help/Information Guide, không phải Operating Instructions; giữ trạng thái chưa xác minh.
+
+Commit kiểm kê: `f8694663b76ba703145b06676796498e5579ea3d`.
+
+**Việc tiếp theo:** đọc metadata ngay trên bìa/trang revision của các PDF repo để chốt mã tài liệu và revision; không suy diễn theo tên series.
