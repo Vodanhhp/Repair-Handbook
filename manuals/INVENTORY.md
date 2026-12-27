@@ -325,3 +325,14 @@ Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./IND
 | Phoenix Contact MINI MCR-SL-PT100-UI-NC 2864273 | Bộ chuyển đổi Pt100 sang analog | Official product page / technical data | Pt100 IEC 60751, 2/3/4-wire, 4–20mA; cần cấu hình DIP |
 
 Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). 9 pan mới ở trạng thái giả thuyết / **Chưa kiểm chứng**.
+
+
+## Linh kiện – encoder, cảm biến tốc độ và bộ đếm xung
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Ghi chú |
+|---|---|---|---|
+| Omron E6B2-CWZ6C/5B/3E/1X | Encoder incremental | Omron Vietnam E6B2-C official specifications | NPN/PNP/voltage/line-driver khác nhau theo mã; A/B/Z; 6.000 r/min max |
+| Autonics PRD DC 2-wire | Cảm biến tiệm cận phát hiện xung tốc độ | Autonics Product Catalog PRD Series, page 96 | Response frequency và khoảng cách phụ thuộc Ø, flush/non-flush |
+| Autonics CT Series | Bộ đếm xung lập trình | Product Manual TCD220014AC | 1/30/1k/5k/10k cps; NPN/PNP; UD-C quadrature; prescale |
+
+Tài liệu chi tiết và 9 pan tham khảo (Chưa kiểm chứng): [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
