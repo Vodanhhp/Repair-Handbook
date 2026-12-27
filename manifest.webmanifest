@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Repair Handbook 247 – Sổ tay sửa chữa",
-  "short_name": "Repair Handbook",
-  "description": "Sổ tay tra cứu kỹ thuật và xử lý sự cố máy móc, điện tử công nghiệp.",
+  "name": "Sổ tay sửa chữa thiết bị công nghiệp 247",
+  "short_name": "Sổ tay sửa chữa",
+  "description": "Sổ tay tra cứu, chẩn đoán và sửa chữa thiết bị điện, điện tử và máy móc công nghiệp.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
