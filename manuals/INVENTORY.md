@@ -4,7 +4,7 @@
 ## Kết quả đếm từ GitHub
 
 - PDF trong `manuals/original/`: **21**
-- File Markdown trong `manuals/`: **39 tổng cộng**, gồm **38 tài liệu kỹ thuật + 1 README**. Con số 39 tài liệu kỹ thuật ghi ở `manuals/README.md` và nhật ký trước đây cần được sửa thành 38.
+- File Markdown trong `manuals/`: **40 tổng cộng**, gồm **38 tài liệu kỹ thuật + 1 README + 1 file kiểm kê**. Con số 39 tài liệu kỹ thuật ghi ở `manuals/README.md` và nhật ký trước đây cần được sửa thành 38.
 - Kích thước file Markdown chỉ dùng để nhận diện sơ bộ, không chứng minh mức độ dịch.
 - Số trang, revision chính xác và nội dung bên trong PDF **chưa được xác minh trong lượt kiểm kê cấu trúc này**.
 
@@ -38,7 +38,7 @@
 
 ## B. Các tài liệu Markdown chưa thấy PDF cùng model rõ ràng trong thư mục gốc
 
-Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh sách 20 PDF hiện tại; tạm xếp **chưa có bản gốc đối chiếu trong repo**, không kết luận là không tồn tại trên website hãng:
+Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh sách 21 PDF hiện tại; tạm xếp **chưa có bản gốc đối chiếu trong repo**, không kết luận là không tồn tại trên website hãng:
 
 - `AVR-EXCITATION-DIAGNOSTICS-VI.md`
 - `CUMMINS-ONAN-HDKAG-HDKAX-VI.md`
