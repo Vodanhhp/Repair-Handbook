@@ -272,6 +272,19 @@ jobs:
             git commit -m "docs: extract metadata from archived source PDFs [skip ci]"
             git push
           fi
+      - name: Export SV660N troubleshooting text for translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/repair-handbook-source
+          pdftotext -layout manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf /tmp/repair-handbook-source/INOVANCE_SV660N_Troubleshooting_Guide_EN.txt
+          wc -l -w /tmp/repair-handbook-source/INOVANCE_SV660N_Troubleshooting_Guide_EN.txt
+      - name: Upload temporary source text
+        uses: actions/upload-artifact@v4
+        with:
+          name: sv660n-troubleshooting-source-text
+          path: /tmp/repair-handbook-source/INOVANCE_SV660N_Troubleshooting_Guide_EN.txt
+          retention-days: 3
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
