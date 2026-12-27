@@ -60,3 +60,10 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Danh mục web có thêm 6 hồ sơ; mỗi hồ sơ gồm hai tình huống khoanh vùng ban đầu. Tất cả pan ở trạng thái **Chưa kiểm chứng**; không có mã alarm hoặc ngưỡng đo OEM tự đặt.
 
 - [Pan điện PLC – nguồn, DI/DO và module](./PLC-ELECTRICAL-TROUBLESHOOTING-VI.md) – 9 tình huống tham khảo, đều chưa kiểm chứng.
+
+
+## Bộ điều khiển nhiệt độ và cảm biến công nghiệp
+
+- [Tra cứu bộ điều khiển nhiệt độ và cảm biến công nghiệp](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md): Omron E5CC, Omron E3Z, Omron E2E, KEYENCE PZ-G và Panasonic CX-400.
+- Các dòng trên được thêm vào mục **Linh phụ kiện** dùng chung, không buộc phải gắn với một máy cụ thể. Mỗi linh kiện có trang thông số, link tài liệu hãng và pan bệnh tham khảo.
+- Tài liệu chính hãng chỉ được dùng cho đúng model/series; pan do tổng hợp đều ở trạng thái **Chưa kiểm chứng**. Chưa có tài liệu hãng đáng tin cậy thì không thêm model đó.
