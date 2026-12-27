@@ -314,3 +314,14 @@ Instruction Manual 3129431-7F xác nhận các chỉ báo: `Err ↔ 545*` (lỗi
 | SMC PFMB7 | Cảm biến lưu lượng khí nén | Catalogue CAT130-SW-PFMB + Web Catalogue | Dry air/N₂; PFMB7201 discontinued 09/2021, không nhầm PFMB7202 |
 
 Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). 9 pan mới ở trạng thái giả thuyết / Chưa kiểm chứng.
+
+
+## Linh kiện dùng chung – bổ sung áp suất khí, cảm biến từ xi lanh và chuyển đổi Pt100
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Ghi chú |
+|---|---|---|---|
+| SMC ISE20A | Cảm biến áp suất khí nén | CAT.EUS100-114E-UK + product page + operation manual | -0.1 đến 1.0 MPa; NPN/PNP và analog tùy suffix; IP40 |
+| SMC D-M9N / D-M9P / D-M9B | Cảm biến từ xi lanh | D-#S-TF2Z259EN Instruction Manual + cylinder catalogue | NPN 3-wire / PNP 3-wire / 2-wire; kiểm tra đúng mã và actuator |
+| Phoenix Contact MINI MCR-SL-PT100-UI-NC 2864273 | Bộ chuyển đổi Pt100 sang analog | Official product page / technical data | Pt100 IEC 60751, 2/3/4-wire, 4–20mA; cần cấu hình DIP |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). 9 pan mới ở trạng thái giả thuyết / **Chưa kiểm chứng**.
