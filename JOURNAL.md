@@ -66,7 +66,7 @@ Trợ lý được chủ động đề xuất và phản biện, không chỉ đ
 
 ## 6. Việc kế tiếp
 
-**Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 20 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
+**Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 21 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
 
 
 ## 7. Ý tưởng sản phẩm – lời mời cài đặt PWA trên Android (27/12/2026)
@@ -98,3 +98,25 @@ Trợ lý được chủ động đề xuất và phản biện, không chỉ đ
 ### Việc tiếp theo duy nhất
 
 Tiếp tục Giai đoạn A: lấy metadata và mục lục của 21 PDF (số trang, tiêu đề, model, revision/ngày phát hành, loại tài liệu), sau đó so sánh nội dung từng file Markdown với nguồn phù hợp. Không bắt đầu dịch mới ở bước này.
+
+
+## 9. Tiếp tục kiểm kê nguồn tài liệu – 27/12/2026
+
+Đã tiếp tục triển khai trên GitHub nhánh `main`:
+
+- Xác nhận lại: 21 PDF gốc; 39 Markdown tổng cộng (38 tài liệu kỹ thuật + 1 README).
+- Sửa tiêu đề bảng kiểm kê bị ghi nhầm “20 PDF” thành “21 PDF”.
+- Bổ sung metadata tham chiếu có căn cứ cho 4 tài liệu:
+  - Delta ASDA-A2 User Manual: 781 trang, ấn bản 11/01/2024.
+  - Inovance SV660N Commissioning Guide: Data code 19011433, revision A02, 192 trang.
+  - Leadshine EL7 User Manual: Rev 1.0, ngày 13/04/2022; mục xử lý alarm từ trang 108.
+  - Panasonic MINAS A6 Operating Instructions (Overall): nguồn tham chiếu công khai 560 trang.
+- Các metadata trên vẫn phải được xác nhận là trùng đúng file PDF đang lưu trong repo; chưa được coi là kiểm tra trực tiếp toàn bộ PDF.
+- Đã liên kết `manuals/INVENTORY.md` từ README gốc.
+
+Commit:
+- `72a084481aa51f9750fe24586bf1f7c276004baa` — sửa số lượng và trạng thái metadata.
+- `253349d8881e8c37e58cefe59d5cd72044b5f34a` — bổ sung metadata tham chiếu.
+- Ghi chú cập nhật README: `67d5b837239debe25df8defd8772b04095db5bd0`.
+
+**Việc tiếp theo duy nhất:** tiếp tục xác minh metadata của các PDF còn lại (trang bìa, số trang, revision, loại tài liệu), sau đó mới đối chiếu từng Markdown. Chưa bắt đầu dịch thêm hoặc mở rộng danh mục thiết bị.
