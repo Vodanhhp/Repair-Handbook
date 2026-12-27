@@ -1,5 +1,5 @@
 # Kiểm kê tài liệu gốc và tài liệu tiếng Việt
-*Cập nhật: 27/12/2026 — kiểm kê cấu trúc repo; ghép theo tên file/model mới ở mức sơ bộ, chưa xác minh metadata và nội dung từng trang PDF.*
+*Cập nhật: 27/12/2026 — đã trích xuất metadata, số trang và mẫu trang đầu/mục lục trực tiếp từ cả 21 PDF bằng Poppler; đối chiếu từng Markdown theo trang vẫn đang tiếp tục.*
 
 ## Kết quả đếm từ GitHub
 
@@ -12,26 +12,26 @@
 
 | # | File PDF | Nhận diện sơ bộ | File Markdown liên quan | Đánh giá ghép ban đầu |
 |---:|---|---|---|---|
-| 1 | `DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf` | Delta ASDA-A2, tài liệu có mã C; cần xác minh loại | `DELTA-ASDA-A2-VI.md` | Cùng dòng máy; chưa xác minh đây là nguồn của file VI |
-| 2 | `DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf` | Delta ASDA-B2, tài liệu có mã C; cần xác minh loại | `DELTA-ASDA-B2-VI.md` | Cùng dòng máy; chưa xác minh đây là nguồn của file VI |
-| 3 | `DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf` | Delta ASDA-A2 User Manual | `DELTA-ASDA-A2-VI.md` | Ứng viên nguồn manual đúng dòng |
-| 4 | `DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf` | Delta ASDA-B2 User Manual | `DELTA-ASDA-B2-VI.md` | Ứng viên nguồn manual đúng dòng |
+| 1 | `DELTA_IA-ASDA_ASDA-A2_C_EN_20230214.pdf` | Catalogue Delta ASDA-A2, 72 trang; tạo 14/02/2023 | `DELTA-ASDA-A2-VI.md` | Catalogue, không phải manual vận hành |
+| 2 | `DELTA_IA-ASDA_ASDA-B2_C_EN_20211018_Web.pdf` | Catalogue Delta ASDA-B2, 40 trang; tạo 19/10/2021 | `DELTA-ASDA-B2-VI.md` | Catalogue, không phải manual vận hành |
+| 3 | `DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf` | Delta ASDA-A2 User Manual, 781 trang; tạo/sửa 11/01/2024 | `DELTA-ASDA-A2-VI.md` | Markdown 1.639 từ là diễn giải chọn lọc, không phải bản dịch đầy đủ |
+| 4 | `DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf` | PDF 353 trang; cover và metadata cho thấy được đóng gói bởi Artisan Technology Group, không phải PDF hãng sạch | `DELTA-ASDA-B2-VI.md` | Nguồn nghi vấn/repackaged; phải kiểm tra thêm trước khi dùng làm nguồn dịch chuẩn |
 | 5 | `FUJI_ALPHA7_Catalog_EN.pdf` | Catalogue Fuji Alpha7 | `FUJI-ALPHA7-VI.md` | Chỉ dùng đối chiếu thông tin sản phẩm; không thay manual |
 | 6 | `FUJI_ALPHA7_VC_Users_Manual_EN.pdf` | Fuji Alpha7 VC User's Manual | `FUJI-ALPHA7-VI.md` | Ứng viên nguồn manual; phải xác minh đúng biến thể VC |
-| 7 | `INOVANCE_SV660N_Commissioning_Guide_EN.pdf` | Hướng dẫn commissioning SV660N | `INOVANCE-SV660N-VI.md` | Cùng model; tài liệu hướng dẫn chuyên đề |
-| 8 | `INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf` | Hướng dẫn troubleshooting SV660N | `INOVANCE-SV660N-VI.md` | Cùng model; ứng viên nguồn cho phần xử lý lỗi |
-| 9 | `LEADSHINE_EL7_User_Manual_EN.pdf` | Leadshine EL7 User Manual | `LEADSHINE-EL7-VI.md` | Ứng viên nguồn manual |
+| 7 | `INOVANCE_SV660N_Commissioning_Guide_EN.pdf` | SV660N Commissioning Guide, 407 trang; tạo 29/08/2023, sửa 08/12/2025 | `INOVANCE-SV660N-VI.md` | Hướng dẫn commissioning; không phải toàn bộ user manual |
+| 8 | `INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf` | SV660N Troubleshooting Guide, 93 trang; mục lục có warning, fault codes và fault table | `INOVANCE-SV660N-VI.md` | Nguồn phù hợp nhất làm pilot dịch sửa lỗi trọn tài liệu |
+| 9 | `LEADSHINE_EL7_User_Manual_EN.pdf` | EL7 AC Servo Drive User Manual, 201 trang; tạo 18/05/2022 | `LEADSHINE-EL7-VI.md` | File VI 480 từ là ghi chú tra cứu, chưa phải bản dịch |
 | 10 | `MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf` | Catalogue Mitsubishi MELSERVO-J4 | `MITSUBISHI-MR-J4-VI.md` | Catalogue, không thay manual/troubleshooting |
-| 11 | `MITSUBISHI_MR-J4_Troubleshooting_VI.pdf` | Tài liệu troubleshooting MR-J4 tiếng Việt | `MITSUBISHI-MR-J4-VI.md` | Có thể là nguồn trực tiếp; cần so nội dung |
+| 11 | `MITSUBISHI_MR-J4_Troubleshooting_VI.pdf` | PDF tiếng Việt, 127 trang; metadata/revision chưa rõ | `MITSUBISHI-MR-J4-VI.md` | Cần xác định nguồn phát hành và đối chiếu nội dung |
 | 12 | `MITSUBISHI_MR-JE_A_Positioning_Mode_EN.pdf` | Tài liệu chế độ định vị MR-JE-A | `MITSUBISHI-MR-JE-VI.md` | Tài liệu chuyên đề, không phải toàn bộ manual |
-| 13 | `MITSUBISHI_MR-JE_Troubleshooting_EN.pdf` | Troubleshooting MR-JE | `MITSUBISHI-MR-JE-VI.md` | Ứng viên nguồn xử lý lỗi |
-| 14 | `OMRON_1S_Series_Users_Manual_I586_EN.pdf` | Omron 1S Series User's Manual | `OMRON-1S-VI.md` | Ứng viên nguồn manual |
-| 15 | `PANASONIC_MINAS_A6_Catalogue_EN.pdf` | Catalogue Panasonic MINAS A6 | `PANASONIC-MINAS-A6-VI.md` | Catalogue, không thay manual |
-| 16 | `PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf` | MINAS A6 Operating Instructions | `PANASONIC-MINAS-A6-VI.md` | Ứng viên nguồn vận hành |
-| 17 | `SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf` | Sanyo Denki SANMOTION R 3E Manual | `SANYO-SANMOTION-R3E-VI.md` | Ứng viên nguồn manual |
-| 18 | `SIEMENS_SINAMICS_G120C_Operating_Instructions_EN_0226.pdf` | Siemens SINAMICS G120C Operating Instructions | `SIEMENS-G120C-VI.md` | Ứng viên nguồn vận hành |
-| 19 | `SIEMENS_SINAMICS_V90_PN_Operating_Instructions_EN.pdf` | Siemens SINAMICS V90 PN Operating Instructions | `SIEMENS-V90-VI.md` | Ứng viên nguồn vận hành |
-| 20 | `YASKAWA_SIGMA-7S_Product_Manual_EN.pdf` | Yaskawa Sigma-7S Product Manual | `YASKAWA-SIGMA-7-VI.md` | Ứng viên nguồn manual; cần xác minh biến thể 7S |
+| 13 | `MITSUBISHI_MR-JE_Troubleshooting_EN.pdf` | Servo Amplifier Instruction Manual (Trouble Shooting), 92 trang; mã SH(NA)030166ENG-G | `MITSUBISHI-MR-JE-VI.md` | Nguồn xử lý lỗi đúng dòng; file VI là ghi chú ngắn |
+| 14 | `OMRON_1S_Series_Users_Manual_I586_EN.pdf` | Omron 1S EtherCAT User's Manual, 1.060 trang; mã I586-E1-19 | `OMRON-1S-VI.md` | File VI 348 từ chỉ là ghi chú tra cứu |
+| 15 | `PANASONIC_MINAS_A6_Catalogue_EN.pdf` | Catalogue MINAS A6 Family/MINAS E, 234 trang; mã AQCTB0100E-2 202303-y | `PANASONIC-MINAS-A6-VI.md` | Catalogue, không thay manual |
+| 16 | `PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf` | MINAS A6 Operating Instructions (Overall), 681 trang; mã IME87 Z0816-6094 | `PANASONIC-MINAS-A6-VI.md` | File VI 498 từ là diễn giải chọn lọc, không phải bản dịch đầy đủ |
+| 17 | `SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf` | SANMOTION R 3E Instruction Manual, mã M0010973C, 448 trang; analog/pulse, linear motor | `SANYO-SANMOTION-R3E-VI.md` | Chỉ áp dụng đúng cấu hình linear motor; file VI là ghi chú |
+| 18 | `SIEMENS_SINAMICS_G120C_Operating_Instructions_EN_0226.pdf` | SINAMICS G120C Operating Instructions, 480 trang; edition 02/2026, FW V4.7 SP14, A5E34263257B AM | `SIEMENS-G120C-VI.md` | Mẫu text trang đầu có lỗi mã hóa; cần xử lý trước khi dịch phần bị lỗi |
+| 19 | `SIEMENS_SINAMICS_V90_PN_Operating_Instructions_EN.pdf` | SINAMICS V90 / SIMOTICS S-1FL6 Operating Instructions, 330 trang | `SIEMENS-V90-VI.md` | File VI là ghi chú tra cứu, chưa phải bản dịch |
+| 20 | `YASKAWA_SIGMA-7S_Product_Manual_EN.pdf` | Sigma-7S EtherCAT (CoE) Product Manual, 652 trang; SIEP S80000155V <21>-0, April 2026 | `YASKAWA-SIGMA-7-VI.md` | Chỉ đúng biến thể EtherCAT/CoE, không đại diện mọi Sigma-7 |
 | 21 | `YASKAWA_SIGMA-7_Catalog_400V_EN.pdf` | Catalogue Yaskawa Sigma-7 400 V | `YASKAWA-SIGMA-7-VI.md` | Catalogue, không thay manual |
 
 **Lưu ý đếm:** Danh sách API GitHub xác nhận có đúng **21 file PDF**. Con số 20 trong README và nhật ký cũ là số liệu cũ, cần được cập nhật.
@@ -83,7 +83,7 @@ Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh s�
 
 ## E. Trạng thái hiện tại
 
-**Hoàn thành kiểm kê cấu trúc tên file; chưa hoàn thành kiểm kê metadata và nội dung PDF.** Bảng ghép chỉ dựa trên tên file/model, không chứng minh bản Markdown đã được dịch từ PDF đó. Không được dùng bảng này để tuyên bố có bản dịch toàn văn.
+**Đã hoàn thành bước trích xuất metadata/số trang/mẫu trang đầu và mục lục của cả 21 PDF.** Bảng ghép chưa chứng minh các Markdown đã được dịch từ PDF tương ứng; cần so nội dung theo chương/trang.
 
 ### Metadata còn phải xác minh cho từng PDF
 
@@ -184,5 +184,47 @@ Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa c
 2. 38 tài liệu kỹ thuật hiện tại có quy mô từ khoảng 169 đến 1.639 từ. Đây là tài liệu tra cứu ngắn, không thể thay thế các manual hàng trăm trang.
 3. Những file có liên kết manual hãng nhưng không có PDF gốc lưu trong repo vẫn phải xếp riêng là “có nguồn tham chiếu ngoài repo”, không phải “đã đối chiếu PDF gốc trong repo”.
 4. Bước rà soát này mới xác nhận được cấu trúc và nội dung Markdown; chưa xác minh được bìa, revision, mã tài liệu, số trang hoặc nội dung từng trang của 21 PDF. Kết nối hiện tại đọc được danh sách/tên/kích thước/đường dẫn PDF trên GitHub nhưng chưa trích xuất được phần văn bản bên trong PDF. Vì vậy, không tự điền metadata còn thiếu.
-5. Khi có thể đọc trực tiếp PDF, ưu tiên đối chiếu Delta ASDA-A2 User Manual (ứng viên manual dài, có phần troubleshooting) để chọn bản dịch mẫu; trước khi dịch phải xác nhận mã tài liệu và revision trên chính file PDF trong repo.
+5. Ưu tiên pilot dịch trọn SV660N Troubleshooting Guide (93 trang) vì tập trung fault/warning và có fault table rõ; sau pilot mới mở rộng sang manual dài như Delta ASDA-A2 781 trang.
 
+
+
+## I. Kết quả trích xuất trực tiếp 21 PDF trong repo – 27/12/2026
+
+Báo cáo tự động: [PDF-SOURCE-AUDIT.md](PDF-SOURCE-AUDIT.md). GitHub Actions run #163 kết thúc `success`. Poppler trích xuất được văn bản cho 21/21 PDF; “OK” chỉ nghĩa là có text, không đảm bảo font mapping hoàn hảo hoặc nội dung đã được kiểm chứng kỹ thuật từng trang.
+
+| PDF | Trang | Kết quả |
+|---|---:|---|
+| Delta ASDA-A2 Catalogue | 72 | Catalogue |
+| Delta ASDA-B2 Catalogue | 40 | Catalogue |
+| Delta ASDA-A2 User Manual | 781 | Manual, mục lục có lắp đặt, đấu dây và troubleshooting |
+| Delta ASDA-B2 User Manual (file hiện có) | 353 | Cover/metadata có dấu hiệu đóng gói bởi Artisan Technology Group; cần xác minh bản sạch của hãng |
+| Fuji ALPHA7 Catalogue | 44 | Catalogue |
+| Fuji ALPHA7 VC User's Manual | 528 | Nêu ALPHA7 series và VC type |
+| Inovance SV660N Commissioning Guide | 407 | Số trang thực tế trong repo; khác nguồn tham chiếu cũ 192 trang |
+| Inovance SV660N Troubleshooting Guide | 93 | Mục lục có fault level, reset, warning codes, fault codes, internal faults và fault table |
+| Leadshine EL7 User Manual | 201 | Có chương safety, product introduction và alarm processing |
+| Mitsubishi MELSERVO-J4 Catalogue | 446 | Catalogue |
+| Mitsubishi MR-J4 Troubleshooting (VI) | 127 | PDF tiếng Việt, metadata/revision chưa rõ |
+| Mitsubishi MR-JE-A Positioning Mode | 396 | Mã SH-030150-C |
+| Mitsubishi MR-JE Troubleshooting | 92 | Mã SH(NA)030166ENG-G; alarm/warning list, remedies, drive recorder |
+| Omron 1S EtherCAT User's Manual | 1.060 | Mã I586-E1-19 |
+| Panasonic MINAS A6 Catalogue | 234 | Mã AQCTB0100E-2 202303-y |
+| Panasonic MINAS A6 Operating Instructions (Overall) | 681 | Mã IME87 Z0816-6094; khác nguồn tham chiếu cũ 560 trang |
+| SANYO DENKI SANMOTION R 3E | 448 | Mã M0010973C; analog/pulse, linear motor |
+| Siemens SINAMICS G120C Operating Instructions | 480 | Edition 02/2026, FW V4.7 SP14, A5E34263257B AM; mẫu text đầu có lỗi mã hóa |
+| Siemens SINAMICS V90 / SIMOTICS S-1FL6 | 330 | Operating Instructions |
+| Yaskawa Sigma-7S EtherCAT (CoE) Product Manual | 652 | SIEP S80000155V <21>-0, April 2026; phạm vi EtherCAT/CoE |
+| Yaskawa Sigma-7 400 V Catalogue | 202 | Catalogue |
+
+### Kết luận và điều chỉnh
+
+- Inovance SV660N Commissioning Guide trong repo là **407 trang**, không phải 192 trang như nguồn tham chiếu ngoài repo trước đó.
+- Panasonic MINAS A6 Operating Instructions trong repo là **681 trang**, không phải 560 trang như nguồn tham chiếu cũ.
+- Delta ASDA-B2 User Manual hiện có dấu hiệu là bản đóng gói lại bởi bên thứ ba; chưa xem là bản hãng đã xác minh.
+- Yaskawa Sigma-7S PDF trong repo là tài liệu **EtherCAT (CoE)**, không phải product manual chung cho mọi cấu hình Sigma-7S.
+- Siemens G120C có dấu hiệu lỗi mã hóa text ở mẫu trang đầu; cần cách trích xuất khác/OCR trước khi dịch phần bị lỗi.
+- Không có cơ sở xác nhận bất kỳ Markdown hiện tại nào là bản dịch toàn văn.
+
+### Pilot được chọn
+
+Chọn **Inovance SV660N Troubleshooting Guide (93 trang)** để làm pilot dịch sửa lỗi. Đây là tài liệu tập trung vào fault/warning, có mục lục và fault table rõ. File `INOVANCE-SV660N-VI.md` hiện khoảng 431 từ chỉ là ghi chú tóm tắt. Bản pilot phải dịch đủ nội dung của guide, giữ nguyên mã lỗi, điều kiện xuất hiện, bước xử lý, cảnh báo và số trang gốc; không tự thêm ngưỡng đo hoặc nguyên nhân không có trong nguồn.
