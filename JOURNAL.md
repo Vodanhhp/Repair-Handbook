@@ -375,3 +375,37 @@ Trong lượt rà soát, phát hiện dấu ngắt trang đầu file text tạo 
 2. Đối chiếu các điểm nguồn đã đánh dấu: E140.1/E140.2, E400.0, EB03.1 và biểu tượng an toàn.
 3. Rà soát lại các bảng mã lỗi và mã hex 603Fh/203Fh.
 4. Chỉ sau các bước trên mới chuyển trạng thái tài liệu sang “đã kiểm định”.
+
+
+## 21. Triển khai PWA và lời mời cài đặt Android – 27/12/2026
+
+Đã bổ sung lớp PWA cho website Repair Handbook, giữ nguyên ứng dụng web hiện tại và không chuyển sang APK.
+
+### Thành phần đã thêm
+- `manifest.webmanifest`: tên ứng dụng, tên ngắn, màu giao diện, chế độ standalone, phạm vi và đường dẫn khởi chạy tương đối để phù hợp GitHub Pages.
+- `icons/repair-handbook.svg`: biểu tượng ứng dụng dạng vector.
+- `sw.js`: đăng ký Service Worker, lưu bộ khung giao diện để có thể mở lại trang chính khi mất mạng; không cố tải toàn bộ PDF/manual vào cache.
+- `pwa.js`: chỉ hoạt động trên Android; phát hiện chế độ đã cài, ghi nhớ trạng thái “đã cài”, xử lý lời mời cài đặt gốc của trình duyệt và hướng dẫn cài thủ công khi trình duyệt không phát sự kiện cài đặt.
+
+### Quy tắc lời mời
+- Không bật ngay khi vừa mở web.
+- Chỉ bắt đầu đếm sau tương tác đầu tiên của người dùng; chờ 40 giây rồi mới hiện lời mời.
+- Có nút “Cài đặt”, “Để sau” và nút đóng.
+- Chọn “Để sau” hoặc đóng thì ẩn trong 7 ngày.
+- Khi ứng dụng đã cài hoặc đang chạy ở chế độ standalone thì không hiện lại.
+- Không hiện trên máy tính hoặc iPhone/iPad.
+
+### Giới hạn cần kiểm tra sau deploy
+- Cài đặt PWA cần HTTPS và trình duyệt Android tương thích. GitHub Pages đáp ứng HTTPS.
+- Một số trình duyệt không phát `beforeinstallprompt`; khi đó giao diện sẽ chỉ cách mở menu trình duyệt và chọn “Cài đặt ứng dụng” / “Thêm vào màn hình chính”.
+- Cache hiện chỉ giữ app shell; dữ liệu/manual chưa được đồng bộ hoặc tải offline toàn bộ. Không được quảng bá tính năng offline đầy đủ.
+
+### Commit triển khai
+- `5fc5bd378bd7a4d434471d85aef190efc1379210` — thêm manifest hooks và giao diện lời mời.
+- `16eede4309ad11932464059ca3cffaee9b5efaad` — manifest PWA.
+- `c288085de2d4424c7614cedd4a25059e793dd2b8` — icon SVG.
+- `145b8287a9ccf2b391f06f2aa94e6684bb25456f` — lời mời cài đặt Android.
+- `acfb70d72abc8cfe53b42641689f4e0efbbae256` — Service Worker.
+
+### Việc tiếp theo
+Chờ GitHub Actions chạy xong, kiểm tra website thực tế trên Android Chrome: manifest, Service Worker, lời mời sau 40 giây tương tác, thao tác “Để sau”, cài đặt và mở lại ở chế độ standalone. Chỉ xác nhận PWA hoạt động hoàn chỉnh sau khi kiểm tra các bước này.
