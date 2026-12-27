@@ -1815,11 +1815,11 @@ function readVerificationRecords(scope,item){
  try{const raw=localStorage.getItem(verificationKey(scope,item));const rows=raw?JSON.parse(raw):[];return Array.isArray(rows)?rows:[]}catch(e){return []}
 }
 function verificationPanel(item,scope){
- const verified=item.state==='confirmed';
+ const records=readVerificationRecords(scope,item),count=records.length;
+ const verified=item.state==='confirmed'||count>0;
  const heading=verified?'Đã kiểm chứng':'Chưa kiểm chứng';
  const explanation=verified?'Tình huống đã được ghi nhận từ sửa chữa thực tế.':'Tình huống tham khảo từ manual, datasheet hoặc giả lập; chưa được xác nhận trên máy thực tế.';
  const source=item.source||'Chưa có nguồn/căn cứ được ghi nhận.';
- const records=readVerificationRecords(scope,item),count=records.length;
  const modalId='verify-modal-'+scope.replace(/[^a-z0-9_-]/gi,'-')+'-'+item.id;
  const history=count?records.slice().reverse().map(r=>'<article class="verify-entry"><time>'+esc(r.date||'Chưa ghi ngày')+'</time><p>'+esc(r.notes||'')+'</p>'+(r.result?'<p class="verify-result"><b>Kết quả:</b> '+esc(r.result)+'</p>':'')+'</article>').join(''):'<p class="muted" style="font-size:12.5px;margin:0">Chưa có ghi nhận sửa chữa thực tế.</p>';
  return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Chỉ chuyển sang “Đã kiểm chứng” sau khi có ghi nhận sửa chữa thực tế và được rà soát.</p>')+
@@ -2361,6 +2361,14 @@ setAIFixes(['sharp-motor-no-start'],[
  'Đối chiếu đúng điện áp, chiều quay và mã motor 054509 / 70133029; không cấp thử điện áp ngoài khi chưa xác nhận driver tương thích.'
 ]);
 const fixesOf=f=>AI_FIX_OVERRIDES[f.id]||f.fixes||[];
+const savedRepairSteps=(item,scope)=>readVerificationRecords(scope,item).map(r=>{
+ const parts=[];
+ if(r.notes)parts.push('Ghi nhận sửa chữa thực tế'+(r.date?' ('+r.date+')':'')+': '+r.notes);
+ if(r.result)parts.push('Kết quả: '+r.result);
+ return parts.join(' — ');
+}).filter(Boolean);
+const faultFixes=(item,scope)=>(fixesOf(item)||[]).concat(savedRepairSteps(item,scope));
+const effectiveState=(item,scope)=>(item.state==='confirmed'||readVerificationRecords(scope,item).length>0)?'confirmed':item.state;
 
 const CATS=[
  {id:'servo',name:'Servo',icon:'◈',sub:'Servo drive / amplifier',kind:'module'},
@@ -2418,11 +2426,11 @@ function drawSearch(q){
  const rows=[];
  MODULES.forEach(m=>{
   if(norm([m.name,m.maker,m.kind,m.summary].join(' ')).includes(nq))rows.push('<a class="item" href="#/modules/'+m.id+'"><div class="txt"><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.maker)+' · '+esc(m.kind)+'</span></div><span class="tag info">Thiết bị</span></a>');
-  m.cases.forEach(c=>{if(norm(faultText(c)).includes(nq))rows.push('<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(c.code)+'</span></div>'+tagOf(c.state)+'</a>')});
+  m.cases.forEach(c=>{if(norm(faultText(c)).includes(nq))rows.push('<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(c.code)+'</span></div>'+tagOf(effectiveState(c,'module:'+m.id))+'</a>')});
  });
  MACHINES.forEach(m=>{
   if(norm([m.name,m.model,m.desc].join(' ')).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'"><div class="txt"><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="tag info">Máy</span></a>');
-  m.faults.forEach(f=>{if(norm(faultText(f)).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(f.state)+'</a>')});
+  m.faults.forEach(f=>{if(norm(faultText(f)).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(m.name)+' · '+esc(f.code)+'</span></div>'+tagOf(effectiveState(f,'machine:'+m.id))+'</a>')});
   (m.datasheets||[]).forEach(d=>{if(norm([d.name,d.pn,d.maker,d.use].join(' ')).includes(nq))rows.push('<a class="item" href="#/m/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span></div><span class="tag dim">Linh kiện</span></a>')});
  });
  box.innerHTML='<p class="muted" style="font-size:13px">'+(rows.length?'Tìm thấy '+rows.length+' mục khớp "'+esc(q)+'".':'Không có mục nào khớp "'+esc(q)+'".')+'</p>'+(rows.length?'<div class="list">'+rows.join('')+'</div>':'');
@@ -2548,18 +2556,18 @@ function loadModuleManual(m){
 function drawModuleFaults(m,q){
  const nq=norm(q);
  const rows=m.cases.filter(c=>!nq||norm(faultText(c)).includes(nq));
- $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · Mã theo tài liệu hãng</span><p>'+esc(c.summary)+'</p></div>'+tagOf(c.state)+'</a>').join(''):'<div class="empty">Không có pan bệnh nào khớp.</div>';
+ $('#moduleFaultList').innerHTML=rows.length?rows.map(c=>'<a class="item" href="#/modules/'+m.id+'/f/'+c.id+'"><div class="txt"><b>'+esc(c.title)+'</b><span class="meta">'+esc(c.code)+' · Mã theo tài liệu hãng</span><p>'+esc(c.summary)+'</p></div>'+tagOf(effectiveState(c,'module:'+m.id))+'</a>').join(''):'<div class="empty">Không có pan bệnh nào khớp.</div>';
 }
 function renderModuleFault(m,c){
  if(!c){renderModule(m,'faults');return}
  topbar(m.name+' · '+c.code,'#/modules/'+m.id+'/faults');
- app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(c.state)+'</p></div>'+
+ app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(effectiveState(c,'module:'+m.id))+'</p></div>'+
  verificationPanel(c,'module:'+m.id)+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
- (fixesOf(c).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[c.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+fixesOf(c).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
+ (faultFixes(c,'module:'+m.id).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[c.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+faultFixes(c,'module:'+m.id).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(c.safe)+'</p></div>'+
  '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Bản dịch tiếng Việt ↗</a><a href="#/modules/'+m.id+'/manuals">Tất cả tài liệu</a></div></div>'+
- '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
+ '<p class="muted" style="font-size:13px">'+(effectiveState(c,'module:'+m.id)==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
  bindVerificationDialog(c,'module:'+m.id);
 }
 
@@ -2591,7 +2599,7 @@ function drawFaults(m,q){
  const nq=norm(q);
  const list=m.faults.filter(f=>!nq||norm(faultText(f)).includes(nq));
  $('#flist').innerHTML=list.length?list.map(f=>
-  '<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(f.state==='confirmed'?'Từ kinh nghiệm thực tế':'Ghi sẵn từ manual / datasheet')+'</span><p>'+esc(f.summary)+'</p></div>'+tagOf(f.state)+'</a>'
+  '<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(effectiveState(f,'machine:'+m.id)==='confirmed'?'Từ kinh nghiệm thực tế':'Ghi sẵn từ manual / datasheet')+'</span><p>'+esc(f.summary)+'</p></div>'+tagOf(effectiveState(f,'machine:'+m.id))+'</a>'
  ).join(''):'<div class="empty">Không có pán bệnh nào khớp.</div>';
 }
 function renderFault(m,f){
@@ -2600,17 +2608,17 @@ function renderFault(m,f){
  const parts=(f.parts||[]).filter(p=>(m.datasheets||[]).some(d=>d.id===p));
  app.innerHTML=
   '<a class="back" href="#/m/'+m.id+'">← Pan lỗi của '+esc(m.name)+'</a>'+
-  '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(f.state)+'</p></div>'+
+  '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(effectiveState(f,'machine:'+m.id))+'</p></div>'+
   verificationPanel(f,'machine:'+m.id)+
   '<div class="cols">'+
    '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
    '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
   '</div>'+
-  (fixesOf(f).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[f.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+fixesOf(f).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
+  (faultFixes(f,'machine:'+m.id).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[f.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+faultFixes(f,'machine:'+m.id).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
   '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(f.safe)+'</p></div>'+
   (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="list">'+parts.map(p=>'<a class="item" href="#/m/'+m.id+'/d/'+p+'"><div class="txt"><b>'+esc(partName(m,p))+'</b><span class="meta">Mở datasheet linh kiện</span></div><span class="go">›</span></a>').join('')+'</div></div>':'')+
   '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
-  '<p class="muted" style="font-size:13px">'+(f.state==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
+  '<p class="muted" style="font-size:13px">'+(effectiveState(f,'machine:'+m.id)==='confirmed'?'Ca này đã xảy ra thực tế và sửa được.':'Tình huống giả lập để khoanh vùng. Chưa phải kết luận lỗi của máy.')+'</p>';
  bindVerificationDialog(f,'machine:'+m.id);
 }
 
