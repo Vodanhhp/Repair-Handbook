@@ -2258,6 +2258,19 @@ setAIFixes(['locked','sharpen','drill-m43','helpdrill-m44','auto-not-start'],[
  'Kiểm tra cơ cấu chấp hành (motor, van, xy-lanh, drill) riêng biệt sau khi cô lập và bảo đảm an toàn.',
  'Đối chiếu đúng phím / chức năng trong manual: Ctrl+F5 Sharpening, Ctrl+F1 Drill M43, Ctrl+F2 Helpdrill M44; không ép chạy khi chưa đủ liên động.'
 ]);
+
+setAIFixes(['c-axis-angle-repeat'],[
+ 'Đo góc thực tế sau mỗi lần quay cùng một lệnh và ghi sai số theo cả hai chiều; phân biệt sai zero với độ rơ / mất lặp lại.',
+ 'Kiểm tra home / zero sensor, encoder trục C, khớp nối và độ rơ của cơ cấu quay dao.',
+ 'Kiểm tra dao và holder có lắp đúng tâm, đúng chiều, không bị trượt trong lúc quay.',
+ 'Đối chiếu tham số zero, hướng quay và bù góc với bản sao lưu; chỉ hiệu chỉnh theo quy trình Bullmer.'
+]);
+setAIFixes(['sharp-motor-no-start'],[
+ 'Xác định motor mài có nhận lệnh DO hay không; đo nguồn tại đầu nối motor khi lệnh mài được kích hoạt theo quy trình an toàn.',
+ 'Kiểm tra cầu chì / driver, relay trung gian, dây động lực và đầu nối; phân biệt mất nguồn với motor bị kẹt.',
+ 'Cô lập nguồn, kiểm tra motor quay tự do, bạc đạn, đá mài bị bó và độ đồng tâm trục.',
+ 'Đối chiếu đúng điện áp, chiều quay và mã motor 054509 / 70133029; không cấp thử điện áp ngoài khi chưa xác nhận driver tương thích.'
+]);
 const fixesOf=f=>AI_FIX_OVERRIDES[f.id]||f.fixes||[];
 
 const CATS=[
