@@ -2032,7 +2032,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | E664.0 | Cộng hưởng quá mạnh | No. 2 | Có | 0x0664 | 0x06640664 |
 | E731.0 | Lỗi pin encoder | No. 2 | Có | 0x7305 | 0x07310731 |
 
-> Bảng mã lỗi ở trang PDF 91–93 còn tiếp tục danh sách No. 2 và No. 3. Chưa dịch phần đó trong mục này; sẽ bổ sung cùng phần còn lại trước khi kết luận bảng mã lỗi đã đầy đủ.
+Bảng mã lỗi ở trang PDF 91–92 được tiếp tục tại mục 10 bên dưới. Trang PDF 93 chỉ có mã tài liệu 19011908B00.
 
 ---
 
@@ -2041,8 +2041,8 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 - Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
-- Phạm vi đã dịch: **trang PDF 1–90/93**.
-- Phần còn lại: **trang PDF 91–93**, hoàn thiện bảng Fault Code Table, sau đó rà soát toàn văn.
+- Phạm vi đã dịch: **trang PDF 1–93/93**.
+- Đã dịch xong phần nội dung và bảng tổng hợp mã lỗi; vẫn cần một lượt rà soát kỹ thuật toàn văn trước khi gắn nhãn bản dịch hoàn chỉnh.
 
 ### Lưu ý khi cấu hình EtherCAT và bảo vệ
 
@@ -2050,3 +2050,74 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 2. Không đổi chiều cổng IN/OUT khi hệ thống đang hoạt động; phải dừng và cô lập theo quy trình.
 3. Không nạp XML/ESI hoặc thay đổi tham số EtherCAT nếu chưa xác nhận đúng phiên bản bộ servo và cấu hình PLC.
 4. Những mã trong bảng tổng hợp có cấp độ/reset khác nhau; không suy luận rằng mọi lỗi đều có thể reset chỉ vì keypad cho phép thao tác reset.
+
+
+# 10. Bảng mã lỗi – phần cuối
+*Trang PDF 91–93*
+
+### Bảng 10-1. Lỗi No. 2 có thể reset – phần tiếp theo
+
+| Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| E733.0 | Lỗi đếm nhiều vòng encoder | No. 2 | Có | 0x7305 | 0x07330733 |
+| E735.0 | Tràn bộ đếm nhiều vòng encoder | No. 2 | Có | 0x7305 | 0x07350735 |
+| E760.0 | Encoder quá nhiệt | No. 2 | Có | 0x4210 | 0x07600760 |
+| EB00.0 | Sai lệch vị trí quá lớn | No. 2 | Có | 0x8611 | 0x0B000B00 |
+| EB00.1 | Tràn sai lệch vị trí | No. 2 | Có | 0x8611 | 0x1B000B00 |
+| EB01.1 | Mức tăng tham chiếu vị trí trong một lần quá lớn | No. 2 | Có | 0x6320 | 0x1B010B01 |
+| EB01.2 | Mức tăng tham chiếu vị trí liên tục quá lớn | No. 2 | Có | 0x6320 | 0x2B010B01 |
+| EB01.3 | Tràn tham chiếu | No. 2 | Có | 0x6320 | 0x3B010B01 |
+| EB01.4 | Vị trí đích vượt giới hạn vị trí một vòng cơ khí ở chế độ tuyệt đối một vòng | No. 2 | Có | 0x6320 | 0x4B016B01 |
+| EB03.0 | Tỷ số electronic gear vượt giới hạn H05.02 | No. 2 | Có | 0x0B03 | 0x0B030B03 |
+| EB03.1 | Tỷ số electronic gear 1 vượt giới hạn | No. 2 | Có | 0x0B03 | 0x1B030B03 |
+| EE08.0 | Mất tín hiệu đồng bộ SYNC | No. 2 | Có | 0x0E08 | 0x0E080E08 |
+| EE08.1 | Lỗi chuyển đổi trạng thái | No. 2 | Có | 0x0E08 | 0x1E080E08 |
+| EE08.3 | Cáp mạng kết nối không đúng | No. 2 | Có | 0x0E08 | 0x3E080E08 |
+| EE08.4 | Lỗi bảo vệ mất khung dữ liệu | No. 2 | Có | 0x0E08 | 0x4E080E08 |
+| EE08.5 | Lỗi truyền khung dữ liệu | No. 2 | Có | 0x0E08 | 0x5E080E08 |
+| EE08.6 | Quá thời gian cập nhật dữ liệu | No. 2 | Có | 0x0E08 | 0x6E080E08 |
+| EE09.0 | Lỗi cài đặt giới hạn vị trí phần mềm | No. 2 | Có | 0x6320 | 0x0E090E09 |
+| EE09.1 | Lỗi cài đặt điểm gốc | No. 2 | Có | 0x6320 | 0x1E090E09 |
+| EE09.2 | Tỷ số gear vượt giới hạn | No. 2 | Có | 0x6320 | 0x2E090E09 |
+| EE09.3 | Lỗi cài đặt phương thức homing | No. 2 | Có | 0x6320 | 0x3E090E09 |
+| EE09.5 | Ánh xạ PDO vượt giới hạn | No. 2 | Có | 0x6320 | 0x5E090E09 |
+
+### Bảng 10-2. Lỗi No. 2 có thể reset – phần cuối
+
+| Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
+|---|---|---:|---|---|---|
+| EE10.0 | Lỗi cài đặt Mailbox | No. 2 | Có | 0x0E10 | 0x0E100E10 |
+| EE10.1 | Lỗi cài đặt SM2 | No. 2 | Có | 0x0E10 | 0x1E100E10 |
+| EE10.2 | Lỗi cấu hình SM3 | No. 2 | Có | 0x0E10 | 0x2E100E10 |
+| EE10.3 | Lỗi cài đặt PDO watchdog | No. 2 | Có | 0x0E10 | 0x3E100E10 |
+| EE10.4 | Bảo vệ lỗi PLL chưa hoàn tất (không có tín hiệu đồng bộ) | No. 2 | Có | 0x0E10 | 0x4E100E10 |
+| EE11.0 | Lỗi kiểm tra ESI | No. 2 | Có | 0x5530 | 0x0E110E11 |
+| EE11.1 | Lỗi đọc EEPROM | No. 2 | Có | 0x5530 | 0x1E110E11 |
+| EE11.2 | Cập nhật EEPROM thất bại | No. 2 | Có | 0x5530 | 0x2E110E11 |
+| EE11.3 | ESI không khớp với bộ servo | No. 2 | Có | 0x0E11 | 0x3E110E11 |
+| EE13.0 | Lỗi cài đặt chu kỳ đồng bộ EtherCAT | No. 2 | Có | 0x6320 | 0x0E130E13 |
+| EE15.0 | Sai lệch chu kỳ đồng bộ EtherCAT quá lớn | No. 2 | Có | 0x0E15 | 0x0E150E15 |
+
+### Trang cuối tài liệu
+*Trang PDF 93*
+
+Mã nhận dạng tài liệu ở trang cuối: **19011908B00**.
+
+---
+
+## Hoàn tất phần dịch theo trang – chờ rà soát kỹ thuật
+
+- Nguồn: `SV660N Series Servo Drive Troubleshooting Guide`
+- Data Code: **19011908**
+- Revision: **B00 – 04/2023**
+- Tổng số trang PDF: **93**.
+- Phạm vi nội dung đã dịch: **1–93/93**.
+- Các chương chính đã được dịch: lời nói đầu, an toàn, phân cấp lỗi và reset, mã cảnh báo, mã lỗi, danh sách cảnh báo và bảng mã lỗi.
+- Đây là **bản dịch theo từng trang đã đi hết tài liệu**, chưa được gọi là bản dịch đã kiểm định cuối cùng. Bước tiếp theo là đối chiếu lại toàn bộ bảng, ký hiệu, giá trị hex, trang gốc và các câu có dấu hiệu lỗi trong PDF.
+
+### Các điểm cần rà soát đặc biệt
+1. E140.1/E140.2: phần mô tả và bảng nguyên nhân trong PDF không nhất quán.
+2. E400.0: nhãn “undervoltage level” trong đoạn mô tả không khớp với mã lỗi quá áp.
+3. EB03.1: câu giải pháp của bản gốc không rõ nghĩa.
+4. Các biểu tượng an toàn và một số bố cục bảng không được trích xuất thành văn bản; phải xem trực tiếp trang PDF trước khi hoàn tất kiểm định.
+5. Bảng mã lỗi No. 2/No. 3 cần đối chiếu từng mã và từng giá trị 603Fh/203Fh với hình PDF gốc.
