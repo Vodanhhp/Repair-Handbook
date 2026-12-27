@@ -74,17 +74,16 @@ a.card:hover{border-color:#aab8c5;transform:translateY(-1px)}
 .tag.info{background:#263f55;color:#a9d4f5}
 .tag.warn{background:#4b3d25;color:#f5d18e}
 .tag.dim{background:#343e48;color:#c0cad3}
-.tag.ok{background:#214b39;color:#a5efc3;border-color:#3e9368}
-.tag.warn{background:#493c27;color:#f4d394;border-color:#8a7040}
-.verification{margin:16px 0;border-width:1px}
-.verification.is-verified{border-color:#438c65;background:linear-gradient(145deg,#203d32,#202831)}
-.verification.is-unverified{border-color:#79633b}
-.verification-status{display:flex;align-items:center;gap:9px;margin:2px 0 10px;font-size:16px}
-.verification-check,.verification-pending{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;font-weight:900}
-.verification-check{background:#245b3d;color:#9cf0ba;border:1px solid #4a9b6c}
-.verification-pending{background:#514126;color:#f5d18e;border:1px solid #927747}
-.verification-evidence{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff20;color:#c7d1da;font-size:13px}
-.verification-hint{margin:10px 0 0!important;color:#e3c88e;font-size:12.5px}
+.tag.ok{background:transparent;color:#8fe0ae;border:0;padding:0;font-size:11px}
+.tag.warn{background:transparent;color:#d9bd83;border:0;padding:0;font-size:11px}
+.verification{margin:10px 0 16px;padding:0;border:0;background:transparent;box-shadow:none}
+.verification h3{margin:0 0 5px;font-size:12px;font-weight:600;color:var(--m)}
+.verification-status{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:12px;line-height:1.4}
+.verification-check,.verification-pending{display:inline;color:#79d99c;font-size:13px;font-weight:800}
+.verification-pending{color:#cdb47f}
+.verification p{margin:3px 0!important;font-size:11.5px;line-height:1.5;color:var(--m)}
+.verification-evidence{margin-top:4px;padding:0;border:0;color:#c7d1da;font-size:11.5px;line-height:1.5}
+.verification-hint{margin:4px 0 0!important;color:#cdb47f;font-size:11px!important;line-height:1.45}
 .tabs{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:0 0 18px;padding:0 8px;border:0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;min-height:40px;padding:9px 14px;margin:0 0 -1px;border:1px solid transparent;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;background:transparent;color:var(--m);font-size:13px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
@@ -1776,12 +1775,12 @@ const machine=id=>MACHINES.find(m=>m.id===id);
 const tagOf=st=>{const s=STATES[st]||STATES.hypothesis;return '<span class="tag '+s.c+'">'+esc(s.t)+'</span>'};
 function verificationPanel(item){
  const verified=item.state==='confirmed';
- const heading=verified?'✓ Đã kiểm chứng':'Chưa kiểm chứng';
+ const heading=verified?'Đã kiểm chứng':'Chưa kiểm chứng';
  const explanation=verified
-  ?'Tình huống này đã được ghi nhận từ sửa chữa thực tế. Kết quả xử lý và căn cứ được lưu bên dưới.'
-  :'Đây là tình huống tham khảo từ manual, datasheet hoặc giả lập chẩn đoán. Chưa có xác nhận rằng pan bệnh đã xảy ra và được xử lý thành công trên máy thực tế.';
+  ?'Tình huống đã được ghi nhận từ sửa chữa thực tế.'
+  :'Tình huống tham khảo từ manual, datasheet hoặc giả lập; chưa được xác nhận trên máy thực tế.';
  const source=item.source||'Chưa có nguồn/căn cứ được ghi nhận.';
- return '<section class="panel verification '+(verified?'is-verified':'is-unverified')+'"><h3>Xác thực tình huống</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">!</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ xác thực:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Để chuyển sang “Đã kiểm chứng”, cần bổ sung ca sửa chữa thực tế: hiện tượng, bước đo kiểm, nguyên nhân tìm được và kết quả sau sửa chữa.</p>')+'</section>';
+ return '<section class="verification"><h3>Xác thực</h3><div class="verification-status">'+(verified?'<span class="verification-check">✓</span>':'<span class="verification-pending">○</span>')+'<b>'+heading+'</b></div><p>'+explanation+'</p><div class="verification-evidence"><b>Căn cứ:</b> '+esc(source)+'</div>'+(verified?'':'<p class="verification-hint">Cần ghi nhận hiện tượng, bước đo kiểm, nguyên nhân và kết quả sửa chữa thực tế để xác thực.</p>')+'</section>';
 }
 const partName=(m,pid)=>{const d=m.datasheets.find(x=>x.id===pid);return d?d.name:pid};
 
