@@ -7,11 +7,18 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#171c22",
-  "theme_color": "#101a18",
-  "categories": ["education", "productivity", "utilities"],
+  "theme_color": "#171c22",
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "./icons/repair-handbook.svg",
@@ -20,7 +27,7 @@
       "purpose": "any"
     },
     {
-      "src": "./icons/repair-handbook.svg",
+      "src": "./icons/repair-handbook-maskable.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

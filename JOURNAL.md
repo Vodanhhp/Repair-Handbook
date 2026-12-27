@@ -420,3 +420,16 @@ Chờ GitHub Actions chạy xong, kiểm tra website thực tế trên Android C
 - Artifact `sv660n-troubleshooting-source-text` cũng được tạo (43,897 bytes), chưa hết hạn.
 - Đã kiểm tra lại trên nhánh main: HTML có liên kết manifest, banner và pwa.js; manifest là JSON hợp lệ; mã lời mời có giới hạn Android, chờ 40 giây sau tương tác và thời gian hoãn 7 ngày.
 - Chưa xác nhận cài đặt thực tế trên điện thoại Android. Cần thử trên thiết bị để kiểm tra trình duyệt có cung cấp lời mời cài đặt gốc và icon hiển thị đúng.
+
+
+## 22. Bộ biểu tượng Repair Handbook đơn sắc – 27/12/2026
+
+Đã thay bộ nhận diện PWA sang phong cách kim loại đơn sắc theo giao diện web: nền than chì đen, bánh răng và cờ lê thép bạc, viền chrome; không dùng xanh lá, vàng hoặc màu nhấn.
+
+- Cập nhật `icons/repair-handbook.svg`: favicon và biểu tượng ứng dụng dạng vector.
+- Thêm `icons/repair-handbook-maskable.svg`: phiên bản maskable có vùng an toàn cho launcher Android.
+- Cập nhật `manifest.webmanifest` để dùng icon đơn sắc cho PWA; màu theme/background đồng bộ nền xám đen của giao diện.
+- Cập nhật `index.html` để trình duyệt nhận favicon mới.
+- Nâng cache Service Worker lên v2 và thêm hai icon vào app shell để thiết bị tải lại biểu tượng mới.
+
+Lưu ý: SVG là định dạng vector; Chromium hiện đại hỗ trợ SVG manifest icons. Chưa xác nhận trực tiếp trên mọi launcher Android; cần kiểm tra sau deploy.

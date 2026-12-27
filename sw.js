@@ -1,10 +1,11 @@
-const CACHE_NAME = 'repair-handbook-shell-v1';
+const CACHE_NAME = 'repair-handbook-shell-v2';
 const SHELL_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
   './pwa.js',
-  './icons/repair-handbook.svg'
+  './icons/repair-handbook.svg',
+  './icons/repair-handbook-maskable.svg'
 ];
 
 self.addEventListener('install', event => {
@@ -45,7 +46,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (url.pathname.endsWith('/manifest.webmanifest') ||
       url.pathname.endsWith('/pwa.js') ||
-      url.pathname.endsWith('/icons/repair-handbook.svg')) {
+      url.pathname.endsWith('/icons/repair-handbook.svg') || url.pathname.endsWith('/icons/repair-handbook-maskable.svg')) {
     event.respondWith(
       caches.match(request).then(cached => cached || fetch(request).then(response => {
         if (response && response.ok) {
