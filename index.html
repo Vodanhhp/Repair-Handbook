@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101a18">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
 <title>Repair Handbook 247 – Sổ tay máy</title>
 <style>
@@ -138,6 +141,22 @@ p{margin:0 0 10px}
 .verify-entry .verify-result{color:#a9dcbc}
 
 @media(max-width:719px){.item{flex-direction:column;align-items:stretch;gap:8px}.item .go{align-self:flex-end;margin-top:-4px}.item .tag{align-self:flex-start}.doc{flex-direction:column;gap:8px}.doc .tag{align-self:flex-start}.panel{padding:14px}.hero h1{font-size:22px}}
+
+/* ---------- PWA INSTALL PROMPT ---------- */
+.pwa-install-banner{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1200;display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto;padding:13px 14px;background:linear-gradient(145deg,#34414c,#202a34);border:1px solid #71818f;border-radius:15px;box-shadow:0 12px 38px #0009;color:#eef3f7}
+.pwa-install-banner[hidden]{display:none}
+.pwa-install-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:11px;background:#1c2925;border:1px solid #668477;color:#a9e4c2;font-size:22px}
+.pwa-install-copy{flex:1;min-width:0}
+.pwa-install-copy strong{display:block;font-size:14px;line-height:1.3}
+.pwa-install-copy span{display:block;margin-top:3px;color:#c0cbd4;font-size:12px;line-height:1.4}
+.pwa-install-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.pwa-install-actions button{min-height:36px;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700}
+.pwa-install-now{border:1px solid #a6d9bc;background:#c2e8d1;color:#173527}
+.pwa-install-later{border:1px solid #64727e;background:#303b46;color:#e9eff4}
+.pwa-install-close{position:absolute;right:7px;top:5px;width:24px;height:24px;border:0;background:transparent;color:#c0cbd4;font-size:18px}
+@media(max-width:420px){.pwa-install-banner{gap:8px;padding:12px 10px}.pwa-install-icon{display:none}.pwa-install-actions{gap:4px}.pwa-install-actions button{padding:7px 8px}}
+@media(min-width:720px){.pwa-install-banner{left:auto;right:20px;bottom:20px;margin:0}}
+
 </style>
 </head>
 <body>
@@ -147,6 +166,12 @@ p{margin:0 0 10px}
   <a class="iconbtn" href="#/" aria-label="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
+<aside class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
+  <div class="pwa-install-icon" aria-hidden="true">⚙</div>
+  <div class="pwa-install-copy"><strong>Đưa sổ tay ra màn hình chính</strong><span id="pwaInstallMessage">Cài Repair Handbook để mở nhanh như một ứng dụng.</span></div>
+  <div class="pwa-install-actions"><button class="pwa-install-later" id="pwaInstallLater" type="button">Để sau</button><button class="pwa-install-now" id="pwaInstallAction" type="button">Cài đặt</button></div>
+  <button class="pwa-install-close" id="pwaInstallClose" type="button" aria-label="Đóng">×</button>
+</aside>
 <script>
 const STATES={
   confirmed:{t:'✓ Đã kiểm chứng',c:'ok'},
@@ -2643,5 +2668,6 @@ function route(){
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>
