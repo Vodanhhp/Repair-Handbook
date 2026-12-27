@@ -526,3 +526,20 @@ Nguồn hãng đã tham chiếu: Omron E5_C/E5_C-T Datasheet và E5CC-U Instruct
 Đã cập nhật trang web để hiển thị linh kiện dùng chung trong danh mục Linh phụ kiện, tìm kiếm toàn cục, trang chi tiết datasheet và danh sách pan liên quan. Tạo tài liệu `manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md`, cập nhật README và INVENTORY.
 
 **Giới hạn:** chưa thêm RKC/Autonics hoặc cảm biến khác khi chưa xác minh được manual/datasheet chính hãng phù hợp model. Không có tài liệu thì bỏ qua, không tự tạo thông số. Không tự nâng pan sang Đã kiểm chứng; cần biên bản sửa chữa thực tế.
+
+
+## 29. Mở rộng Linh phụ kiện – áp suất, mức chất lỏng và đầu dò nhiệt – 27/12/2026
+
+Bổ sung 4 hồ sơ vào danh mục linh kiện dùng chung:
+- Panasonic DP-100: cảm biến áp suất khí, có bản low-pressure DP-101 và high-pressure DP-102; NPN/PNP và analog tùy suffix.
+- Omron E2K-L: cảm biến mức điện dung lắp ngoài ống bypass phi kim; đã ghi giới hạn đường kính/thành ống và cảnh báo về đặc tính chất lỏng, bọt/cặn.
+- Omron E52: đầu dò Pt100 3-wire và thermocouple K/J/R; ghi rõ dải nhiệt là theo cấu hình/model, không áp chung cả series.
+- Omron E8F2: cảm biến áp suất khí đời cũ; đánh dấu rõ discontinued 09/2024, chỉ giữ để tra cứu/bảo trì thiết bị hiện hữu.
+
+Bổ sung 12 pan bệnh tổng hợp (3 pan mỗi hồ sơ), tất cả state hypothesis / **Chưa kiểm chứng**. Nội dung tập trung vào nguồn cấp, dây/cáp, output NPN/PNP, dải đo, đường lấy áp, điều kiện lắp cảm biến mức, dây Pt100/thermocouple và lỗi đo nhiệt. Không tự tạo mã alarm OEM.
+
+Nguồn hãng: Panasonic DP-100 Ver.2 specifications + instruction manual; Omron E2K-L specifications/lineup/instruction sheet; Omron E52 datasheet CSM_E52_DS_E_22_9; Omron E8F2 datasheet/instruction sheet và trang sản phẩm ghi discontinued. Những thông số phụ thuộc mã suffix được ghi rõ.
+
+Đã cập nhật index.html, tài liệu manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md, README, INVENTORY và JOURNAL. Tổng danh mục linh kiện dùng chung hiện có 9 profile: 5 profile trước + 4 profile mới.
+
+**Giới hạn:** pan mới chưa được xác thực tại hiện trường; cần ghi lại model thực tế, triệu chứng, phép đo và kết quả sửa chữa trước khi đánh dấu Đã kiểm chứng. E8F2 không được đề xuất mua mới.
