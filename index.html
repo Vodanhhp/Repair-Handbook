@@ -272,6 +272,7 @@ let watchId = null;
 let gateMessage = '';
 let repairSubscription = null;
 let isRepairSuperAdmin = false;
+let currentRepairUserId = null;
 let adminActionBound = false;
 let accessRefreshCounter = 0;
 
@@ -285,13 +286,17 @@ function subscriptionHasAccess() {
   return !repairSubscription.expires_at || new Date(repairSubscription.expires_at).getTime() > Date.now();
 }
 async function loadRepairAccess(session) {
-  const { data, error } = await supabase.rpc('repair_ensure_subscription');
-  if (error) throw error;
-  repairSubscription = data;
+  currentRepairUserId = session.user.id;
   const { data: adminRow, error: adminError } = await supabase
     .from('repair_admins').select('role').eq('user_id', session.user.id).maybeSingle();
   if (adminError) throw adminError;
   isRepairSuperAdmin = adminRow?.role === 'super_admin';
+
+  // The database also grants Super Admin a lifetime subscription before any
+  // expiry checks. This client-side bypass is only an additional safeguard.
+  const { data, error } = await supabase.rpc('repair_ensure_subscription');
+  if (error) throw error;
+  repairSubscription = data;
   return subscriptionHasAccess();
 }
 function addAdminButton() {
@@ -306,6 +311,7 @@ function addAdminButton() {
 function removeAdminButton() {
   document.getElementById('repairAdminNav')?.remove();
   isRepairSuperAdmin = false;
+  currentRepairUserId = null;
 }
 function lockExpiredRepair(message) {
   supabase.auth.signOut({ scope: 'local' });
@@ -322,7 +328,7 @@ window.renderRepairAdmin = async function() {
     return;
   }
   topbar('Quản trị tài khoản', '#/');
-  app.innerHTML = '<div class="hero"><div class="eyebrow">SUPER ADMIN</div><h1>Quản lý tài khoản Repair</h1><p class="muted">Gia hạn, khóa/mở khóa và theo dõi lịch sử sử dụng.</p></div><div class="empty">Đang tải danh sách tài khoản…</div>';
+  app.innerHTML = '<div class="hero"><div class="eyebrow">SUPER ADMIN</div><h1>Quản lý tài khoản Repair</h1><p class="muted">Quản lý thời hạn, khóa/mở khóa tài khoản và theo dõi lịch sử. Super Admin được cấp quyền vĩnh viễn.</p></div><div class="empty">Đang tải danh sách tài khoản…</div>';
   const [{ data: rows, error }, { data: events, error: eventError }] = await Promise.all([
     supabase.from('repair_subscriptions').select('user_id,email,status,trial_started_at,expires_at,created_at,updated_at').order('created_at', { ascending: false }),
     supabase.from('repair_subscription_events').select('id,user_id,admin_id,plan,previous_expiry,new_expiry,note,created_at').order('created_at', { ascending: false }).limit(100)
@@ -332,13 +338,17 @@ window.renderRepairAdmin = async function() {
     return;
   }
   const byUser = new Map((rows || []).map(r => [r.user_id, r.email]));
-  const statusOf = r => r.status === 'blocked' ? 'Đã khóa' : r.status === 'lifetime' ? 'Vĩnh viễn' : (r.expires_at && new Date(r.expires_at).getTime() <= Date.now()) ? 'Hết hạn' : r.status === 'trial' ? 'Dùng thử' : 'Đang hoạt động';
+  const isSuperAdminRow = r => r.user_id === currentRepairUserId;
+  const statusOf = r => isSuperAdminRow(r) ? 'Super Admin · Vĩnh viễn' : r.status === 'blocked' ? 'Đã khóa' : r.status === 'lifetime' ? 'Vĩnh viễn' : (r.expires_at && new Date(r.expires_at).getTime() <= Date.now()) ? 'Hết hạn' : r.status === 'trial' ? 'Dùng thử' : 'Đang hoạt động';
   const cards = (rows || []).map(r => {
+    const isPermanentAdmin = isSuperAdminRow(r);
     const st = statusOf(r);
-    const badge = st === 'Đã khóa' || st === 'Hết hạn' ? 'warn' : st === 'Vĩnh viễn' ? 'ok' : 'info';
-    return '<section class="admin-card"><div class="admin-card-head"><div><div class="admin-email">'+adminEsc(r.email)+'</div><div class="admin-meta">Ngày bắt đầu: '+formatRepairDate(r.trial_started_at)+' · Hạn dùng: '+formatRepairDate(r.expires_at)+'</div><div class="admin-meta">Cập nhật gần nhất: '+formatRepairDate(r.updated_at)+'</div></div><span class="tag '+badge+'">'+st+'</span></div><div class="admin-actions">'+
+    const badge = st === 'Đã khóa' || st === 'Hết hạn' ? 'warn' : (st.includes('Vĩnh viễn')) ? 'ok' : 'info';
+    const period = isPermanentAdmin ? 'Quyền truy cập: Vĩnh viễn · Không gia hạn' : 'Ngày bắt đầu: '+formatRepairDate(r.trial_started_at)+' · Hạn dùng: '+formatRepairDate(r.expires_at);
+    const actions = isPermanentAdmin ? '<div class="admin-meta">Tài khoản đặc quyền hệ thống · Không thể gia hạn hoặc khóa.</div>' : '<div class="admin-actions">'+
       ['3days','1month','1year','lifetime'].map((plan,i)=>'<button class="btn" type="button" data-renew-plan="'+plan+'" data-user-id="'+r.user_id+'">'+['Gia hạn 3 ngày','Gia hạn 1 tháng','Gia hạn 1 năm','Trọn đời'][i]+'</button>').join('')+
-      '<button class="btn" type="button" data-block-user="'+r.user_id+'" data-blocked="'+(r.status === 'blocked' ? 'false' : 'true')+'">'+(r.status === 'blocked' ? 'Mở khóa' : 'Khóa tài khoản')+'</button></div></section>';
+      '<button class="btn" type="button" data-block-user="'+r.user_id+'" data-blocked="'+(r.status === 'blocked' ? 'false' : 'true')+'">'+(r.status === 'blocked' ? 'Mở khóa' : 'Khóa tài khoản')+'</button></div>';
+    return '<section class="admin-card"><div class="admin-card-head"><div><div class="admin-email">'+adminEsc(r.email)+'</div><div class="admin-meta">'+period+'</div><div class="admin-meta">Cập nhật gần nhất: '+formatRepairDate(r.updated_at)+'</div></div><span class="tag '+badge+'">'+st+'</span></div>'+actions+'</section>';
   }).join('');
   const history = (events || []).map(e => '<div class="admin-history"><b>'+adminEsc(byUser.get(e.user_id) || e.user_id)+'</b> · '+adminEsc(e.plan)+' · '+formatRepairDate(e.created_at)+'<br>Hạn trước: '+formatRepairDate(e.previous_expiry)+' → Hạn mới: '+formatRepairDate(e.new_expiry)+(e.note ? '<br>Ghi chú: '+adminEsc(e.note) : '')+'</div>').join('');
   app.innerHTML = '<div class="hero"><div class="eyebrow">SUPER ADMIN</div><h1>Quản lý tài khoản Repair</h1><p class="muted">Tổng số tài khoản: '+(rows || []).length+'. Hạn dùng được tính tự động theo thời gian máy chủ.</p></div>'+
