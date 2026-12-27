@@ -148,3 +148,27 @@ Tiếp tục chỉ cập nhật metadata khi nguồn khớp đúng model/tài li
 Commit kiểm kê: `f8694663b76ba703145b06676796498e5579ea3d`.
 
 **Việc tiếp theo:** đọc metadata ngay trên bìa/trang revision của các PDF repo để chốt mã tài liệu và revision; không suy diễn theo tên series.
+
+
+## 11. Rà soát toàn bộ 38 tài liệu kỹ thuật – 27/12/2026
+
+Đã tiếp tục kiểm tra trực tiếp trên nhánh `main`:
+
+- Xác nhận thư mục `manuals/` hiện có **40 file Markdown**: 38 tài liệu kỹ thuật, 1 README và 1 bảng kiểm kê `INVENTORY.md`. Thư mục `manuals/original/` có **21 PDF**.
+- Sửa các số liệu cũ trong `manuals/INVENTORY.md`, `manuals/README.md` và nhật ký: trước đó đã bỏ sót file kiểm kê khi đếm Markdown; đồng thời sửa chỗ còn ghi 20 PDF thành 21 PDF.
+- Đọc phần mở đầu, tiêu đề mục và đếm từ của đủ 38 file kỹ thuật. Đã thêm bảng rà soát ở mục H trong `manuals/INVENTORY.md`.
+- Kết quả: nội dung hiện có chủ yếu là ghi chú kỹ thuật, tóm lược mã lỗi và hướng dẫn chẩn đoán thực địa. Delta ASDA-A2/B2 tự mô tả là diễn giải chọn lọc manual, nhưng chưa có phạm vi trang/chương đầy đủ. Chưa có cơ sở xác nhận file nào là bản dịch toàn văn.
+- Đã phân biệt rõ “có nguồn tham chiếu ngoài repo” với “đã đối chiếu PDF gốc lưu trong repo”. Không coi liên kết manual hãng hoặc tên file tương tự là bằng chứng đã dịch đúng nguồn.
+- Chưa thể kiểm tra trực tiếp bìa, revision, mã tài liệu, số trang và mục lục của 21 PDF trong lượt này: công cụ GitHub hiện chỉ cung cấp được danh sách và metadata file PDF, chưa trích xuất được phần văn bản bên trong file nhị phân. Không điền số liệu theo phỏng đoán.
+
+Các commit trong lượt này:
+- `ee67da8a8a1585a1006ace80c220def4c0b313ac` — sửa số lượng file trong inventory.
+- `dea10cc3feb3b91b0805fd98b3ca1eee35e863de` — sửa số lượng trong manuals README.
+- `9071292013b655567d4f4df2dbb7a8880a06f478` — cập nhật số liệu trong nhật ký.
+- `b160530eb1e73e667a80e2075271e2c68b9160b1` — rà soát đủ 38 tài liệu kỹ thuật và bổ sung bảng phân loại/số từ vào inventory.
+
+### Kết luận và việc tiếp theo
+
+Giai đoạn kiểm kê cấu trúc và rà soát sơ bộ 38 Markdown đã hoàn thành. **Giai đoạn A chưa thể đóng** vì còn thiếu bước đọc trực tiếp 21 PDF để xác nhận metadata và ghép nội dung theo trang.
+
+Khi có khả năng trích xuất PDF, tiếp tục đối chiếu từng file gốc; ưu tiên xác nhận Delta ASDA-A2 User Manual để làm ứng viên bản dịch mẫu. Không mở thêm dòng thiết bị, không dịch hàng loạt và không triển khai lời mời cài PWA ở thời điểm này.
