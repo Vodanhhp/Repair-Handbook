@@ -1286,7 +1286,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 
 **Chú ý của tài liệu:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất **30 giây** trước khi thực hiện thao tác tiếp theo.
 
-## 7.19 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt
+## 7.19 E630.0 – Bảo vệ quá nhiệt khi động cơ bị kẹt
 *Trang PDF 59 – phần mô tả và hai nguyên nhân đầu; nội dung tiếp tục ở trang sau*
 
 **Mô tả:** Tốc độ thực tế của động cơ thấp hơn **10 rpm**, nhưng lệnh mô-men đạt giới hạn và trạng thái này kéo dài trong khoảng thời gian được xác định bởi **H0A.32**.
@@ -1317,7 +1317,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 # 8. Mã lỗi – tiếp theo
 *Trang PDF 60–74*
 
-## 8.1 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt (tiếp theo)
+## 8.1 E630.0 – Bảo vệ quá nhiệt khi động cơ bị kẹt (tiếp theo)
 *Trang PDF 60*
 
 | Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
@@ -2012,7 +2012,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | E602.2 | Đảo thứ tự pha U/V/W | No. 1 | Có | 0x0602 | 0x26020602 |
 | E605.0 | Tốc độ quá cao khi bật S-ON | No. 1 | Có | 0x8400 | 0x06050605 |
 | E620.0 | Động cơ quá tải | No. 1 | Có | 0x3230 | 0x06200620 |
-| E630.0 | Bảo vệ quá nhiệt do động cơ bị kẹt | No. 1 | Có | 0x7121 | 0x06300630 |
+| E630.0 | Bảo vệ quá nhiệt khi động cơ bị kẹt | No. 1 | Có | 0x7121 | 0x06300630 |
 | E640.0 | Quá nhiệt mối nối IGBT | No. 1 | Có | 0x4210 | 0x06400640 |
 | E640.1 | Quá nhiệt diode hồi tiếp | No. 1 | Có | 0x0640 | 0x16400640 |
 | E650.0 | Quá nhiệt bộ tản nhiệt | No. 1 | Có | 0x4210 | 0x06500650 |
