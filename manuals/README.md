@@ -79,3 +79,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 
 - Bổ sung 3 profile linh kiện: Omron E8FC-25 (cảm biến lưu lượng), SMC PF3W (công tắc lưu lượng nước), SMC IS10 (công tắc áp suất cơ). Thêm 12 pan bệnh; riêng E8FC có mã OEM Err/oUL, Err/dAL, Err/545x, Err/tUnE tham chiếu manual. Xem [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
 >>>>>>> bea32fa2639db2eab3694ab9b1e3807e5248f702
+
+- Bổ sung 3 profile: Danfoss MBS 3000/3050 (áp suất thủy lực), Gems LS-7 (công tắc mức phao) và SMC PFMB7 (lưu lượng khí nén). Thêm 9 pan tham khảo, tất cả chưa kiểm chứng. Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
