@@ -508,3 +508,21 @@ Tất cả 9 pan mới được đặt state hypothesis / **Chưa kiểm chứng
 Đã thêm nhóm tra cứu trên giao diện, tạo manuals/PLC-ELECTRICAL-TROUBLESHOOTING-VI.md và liên kết từ manuals/README.md.
 
 **Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Omron, Delta, Schneider, Rockwell… để bổ sung sơ đồ/đặc tính đúng mã module. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.
+
+
+## 28. Mở rộng mục Linh phụ kiện – bộ điều khiển nhiệt và cảm biến – 27/12/2026
+
+Đã thêm 5 hồ sơ linh kiện dùng chung vào mục **Linh phụ kiện**, không gắn cứng với một máy:
+- Omron E5CC – bộ điều khiển nhiệt độ.
+- Omron E3Z – cảm biến quang.
+- Omron E2E / E2E NEXT – cảm biến tiệm cận điện cảm.
+- KEYENCE PZ-G – cảm biến quang.
+- Panasonic CX-400 – cảm biến quang.
+
+Mỗi trang linh kiện có phạm vi model, thông số có căn cứ, link datasheet/manual hoặc trang thông số chính hãng, lưu ý đấu nối và các pan bệnh tổng hợp. Đã thêm 16 tình huống pan bệnh (4 cho E5CC, 3 cho E3Z, 3 cho E2E, 3 cho PZ-G, 3 cho CX-400); tất cả đặt `state: hypothesis` / **Chưa kiểm chứng**. Đây là pan suy luận theo nguyên lý điện, wiring và symptom thường gặp, không phải mã lỗi OEM hay xác nhận của hãng.
+
+Nguồn hãng đã tham chiếu: Omron E5_C/E5_C-T Datasheet và E5CC-U Instruction Manual; Omron E3Z Datasheet/Operating Procedures; Omron E2E datasheet/catalogue và model pages; KEYENCE PZ-G specifications; Panasonic CX-400 Ver.2 specifications/catalogue/manual downloads. Những thông số thay đổi theo suffix được ghi rõ, không áp một sơ đồ hoặc định mức chung cho cả series.
+
+Đã cập nhật trang web để hiển thị linh kiện dùng chung trong danh mục Linh phụ kiện, tìm kiếm toàn cục, trang chi tiết datasheet và danh sách pan liên quan. Tạo tài liệu `manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md`, cập nhật README và INVENTORY.
+
+**Giới hạn:** chưa thêm RKC/Autonics hoặc cảm biến khác khi chưa xác minh được manual/datasheet chính hãng phù hợp model. Không có tài liệu thì bỏ qua, không tự tạo thông số. Không tự nâng pan sang Đã kiểm chứng; cần biên bản sửa chữa thực tế.
