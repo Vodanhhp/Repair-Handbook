@@ -262,3 +262,16 @@ Chưa có PDF manual máy nén khí gốc được lưu trong manuals/original/ 
 | WAGO PFC / 750 Series | Controller runtime và 750 I/O bus | Pan giả thuyết; cần manual đúng controller/coupler/module |
 
 Tài liệu tổng hợp: [PLC-ADDITIONAL-PLATFORMS-VI.md](./PLC-ADDITIONAL-PLATFORMS-VI.md). Không coi các tình huống này là mã lỗi chính thức hoặc pan đã sửa thực tế.
+
+
+## Linh kiện dùng chung – bộ điều khiển nhiệt và cảm biến
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng dữ liệu |
+|---|---|---|---|
+| Omron E5CC | Bộ điều khiển nhiệt độ | E5_C/E5_C-T Datasheet và E5CC-U Instruction Manual chính hãng | Có tài liệu; thông số output/nguồn tùy suffix; pan tổng hợp chưa kiểm chứng |
+| Omron E3Z | Cảm biến quang | E3Z Datasheet và Operating Procedures | Có tài liệu; NPN/PNP, loại quang tùy mã; pan chưa kiểm chứng |
+| Omron E2E / E2E NEXT | Cảm biến tiệm cận điện cảm | E2E datasheet/catalogue và trang thông số model hãng | Có tài liệu; 2/3 dây, AC/DC, NO/NC tùy mã; pan chưa kiểm chứng |
+| KEYENCE PZ-G | Cảm biến quang | PZ-G Series official specifications | Có thông số hãng; NPN/PNP và kiểu quang tùy mã; pan chưa kiểm chứng |
+| Panasonic CX-400 | Cảm biến quang | CX-400 Ver.2 specifications, catalogue và instruction manuals | Có tài liệu theo từng nhóm model; pan chưa kiểm chứng |
+
+Tài liệu tổng hợp: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Không thêm RKC/Autonics hoặc dòng khác trong đợt này vì chưa hoàn tất xác minh tài liệu đúng model trong nguồn đã tra; sẽ bổ sung khi tìm được datasheet/manual hãng đủ tin cậy.
