@@ -593,3 +593,19 @@ Bổ sung 9 pan tham khảo (3 mỗi dòng). Tất cả trạng thái hypothesis
 Nguồn: Danfoss datasheet AI308930736185en-000201; Gems LS-7 official product page and PN 139276 details; SMC PFMB7 catalogue CAT130-SW-PFMB and official web catalogue. Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL.
 
 **Điểm kỹ thuật cần nhớ:** MBS3000 output/nguồn tùy suffix; LS-7 contact rating và specific gravity tùy part number; PFMB7201 (cũ) khác PFMB7202 (catalogue PFMB7 hiện hành).
+
+
+## 32. Mở rộng Linh phụ kiện – áp suất khí nén, cảm biến từ xi lanh và bộ chuyển đổi Pt100 – 27/12/2026
+
+Bổ sung 3 profile dùng chung:
+- SMC ISE20A: cảm biến áp suất khí nén, rated pressure -0.100 đến 1.000 MPa, nguồn 12–24 VDC, hai switch output và analog tùy suffix; IP40.
+- SMC D-M9: phân biệt D-M9N (NPN 3-wire), D-M9P (PNP 3-wire), D-M9B (2-wire); ghi rõ dòng tải, leakage, thời gian đáp ứng và lưu ý lắp ở tâm vùng tác động.
+- Phoenix Contact MINI MCR-SL-PT100-UI-NC mã 2864273: Pt100 IEC 60751, 2/3/4-wire, output cấu hình 4–20 mA, nguồn riêng 19.2–30 VDC, tải dưới 500 Ω tại 20 mA.
+
+Thêm 9 pan tổng hợp (3 pan mỗi profile), tất cả state hypothesis / **Chưa kiểm chứng**. Không gán mã alarm OEM cho các profile này.
+
+Nguồn: SMC CAT.EUS100-114E-UK và ISE20A product/operation manuals; SMC D-#S-TF2Z259EN Instruction Manual; Phoenix Contact official technical data item 2864273.
+
+Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL. Đồng thời dọn các marker xung đột merge còn sót trong README/JOURNAL; giữ lại nội dung của cả hai nhánh thay vì xóa phần ghi chép Servo hoặc Linh phụ kiện.
+
+**Lưu ý kỹ thuật:** D-M9 không có short-circuit protection tích hợp; ISE20A IP40 không chống nước; Phoenix 2864273 là module có nguồn cấp riêng, không phải loop-powered.
