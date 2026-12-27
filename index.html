@@ -20,9 +20,10 @@ a{color:#c6d2dc;text-decoration:none}
 button,input{font:inherit}
 button{cursor:pointer}
 [hidden]{display:none!important}
-.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:6px;min-height:56px;padding:env(safe-area-inset-top) 8px 0;background:linear-gradient(180deg,#303a45,#202832);border-bottom:1px solid #56616d;box-shadow:0 4px 14px #0005}
-.iconbtn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#eef3f7;font-size:24px;line-height:1}
-.iconbtn:active{background:#3a4652}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;padding:env(safe-area-inset-top) 10px 0;background:#202832;border-bottom:1px solid #485563;box-shadow:0 2px 6px #0003}
+.iconbtn{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #53616e;border-radius:8px;background:#303b46;color:#e8edf2;font-size:22px;line-height:1}
+.iconbtn:active{background:#3b4855}
+.iconbtn:focus-visible{outline:2px solid #aab5bf;outline-offset:2px}
 .barTitle{flex:1;min-width:0;padding:0 4px;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrap{max-width:960px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
 .hero{margin-bottom:16px}
@@ -175,7 +176,7 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 .repair-google-g{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#fff;color:#4285f4;font-weight:900;font-size:17px}
 #repairAuthStatus{min-height:22px;margin:10px 0;color:#ffd18a;font-size:13px}
 .repair-auth-note{display:block;margin-top:18px;color:var(--m);font-size:12px;line-height:1.5}
-#repairLogout{flex:0 0 40px;width:40px;height:40px;margin-left:4px;border:1px solid #71808e;border-radius:10px;background:#26313b;color:#f0f4f7;font-size:17px}
+#repairLogout{flex:0 0 40px;width:40px;height:40px;margin-left:0;border:1px solid #53616e;border-radius:8px;background:#303b46;color:#e8edf2;font-size:20px}
 
 </style>
 </head>
@@ -193,9 +194,9 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 </div>
 
 <header class="topbar">
-  <a class="iconbtn" id="barBack" href="#/" aria-label="Quay lại">‹</a>
+  <a class="iconbtn" id="barBack" href="#/" aria-label="Quay lại" title="Quay lại">←</a>
   <span class="barTitle" id="barTitle">Repair Handbook 247</span>
-  <a class="iconbtn" href="#/" aria-label="Trang chủ">⌂</a>
+  <a class="iconbtn" id="barHome" href="#/" aria-label="Trang chủ" title="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
 <aside class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
@@ -242,10 +243,11 @@ function addLogoutButton() {
   if (document.getElementById('repairLogout')) return;
   const button = document.createElement('button');
   button.id = 'repairLogout';
+  button.className = 'iconbtn';
   button.type = 'button';
   button.title = 'Đăng xuất';
   button.setAttribute('aria-label', 'Đăng xuất');
-  button.textContent = '⇥';
+  button.textContent = '↪';
   button.addEventListener('click', async () => {
     button.disabled = true;
     await supabase.rpc('repair_release_device', { p_device_id: deviceId });
