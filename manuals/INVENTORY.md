@@ -94,3 +94,19 @@ Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh s�
 - Mục lục, nhóm cảnh báo, bảng mã lỗi và các chương sửa chữa/bảo trì.
 
 Không điền số trang, revision hoặc ngày phát hành chỉ dựa trên tên file nếu chưa đọc được PDF. Catalogue, commissioning guide, operating instructions và troubleshooting guide phải giữ đúng phân loại riêng.
+
+
+## F. Metadata đã xác minh được bước đầu từ nội dung PDF công khai
+
+Các dòng dưới đây có kết quả tra cứu tài liệu cùng tên/model. Chúng là **metadata tham chiếu**, chưa thay thế việc đọc trực tiếp file PDF đang lưu trong repo và đối chiếu checksum/ấn bản.
+
+| PDF trong repo | Metadata xác minh được | Kết luận hiện tại |
+|---|---|---|
+| `DELTA_IA-ASD_ASDA-A2_UM_EN_20240111.pdf` | Tên tài liệu: ASDA-A2 Series User Manual; 781 trang; bản ngày 11/01/2024 theo mã tài liệu/tên ấn bản. Mục lục có lắp đặt, đấu dây, chạy thử, tham số và troubleshooting (Chương 10). [Nguồn tham chiếu](https://manuals.plus/m/0846c6f4ac1a246a9431d9a2fef3d262d087baa9454b3cd715a5bd580b94f902) | Manual người dùng đầy đủ; ứng viên tốt để làm bản dịch mẫu. Cần xác nhận PDF trong repo đúng cùng ấn bản. |
+| `INOVANCE_SV660N_Commissioning_Guide_EN.pdf` | SV660N Series Servo Drive Commissioning Guide; Data code 19011433; revision A02; 192 trang theo bản tham chiếu. [Nguồn tham chiếu](https://device.report/m/843b75e2f7fa5365d8d804487fb2609daec8c099fdcb7b593334b7373d2b9ba7) | Tài liệu commissioning chuyên đề, không phải toàn bộ user manual. Cần xác nhận bản PDF lưu trong repo trùng revision A02. |
+| `LEADSHINE_EL7_User_Manual_EN.pdf` | User Manual of EL7 AC Servo Drive; Record of Revisions ghi Rev 1.0, 13/04/2022. Mục lục thể hiện chương Alarm and Processing bắt đầu trang 108, phần xử lý alarm từ trang 111. [Nguồn tham chiếu](https://www.leadshine.com/upfiles/downloads/3e6c894dd58e36eb7ae550db1a831b33_1652862288796.pdf) | Manual người dùng có phần cảnh báo/xử lý lỗi. Tổng số trang của file trong repo chưa xác minh. |
+| `PANASONIC_MINAS_A6_Operating_Instructions_EN.pdf` | Operating Instructions (Overall), AC Servo Motor & Driver, MINAS A6 series; bản tham chiếu trực tuyến có 560 trang. [Nguồn tham chiếu](https://device.report/m/009b85aa3747575106b1c3c0aa9a1eb549dc96410ecb89e2aaeb51e249cb56fe) | Hướng dẫn vận hành tổng thể; cần xác minh PDF trong repo có đúng cùng ấn bản/số trang. |
+
+### Chưa đủ dữ liệu để chốt metadata
+
+Với các PDF còn lại, chưa ghi số trang/revision vào bảng khi chưa có bằng chứng trực tiếp. Đặc biệt, chưa tìm được metadata đủ chắc chắn cho bản troubleshooting SV660N, Fuji Alpha7 VC, Omron 1S, Siemens G120C/V90 PN, Yaskawa Sigma-7S và các tài liệu Mitsubishi/Delta còn lại. Tiếp tục xác minh từng tài liệu, không suy đoán theo tên file.
