@@ -52,7 +52,7 @@ jobs:
           cat > capacitor.config.json <<'EOF'
           {
             "appId": "com.vieclamhp247.repairhandbook",
-            "appName": "Repair Handbook",
+            "appName": "So tay sua chua thiet bi cong nghiep 247",
             "webDir": "www",
             "backgroundColor": "#171c22",
             "plugins": {
@@ -161,7 +161,7 @@ jobs:
 
       - name: Verify app bundle and remote manuals
         run: |
-          grep -q "Repair Handbook 247" www/index.html
+          grep -q "Sổ tay sửa chữa thiết bị công nghiệp 247" www/index.html
           grep -q "REPAIR_REMOTE_MANUAL_BASE" www/index.html
           test ! -d www/manuals
 
