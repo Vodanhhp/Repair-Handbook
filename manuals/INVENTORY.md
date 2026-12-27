@@ -298,3 +298,8 @@ Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./IND
 | SMC IS10 | Công tắc áp suất cơ khí reed | Catalogue IS10 | Có catalogue; tiếp điểm 1a thụ động, không phải NPN/PNP/analog |
 
 Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Tất cả pan tổng hợp vẫn chưa kiểm chứng.
+
+
+## Ghi chú mã lỗi OEM E8FC-25
+
+Instruction Manual 3129431-7F xác nhận các chỉ báo: `Err ↔ 545*` (lỗi nội bộ; kiểm tra wiring, nguồn và specification), `Err ↔ oUL` (ngắn mạch tải output), `Err ↔ dAL` (lỗi vùng nhớ; initialize set values), `Err ↔ tUnE` (tuning thất bại; kiểm tra điều kiện tại mục tuning). Các trường hợp đã được thêm vào giao diện/tài liệu. Đây là nguồn OEM, nhưng tình trạng ca sửa chữa vẫn **Chưa kiểm chứng tại hiện trường**.
