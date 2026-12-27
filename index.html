@@ -1781,22 +1781,16 @@ function toggleSideGroup(id,button){
 }
 function syncMenu(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
- const onMachine=p[0]==='m'&&p[1]==='d8002s';
- const onModule=p[0]==='modules';
- const b2=onModule&&p[1]==='asda-b2';
- const a2=onModule&&p[1]==='asda-a2';
- $('#machineD8002S').classList.toggle('active',onMachine);
- $('#machinesToggle').classList.toggle('active',onMachine);
- $('#moduleASDAB2').classList.toggle('active',b2);
- $('#moduleASDAA2').classList.toggle('active',a2);
- $('#servoCategory').classList.toggle('active',onModule&&p[1]==='servo');
- $('#inverterCategory').classList.toggle('active',onModule&&p[1]==='inverters');
- $('#modulesToggle').classList.toggle('active',onModule);
- $('#sideParts').classList.toggle('active',p[0]==='parts');
- $('#sideAbout').classList.toggle('active',p[0]==='about');
- const mn=$('#machinesSubnav'), md=$('#modulesSubnav');
- if(onMachine){mn.classList.remove('collapsed');$('#machinesToggle').setAttribute('aria-expanded','true');$('#machinesToggle .side-chevron').textContent='⌄'}
- if(onModule){md.classList.remove('collapsed');$('#modulesToggle').setAttribute('aria-expanded','true');$('#modulesToggle .side-chevron').textContent='⌄'}
+ let href='#/';
+ if(p[0]==='modules'){
+  const mod=MODULES.find(x=>x.id===p[1]);
+  href=(p[1]==='inverters'||mod?.category==='inverter')?'#/modules/inverters':'#/modules/servo';
+ }else if(p[0]==='machines'||p[0]==='m') href='#/machines';
+ else if(p[0]==='parts') href='#/parts';
+ else if(p[0]==='about') href='#/about';
+ document.querySelectorAll('#sidebar a.side-item').forEach(a=>a.classList.remove('active'));
+ const active=Array.from(document.querySelectorAll('#sidebar a.side-item')).find(a=>a.getAttribute('href')===href);
+ active?.classList.add('active');
 }
 
 function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
