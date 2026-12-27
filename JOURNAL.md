@@ -543,3 +543,17 @@ Nguồn hãng: Panasonic DP-100 Ver.2 specifications + instruction manual; Omron
 Đã cập nhật index.html, tài liệu manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md, README, INVENTORY và JOURNAL. Tổng danh mục linh kiện dùng chung hiện có 9 profile: 5 profile trước + 4 profile mới.
 
 **Giới hạn:** pan mới chưa được xác thực tại hiện trường; cần ghi lại model thực tế, triệu chứng, phép đo và kết quả sửa chữa trước khi đánh dấu Đã kiểm chứng. E8F2 không được đề xuất mua mới.
+
+
+## 30. Mở rộng Linh phụ kiện – lưu lượng và công tắc áp suất – 27/12/2026
+
+Bổ sung 3 profile có tài liệu hãng:
+- Omron E8FC-25: cảm biến lưu lượng/nhiệt độ chất lỏng. Dùng đúng mã NPN E8FC-25, PNP COM2 E8FC-25D, PNP COM3 E8FC-25T; nguồn 15–30 VDC, không cấp AC. Manual có các mục lỗi OEM Err/oUL (short output), Err/dAL (memory), Err/545x (internal error), Err/tUnE (tuning failed), và hướng dẫn troubleshooting màn hình/nguồn.
+- SMC PF3W: công tắc lưu lượng nước Karman vortex; đã ghi rated flow riêng từng model, điều kiện chất lỏng và nguồn/output. SMC nêu PF3W dự kiến discontinued cuối tháng 09/2027; lưu ý hướng PF3W-Z cho thiết kế mới.
+- SMC IS10: công tắc áp suất cơ reed contact 1a, 0.1–0.4 MPa (option 0.1–0.6 MPa), không phải NPN/PNP hay analog; đã ghi giới hạn tải tiếp điểm và áp suất vận hành.
+
+Bổ sung 10 pan bệnh (4 E8FC, 3 PF3W, 3 IS10), trong đó E8FC có mã OEM lấy trực tiếp từ Instruction Manual; pan PF3W/IS10 là suy luận kỹ thuật, không gán alarm code hãng. Tất cả đều ở trạng thái hypothesis / Chưa kiểm chứng.
+
+Nguồn: Omron E8FC-25 Instruction Manual 3129431-7F và trang sản phẩm; SMC PF3W catalogue/Web Catalogue; SMC IS10 catalogue/Web Catalogue. Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL.
+
+**Lưu ý kỹ thuật:** E8FC pin 2 thay đổi chức năng theo mode; không nối pin 2 vào IO-Link master khi đang dùng analog current output. PF3W rated range khác display/set range. IS10 là tiếp điểm reed thụ động, cần đối chiếu tải input PLC với contact rating.
