@@ -67,3 +67,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - [Tra cứu bộ điều khiển nhiệt độ và cảm biến công nghiệp](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md): Omron E5CC, Omron E3Z, Omron E2E, KEYENCE PZ-G và Panasonic CX-400.
 - Các dòng trên được thêm vào mục **Linh phụ kiện** dùng chung, không buộc phải gắn với một máy cụ thể. Mỗi linh kiện có trang thông số, link tài liệu hãng và pan bệnh tham khảo.
 - Tài liệu chính hãng chỉ được dùng cho đúng model/series; pan do tổng hợp đều ở trạng thái **Chưa kiểm chứng**. Chưa có tài liệu hãng đáng tin cậy thì không thêm model đó.
+
+- Bổ sung 4 hồ sơ: Panasonic DP-100 (áp suất), Omron E2K-L (mức chất lỏng), Omron E52 (Pt100/thermocouple) và Omron E8F2 (áp suất, đã discontinued – chỉ tham khảo bảo trì). Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Thêm 12 pan tổng hợp, tất cả chưa kiểm chứng.
