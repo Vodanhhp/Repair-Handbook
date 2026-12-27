@@ -262,3 +262,44 @@ Chưa có PDF manual máy nén khí gốc được lưu trong manuals/original/ 
 | WAGO PFC / 750 Series | Controller runtime và 750 I/O bus | Pan giả thuyết; cần manual đúng controller/coupler/module |
 
 Tài liệu tổng hợp: [PLC-ADDITIONAL-PLATFORMS-VI.md](./PLC-ADDITIONAL-PLATFORMS-VI.md). Không coi các tình huống này là mã lỗi chính thức hoặc pan đã sửa thực tế.
+
+
+## Linh kiện dùng chung – bộ điều khiển nhiệt và cảm biến
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng dữ liệu |
+|---|---|---|---|
+| Omron E5CC | Bộ điều khiển nhiệt độ | E5_C/E5_C-T Datasheet và E5CC-U Instruction Manual chính hãng | Có tài liệu; thông số output/nguồn tùy suffix; pan tổng hợp chưa kiểm chứng |
+| Omron E3Z | Cảm biến quang | E3Z Datasheet và Operating Procedures | Có tài liệu; NPN/PNP, loại quang tùy mã; pan chưa kiểm chứng |
+| Omron E2E / E2E NEXT | Cảm biến tiệm cận điện cảm | E2E datasheet/catalogue và trang thông số model hãng | Có tài liệu; 2/3 dây, AC/DC, NO/NC tùy mã; pan chưa kiểm chứng |
+| KEYENCE PZ-G | Cảm biến quang | PZ-G Series official specifications | Có thông số hãng; NPN/PNP và kiểu quang tùy mã; pan chưa kiểm chứng |
+| Panasonic CX-400 | Cảm biến quang | CX-400 Ver.2 specifications, catalogue và instruction manuals | Có tài liệu theo từng nhóm model; pan chưa kiểm chứng |
+
+Tài liệu tổng hợp: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Không thêm RKC/Autonics hoặc dòng khác trong đợt này vì chưa hoàn tất xác minh tài liệu đúng model trong nguồn đã tra; sẽ bổ sung khi tìm được datasheet/manual hãng đủ tin cậy.
+
+
+## Linh kiện dùng chung – bổ sung áp suất, mức và đầu dò nhiệt
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng |
+|---|---|---|---|
+| Panasonic DP-100 | Cảm biến áp suất khí | DP-100 Ver.2 specs + Instruction Manual | Có tài liệu; dải low/high, NPN/PNP và analog tùy suffix; pan chưa kiểm chứng |
+| Omron E2K-L | Cảm biến mức điện dung ngoài ống | Official specs, lineup, instruction sheet | Có tài liệu; chỉ dùng với ống phi kim đúng kích thước và chất lỏng phù hợp; pan chưa kiểm chứng |
+| Omron E52 | Pt100 / thermocouple K/J/R | E52 datasheet CSM_E52_DS_E_22_9 | Có datasheet chi tiết; model quyết định dải nhiệt/kết cấu; pan chưa kiểm chứng |
+| Omron E8F2 | Cảm biến áp suất khí đời cũ | Official datasheet + instruction sheet | Đã ngừng sản xuất 09/2024; chỉ hỗ trợ bảo trì thiết bị hiện hữu; pan chưa kiểm chứng |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
+
+
+## Linh kiện dùng chung – bổ sung lưu lượng và công tắc áp suất
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng |
+|---|---|---|---|
+| Omron E8FC-25 | Cảm biến lưu lượng + nhiệt độ chất lỏng | Instruction Manual 3129431-7F + product page | Có manual chính hãng; có mã lỗi OEM và 4 pan điện/đo lường; xác định NPN/PNP/IO-Link theo suffix |
+| SMC PF3W | Công tắc lưu lượng nước | Catalogue + Web Catalogue | Có catalogue; rated flow theo model; dự kiến discontinued cuối 09/2027 |
+| SMC IS10 | Công tắc áp suất cơ khí reed | Catalogue IS10 | Có catalogue; tiếp điểm 1a thụ động, không phải NPN/PNP/analog |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Tất cả pan tổng hợp vẫn chưa kiểm chứng.
+
+
+## Ghi chú mã lỗi OEM E8FC-25
+
+Instruction Manual 3129431-7F xác nhận các chỉ báo: `Err ↔ 545*` (lỗi nội bộ; kiểm tra wiring, nguồn và specification), `Err ↔ oUL` (ngắn mạch tải output), `Err ↔ dAL` (lỗi vùng nhớ; initialize set values), `Err ↔ tUnE` (tuning thất bại; kiểm tra điều kiện tại mục tuning). Các trường hợp đã được thêm vào giao diện/tài liệu. Đây là nguồn OEM, nhưng tình trạng ca sửa chữa vẫn **Chưa kiểm chứng tại hiện trường**.

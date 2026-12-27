@@ -510,6 +510,7 @@ Tất cả 9 pan mới được đặt state hypothesis / **Chưa kiểm chứng
 **Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Omron, Delta, Schneider, Rockwell… để bổ sung sơ đồ/đặc tính đúng mã module. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.
 
 
+<<<<<<< HEAD
 ## 28. Mở rộng pan điện Servo theo manual gốc – 27/12/2026
 
 Đã bổ sung một nhóm pan điện Servo riêng gồm **15 tình huống**: nguồn AC chính sụt/reset khi đóng contactor; nguồn điều khiển L1c/L2c sụt; cáp U/V/W chập/chạm đất; lỗi cáp encoder/feedback; encoder chập chờn do nhiễu; điện trở tái sinh quá áp DC bus; mất pha nguồn; nối đất/shield không đúng; không nhận xung lệnh/chạy sai quãng đường; ngõ ra DO/relay không tác động; contactor chính không đóng/dính; quá nhiệt drive/motor; suy giảm cách điện motor/cáp; nhiễu EMC; terminal nóng/lỏng.
@@ -521,3 +522,52 @@ Tất cả 15 pan mới được đặt state hypothesis / **Chưa kiểm chứn
 Đã thêm nhóm tra cứu trên giao diện (category Servo), tạo `manuals/SERVO-ELECTRICAL-TROUBLESHOOTING-VI.md` và liên kết từ `manuals/README.md`.
 
 **Việc tiếp theo:** rà soát manual gốc cụ thể của Mitsubishi, Yaskawa, Panasonic, Schneider, Inovance, Leadshine… để bổ sung sơ đồ/đặc tính đúng mã drive. Không nâng trạng thái pan khi chưa có biên bản sửa chữa thực tế.
+=======
+## 28. Mở rộng mục Linh phụ kiện – bộ điều khiển nhiệt và cảm biến – 27/12/2026
+
+Đã thêm 5 hồ sơ linh kiện dùng chung vào mục **Linh phụ kiện**, không gắn cứng với một máy:
+- Omron E5CC – bộ điều khiển nhiệt độ.
+- Omron E3Z – cảm biến quang.
+- Omron E2E / E2E NEXT – cảm biến tiệm cận điện cảm.
+- KEYENCE PZ-G – cảm biến quang.
+- Panasonic CX-400 – cảm biến quang.
+
+Mỗi trang linh kiện có phạm vi model, thông số có căn cứ, link datasheet/manual hoặc trang thông số chính hãng, lưu ý đấu nối và các pan bệnh tổng hợp. Đã thêm 16 tình huống pan bệnh (4 cho E5CC, 3 cho E3Z, 3 cho E2E, 3 cho PZ-G, 3 cho CX-400); tất cả đặt `state: hypothesis` / **Chưa kiểm chứng**. Đây là pan suy luận theo nguyên lý điện, wiring và symptom thường gặp, không phải mã lỗi OEM hay xác nhận của hãng.
+
+Nguồn hãng đã tham chiếu: Omron E5_C/E5_C-T Datasheet và E5CC-U Instruction Manual; Omron E3Z Datasheet/Operating Procedures; Omron E2E datasheet/catalogue và model pages; KEYENCE PZ-G specifications; Panasonic CX-400 Ver.2 specifications/catalogue/manual downloads. Những thông số thay đổi theo suffix được ghi rõ, không áp một sơ đồ hoặc định mức chung cho cả series.
+
+Đã cập nhật trang web để hiển thị linh kiện dùng chung trong danh mục Linh phụ kiện, tìm kiếm toàn cục, trang chi tiết datasheet và danh sách pan liên quan. Tạo tài liệu `manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md`, cập nhật README và INVENTORY.
+
+**Giới hạn:** chưa thêm RKC/Autonics hoặc cảm biến khác khi chưa xác minh được manual/datasheet chính hãng phù hợp model. Không có tài liệu thì bỏ qua, không tự tạo thông số. Không tự nâng pan sang Đã kiểm chứng; cần biên bản sửa chữa thực tế.
+
+
+## 29. Mở rộng Linh phụ kiện – áp suất, mức chất lỏng và đầu dò nhiệt – 27/12/2026
+
+Bổ sung 4 hồ sơ vào danh mục linh kiện dùng chung:
+- Panasonic DP-100: cảm biến áp suất khí, có bản low-pressure DP-101 và high-pressure DP-102; NPN/PNP và analog tùy suffix.
+- Omron E2K-L: cảm biến mức điện dung lắp ngoài ống bypass phi kim; đã ghi giới hạn đường kính/thành ống và cảnh báo về đặc tính chất lỏng, bọt/cặn.
+- Omron E52: đầu dò Pt100 3-wire và thermocouple K/J/R; ghi rõ dải nhiệt là theo cấu hình/model, không áp chung cả series.
+- Omron E8F2: cảm biến áp suất khí đời cũ; đánh dấu rõ discontinued 09/2024, chỉ giữ để tra cứu/bảo trì thiết bị hiện hữu.
+
+Bổ sung 12 pan bệnh tổng hợp (3 pan mỗi hồ sơ), tất cả state hypothesis / **Chưa kiểm chứng**. Nội dung tập trung vào nguồn cấp, dây/cáp, output NPN/PNP, dải đo, đường lấy áp, điều kiện lắp cảm biến mức, dây Pt100/thermocouple và lỗi đo nhiệt. Không tự tạo mã alarm OEM.
+
+Nguồn hãng: Panasonic DP-100 Ver.2 specifications + instruction manual; Omron E2K-L specifications/lineup/instruction sheet; Omron E52 datasheet CSM_E52_DS_E_22_9; Omron E8F2 datasheet/instruction sheet và trang sản phẩm ghi discontinued. Những thông số phụ thuộc mã suffix được ghi rõ.
+
+Đã cập nhật index.html, tài liệu manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md, README, INVENTORY và JOURNAL. Tổng danh mục linh kiện dùng chung hiện có 9 profile: 5 profile trước + 4 profile mới.
+
+**Giới hạn:** pan mới chưa được xác thực tại hiện trường; cần ghi lại model thực tế, triệu chứng, phép đo và kết quả sửa chữa trước khi đánh dấu Đã kiểm chứng. E8F2 không được đề xuất mua mới.
+
+
+## 30. Mở rộng Linh phụ kiện – lưu lượng và công tắc áp suất – 27/12/2026
+
+Bổ sung 3 profile có tài liệu hãng:
+- Omron E8FC-25: cảm biến lưu lượng/nhiệt độ chất lỏng. Dùng đúng mã NPN E8FC-25, PNP COM2 E8FC-25D, PNP COM3 E8FC-25T; nguồn 15–30 VDC, không cấp AC. Manual có các mục lỗi OEM Err/oUL (short output), Err/dAL (memory), Err/545x (internal error), Err/tUnE (tuning failed), và hướng dẫn troubleshooting màn hình/nguồn.
+- SMC PF3W: công tắc lưu lượng nước Karman vortex; đã ghi rated flow riêng từng model, điều kiện chất lỏng và nguồn/output. SMC nêu PF3W dự kiến discontinued cuối tháng 09/2027; lưu ý hướng PF3W-Z cho thiết kế mới.
+- SMC IS10: công tắc áp suất cơ reed contact 1a, 0.1–0.4 MPa (option 0.1–0.6 MPa), không phải NPN/PNP hay analog; đã ghi giới hạn tải tiếp điểm và áp suất vận hành.
+
+Bổ sung 12 pan bệnh (6 E8FC, 3 PF3W, 3 IS10), trong đó E8FC có mã OEM lấy trực tiếp từ Instruction Manual; pan PF3W/IS10 là suy luận kỹ thuật, không gán alarm code hãng. Tất cả đều ở trạng thái hypothesis / Chưa kiểm chứng.
+
+Nguồn: Omron E8FC-25 Instruction Manual 3129431-7F và trang sản phẩm; SMC PF3W catalogue/Web Catalogue; SMC IS10 catalogue/Web Catalogue. Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL.
+
+**Lưu ý kỹ thuật:** E8FC pin 2 thay đổi chức năng theo mode; không nối pin 2 vào IO-Link master khi đang dùng analog current output. PF3W rated range khác display/set range. IS10 là tiếp điểm reed thụ động, cần đối chiếu tải input PLC với contact rating.
+>>>>>>> bea32fa2639db2eab3694ab9b1e3807e5248f702
