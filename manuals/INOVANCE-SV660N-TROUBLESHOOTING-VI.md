@@ -678,18 +678,18 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phần đã dịch: **trang PDF 1–30/93**
-- Phần tiếp theo: **trang PDF 31–84 – Fault Codes**.
+- Phần tiếp theo: **trang PDF 31–83 – Fault Codes**.
 
 > **Ghi chú cần kiểm tra hình gốc:** câu về ngưỡng biến thiên auto-tuning ở trang PDF 19 không được text extraction giữ đúng bố cục; bản dịch đã đánh dấu, không tự biến câu lỗi thành một ngưỡng kỹ thuật. Các thao tác liên quan P-OT/N-OT, EmergencyStop, reset hoặc vô hiệu hóa cảnh báo không được dùng để bỏ qua giới hạn hành trình và liên động an toàn.
 
 
 # 6. Mã lỗi (Fault Codes)
-*Trang PDF 31–45 – phần đầu chương Fault Codes*
+*Trang PDF 31–44 – phần đầu chương Fault Codes*
 
 > Phần này dịch các bảng nguyên nhân, cách xác nhận và giải pháp theo tài liệu gốc. Những lỗi liên quan FPGA, MCU, chip mã hóa, STO hoặc phần công suất thường không phải lỗi có thể xử lý bằng cách thay đổi tham số. Khi tài liệu yêu cầu thay bộ servo hoặc liên hệ Inovance, không tự ý can thiệp phần cứng hay nạp firmware không đúng phiên bản.
 
 ## 6.1 E101.0 – Tham số từ nhóm H02 trở lên bất thường
-*Trang PDF 32–33*
+*Trang PDF 31–32*
 
 **Mô tả:** Tổng số tham số thay đổi; tình trạng này thường xảy ra sau khi cập nhật phần mềm. Giá trị tham số trong các nhóm H02 trở lên vượt giới hạn cho phép, cũng thường xuất hiện sau khi cập nhật phần mềm.
 
@@ -702,7 +702,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 | 5. Bộ servo bị lỗi. | Nếu lỗi vẫn còn sau khi khôi phục tham số mặc định và đã tắt/bật nguồn bộ servo nhiều lần, bộ servo có thể bị lỗi. | Thay bộ servo. |
 
 ## 6.2 E101.1 – Lỗi tham số trong nhóm H00/H01
-*Trang PDF 33*
+*Trang PDF 32*
 
 **Mô tả:** Tổng số tham số thay đổi, thường xảy ra sau khi cập nhật phần mềm. Giá trị tham số trong nhóm H00 hoặc H01 vượt giới hạn cho phép. Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra giới hạn trên/dưới của các tham số H00 và H01; nếu vượt giới hạn, keypad hiển thị E101.1.
 
@@ -714,7 +714,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 | Giá trị tham số trong H00/H01 vượt giới hạn trên hoặc dưới. | Kiểm tra nhóm H00 và H01 để tìm tham số có giá trị vượt giới hạn; xác nhận dải giá trị của tham số đó có bất thường không. | Thay động cơ hoặc bộ servo. |
 
 ## 6.3 E101.2 – Lỗi địa chỉ khi đọc/ghi sau khi số lượng tham số thay đổi
-*Trang PDF 33*
+*Trang PDF 32*
 
 **Mô tả:** Số lượng tham số thay đổi sau khi cập nhật phần mềm, dẫn đến lỗi địa chỉ trong thao tác đọc/ghi.
 
@@ -722,7 +722,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - **Giải pháp:** Sửa các giá trị sai và khôi phục cài đặt mặc định.
 
 ## 6.4 E101.9 – Lỗi kiểm tra khởi tạo thuộc tính tham số
-*Trang PDF 33–34*
+*Trang PDF 32–33*
 
 **Mô tả:** Kiểm tra khởi tạo thuộc tính tham số không đạt.
 
@@ -730,7 +730,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - **Giải pháp:** Nếu lỗi vẫn còn sau khi khởi động lại nhiều lần, thay bộ servo.
 
 ## 6.5 E102.0 – Lỗi thiết lập truyền thông FPGA
-*Trang PDF 34*
+*Trang PDF 33*
 
 **Mô tả:** Không thể thiết lập truyền thông giữa MCU và FPGA.
 
@@ -738,7 +738,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.6 E102.1 – Lỗi khởi động khởi tạo FPGA
-*Trang PDF 34*
+*Trang PDF 33*
 
 **Mô tả:** FPGA không khởi động được.
 
@@ -746,7 +746,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.7 E102.8 – Không khớp phiên bản FPGA và MCU
-*Trang PDF 34*
+*Trang PDF 33*
 
 **Mô tả:** Phiên bản phần mềm của MCU và FPGA không tương thích.
 
@@ -757,7 +757,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 **Giải pháp:** Liên hệ Inovance để được hỗ trợ kỹ thuật; cập nhật phần mềm FPGA hoặc MCU đúng phiên bản.
 
 ## 6.8 E104.1 – MCU hết thời gian phản hồi (MCU breakdown)
-*Trang PDF 34–35*
+*Trang PDF 33–34*
 
 **Mô tả:** Truy cập MCU bị quá thời gian chờ.
 
@@ -771,7 +771,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 **Giải pháp:** Thay bộ servo.
 
 ## 6.9 E104.2 – Quá thời gian vận hành vòng dòng điện (FPGA breakdown)
-*Trang PDF 35*
+*Trang PDF 34*
 
 **Mô tả:** Thời gian lập lịch ngắt mô-men của MCU bất thường. Lỗi này chỉ được báo trong quá trình chạy thử/commissioning.
 
@@ -780,7 +780,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.10 E104.4 – Quá thời gian cập nhật lệnh MCU
-*Trang PDF 35*
+*Trang PDF 34*
 
 **Mô tả:** Lấy thời điểm bắt đầu ngắt làm mốc; nếu thời điểm ghi lệnh vào MCU muộn hơn thời điểm FPGA bắt đầu bộ điều chỉnh vị trí và tốc độ, cảnh báo sẽ được phát ra.
 
@@ -789,7 +789,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp theo tài liệu:** 1) Ẩn các chức năng không cần thiết; 2) thay bộ servo.
 
 ## 6.11 E120.0 – Không xác định được model encoder
-*Trang PDF 35–36*
+*Trang PDF 34–35*
 
 **Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo nhận dạng model encoder. Nếu model encoder không đáp ứng yêu cầu, E120.0 xuất hiện.
 
@@ -799,7 +799,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 2. Công suất định mức động cơ không phù hợp với bộ servo. | Kiểm tra mã bộ servo **H01.02** có tương thích với mã động cơ loại encoder nối tiếp **H00.05** không. | Thay các sản phẩm không tương thích bằng đúng cặp động cơ/bộ servo. |
 
 ## 6.12 E120.1 – Không xác định được model động cơ
-*Trang PDF 36*
+*Trang PDF 35*
 
 **Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra model động cơ được xác định bởi **H00.00**. Nếu model không tồn tại, E120.1 xuất hiện.
 
@@ -808,7 +808,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Sửa giá trị H00.00 cho đúng.
 
 ## 6.13 E120.2 – Không tồn tại model bộ servo
-*Trang PDF 36*
+*Trang PDF 35*
 
 **Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra model được xác định bởi **H01.10**. Nếu model không tồn tại, E120.2 xuất hiện.
 
@@ -817,7 +817,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Tắt chức năng tự động nhận dạng model bộ servo và cài thủ công H01.10 thành giá trị phù hợp.
 
 ## 6.14 E120.5 – Dòng điện động cơ và bộ servo không tương thích
-*Trang PDF 36–37*
+*Trang PDF 35–36*
 
 **Mô tả:** Dòng điện đầu ra định mức của bộ servo cao hơn nhiều so với dòng điện định mức của động cơ. Cần dùng bộ servo có dòng điện đầu ra định mức thấp hơn hoặc động cơ có dòng điện định mức cao hơn.
 
@@ -826,7 +826,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.15 E120.6 – FPGA không tương thích với model động cơ
-*Trang PDF 37*
+*Trang PDF 36*
 
 **Mô tả:**
 - Cài đặt model động cơ không đúng có thể gây không tương thích và làm bộ servo hoạt động bất thường.
@@ -837,7 +837,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Cập nhật phần mềm FPGA để hỗ trợ model động cơ hoặc thay động cơ phù hợp.
 
 ## 6.16 E120.7 – Lỗi kiểm tra model
-*Trang PDF 37*
+*Trang PDF 36*
 
 **Mô tả:** Không thể nhận dạng tham số model của bộ servo.
 
@@ -846,7 +846,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Nạp lại tham số model theo quy trình của nhà sản xuất.
 
 ## 6.17 E120.8 – Lỗi kiểm tra tham số nhiệt độ mối nối
-*Trang PDF 37*
+*Trang PDF 36*
 
 **Mô tả:** Tham số nhiệt độ mối nối (junction temperature) được nhận dạng không chính xác.
 
@@ -855,7 +855,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Nạp lại tham số nhiệt độ mối nối theo quy trình của nhà sản xuất.
 
 ## 6.18 E122.1 – Nhiều DI được gán cùng một chức năng
-*Trang PDF 37–38*
+*Trang PDF 36–37*
 
 **Mô tả:** Cùng một chức năng được gán cho nhiều đầu vào DI; hoặc số thứ tự chức năng DI vượt quá số lượng tối đa được phép.
 
@@ -865,7 +865,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 2. Số chức năng DI vượt quá số lượng tối đa cho phép. | Kiểm tra chương trình MCU có được cập nhật không. | Khôi phục tham số hệ thống về mặc định bằng **H02.31 = 1**, sau đó khởi động lại bộ servo. |
 
 ## 6.19 E122.3 – Giới hạn trên ở chế độ quay quá cao
-*Trang PDF 38*
+*Trang PDF 37*
 
 **Mô tả:** Ở chế độ quay tuyệt đối, giới hạn trên (dải tham chiếu) của vị trí một vòng cơ khí vượt quá **2³¹**.
 
@@ -874,7 +874,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Đặt lại tỷ số truyền cơ khí, giới hạn trên vị trí một vòng cơ khí và tỷ số electronic gear để bảo đảm giới hạn trên (dải tham chiếu) của vị trí một vòng cơ khí không vượt quá 2³¹.
 
 ## 6.20 E136.0 – Lỗi kiểm tra tham số động cơ trong ROM encoder
-*Trang PDF 38–39*
+*Trang PDF 37–38*
 
 **Mô tả:** Khi đọc tham số trong ROM encoder, bộ servo phát hiện không có tham số được lưu hoặc giá trị tham số không nhất quán với giá trị đặt.
 
@@ -885,7 +885,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 3. Bộ servo bị lỗi. | Khởi động lại bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 6.21 E136.1 – Lỗi đọc tham số động cơ trong ROM encoder
-*Trang PDF 39*
+*Trang PDF 38*
 
 **Mô tả:**
 - Cáp encoder bị ngắt kết nối.
@@ -897,7 +897,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 2. Bộ servo bị lỗi. | Khởi động lại bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 6.22 E140.0 – Lỗi kiểm tra chip mã hóa
-*Trang PDF 39–40*
+*Trang PDF 38–39*
 
 **Mô tả:** Kiểm tra chip mã hóa thất bại.
 
@@ -906,7 +906,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Liên hệ nhà sản xuất để nạp lại phần mềm mã hóa.
 
 ## 6.23 E140.1 – Tính toán khóa MCU thất bại
-*Trang PDF 40*
+*Trang PDF 39*
 
 **Mô tả theo phần mô tả của tài liệu:** Phiên bản chip mã hóa không chính xác.
 
@@ -915,7 +915,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Liên hệ nhà sản xuất để nạp lại phần mềm mã hóa.
 
 ## 6.24 E140.2 – Lỗi phiên bản chip mã hóa
-*Trang PDF 40*
+*Trang PDF 39*
 
 **Mô tả theo phần mô tả của tài liệu:** MCU không thiết lập được truyền thông với chip mã hóa.
 
@@ -926,7 +926,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 > **Lưu ý đối chiếu:** phần mô tả của E140.1 và E140.2 trong tài liệu có vẻ không khớp hoàn toàn với tên mã lỗi và nguyên nhân trong bảng. Bản dịch giữ nguyên nội dung nguồn, không tự hoán đổi hai mô tả này.
 
 ## 6.25 E150.0 – Trạng thái an toàn STO được kích hoạt
-*Trang PDF 40*
+*Trang PDF 39*
 
 **Mô tả:** Bảo vệ đầu vào STO được kích hoạt, đưa hệ thống về trạng thái an toàn.
 
@@ -941,7 +941,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
   - Nếu vẫn lỗi sau khi khắc phục các nguyên nhân trên, thay bộ servo.
 
 ## 6.26 E150.1 – Trạng thái đầu vào STO bất thường
-*Trang PDF 40–41*
+*Trang PDF 39–40*
 
 **Mô tả:** Đầu vào đơn kênh của STO không hoạt động đúng.
 
@@ -952,7 +952,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 3. STO không hoạt động hiệu quả. | Nếu lỗi vẫn còn sau khi xử lý các nguyên nhân trước. | Thay bộ servo. |
 
 ## 6.27 E150.2 – Điện áp 5 V của Buffer đo được bất thường
-*Trang PDF 41*
+*Trang PDF 40*
 
 **Mô tả:** MCU giám sát nguồn 5 V của PWM Buffer để phát hiện quá áp hoặc thấp áp. Khi điện áp bất thường, E150.2 xuất hiện.
 
@@ -961,7 +961,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.28 E150.3 – Chẩn đoán phần cứng mạch đầu vào STO thất bại
-*Trang PDF 41*
+*Trang PDF 40*
 
 **Mô tả:** Xảy ra ngắn mạch tại optocoupler của mạch phần cứng phía trước thuộc STO.
 
@@ -970,7 +970,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.29 E150.4 – Phát hiện phần cứng PWM Buffer thất bại
-*Trang PDF 41*
+*Trang PDF 40*
 
 **Mô tả:** IC PWM Buffer xảy ra lỗi trong quá trình kiểm tra khởi tạo khi cấp nguồn; tín hiệu PWM không thể bị chặn.
 
@@ -979,7 +979,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 - **Giải pháp:** Thay bộ servo.
 
 ## 6.30 E201.0 – Quá dòng pha P
-*Trang PDF 41–42*
+*Trang PDF 40–41*
 
 **Mô tả:** Dòng điện chạy qua cực dương của mạch DC-AC cao bất thường.
 
@@ -989,7 +989,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 2. Cáp encoder bị lão hóa, ăn mòn, đấu sai hoặc lỏng. | Kiểm tra có dùng cáp encoder của Inovance không; kiểm tra cáp có lão hóa, ăn mòn hoặc kết nối lỏng không. Tắt tín hiệu S-ON và quay trục động cơ bằng tay; quan sát **H0b.17h (Electrical angle – góc điện)** có thay đổi theo chuyển động trục không. | Hàn lại, siết chặt hoặc thay cáp encoder. |
 
 ## 6.31 E201.1 – Quá dòng pha U
-*Trang PDF 43*
+*Trang PDF 42*
 
 **Mô tả:** Dòng điện pha U được thu nhận cao hơn ngưỡng.
 
@@ -1001,7 +1001,7 @@ Tài liệu liệt kê các nguyên nhân có thể:
 | 4. Động cơ hư hỏng do quá nhiệt. | Ngắt cáp động cơ; đo điện trở giữa ba pha U, V, W và kiểm tra độ cân bằng. | Thay động cơ nếu điện trở giữa các pha không cân bằng. |
 
 ## 6.32 E201.2 – Quá dòng pha V
-*Trang PDF 44*
+*Trang PDF 43*
 
 **Mô tả:** Dòng điện pha V được thu nhận cao hơn ngưỡng.
 
@@ -1013,7 +1013,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 4. **Động cơ hư hỏng do quá nhiệt:** ngắt cáp động cơ, đo điện trở giữa U/V/W; thay động cơ nếu điện trở không cân bằng.
 
 ## 6.33 E201.4 – Quá dòng pha N
-*Trang PDF 45*
+*Trang PDF 44*
 
 **Mô tả:** Dòng điện chạy qua cực âm của mạch DC-AC cao bất thường.
 
@@ -1029,8 +1029,8 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
-- Phạm vi đã dịch: **trang PDF 1–45/93**.
-- Phần tiếp theo: **trang PDF 46–60**, tiếp tục chương Fault Codes.
+- Phạm vi đã dịch: **trang PDF 1–44/93**.
+- Phần tiếp theo: **trang PDF 45–59**, tiếp tục chương Fault Codes.
 
 ### Cảnh báo kỹ thuật khi áp dụng phần này
 
@@ -1042,10 +1042,10 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 
 
 # 7. Mã lỗi – tiếp theo
-*Trang PDF 46–60*
+*Trang PDF 45–59*
 
 ## 7.1 E201.4 – Quá dòng pha N (tiếp theo)
-*Trang PDF 46*
+*Trang PDF 45*
 
 **Nguyên nhân và xử lý bổ sung:**
 
@@ -1056,7 +1056,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 5. Bộ servo bị lỗi. | Tắt S-ON, quay trục động cơ bằng tay và kiểm tra **H0b.17 (Electrical angle)** có thay đổi theo góc quay không. Ngắt cáp động cơ, tắt/bật nguồn bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 7.2 E208.2 – Quá thời gian truyền thông encoder
-*Trang PDF 46*
+*Trang PDF 45*
 
 **Mô tả:** Không nhận được dữ liệu do encoder gửi về một cách bình thường. Bộ servo không nhận được dữ liệu phản hồi encoder trong ba chu kỳ liên tiếp.
 
@@ -1076,7 +1076,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 4. Nếu bộ servo hoạt động bất thường, thay bộ servo.
 
 ## 7.3 E208.4 – Quá thời gian vận hành vòng dòng điện FPGA
-*Trang PDF 46–47*
+*Trang PDF 45–46*
 
 **Mô tả:** Thời gian vận hành vòng dòng điện vượt ngưỡng thời gian cho phép.
 
@@ -1085,7 +1085,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - **Giải pháp:** Vô hiệu hóa một số chức năng không cần thiết để giảm tải vận hành của vòng dòng điện, theo đúng cấu hình được nhà sản xuất hỗ trợ.
 
 ## 7.4 E210.0 – Đầu ra bị ngắn mạch xuống đất
-*Trang PDF 47*
+*Trang PDF 46*
 
 **Mô tả:** Trong quá trình tự kiểm tra khi cấp nguồn, bộ servo phát hiện dòng điện pha động cơ hoặc điện áp bus bất thường:
 - Điện áp bus DC vượt ngưỡng xả.
@@ -1101,7 +1101,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 5. Điện áp xả thấp hơn điện áp bus. | Kiểm tra giá trị ngưỡng xả **H01.41** và điện áp bus **H0b.26**. Chức năng xả được kích hoạt khi điện áp bus vượt ngưỡng xả; điều này có thể làm phát sinh E210.0 lúc cấp nguồn. | 1) Đo điện áp bus thực tế và so sánh với H0b.26; 2) kiểm tra H01.41; 3) kiểm tra điện áp nguồn đầu vào. |
 
 ## 7.5 E234.0 – Động cơ mất kiểm soát tốc độ (Runaway)
-*Trang PDF 47–49*
+*Trang PDF 46–48*
 
 **Mô tả:**
 - Ở chế độ điều khiển mô-men, chiều lệnh mô-men ngược với chiều phản hồi tốc độ.
@@ -1119,7 +1119,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 > **Ghi chú trong tài liệu gốc:** Có câu hướng dẫn đặt **H0A.12 = 0** để ẩn lỗi runaway trong ứng dụng động cơ kéo trục đứng hoặc bị tải kéo ngược. Đây là thao tác che/ẩn lỗi, không phải sửa nguyên nhân. Không áp dụng nếu chưa đánh giá rủi ro và không được phép làm suy giảm bảo vệ an toàn.
 
 ## 7.6 E320.0 – Điện trở tái sinh quá tải
-*Trang PDF 49*
+*Trang PDF 48*
 
 **Mô tả:** Điện trở tái sinh bị quá tải.
 
@@ -1131,7 +1131,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
   3. Thay bộ servo nếu xác định bộ servo bị lỗi.
 
 ## 7.7 E400.0 – Quá áp mạch chính
-*Trang PDF 49–52*
+*Trang PDF 48–51*
 
 **Mô tả:** Điện áp bus DC giữa **P⊕ và N⊖** vượt ngưỡng quá áp.
 
@@ -1153,7 +1153,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 7. Bộ servo bị lỗi. | Tắt/bật nguồn mạch chính nhiều lần; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 7.8 E410.0 – Thấp áp mạch chính
-*Trang PDF 52–53*
+*Trang PDF 51–52*
 
 **Mô tả:** Điện áp bus DC giữa **P⊕ và N⊖** thấp hơn ngưỡng thấp áp.
 
@@ -1171,7 +1171,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 5. Bộ servo bị lỗi. | Kiểm tra **H0b.26 (Bus voltage)**: loại 220 V khi H0b.26 < 200 V; loại 380 V khi H0b.26 < 380 V. Nếu lỗi vẫn còn sau khi tắt/bật nguồn mạch chính nhiều lần. | Thay bộ servo. |
 
 ## 7.9 E410.1 – Mất điện mạch chính
-*Trang PDF 53–54*
+*Trang PDF 52–53*
 
 **Mô tả:** Xảy ra mất pha ở bộ servo ba pha; nguồn cấp bị ngắt trong quá trình vận hành.
 
@@ -1188,7 +1188,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - Kiểm tra đấu dây mạch chính; thay cáp và đấu đúng các dây ba pha **R/S/T hoặc L1/L2/L3**.
 
 ## 7.10 E420.0 – Mất pha mạch chính
-*Trang PDF 54–55*
+*Trang PDF 53–54*
 
 **Mô tả:** Xảy ra mất pha ở bộ servo ba pha.
 
@@ -1201,7 +1201,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 > Không đặt H0A.00 = 2 chỉ để xóa lỗi khi chưa xác nhận đúng model 0,75 kW và điều kiện nguồn theo tài liệu. Không dùng cài đặt này để che giấu mất pha thực tế.
 
 ## 7.11 E430.0 – Thấp áp nguồn mạch điều khiển
-*Trang PDF 55–56*
+*Trang PDF 54–55*
 
 **Mô tả:** Điện áp nguồn điều khiển của bộ servo SIZE C/D/E thấp hơn giá trị lỗi.
 
@@ -1211,7 +1211,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 2. Nguồn điều khiển của bộ servo SIZE C/D/E tiếp xúc kém. | Kiểm tra cáp mạch điều khiển có đấu đúng không; đo điện áp trên cáp **L1C, L2C** và đối chiếu dải quy định. | Đấu lại hoặc thay cáp. |
 
 ## 7.12 E500.0 – Động cơ quá tốc
-*Trang PDF 56–57*
+*Trang PDF 55–56*
 
 **Mô tả:** Tốc độ thực tế của động cơ vượt ngưỡng quá tốc.
 
@@ -1224,7 +1224,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 5. Bộ servo bị lỗi. | Tắt/bật nguồn bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 7.13 E500.1 – Tràn giá trị phản hồi tốc độ
-*Trang PDF 57–58*
+*Trang PDF 56–57*
 
 **Mô tả:** Phép đo tốc độ của FPGA bị tràn.
 
@@ -1234,7 +1234,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 2. Tốc độ động cơ vượt lố. | Dùng phần mềm kiểm tra phản hồi tốc độ có vượt ngưỡng quá tốc không. | Điều chỉnh gain hoặc điều kiện vận hành cơ khí. |
 
 ## 7.14 E500.2 – Lỗi phản hồi tốc độ 2
-*Trang PDF 58*
+*Trang PDF 57*
 
 **Mô tả:** MCU phát hiện mức tăng phản hồi vị trí nhận từ FPGA quá lớn.
 
@@ -1243,7 +1243,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - **Giải pháp:** Thay bộ servo.
 
 ## 7.15 E602.0 – Tự động chỉnh góc thất bại
-*Trang PDF 58*
+*Trang PDF 57*
 
 **Mô tả:** Phản hồi encoder xuất hiện rung bất thường trong quá trình tự động chỉnh góc.
 
@@ -1252,7 +1252,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - **Giải pháp:** Kiểm tra và sửa đấu dây encoder.
 
 ## 7.16 E602.2 – Đảo thứ tự pha U/V/W
-*Trang PDF 58*
+*Trang PDF 57*
 
 **Mô tả:** Phát hiện thứ tự pha U/V/W sai trong quá trình tự động chỉnh góc.
 
@@ -1261,7 +1261,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - **Giải pháp theo tài liệu:** Đổi chéo hai trong ba dây U/V/W rồi thực hiện lại auto-tuning. Chỉ thao tác sau khi đã cô lập nguồn và đối chiếu đúng sơ đồ đấu dây của model; không đổi dây khi thiết bị đang có điện.
 
 ## 7.17 E605.0 – Tốc độ quá cao khi bật S-ON
-*Trang PDF 58*
+*Trang PDF 57*
 
 **Mô tả:** Khi bật bộ servo SIZE A/B, tốc độ động cơ vượt tốc độ định mức.
 
@@ -1270,7 +1270,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - **Giải pháp:** Chỉ Enable bộ servo khi động cơ đã dừng hẳn.
 
 ## 7.18 E620.0 – Động cơ quá tải
-*Trang PDF 59–60*
+*Trang PDF 58–59*
 
 **Mô tả:** Nhiệt tích lũy của động cơ đạt ngưỡng lỗi.
 
@@ -1287,7 +1287,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 **Chú ý của tài liệu:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất **30 giây** trước khi thực hiện thao tác tiếp theo.
 
 ## 7.19 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt
-*Trang PDF 60 – phần mô tả và hai nguyên nhân đầu; nội dung tiếp tục ở trang sau*
+*Trang PDF 59 – phần mô tả và hai nguyên nhân đầu; nội dung tiếp tục ở trang sau*
 
 **Mô tả:** Tốc độ thực tế của động cơ thấp hơn **10 rpm**, nhưng lệnh mô-men đạt giới hạn và trạng thái này kéo dài trong khoảng thời gian được xác định bởi **H0A.32**.
 
@@ -1303,8 +1303,8 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 - Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
-- Phạm vi đã dịch: **trang PDF 1–60/93**.
-- Phần tiếp theo: **trang PDF 61–75**, tiếp tục chương Fault Codes.
+- Phạm vi đã dịch: **trang PDF 1–59/93**.
+- Phần tiếp theo: **trang PDF 60–74**, tiếp tục chương Fault Codes.
 
 ### Cảnh báo kỹ thuật bổ sung
 
@@ -1315,10 +1315,10 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 
 
 # 8. Mã lỗi – tiếp theo
-*Trang PDF 61–75*
+*Trang PDF 60–74*
 
 ## 8.1 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt (tiếp theo)
-*Trang PDF 61*
+*Trang PDF 60*
 
 | Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
 |---|---|---|
@@ -1328,7 +1328,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 **Nhắc lại ghi chú của hãng:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất 30 giây trước khi thao tác tiếp theo.
 
 ## 8.2 E640.0 – Quá nhiệt mối nối IGBT
-*Trang PDF 61–62*
+*Trang PDF 60–61*
 
 **Mô tả:** Nhiệt độ IGBT đạt ngưỡng lỗi được xác định bởi **H0A.18**.
 
@@ -1341,7 +1341,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 | 5. Bộ servo bị lỗi. | Tắt nguồn 5 phút rồi cấp nguồn lại; nếu lỗi vẫn còn. | Thay bộ servo. |
 
 ## 8.3 E640.1 – Quá nhiệt diode hồi tiếp (Flywheel diode)
-*Trang PDF 62–63*
+*Trang PDF 61–62*
 
 **Mô tả:** Nhiệt độ diode hồi tiếp đạt ngưỡng lỗi được xác định bởi **H0A.18**.
 
@@ -1353,7 +1353,7 @@ Các nguyên nhân, cách xác nhận và giải pháp giống nhóm xử lý qu
 - **Bộ servo bị lỗi:** nếu lỗi còn sau khi tắt nguồn 5 phút rồi bật lại, thay bộ servo.
 
 ## 8.4 E650.0 – Quá nhiệt bộ tản nhiệt
-*Trang PDF 63–64*
+*Trang PDF 62–63*
 
 **Mô tả:** Nhiệt độ module công suất của bộ servo cao hơn ngưỡng quá nhiệt.
 
@@ -1368,7 +1368,7 @@ Các nguyên nhân, cách xác nhận và giải pháp giống nhóm xử lý qu
 **Ghi chú của tài liệu:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất 30 giây trước khi thao tác tiếp.
 
 ## 8.5 E660.0 – Nhiệt độ động cơ quá cao
-*Trang PDF 64*
+*Trang PDF 63*
 
 **Mô tả:** Nhiệt độ của động cơ làm mát bằng không khí quá cao.
 
@@ -1377,7 +1377,7 @@ Các nguyên nhân, cách xác nhận và giải pháp giống nhóm xử lý qu
 - **Giải pháp:** Để động cơ nguội xuống.
 
 ## 8.6 E661.0 – STune thất bại
-*Trang PDF 64–65*
+*Trang PDF 63–64*
 
 **Mô tả:** Trong quá trình điều chỉnh, gain giảm xuống giới hạn dưới.
 
@@ -1395,7 +1395,7 @@ Tài liệu nêu các giới hạn khi ETune:
 4. Đặt **H09.58 = 1** để xóa các tham số ức chế cộng hưởng, sau đó thực hiện lại STune.
 
 ## 8.7 E662.0 – ETune thất bại
-*Trang PDF 65–66*
+*Trang PDF 64–65*
 
 **Mô tả:** Cần kiểm tra hiện tượng cộng hưởng xuất hiện trong quá trình ETune có phải không thể triệt được hay không.
 
@@ -1408,7 +1408,7 @@ Tài liệu nêu các giới hạn khi ETune:
   5. Kiểm tra ngưỡng định vị có đặt quá thấp không; tăng thời gian tăng/giảm tốc của lệnh tham chiếu.
 
 ## 8.8 E664.0 – Cộng hưởng quá mạnh
-*Trang PDF 66*
+*Trang PDF 65*
 
 **Mô tả:** Hệ thống servo xuất hiện cộng hưởng và biên độ dao động mô-men lớn hơn ngưỡng **H09.54**.
 
@@ -1422,7 +1422,7 @@ Tài liệu nêu các giới hạn khi ETune:
 > Đặt H09.54 = 0 là vô hiệu hóa chức năng giám sát/ức chế liên quan theo mô tả của tài liệu, không phải khắc phục nguyên nhân cộng hưởng. Không tắt chức năng nếu chưa đánh giá ảnh hưởng đến máy và chất lượng điều khiển.
 
 ## 8.9 E731.0 – Lỗi pin encoder
-*Trang PDF 66–67*
+*Trang PDF 65–66*
 
 **Mô tả:** Điện áp pin của encoder tuyệt đối thấp hơn **2,9 V**.
 
@@ -1432,7 +1432,7 @@ Tài liệu nêu các giới hạn khi ETune:
 | 2. Điện áp pin encoder quá thấp. | Đo điện áp pin. | Dùng pin mới có điện áp phù hợp. |
 
 ## 8.10 E733.0 – Lỗi đếm nhiều vòng encoder
-*Trang PDF 67*
+*Trang PDF 66*
 
 **Mô tả:** Xảy ra lỗi đếm nhiều vòng của encoder.
 
@@ -1441,7 +1441,7 @@ Tài liệu nêu các giới hạn khi ETune:
 - **Giải pháp:** Thay động cơ.
 
 ## 8.11 E735.0 – Tràn bộ đếm nhiều vòng encoder
-*Trang PDF 67*
+*Trang PDF 66*
 
 **Mô tả:** Bộ đếm nhiều vòng của encoder tuyệt đối bị tràn.
 
@@ -1450,7 +1450,7 @@ Tài liệu nêu các giới hạn khi ETune:
 - **Giải pháp:** Đặt **H0d.20 = 2**, cấp nguồn lại. Thực hiện homing nếu cần thiết.
 
 ## 8.12 E740.0 – Quá thời gian truyền thông encoder tuyệt đối
-*Trang PDF 67*
+*Trang PDF 66*
 
 **Mô tả:** Truyền thông giữa bộ servo và encoder tuyệt đối bị quá thời gian.
 
@@ -1463,7 +1463,7 @@ Tài liệu nêu các giới hạn khi ETune:
   4. Thay động cơ servo.
 
 ## 8.13 E740.2 – Lỗi encoder tuyệt đối
-*Trang PDF 68*
+*Trang PDF 67*
 
 **Mô tả:** Xảy ra lỗi truyền thông ở phía RX của encoder.
 
@@ -1475,7 +1475,7 @@ Tài liệu nêu các giới hạn khi ETune:
   3. Kiểm tra bộ servo và động cơ đã nối đất đúng chưa. Có thể quấn vòng từ (magnetic ring) trên cáp encoder để giảm nhiễu theo hướng dẫn của hãng.
 
 ## 8.14 E740.3 – Lỗi tính toán vị trí một vòng encoder tuyệt đối
-*Trang PDF 68*
+*Trang PDF 67*
 
 **Mô tả:** Encoder bị lỗi.
 
@@ -1486,7 +1486,7 @@ Tài liệu nêu các giới hạn khi ETune:
   3. Thay động cơ.
 
 ## 8.15 E740.6 – Lỗi ghi encoder
-*Trang PDF 68–69*
+*Trang PDF 67–68*
 
 **Mô tả:** Thao tác ghi dữ liệu vào encoder thất bại.
 
@@ -1500,7 +1500,7 @@ Tài liệu nêu các giới hạn khi ETune:
 **Giải pháp:** Thay cáp encoder mới. Nếu thay cáp mà lỗi vẫn còn, encoder có thể bị lỗi; khi đó thay động cơ servo.
 
 ## 8.16 E760.0 – Encoder quá nhiệt
-*Trang PDF 69*
+*Trang PDF 68*
 
 **Mô tả:** Nhiệt độ encoder tuyệt đối quá cao.
 
@@ -1508,7 +1508,7 @@ Tài liệu nêu các giới hạn khi ETune:
 - **Giải pháp:** Tắt tín hiệu **S-ON** và chờ encoder nguội xuống.
 
 ## 8.17 E765.0 – Encoder Nikon quá nhiệt hoặc quá tốc
-*Trang PDF 69*
+*Trang PDF 68*
 
 **Mô tả trong tài liệu:** Nhiệt độ encoder Nikon quá cao.
 
@@ -1517,7 +1517,7 @@ Tài liệu nêu các giới hạn khi ETune:
 - **Giải pháp:** Tắt tín hiệu S-ON và chờ encoder nguội xuống.
 
 ## 8.18 E939.0 – Cáp nguồn động cơ bị ngắt
-*Trang PDF 69*
+*Trang PDF 68*
 
 **Mô tả:** Cáp ba pha động cơ bị đứt.
 
@@ -1525,7 +1525,7 @@ Tài liệu nêu các giới hạn khi ETune:
 - **Giải pháp:** 1) Kiểm tra cáp nguồn có bị ngắt hoặc tiếp xúc kém không; kết nối lại cáp. 2) Thay động cơ servo.
 
 ## 8.19 EA33.0 – Lỗi kiểm tra đọc/ghi encoder
-*Trang PDF 69–70*
+*Trang PDF 68–69*
 
 **Mô tả:** Các tham số encoder bất thường.
 
@@ -1535,7 +1535,7 @@ Tài liệu nêu các giới hạn khi ETune:
 | 2. Lỗi khi đọc/ghi tham số encoder tăng dần loại serial. | Tắt/bật nguồn bộ servo nhiều lần; nếu lỗi vẫn còn. | Thay động cơ servo. |
 
 ## 8.20 EB00.0 – Sai lệch vị trí quá lớn
-*Trang PDF 70–71*
+*Trang PDF 69–70*
 
 **Mô tả:** Ở chế độ điều khiển vị trí, sai lệch vị trí lớn hơn giá trị **6065h**.
 
@@ -1550,7 +1550,7 @@ Tài liệu nêu các giới hạn khi ETune:
 | 7. Bộ servo hoặc động cơ bị lỗi. | Dùng chức năng oscilloscope trong phần mềm theo dõi dạng sóng tham chiếu vị trí, phản hồi vị trí, tham chiếu tốc độ và tham chiếu mô-men. | Nếu tham chiếu vị trí khác 0 nhưng phản hồi vị trí luôn bằng 0, thay bộ servo hoặc động cơ. |
 
 ## 8.21 EB00.1 – Tràn sai lệch vị trí
-*Trang PDF 71–73*
+*Trang PDF 70–72*
 
 **Mô tả:** Sai lệch vị trí quá lớn.
 
@@ -1563,7 +1563,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 6. Bộ servo hoặc động cơ bị lỗi: dùng oscilloscope theo dõi tham chiếu vị trí, phản hồi vị trí, tham chiếu tốc độ và mô-men. Nếu tham chiếu vị trí khác 0 nhưng phản hồi vị trí luôn bằng 0, thay bộ servo hoặc động cơ.
 
 ## 8.22 EB01.1 – Mức tăng tham chiếu vị trí trong một lần quá lớn
-*Trang PDF 73–74*
+*Trang PDF 72–73*
 
 **Mô tả:** Mức tăng vị trí đích quá lớn.
 
@@ -1574,7 +1574,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
   3. Trình tự truyền thông của bộ điều khiển chủ có thể bất thường, gây dữ liệu slave sai. Kiểm tra lại trình tự truyền thông của bộ điều khiển chủ.
 
 ## 8.23 EB01.2 – Mức tăng tham chiếu vị trí liên tục quá lớn
-*Trang PDF 74–75*
+*Trang PDF 73–74*
 
 **Mô tả:** Mức tăng vị trí đích quá lớn và tình trạng này tiếp tục xảy ra.
 
@@ -1586,7 +1586,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 3. Kiểm tra trình tự truyền thông của bộ điều khiển chủ; trình tự bất thường có thể gây dữ liệu slave sai.
 
 ## 8.24 EB01.3 – Tràn tham chiếu
-*Trang PDF 75*
+*Trang PDF 74*
 
 **Mô tả:** Vị trí đích vẫn đang được truyền đi khi tín hiệu giới hạn servo hoặc giới hạn vị trí phần mềm được kích hoạt và giới hạn trên/dưới 32-bit đã đạt tới.
 
@@ -1603,8 +1603,8 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
-- Phạm vi đã dịch: **trang PDF 1–75/93**.
-- Phần tiếp theo: **trang PDF 76–90**, tiếp tục chương Fault Codes.
+- Phạm vi đã dịch: **trang PDF 1–74/93**.
+- Phần tiếp theo: **trang PDF 75–89**, tiếp tục chương Fault Codes.
 
 ### Cảnh báo kỹ thuật bổ sung
 
@@ -1615,10 +1615,10 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 
 
 # 9. Mã lỗi – tiếp theo và bảng tổng hợp
-*Trang PDF 76–90*
+*Trang PDF 75–89*
 
 ## 9.1 EB01.4 – Vị trí đích vượt giới hạn vị trí một vòng cơ khí ở chế độ tuyệt đối một vòng
-*Trang PDF 76*
+*Trang PDF 75*
 
 **Mô tả:** Vị trí đích vượt giới hạn trên/dưới của vị trí một vòng trong chế độ tuyệt đối một vòng.
 
@@ -1626,7 +1626,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Đặt vị trí đích trong phạm vi giới hạn trên/dưới.
 
 ## 9.2 EB03.0 – Tỷ số electronic gear vượt giới hạn H05.02
-*Trang PDF 76*
+*Trang PDF 75*
 
 **Mô tả:** Tỷ số electronic gear **H05.02** vượt phạm vi:
 
@@ -1639,7 +1639,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Điều chỉnh giá trị H05.02.
 
 ## 9.3 EB03.1 – Tỷ số electronic gear 1 vượt giới hạn
-*Trang PDF 76*
+*Trang PDF 75*
 
 **Mô tả:** Tỷ số electronic gear thứ nhất vượt phạm vi 0,001 đến 4000 × độ phân giải encoder/10000.
 
@@ -1648,7 +1648,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Tài liệu ghi “The electronic gear ratio 1 is used (H05.07/H05.09)”. Câu này không diễn đạt rõ thao tác cần làm; cần đối chiếu hướng dẫn tham số tương ứng trước khi áp dụng, không tự suy diễn cách cài.
 
 ## 9.4 EE08.0 – Mất tín hiệu đồng bộ SYNC
-*Trang PDF 76–77*
+*Trang PDF 75–76*
 
 **Mô tả:** Tín hiệu SYNC bị tắt khi mạng EtherCAT đang ở trạng thái OP.
 
@@ -1660,7 +1660,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 4. Khi Enable servo, trạng thái mạng chuyển từ OP sang non-OP. | Kiểm tra trạng thái mạng có chuyển từ OP sang non-OP không. | Kiểm tra chương trình chuyển đổi trạng thái mạng của host controller. |
 
 ## 9.5 EE08.1 – Lỗi chuyển đổi trạng thái
-*Trang PDF 77–78*
+*Trang PDF 76–77*
 
 **Mô tả:** Khi bộ servo được Enable, trạng thái mạng EtherCAT chuyển từ OP sang trạng thái khác.
 
@@ -1672,7 +1672,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 4. Khi Enable servo, mạng chuyển từ OP sang non-OP. | Kiểm tra trạng thái mạng có chuyển từ OP sang non-OP không. | Kiểm tra chương trình chuyển đổi trạng thái mạng của host controller. |
 
 ## 9.6 EE08.3 – Cáp mạng kết nối không đúng
-*Trang PDF 78–79*
+*Trang PDF 77–78*
 
 **Mô tả:** Cáp mạng của bộ servo được kết nối không đúng. Trong **H0E.29**:
 - 16 bit thấp biểu thị số lần mất kết nối cổng IN.
@@ -1683,7 +1683,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Theo dõi sự thay đổi của H0E.29 để kiểm tra kết nối cổng mạng. Dùng cáp mạng mới có khả năng kết nối ổn định.
 
 ## 9.7 EE08.4 – Lỗi bảo vệ mất khung dữ liệu
-*Trang PDF 79*
+*Trang PDF 78*
 
 **Mô tả:** Dữ liệu PDO bị hỏng do nhiễu EMC hoặc cáp mạng chất lượng thấp.
 
@@ -1692,7 +1692,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Kiểm tra nối đất bộ servo và khắc phục vấn đề EMC; dùng đúng loại cáp mạng Inovance chỉ định; kiểm tra kết nối cáp mạng.
 
 ## 9.8 EE08.5 – Lỗi truyền khung dữ liệu
-*Trang PDF 79*
+*Trang PDF 78*
 
 **Mô tả:** Slave phía trên phát hiện khung dữ liệu bị hỏng và đánh dấu lỗi; khung dữ liệu đó tiếp tục được chuyển đến slave phía dưới, gây cảnh báo.
 
@@ -1701,7 +1701,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Kiểm tra trạm upstream để xác định nguyên nhân.
 
 ## 9.9 EE08.6 – Quá thời gian cập nhật dữ liệu
-*Trang PDF 79–80*
+*Trang PDF 78–79*
 
 **Mô tả:** Slave đang ở trạng thái OP nhưng không nhận được khung dữ liệu trong thời gian dài.
 
@@ -1710,7 +1710,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Kiểm tra tải CPU của master có quá cao không; tăng thời gian truyền thông hoặc tăng H0E.22. Kiểm tra có mất liên kết ở slave upstream không.
 
 ## 9.10 EE09.0 – Lỗi cài đặt giới hạn vị trí phần mềm
-*Trang PDF 80*
+*Trang PDF 79*
 
 **Mô tả:** Giới hạn dưới của vị trí phần mềm lớn hơn hoặc bằng giới hạn trên.
 
@@ -1718,7 +1718,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Đặt lại 607D.01h và 607D.02h, bảo đảm giới hạn dưới nhỏ hơn giới hạn trên.
 
 ## 9.11 EE09.1 – Lỗi cài đặt điểm gốc
-*Trang PDF 80*
+*Trang PDF 79*
 
 **Mô tả:** Home offset vượt giới hạn trên/dưới.
 
@@ -1728,7 +1728,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 2. Home offset vượt giới hạn trên/dưới ở chế độ quay. | Khi encoder làm việc ở chế độ rotation, kiểm tra home offset có vượt giới hạn trên/dưới của vị trí một vòng cơ khí không. | Đặt home offset trong giới hạn trên/dưới của vị trí một vòng cơ khí. |
 
 ## 9.12 EE09.2 – Tỷ số gear vượt giới hạn
-*Trang PDF 80*
+*Trang PDF 79*
 
 **Mô tả:** Tỷ số electronic gear vượt phạm vi **0,001 đến 4000 × độ phân giải encoder/10000**.
 
@@ -1736,7 +1736,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Cài tỷ số gear trong phạm vi quy định.
 
 ## 9.13 EE09.3 – Lỗi cài đặt phương thức homing
-*Trang PDF 80–81*
+*Trang PDF 79–80*
 
 **Mô tả:** MCU không nhận được tín hiệu đồng bộ khi truyền thông servo chuyển sang trạng thái OP.
 
@@ -1748,7 +1748,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 4. Chân MCU bị hỏng. | Dùng oscilloscope kiểm tra tín hiệu từ IC điều khiển slave. Nếu có tín hiệu nhưng MCU không nhận đúng, chân MCU có thể bị hỏng. | Liên hệ Inovance để thay IC MCU. |
 
 ## 9.14 EE09.5 – Ánh xạ PDO vượt giới hạn
-*Trang PDF 81*
+*Trang PDF 80*
 
 **Mô tả:** Các object được ánh xạ trong TPDO hoặc RPDO vượt quá **40 byte**.
 
@@ -1756,7 +1756,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Tổng object ánh xạ trong TPDO hoặc RPDO không được vượt 40 byte.
 
 ## 9.15 EE10.0 – Lỗi cài đặt Mailbox
-*Trang PDF 81–82*
+*Trang PDF 80–81*
 
 **Mô tả:** Kiểm tra các điều kiện sau:
 - Kênh SM đã được bật chưa.
@@ -1771,7 +1771,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Kiểm tra cấu hình các kênh **SM0** và **SM1**.
 
 ## 9.16 EE10.1 – Lỗi cài đặt SM2
-*Trang PDF 82*
+*Trang PDF 81*
 
 **Mô tả:** Các điều kiện lỗi có thể gồm:
 - Index object dictionary được ánh xạ PDO vượt phạm vi **0x1600–0x170A**.
@@ -1788,7 +1788,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 **Giải pháp:** Cấu hình đúng kênh SM2 và bảo đảm index object dictionary ánh xạ RxPDO hợp lệ.
 
 ## 9.17 EE10.2 – Lỗi cấu hình SM3
-*Trang PDF 82–83*
+*Trang PDF 81–82*
 
 **Mô tả:** Các điều kiện lỗi có thể gồm:
 - Index object dictionary được ánh xạ PDO vượt phạm vi **0x1A00–0x1B0A**.
@@ -1805,7 +1805,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 **Giải pháp:** Cấu hình đúng kênh SM3 và bảo đảm index object dictionary ánh xạ TxPDO hợp lệ.
 
 ## 9.18 EE10.3 – Lỗi cài đặt PDO watchdog
-*Trang PDF 83*
+*Trang PDF 82*
 
 **Mô tả:** Watchdog được bật nhưng bộ đếm bằng 0; hoặc watchdog không bật nhưng bộ đếm khác 0.
 
@@ -1814,7 +1814,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Cấu hình đúng thời gian watchdog.
 
 ## 9.19 EE10.4 – Bảo vệ lỗi PLL chưa hoàn tất (không có tín hiệu đồng bộ)
-*Trang PDF 83*
+*Trang PDF 82*
 
 **Mô tả:** Trong quá trình chuyển từ SAFEOP sang OP, DC được bật nhưng không chạy.
 
@@ -1825,7 +1825,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 **Ghi chú của tài liệu:** Khi kết nối hơn **25 bộ servo SV660N** với PLC **Omron NX701**, cần sửa chiều dài cáp được định nghĩa trong master. Tài liệu tính theo chiều dài **36 m cho mỗi bộ servo**.
 
 ## 9.20 EE11.0 – Lỗi kiểm tra ESI
-*Trang PDF 83–84*
+*Trang PDF 82–83*
 
 **Mô tả:** Nạp file XML thất bại trong quá trình truyền thông EtherCAT.
 
@@ -1835,7 +1835,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 2. Bộ servo bị lỗi và file XML bị sửa đổi trái phép. | Kiểm tra số phiên bản XML có hiển thị không. | Đặt **H0E.37 = 1** rồi cấp nguồn lại theo hướng dẫn của hãng. |
 
 ## 9.21 EE11.1 – Lỗi đọc EEPROM
-*Trang PDF 84*
+*Trang PDF 83*
 
 **Mô tả:** Truyền thông EEPROM của thiết bị EtherCAT bên ngoài bị lỗi.
 
@@ -1843,7 +1843,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Thay bộ servo.
 
 ## 9.22 EE11.2 – Cập nhật EEPROM thất bại
-*Trang PDF 84*
+*Trang PDF 83*
 
 **Mô tả:** Truyền thông bình thường nhưng thông điệp trong EEPROM bị sai hoặc bị mất.
 
@@ -1851,7 +1851,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Thay bộ servo.
 
 ## 9.23 EE11.3 – ESI không khớp với bộ servo
-*Trang PDF 84*
+*Trang PDF 83*
 
 **Mô tả:** File ESI và bộ servo không tương thích.
 
@@ -1860,7 +1860,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Nạp file XML phù hợp.
 
 ## 9.24 EE12.0 – Lỗi khởi tạo EtherCAT
-*Trang PDF 84*
+*Trang PDF 83*
 
 **Mô tả:** Khởi tạo thiết bị ngoại vi EtherCAT thất bại sau khi cấp nguồn.
 
@@ -1870,7 +1870,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 | 2. Bộ servo bị lỗi. | Xác nhận bộ servo bị lỗi. | Thay bộ servo. |
 
 ## 9.25 EE13.0 – Lỗi cài đặt chu kỳ đồng bộ EtherCAT
-*Trang PDF 84*
+*Trang PDF 83*
 
 **Mô tả:** Sau khi hệ thống chuyển sang chế độ chạy, chu kỳ đồng bộ không phải bội số nguyên của **125 µs** hoặc **250 µs**.
 
@@ -1878,7 +1878,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Sửa chu kỳ đồng bộ thành bội số nguyên của 125 µs hoặc 250 µs.
 
 ## 9.26 EE15.0 – Sai lệch chu kỳ đồng bộ EtherCAT quá lớn
-*Trang PDF 85*
+*Trang PDF 84*
 
 **Mô tả:** Sai lệch chu kỳ đồng bộ vượt ngưỡng.
 
@@ -1889,7 +1889,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 **Ghi chú của tài liệu:** Có thể xóa lỗi hoặc khởi động lại nguồn sau 30 giây kể từ khi xảy ra quá tải.
 
 ## 9.27 EE16.0 – Lỗi truyền thông giữa MCU và ESC
-*Trang PDF 85*
+*Trang PDF 84*
 
 **Mô tả:** Truyền thông giữa MCU và ESC bị quá thời gian.
 
@@ -1897,7 +1897,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 - **Giải pháp:** Thay bộ servo.
 
 ## 9.28 Các lỗi nội bộ cần liên hệ Inovance
-*Trang PDF 85*
+*Trang PDF 84*
 
 Tài liệu yêu cầu liên hệ Inovance để được hỗ trợ kỹ thuật khi xuất hiện một trong các lỗi nội bộ sau:
 - **E602.0:** Angle auto-tuning failure.
@@ -1906,7 +1906,7 @@ Tài liệu yêu cầu liên hệ Inovance để được hỗ trợ kỹ thuậ
 - **E111.0:** Internal parameter error.
 
 ## 9.29 Danh sách mã cảnh báo (List of Warning Codes)
-*Trang PDF 86–87*
+*Trang PDF 85–86*
 
 Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp độ, khả năng reset và mã 603Fh/203Fh của tài liệu gốc.
 
@@ -1945,7 +1945,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | EA41.0 | Bù dao động mô-men thất bại | No. 3 | Có | 0x0A41 | 0x0A410A41 |
 
 ## 9.30 Bảng mã lỗi (Fault Code Table) – phần 1
-*Trang PDF 88–90*
+*Trang PDF 87–89*
 
 **Cách đọc bảng:** “No. 1/No. 2” là cấp độ lỗi theo phân loại của Inovance; “Reset được” được giữ theo bảng gốc. Các mã 603Fh và 203Fh phải giữ nguyên khi tích hợp chẩn đoán EtherCAT.
 
@@ -1990,7 +1990,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | EE12.0 | Lỗi khởi tạo EtherCAT | No. 1 | Không | 0x0E12 | 0x0E120E12 |
 | EE16.0 | Lỗi truyền thông MCU và ESC | No. 1 | Không | 0x0E16 | 0x0E160E16 |
 
-### Bảng 9-2. Lỗi No. 1 có thể reset – phần đã có trong trang PDF 89–90
+### Bảng 9-2. Lỗi No. 1 có thể reset – phần đã có trong trang PDF 88–89
 
 | Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
 |---|---|---:|---|---|---|
@@ -2019,7 +2019,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | E660.0 | Nhiệt độ động cơ quá cao | No. 1 | Có | 0x4210 | 0x06600660 |
 | E939.0 | Cáp nguồn động cơ bị ngắt | No. 1 | Có | 0x0939 | 0x09390939 |
 
-### Bảng 9-3. Lỗi No. 2 có thể reset – phần đã có trong trang PDF 90
+### Bảng 9-3. Lỗi No. 2 có thể reset – phần đã có trong trang PDF 89
 
 | Mã lỗi | Tên lỗi | Cấp độ | Reset được | 603Fh | 203Fh |
 |---|---|---:|---|---|---|
@@ -2032,7 +2032,7 @@ Bảng dưới đây dịch tên cảnh báo và giữ nguyên mã lỗi, cấp 
 | E664.0 | Cộng hưởng quá mạnh | No. 2 | Có | 0x0664 | 0x06640664 |
 | E731.0 | Lỗi pin encoder | No. 2 | Có | 0x7305 | 0x07310731 |
 
-Bảng mã lỗi ở trang PDF 91–92 được tiếp tục tại mục 10 bên dưới. Trang PDF 93 chỉ có mã tài liệu 19011908B00.
+Bảng mã lỗi ở trang PDF 90–91 được tiếp tục tại mục 10 bên dưới. Trang PDF 92 chỉ có mã tài liệu 19011908B00.
 
 ---
 
@@ -2041,7 +2041,7 @@ Bảng mã lỗi ở trang PDF 91–92 được tiếp tục tại mục 10 bên
 - Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
-- Phạm vi đã dịch: **trang PDF 1–93/93**.
+- Phạm vi đã dịch: **trang PDF 1–92/93**.
 - Đã dịch xong phần nội dung và bảng tổng hợp mã lỗi; vẫn cần một lượt rà soát kỹ thuật toàn văn trước khi gắn nhãn bản dịch hoàn chỉnh.
 
 ### Lưu ý khi cấu hình EtherCAT và bảo vệ
@@ -2053,7 +2053,7 @@ Bảng mã lỗi ở trang PDF 91–92 được tiếp tục tại mục 10 bên
 
 
 # 10. Bảng mã lỗi – phần cuối
-*Trang PDF 91–93*
+*Trang PDF 90–92*
 
 ### Bảng 10-1. Lỗi No. 2 có thể reset – phần tiếp theo
 
@@ -2099,7 +2099,7 @@ Bảng mã lỗi ở trang PDF 91–92 được tiếp tục tại mục 10 bên
 | EE15.0 | Sai lệch chu kỳ đồng bộ EtherCAT quá lớn | No. 2 | Có | 0x0E15 | 0x0E150E15 |
 
 ### Trang cuối tài liệu
-*Trang PDF 93*
+*Trang PDF 92*
 
 Mã nhận dạng tài liệu ở trang cuối: **19011908B00**.
 
@@ -2111,7 +2111,8 @@ Mã nhận dạng tài liệu ở trang cuối: **19011908B00**.
 - Data Code: **19011908**
 - Revision: **B00 – 04/2023**
 - Tổng số trang PDF: **93**.
-- Phạm vi nội dung đã dịch: **1–93/93**.
+- Phạm vi nội dung văn bản đã dịch: **trang PDF 1–92/93**.
+- Trang PDF 93 không có văn bản trích xuất trong bản text; cần xem hình trang gốc để xác nhận có nội dung đồ họa hay chỉ là trang bìa cuối.
 - Các chương chính đã được dịch: lời nói đầu, an toàn, phân cấp lỗi và reset, mã cảnh báo, mã lỗi, danh sách cảnh báo và bảng mã lỗi.
 - Đây là **bản dịch theo từng trang đã đi hết tài liệu**, chưa được gọi là bản dịch đã kiểm định cuối cùng. Bước tiếp theo là đối chiếu lại toàn bộ bảng, ký hiệu, giá trị hex, trang gốc và các câu có dấu hiệu lỗi trong PDF.
 
@@ -2121,3 +2122,6 @@ Mã nhận dạng tài liệu ở trang cuối: **19011908B00**.
 3. EB03.1: câu giải pháp của bản gốc không rõ nghĩa.
 4. Các biểu tượng an toàn và một số bố cục bảng không được trích xuất thành văn bản; phải xem trực tiếp trang PDF trước khi hoàn tất kiểm định.
 5. Bảng mã lỗi No. 2/No. 3 cần đối chiếu từng mã và từng giá trị 603Fh/203Fh với hình PDF gốc.
+
+
+> **Đính chính đánh số trang sau rà soát:** Các phần Fault Codes từ mục 6 trở đi đã được đối chiếu lại theo số trang PDF vật lý. Các tham chiếu trước đó bị lệch +1 do vị trí dấu ngắt trang trong file text trích xuất; toàn bộ nhãn trang trong phần 6–10 đã được hiệu chỉnh về số trang PDF thực. Trang 93 không có text extraction, nên không tính là trang nội dung đã dịch.
