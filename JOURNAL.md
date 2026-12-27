@@ -183,3 +183,31 @@ Trong lúc kiểm tra các lần deploy sau khi cập nhật inventory, phát hi
 Commit sửa workflow: `0f3e2a69f7e8005516e8659f7825ee8a52cf1cf6`.
 
 Các lần chạy trước đó đã có trạng thái `cancelled`; sau khi sửa, phải chờ một lượt chạy mới hoàn tất và kiểm tra `conclusion: success` mới xác nhận deploy thành công. Không được suy ra website đã cập nhật chỉ từ việc commit đã lên GitHub.
+
+
+## 13. Đọc trực tiếp 21 PDF và chọn tài liệu pilot – 27/12/2026
+
+Đã triển khai bước trích xuất PDF thật trên GitHub Actions, thay vì chỉ dựa vào tên file/kích thước. Workflow cài Poppler, chạy `pdfinfo` và `pdftotext -layout` trên toàn bộ PDF trong `manuals/original/`, rồi tạo báo cáo `manuals/PDF-SOURCE-AUDIT.md` gồm số trang, metadata, mẫu trang đầu và mẫu mục lục.
+
+Kết quả kiểm tra:
+- Xác nhận lại có **21 PDF gốc**; workflow run #164 (`52063927649`) hoàn tất **success**.
+- Delta ASDA-A2 User Manual trong repo là **781 trang**; catalogue A2 riêng là 72 trang, không được nhầm catalogue với manual.
+- Delta ASDA-B2 User Manual trong repo có 353 trang nhưng trang đầu/metadata cho thấy được đóng gói bởi Artisan Technology Group; tạm coi là nguồn nghi vấn, chưa dùng làm bản gốc chuẩn.
+- Inovance SV660N Commissioning Guide trong repo là **407 trang**, không phải 192 trang như nguồn tham chiếu bên ngoài trước đó.
+- Inovance SV660N Troubleshooting Guide là **93 trang**, mục lục có fault level/display, fault reset, warning codes, fault codes, internal faults và fault table.
+- Panasonic MINAS A6 Operating Instructions trong repo là **681 trang**, không phải 560 trang như nguồn tham chiếu cũ.
+- Omron 1S EtherCAT User's Manual là 1.060 trang; Yaskawa Sigma-7S PDF là manual EtherCAT (CoE) cụ thể, không phải manual chung cho mọi biến thể.
+- Siemens G120C có dấu hiệu lỗi mã hóa ở phần text trích xuất trang đầu; phải xử lý trước khi dịch phần bị ảnh hưởng.
+- Không có cơ sở xác nhận các file Markdown hiện tại là bản dịch toàn văn; chúng vẫn được phân loại là ghi chú/hướng dẫn tra cứu hoặc diễn giải chọn lọc.
+
+Đã cập nhật `manuals/INVENTORY.md` để ghi kết quả trích xuất trực tiếp, phân loại đúng manual/catalogue/troubleshooting/commissioning và chỉ rõ các nguồn còn nghi vấn. Commit: `f2bd4f36b71c5a5a8c2748a9652c622c20442d0e`.
+
+### Quyết định pilot
+
+Chọn **Inovance SV660N Troubleshooting Guide (93 trang)** làm bản dịch pilot đầu tiên vì nội dung tập trung vào xử lý sự cố, phạm vi gọn hơn manual hàng trăm trang và có bảng mã lỗi rõ. File `INOVANCE-SV660N-VI.md` hiện chỉ khoảng 431 từ nên là ghi chú tóm tắt, không phải bản dịch.
+
+### Việc tiếp theo duy nhất
+
+Sửa workflow để trích xuất toàn văn riêng PDF SV660N Troubleshooting Guide thành artifact tạm (không commit toàn bộ text có bản quyền vào repo). Tải artifact về để dịch tuần tự theo trang/chương, đối chiếu từng mã lỗi và cảnh báo với PDF gốc. Chỉ sau khi pilot được kiểm tra mới mở rộng sang manual dài hơn.
+
+Tính năng mời cài PWA trên Android vẫn để sau giai đoạn tài liệu; chưa triển khai.
