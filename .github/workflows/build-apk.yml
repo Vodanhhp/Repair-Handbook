@@ -129,16 +129,64 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Configure Release signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for name in RELEASE_KEYSTORE_BASE64 RELEASE_STORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 --decode > android/app/repair-handbook-release.p12
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          gradle = Path("android/app/build.gradle")
+          source = gradle.read_text()
+          signing = """
+              signingConfigs {
+                  release {
+                      storeFile file("repair-handbook-release.p12")
+                      storePassword System.getenv("RELEASE_STORE_PASSWORD")
+                      keyAlias System.getenv("RELEASE_KEY_ALIAS")
+                      keyPassword System.getenv("RELEASE_KEY_PASSWORD")
+                  }
+              }
+          """
+          if "signingConfigs {" not in source:
+              source = re.sub(r"(android\\s*\\{)", r"\\1\\n" + signing, source, count=1)
+          else:
+              raise SystemExit("Unexpected existing signingConfigs; review Gradle file before changing it")
+          pattern = r"(buildTypes\\s*\\{\\s*release\\s*\\{)"
+          source, count = re.subn(pattern, r"\\1\\n            signingConfig signingConfigs.release", source, count=1)
+          if count != 1:
+              raise SystemExit("Could not attach release signing config")
+          gradle.write_text(source)
+          PY
+          rm -f android/app/repair-handbook-release.p12
+
+      - name: Build signed Release APK
+        env:
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
+          apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
 
-      - name: Upload installable APK
+      - name: Upload signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: Repair-Handbook-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Repair-Handbook-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
