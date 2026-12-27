@@ -218,6 +218,9 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { Capacitor } from 'https://esm.sh/@capacitor/core@7';
+import { App as CapacitorApp } from 'https://esm.sh/@capacitor/app@7';
+import { Browser } from 'https://esm.sh/@capacitor/browser@7';
 
 const REPAIR_SUPABASE_URL = 'https://dwugmvuzmsclqxqlsldz.supabase.co';
 const REPAIR_SUPABASE_KEY = 'sb_publishable_iDAzLmHQC4wOVBFWoelfwA_ERQgGjrJ';
@@ -450,20 +453,60 @@ loginButton.addEventListener('click', async () => {
   loginButton.disabled = true;
   statusLine.textContent = 'Đang chuyển đến Google...';
   localStorage.setItem(PENDING_KEY, '1');
-  const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-      redirectTo: 'https://repair.vieclamhp247.com/',
-      queryParams: { prompt: 'select_account' }
+  try {
+    const isNative = Capacitor.isNativePlatform();
+    const { data, error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: isNative
+          ? 'https://repair.vieclamhp247.com/auth-return.html'
+          : 'https://repair.vieclamhp247.com/',
+        queryParams: { prompt: 'select_account' },
+        skipBrowserRedirect: isNative
+      }
+    });
+    if (error) throw error;
+    if (isNative) {
+      if (!data?.url) throw new Error('Không nhận được địa chỉ đăng nhập Google.');
+      await Browser.open({ url: data.url });
     }
-  });
-  if (error) {
+  } catch (error) {
     localStorage.removeItem(PENDING_KEY);
-    statusLine.textContent = 'Không thể mở đăng nhập Google. Kiểm tra cấu hình Google OAuth và URL chuyển hướng trong Supabase.';
+    statusLine.textContent = 'Không thể mở đăng nhập Google: ' + (error?.message || 'Vui lòng thử lại.');
     loginButton.disabled = false;
     console.error(error);
   }
 });
+
+async function handleRepairNativeAuthUrl(rawUrl) {
+  try {
+    const incoming = new URL(rawUrl);
+    if (incoming.protocol !== 'com.vieclamhp247.repairhandbook:' ||
+        incoming.hostname !== 'auth' || incoming.pathname !== '/callback') return;
+    const params = new URLSearchParams(incoming.search);
+    const hashParams = new URLSearchParams(incoming.hash.replace(/^#/, ''));
+    const errorDescription = params.get('error_description') || hashParams.get('error_description');
+    if (errorDescription) throw new Error(errorDescription);
+    const code = params.get('code');
+    if (!code) throw new Error('Không nhận được mã xác thực từ Google.');
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) throw error;
+    await Browser.close().catch(() => {});
+    statusLine.textContent = 'Đã xác thực Google. Đang kiểm tra quyền truy cập...';
+  } catch (error) {
+    console.error('Repair native auth callback:', error);
+    statusLine.textContent = 'Không hoàn tất được đăng nhập: ' + (error?.message || 'Liên kết không hợp lệ.');
+    loginButton.disabled = false;
+    localStorage.removeItem(PENDING_KEY);
+    await Browser.close().catch(() => {});
+  }
+}
+if (Capacitor.isNativePlatform()) {
+  CapacitorApp.addListener('appUrlOpen', event => handleRepairNativeAuthUrl(event.url));
+  CapacitorApp.getLaunchUrl().then(launch => {
+    if (launch?.url) handleRepairNativeAuthUrl(launch.url);
+  }).catch(() => {});
+}
 
 supabase.auth.onAuthStateChange((event, session) => {
   if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
