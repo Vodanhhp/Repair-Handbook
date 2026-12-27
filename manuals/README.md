@@ -58,3 +58,5 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 
 - [Sổ tay chẩn đoán PLC bổ sung](./PLC-ADDITIONAL-PLATFORMS-VI.md): Rockwell Allen-Bradley, KEYENCE KV, Panasonic FP, ABB AC500, Beckhoff TwinCAT/EtherCAT và WAGO PFC/750. Đây là tài liệu tham khảo tổng hợp, không phải bản dịch manual OEM.
 - Danh mục web có thêm 6 hồ sơ; mỗi hồ sơ gồm hai tình huống khoanh vùng ban đầu. Tất cả pan ở trạng thái **Chưa kiểm chứng**; không có mã alarm hoặc ngưỡng đo OEM tự đặt.
+
+- [Pan điện PLC – nguồn, DI/DO và module](./PLC-ELECTRICAL-TROUBLESHOOTING-VI.md) – 9 tình huống tham khảo, đều chưa kiểm chứng.
