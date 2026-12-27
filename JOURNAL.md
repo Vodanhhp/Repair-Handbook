@@ -325,3 +325,29 @@ Tiếp tục dịch **trang PDF 61–75**, bắt đầu bằng phần tiếp the
 
 ### Bước kế tiếp
 Tiếp tục dịch **trang PDF 76–90**. Sau đó xử lý phần trang 91–93, đối chiếu mục lục và toàn bộ mã lỗi để hoàn thành bản dịch; chưa gắn nhãn toàn văn cho đến khi rà soát xong.
+
+
+## 19. Hoàn tất dịch theo trang SV660N đến hết PDF – 27/12/2026
+
+Đã dịch tiếp trang PDF 76–90 và hoàn thiện các bảng tổng hợp ở trang 91–93.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit trang 76–90: `2fbd2e1d06c5d9d27fc3a1efef2b4bb8e08f7391`
+- Commit bảng cuối và trạng thái 1–93/93: `6aa79addedfb635643120aa57a8874919844c649`
+- Bổ sung các lỗi EB01.4, EB03.0, EB03.1; nhóm EtherCAT EE08–EE16; bảng danh sách cảnh báo; bảng mã lỗi No.1 và No.2; các mã reset, error code 603Fh và auxiliary code 203Fh.
+- Phần bảng No.2 từ trang 91–92 đã được bổ sung. Trang 93 xác nhận mã tài liệu 19011908B00.
+- Các lỗi và chỗ mơ hồ trong nguồn tiếp tục được đánh dấu, gồm E400.0, EB03.1, E140.1/E140.2; không tự suy diễn cách sửa.
+- Bổ sung cảnh báo khi cấu hình EtherCAT, ESI/XML, PDO, SYNC, watchdog; không thay đổi cấu hình bảo vệ để che cảnh báo.
+
+### Cập nhật chỉ mục
+- `manuals/README.md`: ghi nhận đã dịch theo trang 1–93/93, đang chờ rà soát kỹ thuật cuối.
+- `manuals/INVENTORY.md`: cập nhật ước lượng 27.804 từ, trạng thái chờ rà soát.
+- Commit README: `5cf6f1dd1ebcd8768e28eb043dd5f5d3cebf4d9b`.
+- Commit inventory: `8b16f1a4d72daf12d5d48549e28a23bd97805148`.
+
+### Trạng thái thực tế
+Đã đi hết 93 trang theo bản text extraction, nhưng **chưa được gọi là bản dịch đã kiểm định**. Còn một lượt rà soát toàn văn với PDF gốc, đặc biệt các bảng mã lỗi/hex, biểu tượng an toàn và các câu nguồn không nhất quán.
+
+### Bước kế tiếp duy nhất
+Thực hiện rà soát chất lượng bản dịch từ đầu đến cuối bằng cách đối chiếu các phần dịch với PDF gốc; ưu tiên xác minh các điểm đã đánh dấu trước, sau đó kiểm tra bảng mã lỗi và các tham số/giá trị hex. Chưa chuyển sang dịch manual khác hoặc thêm họ thiết bị mới cho đến khi pilot này được kiểm định.
