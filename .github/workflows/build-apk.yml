@@ -31,14 +31,19 @@ jobs:
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/browser@7
 
-      - name: Prepare static website for Android
+      - name: Prepare lightweight Android shell
         run: |
-          mkdir -p www
-          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='android' --exclude='www' --exclude='README.md' --exclude='JOURNAL.md' ./ www/
+          mkdir -p www/icons
+          cat > www/index.html <<'EOF'
+          <!doctype html>
+          <html lang="vi">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+          <body style="margin:0;background:#171c22"></body>
+          </html>
+          EOF
+          cp icons/repair-handbook.svg www/icons/repair-handbook.svg
           test -s www/index.html
-          test -s www/auth-return.html
-          test -d www/manuals
-          test -d www/icons
+          test -s www/icons/repair-handbook.svg
 
       - name: Configure Capacitor
         run: |
@@ -56,7 +61,9 @@ jobs:
               }
             },
             "server": {
-              "androidScheme": "https"
+              "url": "https://repair.vieclamhp247.com/",
+              "androidScheme": "https",
+              "cleartext": false
             }
           }
           EOF
