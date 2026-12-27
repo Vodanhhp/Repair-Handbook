@@ -157,3 +157,64 @@
 - Cảm biến mức điện dung lắp ngoài ống cần thử nghiệm với đúng vật liệu ống và chất lỏng thực tế.
 - Pt100 và thermocouple không dùng chung wiring; phải xác định loại phần tử, số dây, cực tính và dây bù.
 - Tất cả pan của bốn profile mới là gợi ý tổng hợp, state hypothesis / **Chưa kiểm chứng**; không phải mã lỗi OEM.
+
+
+---
+
+## 10. Cảm biến lưu lượng Omron E8FC-25
+
+**Tài liệu hãng**
+- [E8FC official product page](https://industrial.omron.eu/en/products/e8fc-flow-sensors)
+- [E8FC-25 Instruction Manual – Omron Vietnam PDF](https://www.omron.com.vn/data_pdf/mnu/e8fc-25__series_inst-3129431-7f.pdf)
+- [Danh sách manual E8FC](https://www.omron.com.vn/products/family/3720/download/manual.html)
+
+**Thông tin có căn cứ:** E8FC-25 là NPN; E8FC-25D là PNP COM2; E8FC-25T là PNP COM3. Nguồn 15–30 VDC, tuyệt đối không cấp AC. Cỡ ống 3/8, 1/2, 3/4, 1 inch có rated flow lần lượt 0.6–14; 1–30; 1.5–60; 2–100 L/min. Chất lỏng phải không ăn mòn vật liệu tiếp xúc; ví dụ nước hoặc chất lỏng có độ dẫn điện tương đương nước. Áp suất cho phép ghi trong manual 10 MPa. OUT1/OUT2: tối đa 30 VDC, 100 mA; analog 4–20 mA với tải tối đa 350 Ω. M12 4 chân: pin 1 +V, pin 3 0V, pin 4 Q/CQ; pin 2 đổi chức năng theo mode. IP67; nhiệt độ chất lỏng 0–85°C.
+
+### Pan bệnh – có mã OEM trong manual và pan tổng hợp
+1. **Không sáng màn hình:** kiểm tra dây/connector và nguồn; kiểm tra eco display mode.
+2. **Err ↔ oUL:** manual xác định tải output bị ngắn mạch; kiểm tra dây/tải rồi mới cấp lại.
+3. **Err ↔ dAL:** manual xác định lỗi vùng nhớ; ghi lại cấu hình trước khi initialize.
+4. **Err ↔ 545x:** manual mô tả lỗi nội bộ; kiểm tra wiring, nguồn và đúng specification; thực hiện power cycle theo manual.
+5. **Err ↔ tUnE:** tuning thất bại; kiểm tra điều kiện tuning và các điều kiện loại trừ trong mục tuning của manual.
+6. **Flow bằng 0/thấp:** kiểm tra ống đầy, bọt khí, tắc nghẽn, cỡ ống, rated flow, zero-cut và response time.
+
+**An toàn:** không cấp AC; không dùng với chất lỏng ăn mòn/cháy nổ hoặc có tạp chất; dừng dòng, xả áp trước khi tháo. Không kết nối pin 2 với IO-Link master khi đang ở analog current output mode.
+
+## 11. Công tắc lưu lượng nước SMC PF3W
+
+**Tài liệu hãng**
+- [SMC PF3W Web Catalogue](https://www.smcworld.com/webcatalog/en-vn/series/PF3W1-E)
+- [SMC PF3W Catalogue PDF](https://www.smcworld.com/catalog/en/switch_sensor/PF3W1-E/6-8-p0329-0357-pf3w_en/data/6-8-p0329-0357-pf3w_en.pdf)
+
+**Thông tin có căn cứ:** phương pháp đo Karman vortex. Các model tích hợp: PF3W704 0.5–4; PF3W720 2–16; PF3W740 5–40; PF3W711 10–100; PF3W721 50–250 L/min. Với cấu hình PF3W7 nêu trong catalogue: nước/dung dịch ethylene glycol nước có độ nhớt ≤3 mPa·s; nhiệt độ chất lỏng 0–90°C. Nguồn 12–24 VDC ±10% ở chế độ switch; bản IO-Link cần 18–30 VDC. NPN/PNP open collector tùy mã, tải tối đa 80 mA, điện áp áp dụng tối đa 30 V (NPN). IP65. Độ chính xác ±3% FS và repeatability ±2% FS theo điều kiện catalogue.
+
+**Vòng đời:** SMC thông báo PF3W dự kiến ngừng sản xuất vào cuối tháng 09/2027; cần cân nhắc PF3W-Z khi thiết kế mới và xác nhận thay thế theo mã đầy đủ.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Hiển thị 0/thấp:** đối chiếu rated range, model, đầy ống, bọt khí, lọc tắc, hướng dòng và đoạn ống thẳng.
+2. **Có hiển thị nhưng PLC không nhận:** phân biệt switch, analog 1–5V/4–20mA và IO-Link; kiểm tra nguồn, output, common, threshold và NPN/PNP.
+3. **Giá trị dao động/sai:** kiểm tra độ nhớt, loại môi chất, bọt khí, rung, xung dòng và lắp đặt.
+
+**An toàn:** không áp dụng cho hóa chất nếu chưa kiểm tra tương thích vật liệu ướt. Rated range khác display/set range; không đặt ngưỡng bảo vệ ngoài rated range.
+
+## 12. Công tắc áp suất cơ SMC IS10
+
+**Tài liệu hãng**
+- [SMC IS10 Web Catalogue](https://www.smcworld.com/webcatalog/en-ph/switches-sensors-controllers/mechanical-pressure-switches/IS10-E/)
+- [SMC IS10 Catalogue PDF](https://ca01.smcworld.com/catalog/BEST-5-6-en/pdf/6-p0917-0919-is10_en.pdf)
+
+**Thông tin có căn cứ:** IS10-01 dùng khí/khí trơ; áp suất vận hành tối đa 0.7 MPa, proof pressure 1.0 MPa; dải đặt 0.1–0.4 MPa, option 0.1–0.6 MPa. Tiếp điểm reed 1a (NO), tải tối đa AC 2 VA / DC 2 W; điện áp tới 100 VAC/DC, dòng tối đa phụ thuộc điện áp (50 mA ở ≤24V, 40 mA tại 48V, 20 mA tại 100V). Hysteresis cố định ≤0.08 MPa; repeatability ±0.05 MPa; IP40; nhiệt độ -5 đến 60°C, không đóng băng.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Áp suất đạt nhưng switch không đóng:** kiểm tra ngưỡng ON/OFF, áp kế, đường lấy áp, reed contact và dây.
+2. **Tiếp điểm đóng/ngắt liên tục:** kiểm tra dao động áp suất, hysteresis, rung cơ khí và terminal.
+3. **Tiếp điểm đo được nhưng PLC không nhận:** kiểm tra dòng wetting/input current, common, rating tải tiếp điểm và dây 2 lõi; cân nhắc relay interface đúng tải.
+
+**An toàn:** IS10 là tiếp điểm thụ động, không phải NPN/PNP hoặc analog. Không vượt áp suất vận hành 0.7 MPa; không tăng tải tiếp điểm vượt rating. Cô lập điện và xả khí trước tháo.
+
+## Quy tắc bổ sung cho lưu lượng và công tắc áp suất
+
+- Luôn đối chiếu rated flow range, không dùng display range để suy ra vùng đảm bảo độ chính xác.
+- Phân biệt NPN, PNP, relay/reed contact, analog và IO-Link trước khi nối PLC.
+- Kiểm tra pinout theo đúng mã model và mode; đặc biệt pin 2 của E8FC có chức năng thay đổi.
+- Pan tổng hợp được gắn **Chưa kiểm chứng**; chỉ các mã lỗi E8FC ghi rõ là mã OEM trích manual. Không gán mã lỗi hãng cho PF3W hoặc IS10.
