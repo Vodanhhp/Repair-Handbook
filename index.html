@@ -188,6 +188,24 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 .admin-history{font-size:12.5px;color:var(--m);padding:8px 0;border-bottom:1px solid #485563}
 .admin-history:last-child{border-bottom:0}
 
+
+/* ---------- FEEDBACK FORM ---------- */
+.feedback-modal[hidden]{display:none}
+.feedback-modal{position:fixed;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;padding:16px;background:#080d12d9;backdrop-filter:blur(5px)}
+.feedback-dialog{width:min(100%,560px);max-height:min(92vh,820px);overflow:auto;padding:18px;background:linear-gradient(150deg,#2b3540,#1d252e);border:1px solid #667583;border-radius:16px;box-shadow:0 24px 80px #000a}
+.feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.feedback-head h2{font-size:19px;margin:0 0 5px}
+.feedback-head p{font-size:12.5px;color:var(--m);margin:0}
+.feedback-close{width:36px;height:36px;border:1px solid #52606d;border-radius:9px;background:#303b46;color:#fff;font-size:20px}
+.feedback-field{display:grid;gap:6px;margin:12px 0}
+.feedback-field label{font-size:13px;font-weight:650;color:#dce5ec}
+.feedback-field input,.feedback-field select,.feedback-field textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #586876;border-radius:9px;background:#151e27;color:#f2f6f9;font:inherit;font-size:14px}
+.feedback-field textarea{min-height:130px;resize:vertical;line-height:1.5}
+.feedback-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.feedback-status{min-height:20px;margin:8px 0 0;color:#b9d7c5;font-size:13px}
+.feedback-submit{min-height:42px;padding:9px 16px;border:1px solid #b9c6d0;border-radius:9px;background:linear-gradient(180deg,#d7e0e7,#9aa8b5);color:#1c252d;font-weight:750}
+.feedback-submit:disabled{opacity:.6;cursor:wait}
+
 </style>
 </head>
 <body>
@@ -3017,12 +3035,52 @@ function renderDatasheet(owner,d,scope){
   (d.source?'<p class="muted" style="font-size:13px">Căn cứ: '+esc(d.source)+'</p>':'');
 }
 
-/* ---------- GIỚI THIỆU ---------- */
+/* ---------- GIỚI THIỆU & GỬI PHẢN HỒI ---------- */
 function renderAbout(){
  topbar('Giới thiệu','#/');
- app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="hero"><div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1></div>'+
+ app.innerHTML='<div class="hero"><div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1></div>'+
   '<div class="panel"><h2>REPAIR HANDBOOK</h2><p class="muted" style="margin:8px 0 0">Sổ tay tra cứu kỹ thuật, module, linh kiện và hỗ trợ chẩn đoán sửa chữa máy móc. Nội dung được xây dựng từ tài liệu kỹ thuật, dữ liệu linh kiện và kinh nghiệm kiểm tra thực tế; các tình huống chưa xác nhận sẽ được ghi rõ là gợi ý tham khảo.</p></div>'+
-  '<div class="panel"><h3>Thông tin liên hệ</h3><p>Điện thoại: <a href="tel:0912500396">0912500396</a></p><p style="margin:0">Email: <a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></p></div>';
+  '<div class="panel"><h3>Thông tin liên hệ</h3><p>Điện thoại: <a href="tel:0912500396">0912500396</a></p><p style="margin:0">Email: <a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></p></div>'+
+  '<div class="panel"><h3>Đóng góp ý kiến</h3><p class="muted">Bạn có thể báo lỗi, đề xuất tính năng hoặc yêu cầu bổ sung tài liệu cho sổ tay.</p><div class="act"><button class="btn primary" id="openFeedback" type="button">✉ Gửi phản hồi</button></div></div>'+
+  '<div class="feedback-modal" id="feedbackModal" hidden><section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">'+
+  '<div class="feedback-head"><div><h2 id="feedbackTitle">Gửi phản hồi</h2><p>Ý kiến của bạn sẽ được gửi trực tiếp đến ban quản trị Repair Handbook.</p></div><button class="feedback-close" id="closeFeedback" type="button" aria-label="Đóng">×</button></div>'+
+  '<form id="feedbackForm"><div class="feedback-field"><label for="feedbackName">Họ tên (không bắt buộc)</label><input id="feedbackName" name="name" maxlength="100" autocomplete="name" placeholder="Tên của bạn"></div>'+
+  '<div class="feedback-field"><label for="feedbackEmail">Email liên hệ (không bắt buộc)</label><input id="feedbackEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Để chúng tôi phản hồi bạn"></div>'+
+  '<div class="feedback-field"><label for="feedbackCategory">Loại phản hồi</label><select id="feedbackCategory" name="category"><option value="Báo lỗi">Báo lỗi</option><option value="Đề xuất tính năng">Đề xuất tính năng</option><option value="Yêu cầu bổ sung tài liệu">Yêu cầu bổ sung tài liệu</option><option value="Ý kiến khác">Ý kiến khác</option></select></div>'+
+  '<div class="feedback-field"><label for="feedbackMessage">Nội dung phản hồi *</label><textarea id="feedbackMessage" name="message" minlength="5" maxlength="5000" required placeholder="Mô tả chi tiết vấn đề hoặc đề xuất của bạn..."></textarea></div>'+
+  '<p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p><div class="feedback-actions"><button class="btn" id="cancelFeedback" type="button">Hủy</button><button class="feedback-submit" id="submitFeedback" type="submit">Gửi phản hồi</button></div></form></section></div>';
+ const modal=$('#feedbackModal'),form=$('#feedbackForm'),status=$('#feedbackStatus'),submit=$('#submitFeedback');
+ const close=()=>{modal.hidden=true};
+ $('#openFeedback').addEventListener('click',()=>{modal.hidden=false;$('#feedbackMessage').focus()});
+ $('#closeFeedback').addEventListener('click',close);
+ $('#cancelFeedback').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close()});
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=new FormData(form);
+  const message=String(data.get('message')||'').trim();
+  if(message.length<5){status.textContent='Vui lòng nhập nội dung cụ thể (ít nhất 5 ký tự).';return}
+  submit.disabled=true;submit.textContent='Đang gửi…';status.textContent='Đang gửi phản hồi…';
+  try{
+   const {data:result,error}=await supabase.functions.invoke('repair-feedback',{body:{
+    name:String(data.get('name')||'').trim(),
+    email:String(data.get('email')||'').trim(),
+    category:String(data.get('category')||'Ý kiến khác'),
+    message,
+    page:location.href
+   }});
+   if(error)throw error;
+   if(!result||result.ok!==true)throw new Error(result?.error||'Máy chủ chưa xác nhận gửi thành công.');
+   status.textContent='Đã gửi phản hồi thành công. Cảm ơn bạn!';
+   form.reset();
+   window.setTimeout(close,1800);
+  }catch(err){
+   console.error('Repair feedback error:',err);
+   status.textContent='Chưa gửi được. Vui lòng thử lại sau ít phút.';
+  }finally{
+   submit.disabled=false;submit.textContent='Gửi phản hồi';
+  }
+ });
 }
 
 /* ---------- ROUTER ---------- */
