@@ -1,5 +1,5 @@
 # Kiểm kê tài liệu gốc và tài liệu tiếng Việt
-*Cập nhật: 27/12/2026 — kiểm kê cấu trúc repo, chưa đối chiếu nội dung từng trang PDF.*
+*Cập nhật: 27/12/2026 — kiểm kê cấu trúc repo; ghép theo tên file/model mới ở mức sơ bộ, chưa xác minh metadata và nội dung từng trang PDF.*
 
 ## Kết quả đếm từ GitHub
 
@@ -8,7 +8,7 @@
 - Kích thước file Markdown chỉ dùng để nhận diện sơ bộ, không chứng minh mức độ dịch.
 - Số trang, revision chính xác và nội dung bên trong PDF **chưa được xác minh trong lượt kiểm kê cấu trúc này**.
 
-## A. Danh sách 20 PDF gốc
+## A. Danh sách 21 PDF gốc
 
 | # | File PDF | Nhận diện sơ bộ | File Markdown liên quan | Đánh giá ghép ban đầu |
 |---:|---|---|---|---|
@@ -83,4 +83,14 @@ Các file dưới đây chưa có PDF cùng model/series rõ ràng trong danh s�
 
 ## E. Trạng thái hiện tại
 
-**Hoàn thành kiểm kê cấu trúc tên file; chưa hoàn thành kiểm kê nội dung PDF.** Không được dùng bảng này để tuyên bố có bản dịch toàn văn.
+**Hoàn thành kiểm kê cấu trúc tên file; chưa hoàn thành kiểm kê metadata và nội dung PDF.** Bảng ghép chỉ dựa trên tên file/model, không chứng minh bản Markdown đã được dịch từ PDF đó. Không được dùng bảng này để tuyên bố có bản dịch toàn văn.
+
+### Metadata còn phải xác minh cho từng PDF
+
+- Tiêu đề thực tế trong trang bìa và trang thông tin tài liệu.
+- Số trang PDF.
+- Mã tài liệu, revision/version và ngày phát hành ghi bên trong PDF.
+- Phạm vi model/biến thể được hỗ trợ.
+- Mục lục, nhóm cảnh báo, bảng mã lỗi và các chương sửa chữa/bảo trì.
+
+Không điền số trang, revision hoặc ngày phát hành chỉ dựa trên tên file nếu chưa đọc được PDF. Catalogue, commissioning guide, operating instructions và troubleshooting guide phải giữ đúng phân loại riêng.
