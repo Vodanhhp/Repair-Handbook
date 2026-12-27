@@ -126,3 +126,32 @@ Chu kỳ thay thế, chênh áp giới hạn, nhiệt độ trip và loại dầ
 - Fusheng – [Official website](https://www.fusheng.com/).
 
 **Lưu ý:** Trang sản phẩm không thay thế manual bảo trì. Khi có máy cụ thể, cần lấy đúng manual, wiring diagram, parts list và alarm list theo model/serial trước khi bổ sung mã lỗi hoặc thông số định lượng.
+
+
+## 9. Bổ sung nhóm hãng và công nghệ thường gặp
+
+### 9.1 Trục vít ngâm dầu
+
+- **Kaeser CSD / ASD / ASK / BSD:** chú ý đúng thế hệ SIGMA CONTROL, cấu hình truyền động và hệ thống giải nhiệt. [Kaeser CSD Series](https://us.kaeser.com/products-and-solutions/rotary-screw-compressors/csd-series.aspx).
+- **Sullair LS / ES:** có các cấu hình điều khiển công suất khác nhau; phải phân biệt cảnh báo controller và trip của drive. [Sullair LS Series](https://www.sullair.com/en/products/ls-series-industrial-compressors).
+- **ELGi EG / EN:** dòng trục vít ngâm dầu; xác định model, công suất và bộ điều khiển. [ELGi tại Việt Nam](https://www.elgi.com/vn/elgi-rotary-screw-air-compressors/).
+
+### 9.2 Trục vít không dầu
+
+- ELGi có các dòng OF/AB được giới thiệu là giải pháp không dầu; phải xác minh đúng cấu hình và tiêu chuẩn chất lượng khí yêu cầu. Không áp dụng quy trình dầu/separator của máy ngâm dầu cho buồng nén không dầu. [ELGi rotary screw compressors](https://www.elgi.com/eu/rotary-screw-compressors/).
+
+### 9.3 Piston công nghiệp
+
+- **Quincy QR / QT:** dòng máy piston một cấp/hai cấp; cần tra đúng model và chế độ làm việc. [Quincy reciprocating piston compressors](https://www.quincycompressor.com/products/reciprocating-piston/).
+- Với máy piston Puma, Fusheng hoặc các thương hiệu khác, chỉ dùng chung nguyên lý để khoanh vùng; cấu tạo van, dầu, áp suất và duty cycle phải theo manual riêng.
+
+## 10. Pan bổ sung cho nhóm piston và máy không dầu
+
+### Máy piston chạy nhưng không lên áp
+Kiểm tra lọc hút, van hút/xả dạng lá, xéc-măng, xi lanh, rò rỉ và van một chiều bình. Xả hết áp trước khi tháo đầu nén hoặc van; không hàn sửa bình chịu áp.
+
+### Đầu nén piston quá nóng
+Kiểm tra cánh tản nhiệt, quạt bánh đà, dây đai, bôi trơn, van xả và chu kỳ làm việc. Không mặc định máy piston được phép chạy liên tục; kiểm tra duty cycle trong manual.
+
+### Máy trục vít không dầu báo nhiệt độ/chất lượng khí
+Phân biệt cảnh báo máy nén với sự cố bộ lọc, máy sấy và hệ thống xử lý khí sau máy. Chất lượng khí phải được đo/đánh giá theo tiêu chuẩn yêu cầu; không kết luận đạt chuẩn chỉ dựa vào nhãn “oil-free”.
