@@ -289,3 +289,72 @@ LS-7 là dòng công tắc phao đơn điểm lắp bên hông bồn, có nhiề
 - Phao mức: xác định NO/NC theo hướng lắp; contact rating và specific gravity phải tra đúng part number.
 - Flow khí: xác định loại khí, rated range, pressure range và reference condition; không so sánh hai lưu lượng kế khi điều kiện chuẩn hóa khác nhau.
 - Các pan trong 3 nhóm mới là **Chưa kiểm chứng**; không gán mã alarm OEM khi catalogue/manual không công bố.
+
+
+## 16. Cảm biến áp suất khí nén SMC ISE20A
+
+**Tài liệu hãng**
+- [SMC ZSE20A(F)/ISE20A Series Catalogue](https://static.smc.eu/pdf/ZSE20-ISE20_EU.pdf)
+- [SMC ISE20A official product page](https://www.smc.eu/en-eu/products/ise20a-high-precision-digital-pressure-switch-3-screen-display-ip40~159789~cfg)
+- [SMC ISE20A Operation Manual](https://www.smcworld.com/upfiles/manual/en-jp/files/PSxx-OMU0003.pdf)
+
+**Thông số đúng series ISE20A**
+- Môi chất: air, non-corrosive gas, non-flammable gas.
+- Rated pressure: -0.100 đến 1.000 MPa; display/set range -0.105 đến 1.050 MPa.
+- Nguồn 12–24 VDC ±10%, tiêu thụ tối đa 35 mA.
+- Hai switch output NPN hoặc PNP tùy suffix, kèm analog voltage/current tùy mã.
+- Response time tối đa 1.5 ms; repeatability ±0.2% F.S.
+- IP40; withstand pressure 1.5 MPa chỉ là giới hạn chịu áp, không phải áp suất vận hành.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Màn hình 0 hoặc không đổi:** kiểm tra nguồn, đường lấy áp, fitting, range và áp kế đối chiếu.
+2. **Có hiển thị nhưng PLC không nhận:** xác định NPN/PNP, common, switch output hay analog theo suffix; kiểm tra input PLC.
+3. **PV trên PLC lệch:** kiểm tra loại analog 1–5V/4–20mA theo mã, scaling, tải và nhiễu dây.
+
+**An toàn:** xả áp trước khi tháo. Không nhầm ISE20A (positive pressure) với ZSE20A (vacuum) hoặc ZSE20AF (compound). IP40 không chống nước/bụi.
+
+## 17. Cảm biến từ xi lanh khí nén SMC D-M9
+
+**Tài liệu hãng**
+- [SMC D-M9#A# Instruction Manual D-#S-TF2Z259EN](https://cdn.smcworld.com/upfiles/etc/international/imm/D-xS-TF2Z259.pdf)
+- [SMC cylinder catalogue – ví dụ tương thích auto switch](https://www.smcworld.com/catalog/Clean-en/mpv/cat02-23-ac-cqs_en/data/cat02-23-ac-cqs_en.pdf)
+
+**Phân biệt mã**
+- D-M9N: NPN, 3 dây.
+- D-M9P: PNP, 3 dây.
+- D-M9B: loại 2 dây.
+- Bản 3 dây: nguồn 4.5–28 VDC, dòng tiêu thụ tối đa 10 mA, tải tối đa 40 mA.
+- Bản 2 dây: tải 10–28 VDC, 2.5–40 mA; leakage tối đa 0.8 mA theo manual.
+- 3-wire leakage tối đa 100 µA tại 24 VDC; thời gian đáp ứng tối đa 1 ms.
+- IP67, nhiệt độ môi trường -10 đến 60°C.
+- Phải dùng xi lanh có nam châm, bracket tương thích và đặt sensor trong tâm vùng tác động. Manual cảnh báo nhiễu từ khi actuator đặt gần, dây bị gập/kéo căng và nguy cơ hỏng khi short-circuit.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Xi lanh chạy hết hành trình nhưng PLC không nhận:** kiểm tra nam châm piston, bracket, vị trí sensor và LED.
+2. **LED sáng nhưng PLC không đổi trạng thái:** phân biệt NPN/PNP/2-wire, kiểm tra common, leakage, voltage drop và input current.
+3. **Tín hiệu chập chờn khi chạy nhanh:** kiểm tra vị trí sensor ở mép vùng ON/OFF, thời gian ON, rung và tuyến dây.
+
+**An toàn:** D-M9 không có short-circuit protection tích hợp; tuyệt đối không chập thử output. Không tự tăng delay PLC nếu ảnh hưởng liên động an toàn.
+
+## 18. Bộ chuyển đổi Pt100 sang 4–20 mA Phoenix Contact MINI MCR-SL-PT100-UI-NC
+
+**Tài liệu hãng**
+- [Phoenix Contact official product page – item 2864273](https://www.phoenixcontact.com/en-us/products/temperature-transmitter-mini-mcr-sl-pt100-ui-nc-2864273)
+- [Phoenix Contact official technical data PDF](https://www.phoenixcontact.com/en-us/products/temperature-transmitter-mini-mcr-sl-pt100-ui-nc-2864273?type=pdf)
+
+**Thông số đúng mã 2864273**
+- Đầu vào Pt100 theo IEC 60751; đấu 2-, 3- hoặc 4-wire.
+- Dải Pt100 cấu hình -150 đến 850°C; span tối thiểu 50 K.
+- Nguồn riêng 24 VDC danh định, dải 19.2–30 VDC; đây không phải module loop-powered.
+- Output cấu hình bằng DIP switch: 0–20 mA, 4–20 mA, 20–0 mA, 20–4 mA hoặc các dải voltage.
+- Tải current output dưới 500 Ω tại 20 mA; dòng output tối đa 23 mA.
+- Điện trở dây tối đa 10 Ω mỗi dây; dòng đo Pt100 1 mA.
+- Cách ly 3 chiều; response time dưới 160 ms; IP20; nhiệt độ vận hành -20 đến 65°C.
+- Mã NC là chưa cấu hình sẵn: phải đặt DIP switch cho kiểu dây, dải nhiệt, output và đánh giá lỗi sensor.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Không có dòng 4–20 mA:** kiểm tra nguồn riêng 19.2–30 VDC, loop, Pt100 đứt/chập và cấu hình lỗi.
+2. **Nhiệt độ sai hoặc dao động:** kiểm tra Pt100 IEC 60751, kiểu 2/3/4-wire, điện trở dây và dải cấu hình.
+3. **PLC đọc sai dù loop có dòng:** kiểm tra DIP output 4–20 mA, temperature span, AI range và tải dưới 500 Ω.
+
+**An toàn:** cô lập nguồn trước khi tháo dây; không đo điện trở Pt100 khi module đang cấp dòng đo. Không megger qua module hoặc đầu dò đang nối điện tử. IP20 chỉ dùng trong tủ điện phù hợp.
