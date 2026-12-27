@@ -62,13 +62,11 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - [Pan điện PLC – nguồn, DI/DO và module](./PLC-ELECTRICAL-TROUBLESHOOTING-VI.md) – 9 tình huống tham khảo, đều chưa kiểm chứng.
 
 
-<<<<<<< HEAD
 ## Pan điện Servo
 
 - [Sổ tay pan điện Servo](./SERVO-ELECTRICAL-TROUBLESHOOTING-VI.md): tài liệu hướng dẫn hiện trường tổng hợp cho servo drive, **không phải bản dịch toàn văn manual OEM**.
 - Gồm 15 tình huống pan điện theo triệu chứng: nguồn AC/điều khiển, cáp U/V/W, encoder/feedback, tái sinh, nối đất/shield, xung lệnh, I/O, contactor, quá nhiệt, cách điện, EMC và terminal.
 - Tất cả pan ở trạng thái **Chưa kiểm chứng**; không tự tạo mã lỗi OEM, ngưỡng đo, pinout hay tham số. Cần manual đúng model/revision và hồ sơ sửa chữa thực tế để nâng trạng thái.
-=======
 ## Bộ điều khiển nhiệt độ và cảm biến công nghiệp
 
 - [Tra cứu bộ điều khiển nhiệt độ và cảm biến công nghiệp](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md): Omron E5CC, Omron E3Z, Omron E2E, KEYENCE PZ-G và Panasonic CX-400.
@@ -78,9 +76,7 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Bổ sung 4 hồ sơ: Panasonic DP-100 (áp suất), Omron E2K-L (mức chất lỏng), Omron E52 (Pt100/thermocouple) và Omron E8F2 (áp suất, đã discontinued – chỉ tham khảo bảo trì). Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Thêm 12 pan tổng hợp, tất cả chưa kiểm chứng.
 
 - Bổ sung 3 profile linh kiện: Omron E8FC-25 (cảm biến lưu lượng), SMC PF3W (công tắc lưu lượng nước), SMC IS10 (công tắc áp suất cơ). Thêm 12 pan bệnh; riêng E8FC có mã OEM Err/oUL, Err/dAL, Err/545x, Err/tUnE tham chiếu manual. Xem [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
->>>>>>> bea32fa2639db2eab3694ab9b1e3807e5248f702
 
-<<<<<<< HEAD
 
 ## Pan điện Biến tần (VFD)
 
@@ -88,6 +84,4 @@ Mở thư mục [manuals/original](./original/) để xem các PDF đã được
 - Gồm 18 tình huống pan điện theo triệu chứng: quá dòng/quá áp/thấp áp, cham dat, quá tải motor/bien tan, quá nhiệt, mat pha dau vao/dau ra, dien tro ham, cable qua dai, ngan mach, PID, EEPROM, phat hien dong, quat, truyen thong, terminal/contactor.
 - Mã lỗi tham khao tu manual: Delta MS300, Fuji FRENIC-Mini C2, Mitsubishi FR-D700, LS iG5A, Schneider ATV320, INVT GD10/20/200A/27/350.
 - Tat ca pan o trang thai **Chua kiem chung**; khong tu tao ma loi OEM, nguong do, pinout hay tham so.
-=======
 - Bổ sung 3 profile: Danfoss MBS 3000/3050 (áp suất thủy lực), Gems LS-7 (công tắc mức phao) và SMC PFMB7 (lưu lượng khí nén). Thêm 9 pan tham khảo, tất cả chưa kiểm chứng. Chi tiết trong [tài liệu linh kiện](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
->>>>>>> 227929b08427ea3c513030cb32e68942491cce47
