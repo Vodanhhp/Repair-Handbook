@@ -55,8 +55,11 @@ p{margin:0 0 10px}
 .muted{color:var(--m)}
 .meta{display:block;color:var(--m);font-size:12.5px}
 .lead{color:var(--m);margin:0 0 22px}
-.back{display:inline-block;margin-bottom:14px;font-size:13.5px;color:var(--m)}
-.back:hover{color:#fff}
+.back{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin:0 0 18px;padding:11px 17px;border:1px solid #718091;border-radius:10px;background:linear-gradient(180deg,#3b4855,#2b3540);color:#f2f6f9;font-size:15px;font-weight:750;line-height:1.25;box-shadow:0 3px 9px #0003;transition:background .16s,border-color .16s,transform .16s}
+.back:hover{color:#fff;background:linear-gradient(180deg,#4a5968,#35414d);border-color:#c0cbd5;transform:translateY(-1px)}
+.back:active{transform:translateY(0) scale(.98)}
+.back:focus-visible{outline:3px solid #c0cbd5;outline-offset:3px}
+@media(max-width:760px){.back{min-height:50px;padding:12px 17px;font-size:15.5px;margin-bottom:18px}}
 .card{display:block;background:linear-gradient(145deg,#2a333d,#202831);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--t);box-shadow:inset 0 1px #ffffff0b,0 5px 14px #0002}
 a.card:hover{border-color:#aab8c5;transform:translateY(-1px)}
 .grid{display:grid;gap:13px}
