@@ -476,3 +476,5 @@ Mỗi hồ sơ có các pan khởi động/điều khiển, nhiệt độ, áp s
 **Phân loại kỹ thuật:** các pan mới đều ở trạng thái hypothesis / **Chưa kiểm chứng**. Tài liệu hãng được liên kết hiện là trang sản phẩm chính thức để nhận diện series, chưa phải manual bảo trì đầy đủ. Không tạo mã alarm hoặc trị số cài đặt khi chưa có tài liệu đúng model/serial.
 
 **Quy mô danh mục:** 9 hồ sơ thiết bị máy nén khí trong web; bao gồm các dòng trục vít ngâm dầu, trục vít có nhóm không dầu và piston. Chưa bổ sung hồ sơ ly tâm riêng vì cần manual về surge/anti-surge, rung và hệ thống điều khiển chuyên biệt.
+
+Ghi chú triển khai: các thay đổi danh mục máy nén khí trong đợt này đã được gom hoàn tất ở commit nội dung; chờ workflow Pages chạy trên commit cuối cùng.
