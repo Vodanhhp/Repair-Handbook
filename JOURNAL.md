@@ -552,7 +552,7 @@ Bổ sung 3 profile có tài liệu hãng:
 - SMC PF3W: công tắc lưu lượng nước Karman vortex; đã ghi rated flow riêng từng model, điều kiện chất lỏng và nguồn/output. SMC nêu PF3W dự kiến discontinued cuối tháng 09/2027; lưu ý hướng PF3W-Z cho thiết kế mới.
 - SMC IS10: công tắc áp suất cơ reed contact 1a, 0.1–0.4 MPa (option 0.1–0.6 MPa), không phải NPN/PNP hay analog; đã ghi giới hạn tải tiếp điểm và áp suất vận hành.
 
-Bổ sung 10 pan bệnh (4 E8FC, 3 PF3W, 3 IS10), trong đó E8FC có mã OEM lấy trực tiếp từ Instruction Manual; pan PF3W/IS10 là suy luận kỹ thuật, không gán alarm code hãng. Tất cả đều ở trạng thái hypothesis / Chưa kiểm chứng.
+Bổ sung 12 pan bệnh (6 E8FC, 3 PF3W, 3 IS10), trong đó E8FC có mã OEM lấy trực tiếp từ Instruction Manual; pan PF3W/IS10 là suy luận kỹ thuật, không gán alarm code hãng. Tất cả đều ở trạng thái hypothesis / Chưa kiểm chứng.
 
 Nguồn: Omron E8FC-25 Instruction Manual 3129431-7F và trang sản phẩm; SMC PF3W catalogue/Web Catalogue; SMC IS10 catalogue/Web Catalogue. Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL.
 
