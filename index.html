@@ -314,7 +314,7 @@ loginButton.addEventListener('click', async () => {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: window.location.origin + window.location.pathname,
+      redirectTo: 'https://repair.vieclamhp247.com/',
       queryParams: { prompt: 'select_account' }
     }
   });
