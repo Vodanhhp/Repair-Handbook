@@ -1,0 +1,137 @@
+name: Build Repair Handbook Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Capacitor 7
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/browser@7
+
+      - name: Prepare static website for Android
+        run: |
+          mkdir -p www
+          rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='android' --exclude='www' --exclude='README.md' --exclude='JOURNAL.md' ./ www/
+          test -s www/index.html
+          test -s www/auth-return.html
+          test -d www/manuals
+          test -d www/icons
+
+      - name: Configure Capacitor
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.vieclamhp247.repairhandbook",
+            "appName": "Repair Handbook",
+            "webDir": "www",
+            "backgroundColor": "#171c22",
+            "plugins": {
+              "SplashScreen": {
+                "launchAutoHide": true,
+                "backgroundColor": "#171c22",
+                "showSpinner": false
+              }
+            },
+            "server": {
+              "androidScheme": "https"
+            }
+          }
+          EOF
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Configure native Google OAuth callback
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("AndroidManifest.xml has no application element")
+          activity = next((a for a in app.findall("activity") if a.get(android + "name", "").endswith("MainActivity")), None)
+          if activity is None:
+              raise SystemExit("Could not find MainActivity")
+          activity.set(android + "launchMode", "singleTask")
+          intent = ET.SubElement(activity, "intent-filter")
+          ET.SubElement(intent, "action", {android + "name": "android.intent.action.VIEW"})
+          ET.SubElement(intent, "category", {android + "name": "android.intent.category.DEFAULT"})
+          ET.SubElement(intent, "category", {android + "name": "android.intent.category.BROWSABLE"})
+          ET.SubElement(intent, "data", {
+              android + "scheme": "com.vieclamhp247.repairhandbook",
+              android + "host": "auth",
+              android + "path": "/callback"
+          })
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          check = ET.parse(manifest).getroot()
+          main = next(a for a in check.find("application").findall("activity") if a.get(android + "name", "").endswith("MainActivity"))
+          if main.get(android + "launchMode") != "singleTask":
+              raise SystemExit("MainActivity must use singleTask")
+          if not any(d.get(android + "scheme") == "com.vieclamhp247.repairhandbook" and d.get(android + "host") == "auth" for f in main.findall("intent-filter") for d in f.findall("data")):
+              raise SystemExit("Repair auth deep link was not registered")
+          PY
+
+      - name: Apply Repair Handbook launcher icon
+        run: |
+          python3 -m pip install --quiet cairosvg
+          python3 - <<'PY'
+          from pathlib import Path
+          import cairosvg
+          source = Path("www/icons/repair-handbook.svg")
+          if not source.exists():
+              raise SystemExit("Repair Handbook SVG icon is missing")
+          res = Path("android/app/src/main/res")
+          for density, size in {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}.items():
+              folder = res / f"mipmap-{density}"
+              folder.mkdir(parents=True, exist_ok=True)
+              for name in ("ic_launcher.png", "ic_launcher_round.png"):
+                  cairosvg.svg2png(url=str(source), write_to=str(folder / name), output_width=size, output_height=size)
+          import shutil
+          shutil.rmtree(res / "mipmap-anydpi-v26", ignore_errors=True)
+          PY
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload installable APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Repair-Handbook-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
