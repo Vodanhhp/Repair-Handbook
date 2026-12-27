@@ -304,3 +304,24 @@ Tiếp tục dịch **trang PDF 46–60** từ Fault Codes, không mở thêm h�
 
 ### Bước kế tiếp
 Tiếp tục dịch **trang PDF 61–75**, bắt đầu bằng phần tiếp theo của E630.0. Đối chiếu kỹ các ngưỡng điện áp và cảnh báo; nếu văn bản nguồn tự mâu thuẫn thì phải đánh dấu, không âm thầm sửa.
+
+
+## 18. Bản dịch pilot SV660N mở rộng đến trang 75 – 27/12/2026
+
+Đã dịch tiếp trang PDF 61–75, hoàn thành thêm các mã lỗi và phần tiếp nối bảng nguyên nhân/kiểm tra/giải pháp.
+
+### Phạm vi mới
+- File: `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit bản dịch: `972d3331c5bf117491f6f69b493311dd42bd8711`
+- Bổ sung/hoàn thiện: E630.0 (phần tiếp), E640.0, E640.1, E650.0, E660.0, E661.0, E662.0, E664.0, E731.0, E733.0, E735.0, E740.0, E740.2, E740.3, E740.6, E760.0, E765.0, E939.0, EA33.0, EB00.0, EB00.1, EB01.1, EB01.2 và EB01.3.
+- Giữ nguyên các tham số H0A/H0b/H08/H09, object dictionary 60FD/6065h/6091h và các ngưỡng được ghi trong manual.
+- Bổ sung lưu ý không reset liên tục lỗi quá nhiệt, không tắt bảo vệ để che lỗi; kiểm tra homing/tọa độ trước khi xóa lỗi encoder nhiều vòng; xem xét lệnh PLC/host controller khi có sai lệch vị trí/quá tốc/tràn tham chiếu.
+
+### Cập nhật chỉ mục
+- `manuals/README.md` cập nhật tiến độ 1–75/93.
+- `manuals/INVENTORY.md` cập nhật ước lượng 21.433 từ và tiến độ 1–75/93.
+- Commit README: `224ef4da7a11bb5739be954c84d17b224f2caed4`.
+- Commit inventory: `e48eb91c663c88dc7cd0663ed29b8a6098eb38f9`.
+
+### Bước kế tiếp
+Tiếp tục dịch **trang PDF 76–90**. Sau đó xử lý phần trang 91–93, đối chiếu mục lục và toàn bộ mã lỗi để hoàn thành bản dịch; chưa gắn nhãn toàn văn cho đến khi rà soát xong.
