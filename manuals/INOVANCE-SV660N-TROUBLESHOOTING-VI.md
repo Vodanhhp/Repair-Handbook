@@ -1039,3 +1039,276 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 3. Không tự nạp firmware MCU/FPGA, phần mềm mã hóa hoặc tham số model khi chưa có đúng file, đúng phiên bản và quy trình của Inovance.
 4. Việc quay trục bằng tay chỉ thực hiện khi đã ngắt nguồn, giải phóng năng lượng nguy hiểm và bảo đảm cơ cấu máy không thể chuyển động gây tai nạn.
 5. Các đề xuất “thay bộ servo/động cơ” trong tài liệu là hướng xử lý của hãng sau khi xác nhận nguyên nhân; không thay linh kiện chỉ dựa trên một mã lỗi đơn lẻ.
+
+
+# 7. Mã lỗi – tiếp theo
+*Trang PDF 46–60*
+
+## 7.1 E201.4 – Quá dòng pha N (tiếp theo)
+*Trang PDF 46*
+
+**Nguyên nhân và xử lý bổ sung:**
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 3. Điện trở tái sinh bị quá dòng. | Kiểm tra điện trở tái sinh ngoài giữa các terminal **P⊕ và C** có điện trở quá nhỏ hoặc bị ngắn mạch không. | Thay bằng điện trở tái sinh có giá trị điện trở phù hợp và đấu dây lại. |
+| 4. Quá dòng do dòng hãm chồng lên dòng pha. | Kiểm tra truyền động có tăng tốc đột ngột trong lúc hãm không. Dùng phần mềm commissioning Inovance kiểm tra phản hồi điện áp có vượt ngưỡng nhả không và lệnh mô-men có tăng đột ngột không. | Tăng thời gian tăng/giảm tốc. |
+| 5. Bộ servo bị lỗi. | Tắt S-ON, quay trục động cơ bằng tay và kiểm tra **H0b.17 (Electrical angle)** có thay đổi theo góc quay không. Ngắt cáp động cơ, tắt/bật nguồn bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 7.2 E208.2 – Quá thời gian truyền thông encoder
+*Trang PDF 46*
+
+**Mô tả:** Không nhận được dữ liệu do encoder gửi về một cách bình thường. Bộ servo không nhận được dữ liệu phản hồi encoder trong ba chu kỳ liên tiếp.
+
+**Nguyên nhân có thể:**
+- Cáp encoder đấu không đúng.
+- Cáp encoder kết nối lỏng.
+- Cáp encoder quá dài.
+- Truyền thông encoder bị nhiễu.
+- Encoder bị lỗi.
+
+**Cách xác nhận:** Kiểm tra **bit 12 của H0b.30**. Kiểm tra đường cáp encoder, chiều dài cáp, đầu nối và ảnh hưởng nhiễu.
+
+**Giải pháp theo tài liệu:**
+1. Kiểm tra model động cơ có đúng không.
+2. Kiểm tra cáp encoder có đúng loại không.
+3. Kiểm tra phiên bản encoder tại **H00.04** đã được cài đúng chưa.
+4. Nếu bộ servo hoạt động bất thường, thay bộ servo.
+
+## 7.3 E208.4 – Quá thời gian vận hành vòng dòng điện FPGA
+*Trang PDF 46–47*
+
+**Mô tả:** Thời gian vận hành vòng dòng điện vượt ngưỡng thời gian cho phép.
+
+- **Nguyên nhân:** FPGA vận hành quá thời gian.
+- **Cách xác nhận:** Kiểm tra mã lỗi nội bộ tại **H0b.45**. Giá trị **4208** biểu thị vòng dòng điện vận hành quá thời gian.
+- **Giải pháp:** Vô hiệu hóa một số chức năng không cần thiết để giảm tải vận hành của vòng dòng điện, theo đúng cấu hình được nhà sản xuất hỗ trợ.
+
+## 7.4 E210.0 – Đầu ra bị ngắn mạch xuống đất
+*Trang PDF 47*
+
+**Mô tả:** Trong quá trình tự kiểm tra khi cấp nguồn, bộ servo phát hiện dòng điện pha động cơ hoặc điện áp bus bất thường:
+- Điện áp bus DC vượt ngưỡng xả.
+- Dòng điện pha U của bộ servo SIZE C/D/E lớn hơn giá trị đặt.
+- Xảy ra quá dòng pha P và pha N ở bộ servo SIZE A và B.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp nguồn đầu ra bộ servo U/V/W bị chạm đất. | Ngắt cáp động cơ; đo/kiểm tra cáp đầu ra U/V/W của bộ servo có bị ngắn mạch xuống PE không. | Đấu nối lại hoặc thay cáp nguồn đầu ra bộ servo. |
+| 2. Động cơ bị chạm đất. | Sau khi xác nhận cáp nguồn và cáp động cơ đấu đúng, kiểm tra điện trở cách điện giữa phía U/V/W và PE có ở mức MΩ không. | Thay động cơ. |
+| 3. Bộ servo bị lỗi. | Ngắt cáp nguồn khỏi bộ servo; tắt/bật nguồn nhiều lần nhưng lỗi vẫn còn. | Thay bộ servo. |
+| 4. Tốc độ động cơ quá cao trong khi phát hiện chạm đất theo pha. | Kiểm tra khi cấp nguồn động cơ có đang ở trạng thái phát điện không. | Giảm tốc độ động cơ. |
+| 5. Điện áp xả thấp hơn điện áp bus. | Kiểm tra giá trị ngưỡng xả **H01.41** và điện áp bus **H0b.26**. Chức năng xả được kích hoạt khi điện áp bus vượt ngưỡng xả; điều này có thể làm phát sinh E210.0 lúc cấp nguồn. | 1) Đo điện áp bus thực tế và so sánh với H0b.26; 2) kiểm tra H01.41; 3) kiểm tra điện áp nguồn đầu vào. |
+
+## 7.5 E234.0 – Động cơ mất kiểm soát tốc độ (Runaway)
+*Trang PDF 47–49*
+
+**Mô tả:**
+- Ở chế độ điều khiển mô-men, chiều lệnh mô-men ngược với chiều phản hồi tốc độ.
+- Ở chế độ điều khiển vị trí hoặc tốc độ, chiều phản hồi tốc độ ngược với chiều lệnh tốc độ.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp U/V/W đấu sai thứ tự pha. | Kiểm tra cáp nguồn bộ servo đã được đấu đúng thứ tự pha ở cả hai đầu chưa. | Đấu cáp U/V/W đúng thứ tự pha. |
+| 2. Quá trình xác định pha ban đầu của rotor bị lỗi do tín hiệu nhiễu khi cấp nguồn. | Thứ tự pha U/V/W đúng nhưng Er.234 xuất hiện khi bộ servo được Enable. | Tắt nguồn rồi cấp nguồn lại. |
+| 3. Model encoder sai hoặc encoder đấu dây không đúng. | Đối chiếu nhãn bộ servo và động cơ, xác nhận đúng bộ servo Inovance SV660N và động cơ encoder 23-bit. | Dùng bộ servo và động cơ tương thích. Với SV660N và động cơ encoder 23-bit, đặt **H00.00 = 14101**. Kiểm tra lại model động cơ, loại encoder và kết nối cáp encoder. |
+| 4. Cáp encoder bị lão hóa, ăn mòn, đấu sai hoặc lỏng. | Kiểm tra cáp encoder Inovance có được sử dụng không; kiểm tra cáp có lão hóa, ăn mòn hoặc lỏng không. Tắt S-ON, quay trục bằng tay và quan sát **H0b.10 (Electrical angle)** có thay đổi không. | Hàn lại, siết chặt hoặc thay cáp encoder. |
+| 5. Tải trọng trọng lực quá lớn trong ứng dụng trục đứng. | Kiểm tra tải trên trục đứng; điều chỉnh tham số phanh **H02.09…H02.12** và kiểm tra lỗi có được khắc phục không. | Giảm tải trục đứng, tăng mức stiffness hoặc ẩn lỗi chỉ khi việc đó không ảnh hưởng đến tính năng an toàn và vận hành bình thường. |
+| 6. Cài đặt tham số không phù hợp làm rung quá mức. | Kiểm tra mức stiffness có được đặt quá cao, gây rung quá mức không. | Đặt mức stiffness phù hợp để tránh rung quá mức. |
+
+> **Ghi chú trong tài liệu gốc:** Có câu hướng dẫn đặt **H0A.12 = 0** để ẩn lỗi runaway trong ứng dụng động cơ kéo trục đứng hoặc bị tải kéo ngược. Đây là thao tác che/ẩn lỗi, không phải sửa nguyên nhân. Không áp dụng nếu chưa đánh giá rủi ro và không được phép làm suy giảm bảo vệ an toàn.
+
+## 7.6 E320.0 – Điện trở tái sinh quá tải
+*Trang PDF 49*
+
+**Mô tả:** Điện trở tái sinh bị quá tải.
+
+- **Nguyên nhân:** Nhiệt tích lũy của điện trở tái sinh vượt quá khả năng chịu nhiệt tối đa của điện trở.
+- **Cách xác nhận:** Kiểm tra **H0b.67** có vượt 100% không.
+- **Giải pháp theo tài liệu:**
+  1. Kiểm tra có dòng xả lớn do điện áp bus cao không.
+  2. Bảo đảm động cơ không bị tải kéo chạy ngược.
+  3. Thay bộ servo nếu xác định bộ servo bị lỗi.
+
+## 7.7 E400.0 – Quá áp mạch chính
+*Trang PDF 49–52*
+
+**Mô tả:** Điện áp bus DC giữa **P⊕ và N⊖** vượt ngưỡng quá áp.
+
+| Loại bộ servo | Điện áp bình thường | Ngưỡng được ghi trong tài liệu |
+|---|---:|---:|
+| 220 V | 310 V | 420 V |
+| 380 V | 540 V | 760 V |
+
+> **Lưu ý về bản gốc:** Dòng mô tả mức 420 V/760 V trong tài liệu tiếng Anh dùng cụm “undervoltage level”, không khớp với tên lỗi E400.0 là quá áp. Bản dịch ghi đây là ngưỡng được nêu trong tài liệu, không tự coi đó là thông số đã được xác minh độc lập.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Điện áp đầu vào mạch chính quá cao. | Kiểm tra thông số nguồn đầu vào và đo điện áp tại cáp R/S/T phía bộ servo. Loại 220 V: 220–240 V, sai lệch ±10% (198–264 V). Loại 380 V: 380–440 V, sai lệch ±10% (342–484 V). | Thay hoặc điều chỉnh nguồn cấp theo phạm vi quy định. |
+| 2. Nguồn cấp không ổn định hoặc bị ảnh hưởng bởi sét. | Kiểm tra nguồn có không ổn định, bị ảnh hưởng bởi sét hoặc nằm ngoài dải quy định không. | Lắp thiết bị chống xung phù hợp; sau đó cấp lại nguồn mạch chính và mạch điều khiển. Nếu lỗi vẫn còn, thay bộ servo. |
+| 3. Điện trở tái sinh bị lỗi. | Nếu dùng điện trở tích hợp (**H02.25 = 0**), kiểm tra P⊕ và D có được nối cầu không; nếu có, đo điện trở giữa C và D. Nếu dùng điện trở ngoài (**H02.25 = 1 hoặc 2**), đo điện trở ngoài giữa P⊕ và C. Đối chiếu mục “Specifications of the regenerative resistor” trong Commissioning Guide. | Nếu điện trở có giá trị vô cùng, điện trở tái sinh có thể bị đứt bên trong. Nếu dùng điện trở tích hợp, chuyển sang điện trở ngoài phù hợp và tháo cầu nối P⊕–D. Điện trở ngoài phải có điện trở tương đương và công suất bằng hoặc lớn hơn điện trở tích hợp. Nếu dùng điện trở ngoài, đấu điện trở mới giữa P⊕ và C. Cài **H02.26** (công suất điện trở tái sinh ngoài) và **H02.27** (điện trở ngoài) theo đúng thông số linh kiện. |
+| 4. Điện trở ngoài quá lớn, khiến khả năng hấp thụ năng lượng hãm không đủ. | Đo điện trở ngoài giữa P⊕ và C, so sánh với giá trị khuyến nghị. | Thay điện trở có giá trị phù hợp, đấu giữa P⊕ và C; cài H02.26 và H02.27 theo thông số thực tế. |
+| 5. Động cơ tăng/giảm tốc đột ngột, năng lượng hãm cực đại vượt khả năng hấp thụ. | Kiểm tra thời gian tăng/giảm tốc. Đo điện áp bus DC giữa P⊕ và N⊖; xem điện áp có vượt giá trị lỗi trong giai đoạn giảm tốc không. | Sau khi xác nhận điện áp đầu vào mạch chính nằm trong phạm vi quy định, tăng thời gian tăng/giảm tốc nếu điều kiện vận hành cho phép. |
+| 6. Giá trị lấy mẫu điện áp bus sai lệch lớn so với giá trị đo thực tế. | Kiểm tra **H0b.26 (Bus voltage)**: tài liệu nêu loại 220 V khi H0b.26 > 420 V; loại 380 V khi H0b.26 > 760 V. Đo điện áp bus giữa P⊕ và N⊖ để so sánh với H0b.26. | Liên hệ Inovance để được hỗ trợ kỹ thuật. |
+| 7. Bộ servo bị lỗi. | Tắt/bật nguồn mạch chính nhiều lần; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 7.8 E410.0 – Thấp áp mạch chính
+*Trang PDF 52–53*
+
+**Mô tả:** Điện áp bus DC giữa **P⊕ và N⊖** thấp hơn ngưỡng thấp áp.
+
+| Loại bộ servo | Điện áp bình thường | Ngưỡng lỗi thấp áp |
+|---|---:|---:|
+| 220 V | 310 V | 200 V (model S5R5: 180 V) |
+| 380 V | 540 V | 380 V |
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nguồn mạch chính không ổn định hoặc mất nguồn. | Kiểm tra thông số nguồn và đo điện áp đầu vào tại phía nguồn của cáp R/S/T phía bộ servo. Đối chiếu dải điện áp 220–240 V (loại 220 V) hoặc 380–440 V (loại 380 V), sai lệch ±10%. Đo điện áp cả ba pha. | Tăng công suất nguồn cấp. |
+| 2. Mất điện tức thời. | Theo dõi điện áp nguồn. | Tăng công suất nguồn cấp. |
+| 3. Điện áp nguồn giảm khi máy đang chạy. | Kiểm tra nguồn mạch chính có đang cấp cho thiết bị khác làm thiếu công suất và sụt áp không. | Tăng công suất nguồn cấp. |
+| 4. Bộ servo ba pha được cấp bằng nguồn một pha, gây mất pha. | Kiểm tra đấu dây mạch chính và việc ẩn phát hiện mất pha (**H0A.00**). | Thay cáp và đấu đúng ba pha R/S/T. |
+| 5. Bộ servo bị lỗi. | Kiểm tra **H0b.26 (Bus voltage)**: loại 220 V khi H0b.26 < 200 V; loại 380 V khi H0b.26 < 380 V. Nếu lỗi vẫn còn sau khi tắt/bật nguồn mạch chính nhiều lần. | Thay bộ servo. |
+
+## 7.9 E410.1 – Mất điện mạch chính
+*Trang PDF 53–54*
+
+**Mô tả:** Xảy ra mất pha ở bộ servo ba pha; nguồn cấp bị ngắt trong quá trình vận hành.
+
+**Cách xác nhận:**
+- Kiểm tra thông số nguồn và đo điện áp đầu vào phía R/S/T của bộ servo.
+- Loại 220 V: 220–240 V, sai lệch ±10%; loại 380 V: 380–440 V, sai lệch ±10%.
+- Đo điện áp cả ba pha.
+- Theo dõi nguồn cấp để xác định có thiết bị khác dùng chung nguồn gây thiếu công suất/sụt áp không.
+- Kiểm tra giá trị điện áp bus **200B.1Bh (Bus voltage)** theo ngưỡng tài liệu nêu: bộ 220 V, H0b.27h < 200 V; bộ 380 V, H0b.27h < 380 V.
+
+**Giải pháp theo tài liệu:**
+- Tăng công suất nguồn cấp.
+- Nếu lỗi vẫn còn sau nhiều chu kỳ tắt/bật mạch chính, thay bộ servo.
+- Kiểm tra đấu dây mạch chính; thay cáp và đấu đúng các dây ba pha **R/S/T hoặc L1/L2/L3**.
+
+## 7.10 E420.0 – Mất pha mạch chính
+*Trang PDF 54–55*
+
+**Mô tả:** Xảy ra mất pha ở bộ servo ba pha.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp đầu vào ba pha đấu không đúng. | Kiểm tra cáp giữa phía nguồn và các terminal đầu vào mạch chính R/S/T của bộ servo có tốt và được siết chắc không. | Thay cáp và đấu lại đúng các dây mạch chính. |
+| 2. Dùng nguồn một pha cho bộ servo ba pha. | Kiểm tra thông số nguồn và đo điện áp đầu vào mạch chính. | Bộ servo 0,75 kW (**H01.10 = 5**) có thể dùng nguồn một pha. Chỉ khi điện áp đầu vào đáp ứng thông số, tài liệu mới cho phép đặt **H0A.00 = 2** (không phát cảnh báo/lỗi mất pha). |
+| 3. Nguồn ba pha mất cân bằng hoặc điện áp các pha quá thấp. | Đo điện áp cả ba pha. Loại 220 V: 220–240 V, sai lệch ±10% (198–264 V). Loại 380 V: 380–440 V, sai lệch ±10% (342–484 V). | Nếu điện áp đạt chuẩn, tài liệu nêu có thể đặt H0A.00 = 2 để không phát cảnh báo/lỗi mất pha. Nếu điện áp ngoài dải, thay hoặc điều chỉnh nguồn cấp. |
+
+> Không đặt H0A.00 = 2 chỉ để xóa lỗi khi chưa xác nhận đúng model 0,75 kW và điều kiện nguồn theo tài liệu. Không dùng cài đặt này để che giấu mất pha thực tế.
+
+## 7.11 E430.0 – Thấp áp nguồn mạch điều khiển
+*Trang PDF 55–56*
+
+**Mô tả:** Điện áp nguồn điều khiển của bộ servo SIZE C/D/E thấp hơn giá trị lỗi.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nguồn điều khiển của bộ servo SIZE C/D/E không ổn định hoặc bị mất. | Kiểm tra thông số nguồn và đo điện áp đầu vào mạch chính: loại 220 V là 220–240 V, sai lệch ±10% (198–264 V); loại 380 V là 380–440 V, sai lệch ±10% (342–484 V). Đo cả ba pha. | Tăng công suất nguồn cấp. |
+| 2. Nguồn điều khiển của bộ servo SIZE C/D/E tiếp xúc kém. | Kiểm tra cáp mạch điều khiển có đấu đúng không; đo điện áp trên cáp **L1C, L2C** và đối chiếu dải quy định. | Đấu lại hoặc thay cáp. |
+
+## 7.12 E500.0 – Động cơ quá tốc
+*Trang PDF 56–57*
+
+**Mô tả:** Tốc độ thực tế của động cơ vượt ngưỡng quá tốc.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Thứ tự pha cáp động cơ sai. | Kiểm tra cáp nguồn bộ servo đã được đấu đúng thứ tự pha ở cả hai đầu chưa. | Đấu đúng thứ tự pha U/V/W. |
+| 2. Cài đặt H0A.08 không phù hợp. | Kiểm tra ngưỡng quá tốc có thấp hơn tốc độ tối đa cần dùng không. Tài liệu nêu: nếu **H0A.08 = 0**, ngưỡng = 1,2 × tốc độ tối đa động cơ; nếu **H0A.08 ≠ 0** và nhỏ hơn 1,2 × tốc độ tối đa, ngưỡng lấy theo H0A.08. | Cài lại ngưỡng quá tốc theo yêu cầu cơ khí. |
+| 3. Lệnh tham chiếu đầu vào vượt ngưỡng quá tốc. | Kiểm tra tốc độ tương ứng với lệnh tham chiếu có vượt ngưỡng không. Với CSP, kiểm tra tỷ số gear **6091.01h/6091.02h** và mức tăng vị trí trong một chu kỳ đồng bộ. Với PP, kiểm tra tỷ số gear và **6081h (Profile velocity)**. Với HM, kiểm tra tỷ số gear và **6099.01h/6099.02h**. Với PV/CSV, kiểm tra tốc độ mục tiêu **60FFh**, giới hạn tốc độ **H06.06…H06.09** và tốc độ profile tối đa **607Fh**. Với điều khiển mô-men, kiểm tra giới hạn tốc độ **H07.17**. | **CSP:** giảm mức tăng tham chiếu vị trí mỗi chu kỳ đồng bộ; bộ điều khiển chủ phải bao phủ đường dốc vị trí khi tạo tham chiếu. **PP:** giảm 6081h hoặc tăng thời gian tăng/giảm tốc 6083h/6084h. **HM:** giảm 6099.01h/6099.02h hoặc tăng đường dốc tăng/giảm tốc 609Ah. Giảm tỷ số gear theo điều kiện thực tế. **Điều khiển tốc độ:** giảm tốc độ mục tiêu, giới hạn tốc độ và tỷ số gear; ở PV tăng đường dốc 6083h/6084h; ở CSV bộ điều khiển chủ phải bao phủ đường dốc tốc độ. **Điều khiển mô-men:** đặt giới hạn tốc độ thấp hơn ngưỡng quá tốc. |
+| 4. Tốc độ động cơ vượt lố. | Dùng phần mềm kiểm tra phản hồi tốc độ có vượt ngưỡng quá tốc không. | Điều chỉnh gain hoặc điều kiện vận hành cơ khí. |
+| 5. Bộ servo bị lỗi. | Tắt/bật nguồn bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 7.13 E500.1 – Tràn giá trị phản hồi tốc độ
+*Trang PDF 57–58*
+
+**Mô tả:** Phép đo tốc độ của FPGA bị tràn.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Tốc độ nội bộ FPGA bị tràn. | Kiểm tra cáp nguồn bộ servo đã đấu đúng thứ tự pha ở cả hai đầu chưa. | Đấu đúng thứ tự pha U/V/W. |
+| 2. Tốc độ động cơ vượt lố. | Dùng phần mềm kiểm tra phản hồi tốc độ có vượt ngưỡng quá tốc không. | Điều chỉnh gain hoặc điều kiện vận hành cơ khí. |
+
+## 7.14 E500.2 – Lỗi phản hồi tốc độ 2
+*Trang PDF 58*
+
+**Mô tả:** MCU phát hiện mức tăng phản hồi vị trí nhận từ FPGA quá lớn.
+
+- **Nguyên nhân:** Truyền thông giữa các bo mạch bên trong bộ servo bị lỗi.
+- **Cách xác nhận:** Tắt/bật nguồn nhiều lần; nếu cảnh báo vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 7.15 E602.0 – Tự động chỉnh góc thất bại
+*Trang PDF 58*
+
+**Mô tả:** Phản hồi encoder xuất hiện rung bất thường trong quá trình tự động chỉnh góc.
+
+- **Nguyên nhân:** Dữ liệu phản hồi từ encoder bất thường.
+- **Cách xác nhận:** Kiểm tra truyền thông encoder có bị nhiễu không.
+- **Giải pháp:** Kiểm tra và sửa đấu dây encoder.
+
+## 7.16 E602.2 – Đảo thứ tự pha U/V/W
+*Trang PDF 58*
+
+**Mô tả:** Phát hiện thứ tự pha U/V/W sai trong quá trình tự động chỉnh góc.
+
+- **Nguyên nhân:** Đấu dây U/V/W không đúng.
+- **Cách xác nhận:** Kiểm tra thứ tự pha U/V/W của động cơ.
+- **Giải pháp theo tài liệu:** Đổi chéo hai trong ba dây U/V/W rồi thực hiện lại auto-tuning. Chỉ thao tác sau khi đã cô lập nguồn và đối chiếu đúng sơ đồ đấu dây của model; không đổi dây khi thiết bị đang có điện.
+
+## 7.17 E605.0 – Tốc độ quá cao khi bật S-ON
+*Trang PDF 58*
+
+**Mô tả:** Khi bật bộ servo SIZE A/B, tốc độ động cơ vượt tốc độ định mức.
+
+- **Nguyên nhân:** Bộ servo được Enable khi động cơ vẫn đang quay.
+- **Cách xác nhận:** Kiểm tra bộ servo có được Enable khi động cơ đang được truyền động hay không.
+- **Giải pháp:** Chỉ Enable bộ servo khi động cơ đã dừng hẳn.
+
+## 7.18 E620.0 – Động cơ quá tải
+*Trang PDF 59–60*
+
+**Mô tả:** Nhiệt tích lũy của động cơ đạt ngưỡng lỗi.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp động cơ và cáp encoder đấu không đúng hoặc tiếp xúc kém. | Kiểm tra đấu dây giữa bộ servo, động cơ và encoder theo đúng sơ đồ. | Đấu dây đúng sơ đồ; hãng khuyến nghị dùng cáp Inovance. Nếu dùng cáp đặt riêng, phải chế tạo và đấu theo hướng dẫn. |
+| 2. Tải quá nặng, mô-men hiệu dụng động cơ liên tục vượt mô-men định mức. | Kiểm tra đặc tính quá tải của bộ servo/động cơ; xem tỷ lệ tải trung bình **H0b.12** có liên tục vượt 100,0% không. | Dùng bộ servo công suất lớn hơn và động cơ tương ứng; hoặc giảm tải, tăng thời gian tăng/giảm tốc. |
+| 3. Tăng/giảm tốc quá thường xuyên hoặc quán tính tải quá lớn. | Tính tỷ số quán tính cơ khí hoặc thực hiện auto-tuning quán tính; kiểm tra **H08.00 (Load inertia ratio)** và chu kỳ vận hành riêng khi động cơ chạy theo chu kỳ. | Tăng thời gian tăng/giảm tốc trong chu kỳ vận hành riêng. |
+| 4. Gain không phù hợp hoặc mức stiffness quá cao. | Kiểm tra động cơ có rung hoặc phát tiếng ồn bất thường khi chạy không. | Điều chỉnh lại gain. |
+| 5. Cài sai model bộ servo hoặc động cơ. | Kiểm tra nhãn bộ servo; kiểm tra model động cơ **H00.00** và model bộ servo **H01.10** được lưu trong encoder bus. Tham khảo “Servo Drive Model and Nameplate” trong Hardware Guide. | Cài đúng model bộ servo H01.10 và model động cơ. |
+| 6. Động cơ bị kẹt do nguyên nhân cơ khí, dẫn đến quá tải khi vận hành. | Dùng phần mềm hoặc keypad kiểm tra tham chiếu và tốc độ động cơ **H0b.00**. Theo chế độ: vị trí **H0b.13** (Position reference counter); tốc độ **H0b.01** (Speed reference); mô-men **H0b.02** (Internal torque reference). Kiểm tra trường hợp tham chiếu khác 0 nhưng tốc độ động cơ bằng 0 rpm. | Loại bỏ nguyên nhân cơ khí. |
+| 7. Bộ servo bị lỗi. | Tắt/bật nguồn bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+**Chú ý của tài liệu:** Khi E620.0 xuất hiện, dừng bộ servo ít nhất **30 giây** trước khi thực hiện thao tác tiếp theo.
+
+## 7.19 E630.0 – Bảo vệ quá nhiệt do động cơ bị kẹt
+*Trang PDF 60 – phần mô tả và hai nguyên nhân đầu; nội dung tiếp tục ở trang sau*
+
+**Mô tả:** Tốc độ thực tế của động cơ thấp hơn **10 rpm**, nhưng lệnh mô-men đạt giới hạn và trạng thái này kéo dài trong khoảng thời gian được xác định bởi **H0A.32**.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Mất pha đầu ra U/V/W, đứt dây hoặc sai thứ tự pha tại bộ servo. | Chạy thử động cơ không tải; kiểm tra kết nối cáp và thứ tự pha. | Đấu lại cáp theo đúng sơ đồ hoặc thay cáp. |
+| 2. Tham số động cơ không đúng, đặc biệt là số cặp cực; chưa thực hiện angle auto-tuning. | Xem nhóm H00 để kiểm tra số cặp cực. Thực hiện angle auto-tuning nhiều lần và kiểm tra giá trị **H00.28** có nhất quán giữa các lần hay không. | Sửa các giá trị tham số động cơ. |
+
+---
+
+## Đối chiếu nguồn và tiến độ
+
+- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Data Code: **19011908**
+- Revision: **B00 (04/2023)**
+- Phạm vi đã dịch: **trang PDF 1–60/93**.
+- Phần tiếp theo: **trang PDF 61–75**, tiếp tục chương Fault Codes.
+
+### Cảnh báo kỹ thuật bổ sung
+
+1. Với E210.0, E400.0, E410.0, E410.1 và E420.0, phải đo điện áp theo đúng cấp điện áp và sơ đồ của model. Không suy luận chỉ từ mã lỗi.
+2. Điện trở tái sinh và bus DC có thể còn điện áp nguy hiểm sau khi ngắt nguồn. Chờ thời gian xả theo tài liệu phần cứng, xác nhận điện áp đã về mức an toàn trước khi chạm vào terminal.
+3. Không ẩn E234.0 (runaway) hoặc vô hiệu hóa phát hiện mất pha chỉ để máy chạy lại. Chỉ thay đổi tham số bảo vệ khi đúng model, đúng điều kiện hãng cho phép và đã đánh giá đầy đủ rủi ro.
+4. Không đổi thứ tự pha U/V/W, không tháo/đấu cáp động cơ hoặc encoder khi bộ servo đang có điện.
