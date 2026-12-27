@@ -1990,19 +1990,25 @@ function renderModuleFault(m,c){
  '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':c.state==='test'?'Bài kiểm tra được xây dựng theo quy trình trong manual; không thay thế đo kiểm trên thiết bị thực tế.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
 }
 function renderParts(){
- crumb('<a href="#/">Danh sách máy</a> / <b>Danh sách linh kiện</b>');
- const total=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
- let h='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">REPAIR HANDBOOK</div><h1>Danh sách linh kiện</h1>'+
-  '<p class="lead">'+total+' linh kiện đã có trong sổ tay. Mã phụ tùng và tài liệu hãng cần xác minh trên tem máy trước khi đặt hàng hoặc thay thế.</p>';
- MACHINES.forEach(m=>{
-  if(!m.datasheets.length)return;
-  h+='<h3 style="margin:22px 0 10px">'+esc(m.name)+' <span class="muted" style="font-weight:400;font-size:13px">('+m.datasheets.length+' linh kiện)</span></h3><div class="flist">';
-  m.datasheets.forEach(d=>{
-   h+='<a class="fcard" href="#/m/'+m.id+'/datasheets"><div><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(d.use||'')+'</p></div><span class="tag dim">Datasheet</span></a>';
-  });
-  h+='</div>';
+ crumb('<a href="#/">Trang chủ</a> / <b>Linh kiện & phụ kiện</b>');
+ const machineCount=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
+ const moduleCount=MODULES.reduce((n,m)=>n+(m.datasheets||[]).length+(m.relatedParts||m.parts||[]).length,0);
+ let h='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN PHỤ TÙNG</div><h1>Linh kiện & phụ kiện</h1>'+
+  '<p class="lead">'+(machineCount+moduleCount)+' mục dữ liệu đang có. Luôn đối chiếu part number, revision và model tương thích trước khi đặt hàng hoặc thay thế.</p>'+
+  '<div class="library-search"><input id="partsSearch" placeholder="Tìm tên linh kiện, part number, hãng..." autocomplete="off"></div><div id="partsResults"></div>';
+ const rows=[];
+ MACHINES.forEach(m=>m.datasheets.forEach(d=>rows.push({owner:m.name,href:'#/m/'+m.id+'/datasheets',name:d.name,maker:d.maker,pn:d.pn,use:d.use,type:'Linh kiện máy'})));
+ MODULES.forEach(m=>{
+  (m.datasheets||[]).forEach(d=>rows.push({owner:m.name,href:'#/modules/'+m.id+'/datasheets',name:d.name||d.title,maker:d.maker,pn:d.pn,use:d.use||d.note,type:'Datasheet'}));
+  (m.relatedParts||m.parts||[]).forEach(p=>rows.push({owner:m.name,href:'#/modules/'+m.id+'/parts',name:p.name||p.title,maker:p.maker,pn:p.pn,use:p.use||p.compatibility,type:'Phụ kiện module'}));
  });
+ const draw=q=>{
+  const nq=norm(q),found=rows.filter(d=>!nq||norm([d.owner,d.name,d.maker,d.pn,d.use,d.type].join(' ')).includes(nq));
+  $('#partsResults').innerHTML=found.length?'<div class="counts"><b>'+found.length+'</b> mục phù hợp</div><div class="flist">'+found.map(d=>'<a class="fcard" href="'+d.href+'"><div><b>'+esc(d.name||'Linh kiện chưa đặt tên')+'</b><span class="meta">'+esc(d.owner)+' · '+esc(d.type)+' · '+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p class="muted" style="margin:6px 0 0;font-size:13px">'+esc(d.use||'')+'</p></div><span class="tag dim">'+esc(d.type)+'</span></a>').join('')+'</div>':'<div class="empty">Chưa có dữ liệu phù hợp. Các mã linh kiện sẽ được bổ sung khi có datasheet hoặc parts list xác nhận từ hãng.</div>';
+ };
  app.innerHTML=h;
+ $('#partsSearch').oninput=e=>draw(e.target.value.trim());
+ draw('');
 }
 
 function renderSimplePage(title,description,backLabel,backHref){
