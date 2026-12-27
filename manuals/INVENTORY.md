@@ -243,3 +243,8 @@ Báo cáo tự động: [PDF-SOURCE-AUDIT.md](PDF-SOURCE-AUDIT.md). GitHub Actio
 | Fusheng SA / SAV | Nhóm thiết bị trong web | Pan giả thuyết; cần manual đúng model/controller |
 
 Chưa có PDF manual máy nén khí gốc được lưu trong manuals/original/ ở lượt bổ sung này. Không coi trang sản phẩm hãng là manual bảo trì. Cần lấy đúng manual theo model/serial trước khi phát triển mã alarm, thông số và quy trình sửa chữa chi tiết.
+
+| Kaeser CSD / ASD / ASK / BSD | Nhóm trục vít ngâm dầu trong web | Pan giả thuyết; manual đúng series/controller còn cần bổ sung |
+| Sullair LS / ES | Nhóm trục vít ngâm dầu trong web | Pan giả thuyết; manual đúng model/controller còn cần bổ sung |
+| ELGi EG / EN / OF / AB | Nhóm trục vít ngâm dầu và không dầu trong web | Phải phân biệt công nghệ; pan giả thuyết |
+| Quincy QR / QT | Nhóm piston trong web | Pan giả thuyết; cần manual đúng model/duty cycle |
