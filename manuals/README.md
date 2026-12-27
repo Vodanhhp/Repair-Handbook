@@ -1,0 +1,45 @@
+# Danh mục tài liệu Repair Handbook
+
+## Lưu ý quan trọng về tình trạng bản dịch
+
+Các file `.md` trong thư mục này hiện **không đồng nghĩa với bản dịch toàn văn manual gốc**. Phần lớn là ghi chú tra cứu, tóm tắt mã lỗi hoặc hướng dẫn khoanh vùng do biên soạn từ tài liệu hãng. Không được hiểu chúng là bản dịch đầy đủ nếu chưa có đối chiếu trang-mục với PDF gốc.
+
+Tôi đã rà soát danh mục hiện có:
+- Có 39 tài liệu Markdown kỹ thuật.
+- Có 20 PDF trong `manuals/original/`; trong đó có manual, troubleshooting guide và cả catalogue, không phải tất cả đều là manual dịch tương ứng.
+- Nhóm PLC tổng quát (Siemens S7, Mitsubishi MELSEC, Omron SYSMAC, Delta PLC, Schneider Modicon, LS XGB/XGT) trước đây chỉ là ghi chú rất ngắn. Các file này đã được mở rộng thành hướng dẫn chẩn đoán thực địa, nhưng **vẫn không phải bản dịch toàn văn** và hiện chưa có PDF gốc tương ứng được lưu trong thư mục `original`.
+- Nhóm INVT GD10/GD20/GD200A/GD27/GD350 và nhóm AVR/máy phát cũng là tài liệu tóm lược/tra cứu. Cần bổ sung PDF đúng revision và đối chiếu từng chương trước khi gọi là bản dịch.
+- Nhóm servo có một số PDF gốc tương ứng trong `original/`; cần đối chiếu theo đúng model, revision và số trang. Catalogue không thay thế User Manual hoặc Troubleshooting Manual.
+
+## Quy ước trạng thái từ nay
+
+| Nhãn | Ý nghĩa |
+|---|---|
+| **Bản dịch đầy đủ** | Đã đối chiếu từ đầu đến cuối với đúng PDF gốc; giữ nguyên cấu trúc chương, bảng, cảnh báo, thông số, sơ đồ và số trang. |
+| **Bản dịch một phần** | Chỉ rõ chương/mục/trang đã dịch; không suy rộng thành toàn bộ manual. |
+| **Hướng dẫn tra cứu** | Nội dung biên soạn để chẩn đoán nhanh; không phải bản dịch. |
+| **Chưa có bản gốc đối chiếu** | Chưa có PDF đúng model/revision hoặc nguồn hãng đủ để xác nhận. |
+
+## Quy tắc biên soạn
+1. Không rút gọn bảng mã lỗi, thông số cài đặt, trình tự đo, sơ đồ đấu dây hoặc cảnh báo an toàn trong phần được công bố là bản dịch.
+2. Giữ nguyên mã tham số, tên chân, ký hiệu điện, đơn vị và mã lỗi; thêm giải thích tiếng Việt bên cạnh, không tự đổi tên.
+3. Mỗi bản dịch phải ghi model/series, revision, ngôn ngữ và ngày phát hành của PDF gốc; ghi rõ chương, mục và trang đã dịch.
+4. Nếu không có bản gốc, chỉ xuất bản dưới nhãn “Hướng dẫn tra cứu” hoặc “Chưa có bản gốc đối chiếu”.
+5. Không tự tạo giá trị điện trở, điện áp, dòng, thời gian xả tụ, mã lỗi hay ngưỡng hiệu chỉnh. Các giá trị phải trích từ manual đúng model.
+6. Khi có khác biệt giữa các revision, tách riêng hoặc ghi rõ khác biệt; không ghép bảng của nhiều đời máy thành một bảng chung.
+
+## PDF gốc đang lưu trong repository
+
+Mở thư mục [manuals/original](./original/) để xem các PDF đã được đưa vào repo. Một số file là catalogue hoặc tài liệu troubleshooting riêng, nên cần xác định đúng loại tài liệu trước khi dịch.
+
+## Nguồn tải chính hãng cho các nhóm còn thiếu
+- [Siemens Industry Online Support](https://support.industry.siemens.com/)
+- [Mitsubishi Electric FA](https://www.mitsubishielectric.com/fa/)
+- [Omron Manuals & Resources](https://automation.omron.com/en/us/support/resources/manuals)
+- [Delta Download Center](https://downloadcenter.deltaww.com/)
+- [Schneider Electric Download Center](https://www.se.com/ww/en/download/)
+- [LS ELECTRIC](https://www.ls-electric.com/)
+- [INVT Download Center](https://www.invt.com/download)
+- [STAMFORD / AvK Downloads](https://www.stamford-avk.com/downloads)
+- [Leroy-Somer manuals](https://www.leroy-somer.com/_iframe/en/epg/downloads/manuals/search.php)
+- [Mecc Alte Download Area](https://www.meccalte.com/en/download-area)

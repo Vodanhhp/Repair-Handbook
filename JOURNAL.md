@@ -1,0 +1,69 @@
+# NHẬT KÝ DỰ ÁN – REPAIR HANDBOOK
+*Cập nhật: 27/12/2026*
+
+## 1. Định hướng đã thống nhất
+
+Người dùng muốn xây dựng **sổ tay sửa chữa máy thực dụng**, dùng để tra cứu và xử lý sự cố từ manual, datasheet và kinh nghiệm sửa chữa thực tế. Trợ lý chủ động giữ vai trò định hướng kỹ thuật, đề xuất thứ tự công việc và cảnh báo khi dự án có nguy cơ đi chệch mục tiêu. Người dùng dễ bị phân tán giữa nhiều ý tưởng; vì vậy mỗi lần làm việc cần chốt rõ việc đang làm, việc tiếp theo và việc chưa làm. Không mở rộng tràn lan khi hạng mục hiện tại chưa đạt chuẩn.
+
+## 2. Nguyên tắc bắt buộc
+
+1. **Manual gốc là căn cứ chính.** Khi có PDF đúng model/revision, phải dịch và đối chiếu theo từng chương, mục, bảng và trang; không thay bản dịch bằng vài đoạn tóm tắt.
+2. Phân loại trung thực từng tài liệu:
+   - **Bản dịch đầy đủ:** đã đối chiếu toàn bộ manual gốc từ đầu đến cuối.
+   - **Bản dịch một phần:** ghi rõ chương/mục/trang đã dịch.
+   - **Hướng dẫn tra cứu:** nội dung biên soạn để hỗ trợ chẩn đoán, không phải bản dịch.
+   - **Chưa có bản gốc đối chiếu:** chưa có PDF đúng model/revision.
+3. Không tự tạo hoặc suy đoán mã lỗi, chân đấu, tham số, giá trị điện áp/dòng/điện trở, ngưỡng đo hay trình tự hiệu chỉnh. Nội dung suy luận AI phải được đánh dấu là gợi ý và kiểm tra lại theo manual.
+4. Giữ nguyên mã model, mã lỗi, tên tham số, ký hiệu chân, đơn vị và thuật ngữ cần thiết. Bảng biểu, sơ đồ, cảnh báo, quy trình đo và hiệu chỉnh phải được giữ đầy đủ trong phạm vi đã công bố dịch.
+5. **Không tự đánh dấu pan bệnh là “Đã kiểm chứng”.** Chỉ xác nhận khi có bằng chứng sửa chữa thực tế; ghi rõ model, triệu chứng, phép đo, nguyên nhân và kết quả.
+6. An toàn điện và cơ khí là bắt buộc. Không hướng dẫn thử nghiệm nguy hiểm, bypass liên động hoặc đo sống thiếu điều kiện an toàn.
+7. Không coi GitHub Actions đang chạy/chờ là đã triển khai. Chỉ xác nhận website cập nhật khi workflow thành công.
+
+## 3. Tình trạng ghi nhận ngày 27/12/2026
+
+- Repo: [Vodanhhp/Repair-Handbook](https://github.com/Vodanhhp/Repair-Handbook)
+- Thư mục tài liệu: [manuals/](https://github.com/Vodanhhp/Repair-Handbook/tree/main/manuals)
+- Đã có 39 file Markdown kỹ thuật và 20 PDF trong `manuals/original/` theo lần rà soát gần nhất.
+- Đã nhận ra nhiều file tiếng Việt trước đây chỉ là bản tóm tắt/hướng dẫn ngắn, không tương xứng với manual gốc. Không được tiếp tục giới thiệu các file đó là bản dịch đầy đủ.
+- Đã mở rộng 6 hướng dẫn PLC (Siemens, Mitsubishi, Omron, Delta, Schneider, LS) theo hướng tra cứu thực địa. **Đây vẫn là hướng dẫn biên soạn, chưa phải bản dịch toàn văn manual.**
+- Đã tạo `manuals/README.md` để giải thích trạng thái và quy tắc tài liệu.
+- Các nhóm INVT, AVR, máy phát điện và servo vẫn cần rà soát nguồn gốc, đúng model/revision và mức độ dịch. Một số nhóm có tài liệu gốc, nhưng cần ghép đúng PDF với đúng file tiếng Việt trước khi dịch.
+- Một số PDF trong kho là catalogue hoặc tài liệu hướng dẫn riêng, không được mặc định xem là manual sửa chữa đầy đủ.
+- Gần đây đã thêm chức năng ghi nhận sửa chữa thực tế ở từng pan; dữ liệu hiện lưu trong localStorage của trình duyệt, chưa đồng bộ giữa các thiết bị/tài khoản.
+
+## 4. Lộ trình ưu tiên – không nhảy cóc
+
+### Giai đoạn A – Kiểm kê và ghép đúng tài liệu gốc
+- [ ] Liệt kê toàn bộ PDF trong `manuals/original/`: tên, hãng, model/series, loại tài liệu, revision/ngày phát hành, số trang.
+- [ ] Liệt kê toàn bộ file tiếng Việt và số từ/số mục.
+- [ ] Ghép từng file tiếng Việt với PDF gốc tương ứng; đánh dấu thiếu nguồn, sai model hoặc chưa xác định được revision.
+- [ ] Chọn đúng manual sửa chữa/vận hành/bảo trì; tách catalogue khỏi manual.
+- [ ] Cập nhật trạng thái cho từng tài liệu trong danh mục.
+
+### Giai đoạn B – Làm một bản dịch mẫu đạt chuẩn
+- [ ] Chọn một manual có PDF gốc đầy đủ, đúng model và có giá trị thực tế cho công việc sửa chữa.
+- [ ] Dịch theo từng chương, giữ nguyên cấu trúc, bảng lỗi, sơ đồ, thông số, cảnh báo và quy trình.
+- [ ] Đối chiếu ngược từng phần với PDF gốc; ghi số trang nguồn.
+- [ ] Kiểm tra thuật ngữ kỹ thuật và tính nhất quán.
+- [ ] Chỉ sau khi bản mẫu đạt chuẩn mới áp dụng quy trình đó cho các manual khác.
+
+### Giai đoạn C – Dịch lần lượt theo ưu tiên
+- [ ] Ưu tiên tài liệu phục vụ máy và thiết bị người dùng thường sửa chữa; sau đó mới mở rộng sang các dòng khác.
+- [ ] Mỗi manual hoàn thành phải có trạng thái, model/revision, nguồn PDF, phạm vi trang đã dịch và ngày cập nhật.
+- [ ] Nếu chưa có PDF gốc đúng model, chỉ được viết hướng dẫn tra cứu riêng; không gọi đó là bản dịch.
+
+### Giai đoạn D – Nâng chất lượng dữ liệu pan bệnh
+- [ ] Mỗi pan cần triệu chứng, điều kiện xuất hiện, nguyên nhân có căn cứ, thứ tự kiểm tra, phép đo, hướng khắc phục và cảnh báo an toàn.
+- [ ] Liên kết pan với đúng manual/chương/trang khi có căn cứ.
+- [ ] Tách rõ “gợi ý AI”, “theo manual” và “đã xác nhận bằng sửa chữa thực tế”.
+- [ ] Thu thập ghi nhận thực tế để cải thiện nội dung, không tự nâng trạng thái xác thực.
+
+## 5. Cách làm việc từ nay
+
+Mỗi phiên làm việc cần bắt đầu bằng việc xác định **đang ở giai đoạn nào và đầu việc kế tiếp duy nhất là gì**. Hoàn thành một đầu việc thì cập nhật nhật ký, ghi commit và trạng thái triển khai. Nếu phát hiện việc mới hấp dẫn nhưng chưa phải ưu tiên, ghi vào mục việc để sau, không chuyển hướng ngay.
+
+Trợ lý được chủ động đề xuất và phản biện, không chỉ đồng ý theo mọi ý tưởng. Khi dữ liệu chưa đủ, phải nói rõ còn thiếu gì và dừng ở mức kết luận có thể chứng minh. Người dùng không cần tự nhớ toàn bộ lộ trình; nhật ký này là điểm khôi phục tiến độ sau mỗi lần quay lại.
+
+## 6. Việc kế tiếp
+
+**Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 20 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
