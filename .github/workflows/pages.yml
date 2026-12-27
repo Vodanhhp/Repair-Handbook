@@ -143,6 +143,41 @@ jobs:
             git commit -m "Archive Omron Siemens Fuji LS and Sanyo servo manuals [skip ci]"
             git push
           fi
+      - name: Download and archive MR-JE EL7 and Lexium 28E manuals
+        shell: bash
+        run: |
+          set -u
+          mkdir -p manuals/original
+          download_optional() {
+            local target="$1"; shift
+            for url in "$@"; do
+              echo "Trying $url"
+              if curl -fL --retry 1 --connect-timeout 20 --max-time 300 -A "Mozilla/5.0" "$url" -o "$target"; then
+                if head -c 5 "$target" | grep -q '%PDF-'; then
+                  echo "Verified PDF: $target"
+                  return 0
+                fi
+              fi
+              rm -f "$target"
+            done
+            echo "NOTICE: PDF unavailable for $target; publisher link remains in module metadata."
+            return 0
+          }
+          download_optional manuals/original/MITSUBISHI_MR-JE_Troubleshooting_EN.pdf \
+            "https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030166/sh030166g.pdf"
+          download_optional manuals/original/MITSUBISHI_MR-JE_A_Positioning_Mode_EN.pdf \
+            "https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030150/sh030150c.pdf"
+          download_optional manuals/original/LEADSHINE_EL7_User_Manual_EN.pdf \
+            "https://www.leadshine.com/upfiles/downloads/3e6c894dd58e36eb7ae550db1a831b33_1652862288796.pdf"
+          download_optional manuals/original/SCHNEIDER_LEXIUM_28E_User_Guide_EIO0000002454-04_EN.pdf \
+            "https://download.se.com/files?p_Doc_Ref=EIO0000002454"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A manuals/original/
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive Mitsubishi MR-JE Leadshine EL7 and Schneider Lexium 28E manuals [skip ci]"
+            git push
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
