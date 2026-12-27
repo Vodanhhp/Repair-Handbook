@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "Repair Handbook 247 – Sổ tay sửa chữa",
+  "short_name": "Repair Handbook",
+  "description": "Sổ tay tra cứu kỹ thuật và xử lý sự cố máy móc, điện tử công nghiệp.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#171c22",
+  "theme_color": "#101a18",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/repair-handbook.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/repair-handbook.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
