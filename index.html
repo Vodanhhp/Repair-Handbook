@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
-<title>Repair Handbook 247 – Sổ tay máy</title>
+<title>Sổ tay sửa chữa thiết bị công nghiệp 247</title>
 <style>
 :root{--bg:#171c22;--p:#232b34;--p2:#303b46;--line:#485563;--t:#e8edf2;--m:#aab5bf;--g:#c0cbd5;--y:#f0bd62;--b:#8fc4ef;--r:#ff8585}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -212,7 +212,7 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 
 <div id="repairAuthGate" role="dialog" aria-modal="true" aria-labelledby="repairAuthTitle">
   <div class="repair-auth-card">
-    <div class="repair-auth-mark">REPAIR HANDBOOK 247</div>
+    <div class="repair-auth-mark">SỔ TAY SỬA CHỮA THIẾT BỊ CÔNG NGHIỆP 247</div>
     <h1 id="repairAuthTitle">Đăng nhập để tra cứu</h1>
     <p>Sử dụng tài khoản Google để mở sổ tay sửa chữa.</p>
     <button id="repairGoogleLogin" type="button"><span class="repair-google-g">G</span>Đăng nhập bằng Google</button>
@@ -223,13 +223,13 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 
 <header class="topbar">
   <a class="iconbtn" id="barBack" href="#/" aria-label="Quay lại" title="Quay lại">←</a>
-  <span class="barTitle" id="barTitle">Repair Handbook 247</span>
+  <span class="barTitle" id="barTitle">Sổ tay sửa chữa thiết bị công nghiệp</span>
   <a class="iconbtn" id="barHome" href="#/" aria-label="Trang chủ" title="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
 <aside class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
   <div class="pwa-install-icon" aria-hidden="true">⚙</div>
-  <div class="pwa-install-copy"><strong>Đưa sổ tay ra màn hình chính</strong><span id="pwaInstallMessage">Cài Repair Handbook để mở nhanh như một ứng dụng.</span></div>
+  <div class="pwa-install-copy"><strong>Đưa sổ tay ra màn hình chính</strong><span id="pwaInstallMessage">Cài Sổ tay sửa chữa thiết bị công nghiệp để mở nhanh như một ứng dụng.</span></div>
   <div class="pwa-install-actions"><button class="pwa-install-later" id="pwaInstallLater" type="button">Để sau</button><button class="pwa-install-now" id="pwaInstallAction" type="button">Cài đặt</button></div>
   <button class="pwa-install-close" id="pwaInstallClose" type="button" aria-label="Đóng">×</button>
 </aside>
@@ -2788,9 +2788,9 @@ function topbar(title,backHref){
 
 /* ---------- TRANG CHỦ ---------- */
 function renderHome(){
- topbar('Repair Handbook 247',null);
+ topbar('Sổ tay sửa chữa thiết bị công nghiệp',null);
  const totalF=MODULES.reduce((n,m)=>n+m.cases.length,0)+MACHINES.reduce((n,m)=>n+m.faults.length,0);
- app.innerHTML='<div class="hero"><div class="eyebrow">REPAIR HANDBOOK 247</div><h1>Sổ tay sửa chữa</h1><p class="lead">Chọn một mục để tra cứu. Vào từng mục sẽ có danh sách các dòng máy, thiết bị và linh kiện.</p></div>'+
+ app.innerHTML='<div class="hero"><div class="eyebrow">SỔ TAY SỬA CHỮA THIẾT BỊ CÔNG NGHIỆP 247</div><h1>Sổ tay sửa chữa thiết bị công nghiệp</h1><p class="lead">Chọn một mục để tra cứu. Vào từng mục sẽ có danh sách các dòng máy, thiết bị và linh kiện.</p></div>'+
   '<div class="search"><span class="sIcon">⌕</span><input id="q" type="search" placeholder="Tìm mã lỗi, tên máy, linh kiện..." autocomplete="off" enterkeyhint="search"></div>'+
   '<div id="sRes"></div>'+
   '<div id="homeBody"><h2 class="secTitle">Danh mục</h2><div class="cats">'+CATS.map(c=>{
@@ -3038,12 +3038,12 @@ function renderDatasheet(owner,d,scope){
 /* ---------- GIỚI THIỆU & GỬI PHẢN HỒI ---------- */
 function renderAbout(){
  topbar('Giới thiệu','#/');
- app.innerHTML='<div class="hero"><div class="eyebrow">ABOUT REPAIR HANDBOOK</div><h1>Giới thiệu</h1></div>'+
-  '<div class="panel"><h2>REPAIR HANDBOOK</h2><p class="muted" style="margin:8px 0 0">Sổ tay tra cứu kỹ thuật, module, linh kiện và hỗ trợ chẩn đoán sửa chữa máy móc. Nội dung được xây dựng từ tài liệu kỹ thuật, dữ liệu linh kiện và kinh nghiệm kiểm tra thực tế; các tình huống chưa xác nhận sẽ được ghi rõ là gợi ý tham khảo.</p></div>'+
+ app.innerHTML='<div class="hero"><div class="eyebrow">SỔ TAY SỬA CHỮA THIẾT BỊ CÔNG NGHIỆP</div><h1>Giới thiệu</h1></div>'+
+  '<div class="panel"><h2>SỔ TAY SỬA CHỮA THIẾT BỊ CÔNG NGHIỆP</h2><p class="muted" style="margin:8px 0 0">Sổ tay tra cứu kỹ thuật, module, linh kiện và hỗ trợ chẩn đoán sửa chữa thiết bị công nghiệp. Nội dung được xây dựng từ tài liệu kỹ thuật, dữ liệu linh kiện và kinh nghiệm kiểm tra thực tế; các tình huống chưa xác nhận sẽ được ghi rõ là gợi ý tham khảo.</p></div>'+
   '<div class="panel"><h3>Thông tin liên hệ</h3><p>Điện thoại: <a href="tel:0912500396">0912500396</a></p><p style="margin:0">Email: <a href="mailto:tuanluongpham@gmail.com">tuanluongpham@gmail.com</a></p></div>'+
   '<div class="panel"><h3>Đóng góp ý kiến</h3><p class="muted">Bạn có thể báo lỗi, đề xuất tính năng hoặc yêu cầu bổ sung tài liệu cho sổ tay.</p><div class="act"><button class="btn primary" id="openFeedback" type="button">✉ Gửi phản hồi</button></div></div>'+
   '<div class="feedback-modal" id="feedbackModal" hidden><section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">'+
-  '<div class="feedback-head"><div><h2 id="feedbackTitle">Gửi phản hồi</h2><p>Ý kiến của bạn sẽ được gửi trực tiếp đến ban quản trị Repair Handbook.</p></div><button class="feedback-close" id="closeFeedback" type="button" aria-label="Đóng">×</button></div>'+
+  '<div class="feedback-head"><div><h2 id="feedbackTitle">Gửi phản hồi</h2><p>Ý kiến của bạn sẽ được gửi trực tiếp đến ban quản trị Sổ tay sửa chữa thiết bị công nghiệp.</p></div><button class="feedback-close" id="closeFeedback" type="button" aria-label="Đóng">×</button></div>'+
   '<form id="feedbackForm"><div class="feedback-field"><label for="feedbackName">Họ tên (không bắt buộc)</label><input id="feedbackName" name="name" maxlength="100" autocomplete="name" placeholder="Tên của bạn"></div>'+
   '<div class="feedback-field"><label for="feedbackEmail">Email liên hệ (không bắt buộc)</label><input id="feedbackEmail" name="email" type="email" maxlength="254" autocomplete="email" placeholder="Để chúng tôi phản hồi bạn"></div>'+
   '<div class="feedback-field"><label for="feedbackCategory">Loại phản hồi</label><select id="feedbackCategory" name="category"><option value="Báo lỗi">Báo lỗi</option><option value="Đề xuất tính năng">Đề xuất tính năng</option><option value="Yêu cầu bổ sung tài liệu">Yêu cầu bổ sung tài liệu</option><option value="Ý kiến khác">Ý kiến khác</option></select></div>'+
