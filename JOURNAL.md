@@ -218,3 +218,25 @@ Tính năng mời cài PWA trên Android vẫn để sau giai đoạn tài liệ
 Đã sửa `.github/workflows/pages.yml` để trích xuất riêng toàn văn tiếng Anh của `INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf` bằng `pdftotext -layout`, sau đó tải lên GitHub Actions artifact tạm có tên `sv660n-troubleshooting-source-text`, thời hạn lưu 3 ngày. File text không được commit vào repo và không được đưa vào GitHub Pages; chỉ dùng nội bộ để dịch/đối chiếu theo trang.
 
 Commit workflow: `a38f0ac1d1944eabebef9f4af0cade4c0600e3d9`. Cần chờ workflow run mới hoàn tất, tải artifact, kiểm tra số dòng/số từ và bắt đầu dịch theo từng chương. Không khẳng định đã dịch xong cho đến khi đối chiếu đủ 93 trang.
+
+
+## 14. Bản dịch pilot Inovance SV660N – phần 1 – 27/12/2026
+
+Workflow run #165 (`52064214775`) hoàn tất **success**. Artifact `sv660n-troubleshooting-source-text` được tạo tạm thời, tải về và giải nén để đọc toàn văn. File text có 22.034 từ, 5.308 dòng; có 92 trang chứa text, trong khi PDF có 93 trang vật lý (một trang không có text trích xuất).
+
+Đã xác nhận trực tiếp từ phần lời nói đầu của PDF:
+- Tên: *SV660N Series Servo Drive Troubleshooting Guide*.
+- Data Code: **19011908**.
+- Revision: **B00**, tháng 04/2023.
+- Revision B00 bổ sung cảnh báo E902.3 và sửa mô tả H0b.34 dạng hexadecimal.
+- Nội dung mục lục: Safety Precautions; Fault Level and Display; Fault Reset; Description of Warning Codes; Fault Codes; List of Warning Codes; Fault Code Table.
+
+Đã tạo file dịch riêng, không ghi đè file ghi chú kỹ thuật hiện có:
+- `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`
+- Commit: `63bf52329de3254e1fbfdd6b1f6272db178f420d`
+- Phạm vi hoàn thành: trang PDF 1–15/93, gồm lời nói đầu, lịch sử revision, tài liệu liên quan, an toàn, phân cấp lỗi/hiển thị và reset lỗi.
+- Phần tiếp theo: trang PDF 16–30, dịch trọn chương Description of Warning Codes.
+
+Lưu ý kỹ thuật: text extraction không thể hiện đầy đủ một số biểu tượng hình ảnh ở trang an toàn; bản dịch giữ định nghĩa bằng chữ và không tự gán nhãn biểu tượng chưa đọc được. Các mã, tham số, thời gian và điều kiện trong phần dịch được giữ theo nguồn gốc.
+
+**Nguyên tắc:** giữ file `INOVANCE-SV660N-VI.md` làm ghi chú tra cứu cũ; file mới là bản dịch theo từng trang, chỉ gắn nhãn “bản dịch đầy đủ” sau khi hoàn tất và đối chiếu đủ toàn bộ tài liệu.
