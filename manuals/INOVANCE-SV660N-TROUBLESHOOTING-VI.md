@@ -681,3 +681,361 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 - Phần tiếp theo: **trang PDF 31–84 – Fault Codes**.
 
 > **Ghi chú cần kiểm tra hình gốc:** câu về ngưỡng biến thiên auto-tuning ở trang PDF 19 không được text extraction giữ đúng bố cục; bản dịch đã đánh dấu, không tự biến câu lỗi thành một ngưỡng kỹ thuật. Các thao tác liên quan P-OT/N-OT, EmergencyStop, reset hoặc vô hiệu hóa cảnh báo không được dùng để bỏ qua giới hạn hành trình và liên động an toàn.
+
+
+# 6. Mã lỗi (Fault Codes)
+*Trang PDF 31–45 – phần đầu chương Fault Codes*
+
+> Phần này dịch các bảng nguyên nhân, cách xác nhận và giải pháp theo tài liệu gốc. Những lỗi liên quan FPGA, MCU, chip mã hóa, STO hoặc phần công suất thường không phải lỗi có thể xử lý bằng cách thay đổi tham số. Khi tài liệu yêu cầu thay bộ servo hoặc liên hệ Inovance, không tự ý can thiệp phần cứng hay nạp firmware không đúng phiên bản.
+
+## 6.1 E101.0 – Tham số từ nhóm H02 trở lên bất thường
+*Trang PDF 32–33*
+
+**Mô tả:** Tổng số tham số thay đổi; tình trạng này thường xảy ra sau khi cập nhật phần mềm. Giá trị tham số trong các nhóm H02 trở lên vượt giới hạn cho phép, cũng thường xuất hiện sau khi cập nhật phần mềm.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Điện áp nguồn cấp cho mạch điều khiển bị sụt tức thời. | Kiểm tra mạch điều khiển L1C, L2C có bị mất nguồn hoặc xảy ra mất điện tức thời không. Đo điện áp đầu vào cáp mạch điều khiển ở phía không phải bộ servo: loại 220 V có giá trị 220–240 V, sai lệch cho phép ±10% (198–264 V); loại 380 V có giá trị 380–440 V, sai lệch cho phép ±10% (342–484 V). | Khôi phục tham số hệ thống về mặc định bằng **H02.31 = 1**, sau đó ghi lại tham số. Nếu nguồn không đủ công suất, tăng công suất nguồn hoặc thay nguồn có công suất lớn hơn, rồi khôi phục mặc định và ghi lại tham số. |
+| 2. Mất điện tức thời trong khi lưu tham số. | Kiểm tra có xảy ra mất điện tức thời trong quá trình lưu tham số không. | Cấp nguồn lại, khôi phục tham số hệ thống về mặc định bằng **H02.31 = 1**, rồi ghi lại tham số. |
+| 3. Số lần ghi trong một khoảng thời gian vượt giới hạn. | Kiểm tra có mất điện tức thời khi lưu tham số không; kiểm tra bộ điều khiển chủ có cập nhật tham số quá thường xuyên không. | Nếu bộ servo bị lỗi, thay bộ servo. Có thể thay đổi chế độ ghi rồi ghi lại tham số theo hướng dẫn của hãng. |
+| 4. Phần mềm được cập nhật. | Kiểm tra các tham số nhóm H02 trở lên có vượt giới hạn trên/dưới do cập nhật phần mềm không. | Đặt lại model bộ servo và model động cơ; khôi phục tham số hệ thống về mặc định bằng **H02.31 = 1**. |
+| 5. Bộ servo bị lỗi. | Nếu lỗi vẫn còn sau khi khôi phục tham số mặc định và đã tắt/bật nguồn bộ servo nhiều lần, bộ servo có thể bị lỗi. | Thay bộ servo. |
+
+## 6.2 E101.1 – Lỗi tham số trong nhóm H00/H01
+*Trang PDF 33*
+
+**Mô tả:** Tổng số tham số thay đổi, thường xảy ra sau khi cập nhật phần mềm. Giá trị tham số trong nhóm H00 hoặc H01 vượt giới hạn cho phép. Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra giới hạn trên/dưới của các tham số H00 và H01; nếu vượt giới hạn, keypad hiển thị E101.1.
+
+- Tham số động cơ trong nhóm **H00** được đọc từ encoder.
+- Tham số bộ servo trong nhóm **H01** được ánh xạ theo model bộ servo được xác định bởi **H01-10**.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| Giá trị tham số trong H00/H01 vượt giới hạn trên hoặc dưới. | Kiểm tra nhóm H00 và H01 để tìm tham số có giá trị vượt giới hạn; xác nhận dải giá trị của tham số đó có bất thường không. | Thay động cơ hoặc bộ servo. |
+
+## 6.3 E101.2 – Lỗi địa chỉ khi đọc/ghi sau khi số lượng tham số thay đổi
+*Trang PDF 33*
+
+**Mô tả:** Số lượng tham số thay đổi sau khi cập nhật phần mềm, dẫn đến lỗi địa chỉ trong thao tác đọc/ghi.
+
+- **Cách xác nhận:** Đọc **H0b.90** và **H0b.91** để xác định số nhóm tham số bất thường.
+- **Giải pháp:** Sửa các giá trị sai và khôi phục cài đặt mặc định.
+
+## 6.4 E101.9 – Lỗi kiểm tra khởi tạo thuộc tính tham số
+*Trang PDF 33–34*
+
+**Mô tả:** Kiểm tra khởi tạo thuộc tính tham số không đạt.
+
+- **Cách xác nhận:** Kiểm tra **H0A.99 = AA5C**.
+- **Giải pháp:** Nếu lỗi vẫn còn sau khi khởi động lại nhiều lần, thay bộ servo.
+
+## 6.5 E102.0 – Lỗi thiết lập truyền thông FPGA
+*Trang PDF 34*
+
+**Mô tả:** Không thể thiết lập truyền thông giữa MCU và FPGA.
+
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn, xác định bộ servo có lỗi theo hướng dẫn của hãng.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.6 E102.1 – Lỗi khởi động khởi tạo FPGA
+*Trang PDF 34*
+
+**Mô tả:** FPGA không khởi động được.
+
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.7 E102.8 – Không khớp phiên bản FPGA và MCU
+*Trang PDF 34*
+
+**Mô tả:** Phiên bản phần mềm của MCU và FPGA không tương thích.
+
+**Cách xác nhận:**
+1. Kiểm tra phiên bản MCU tại **H01.00** có dạng **9xx.x** hay không (chữ số thứ tư hiển thị trên màn hình panel là 9).
+2. Kiểm tra phiên bản FPGA tại **H01.01** có dạng **9xx.x** hay không (chữ số thứ tư hiển thị trên màn hình panel là 9).
+
+**Giải pháp:** Liên hệ Inovance để được hỗ trợ kỹ thuật; cập nhật phần mềm FPGA hoặc MCU đúng phiên bản.
+
+## 6.8 E104.1 – MCU hết thời gian phản hồi (MCU breakdown)
+*Trang PDF 34–35*
+
+**Mô tả:** Truy cập MCU bị quá thời gian chờ.
+
+Tài liệu liệt kê các nguyên nhân có thể:
+- FPGA bị lỗi.
+- Bắt tay truyền thông giữa FPGA và HOST bị lỗi.
+- Thao tác truy cập giữa HOST và bộ đồng xử lý (coprocessor) bị quá thời gian.
+
+**Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+
+**Giải pháp:** Thay bộ servo.
+
+## 6.9 E104.2 – Quá thời gian vận hành vòng dòng điện (FPGA breakdown)
+*Trang PDF 35*
+
+**Mô tả:** Thời gian lập lịch ngắt mô-men của MCU bất thường. Lỗi này chỉ được báo trong quá trình chạy thử/commissioning.
+
+- **Nguyên nhân có thể:** FPGA bị lỗi; hoặc quá trình bắt tay truyền thông giữa FPGA và MCU bất thường.
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.10 E104.4 – Quá thời gian cập nhật lệnh MCU
+*Trang PDF 35*
+
+**Mô tả:** Lấy thời điểm bắt đầu ngắt làm mốc; nếu thời điểm ghi lệnh vào MCU muộn hơn thời điểm FPGA bắt đầu bộ điều chỉnh vị trí và tốc độ, cảnh báo sẽ được phát ra.
+
+- **Nguyên nhân có thể:** Thời gian truyền thông encoder được cài không phù hợp hoặc thời gian tính toán lệnh quá dài.
+- **Cách xác nhận:** Khởi động lại nhiều lần; nếu lỗi vẫn còn.
+- **Giải pháp theo tài liệu:** 1) Ẩn các chức năng không cần thiết; 2) thay bộ servo.
+
+## 6.11 E120.0 – Không xác định được model encoder
+*Trang PDF 35–36*
+
+**Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo nhận dạng model encoder. Nếu model encoder không đáp ứng yêu cầu, E120.0 xuất hiện.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Mã sản phẩm của động cơ hoặc bộ servo không tồn tại. | Kiểm tra nhãn bộ servo và động cơ để xác nhận đang sử dụng bộ servo SV660N và động cơ encoder 23-bit. Kiểm tra **H00.00 (Motor code)** có đặt là **14101** không. Kiểm tra mã bộ servo tại **H01.02** có tồn tại không. | Nếu mã động cơ không xác định, đặt **H00.00 = 14101** khi dùng bộ servo SV660N với động cơ servo encoder 23-bit. Nếu thiếu mã bộ servo, cài đúng model theo nhãn máy. |
+| 2. Công suất định mức động cơ không phù hợp với bộ servo. | Kiểm tra mã bộ servo **H01.02** có tương thích với mã động cơ loại encoder nối tiếp **H00.05** không. | Thay các sản phẩm không tương thích bằng đúng cặp động cơ/bộ servo. |
+
+## 6.12 E120.1 – Không xác định được model động cơ
+*Trang PDF 36*
+
+**Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra model động cơ được xác định bởi **H00.00**. Nếu model không tồn tại, E120.1 xuất hiện.
+
+- **Nguyên nhân:** Model động cơ được xác định bởi H00.00 không hợp lệ.
+- **Cách xác nhận:** Kiểm tra giá trị H00.00 có khớp với động cơ đang sử dụng không.
+- **Giải pháp:** Sửa giá trị H00.00 cho đúng.
+
+## 6.13 E120.2 – Không tồn tại model bộ servo
+*Trang PDF 36*
+
+**Mô tả:** Khi khởi tạo lúc cấp nguồn, bộ servo kiểm tra model được xác định bởi **H01.10**. Nếu model không tồn tại, E120.2 xuất hiện.
+
+- **Nguyên nhân:** H01.10 không chính xác.
+- **Cách xác nhận:** Kiểm tra giá trị H01.10.
+- **Giải pháp:** Tắt chức năng tự động nhận dạng model bộ servo và cài thủ công H01.10 thành giá trị phù hợp.
+
+## 6.14 E120.5 – Dòng điện động cơ và bộ servo không tương thích
+*Trang PDF 36–37*
+
+**Mô tả:** Dòng điện đầu ra định mức của bộ servo cao hơn nhiều so với dòng điện định mức của động cơ. Cần dùng bộ servo có dòng điện đầu ra định mức thấp hơn hoặc động cơ có dòng điện định mức cao hơn.
+
+- **Nguyên nhân có thể:** Giá trị tỷ lệ nội bộ không bình thường.
+- **Cách xác nhận:** Kiểm tra model bộ servo có đúng không. Nếu hệ số lấy mẫu dòng điện được cài quá lớn, phép tính có thể bị tràn.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.15 E120.6 – FPGA không tương thích với model động cơ
+*Trang PDF 37*
+
+**Mô tả:**
+- Cài đặt model động cơ không đúng có thể gây không tương thích và làm bộ servo hoạt động bất thường.
+- Model động cơ đã cài đúng nhưng encoder của động cơ không được bộ servo hỗ trợ.
+
+- **Nguyên nhân:** Phiên bản phần mềm FPGA và H00.00 không tương thích.
+- **Cách xác nhận:** Kiểm tra phiên bản phần mềm FPGA tại **H01.01** có hỗ trợ model động cơ đặt trong H00.00 không.
+- **Giải pháp:** Cập nhật phần mềm FPGA để hỗ trợ model động cơ hoặc thay động cơ phù hợp.
+
+## 6.16 E120.7 – Lỗi kiểm tra model
+*Trang PDF 37*
+
+**Mô tả:** Không thể nhận dạng tham số model của bộ servo.
+
+- **Nguyên nhân:** Kiểm tra CRC của tham số model thất bại.
+- **Cách xác nhận:** Kiểm tra tham số model có chưa được nạp/chương trình hóa hoặc đã bị mất không.
+- **Giải pháp:** Nạp lại tham số model theo quy trình của nhà sản xuất.
+
+## 6.17 E120.8 – Lỗi kiểm tra tham số nhiệt độ mối nối
+*Trang PDF 37*
+
+**Mô tả:** Tham số nhiệt độ mối nối (junction temperature) được nhận dạng không chính xác.
+
+- **Nguyên nhân:** Kiểm tra CRC của tham số nhiệt độ mối nối thất bại.
+- **Cách xác nhận:** Kiểm tra tham số nhiệt độ mối nối có tồn tại không.
+- **Giải pháp:** Nạp lại tham số nhiệt độ mối nối theo quy trình của nhà sản xuất.
+
+## 6.18 E122.1 – Nhiều DI được gán cùng một chức năng
+*Trang PDF 37–38*
+
+**Mô tả:** Cùng một chức năng được gán cho nhiều đầu vào DI; hoặc số thứ tự chức năng DI vượt quá số lượng tối đa được phép.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nhiều DI được gán cùng một chức năng. | Kiểm tra các tham số **H03.02, H03.04…H03.20** và **H17.00, H17.02…H17.30** có được đặt cùng một số chức năng DI khác 0 hay không. | Gán số chức năng DI khác nhau cho các tham số. Sau đó cấp điện lại cho mạch điều khiển để kích hoạt việc gán; hoặc tắt tín hiệu S-ON và gửi tín hiệu RESET để kích hoạt việc gán. |
+| 2. Số chức năng DI vượt quá số lượng tối đa cho phép. | Kiểm tra chương trình MCU có được cập nhật không. | Khôi phục tham số hệ thống về mặc định bằng **H02.31 = 1**, sau đó khởi động lại bộ servo. |
+
+## 6.19 E122.3 – Giới hạn trên ở chế độ quay quá cao
+*Trang PDF 38*
+
+**Mô tả:** Ở chế độ quay tuyệt đối, giới hạn trên (dải tham chiếu) của vị trí một vòng cơ khí vượt quá **2³¹**.
+
+- **Nguyên nhân:** Giới hạn trên của vị trí một vòng cơ khí vượt quá 2³¹ trong chế độ quay vị trí tuyệt đối.
+- **Cách xác nhận:** Khi bộ servo chạy ở chế độ quay tuyệt đối (**H02.01 = 2**), kiểm tra tỷ số truyền cơ khí, giới hạn trên của vị trí một vòng cơ khí và tỷ số electronic gear.
+- **Giải pháp:** Đặt lại tỷ số truyền cơ khí, giới hạn trên vị trí một vòng cơ khí và tỷ số electronic gear để bảo đảm giới hạn trên (dải tham chiếu) của vị trí một vòng cơ khí không vượt quá 2³¹.
+
+## 6.20 E136.0 – Lỗi kiểm tra tham số động cơ trong ROM encoder
+*Trang PDF 38–39*
+
+**Mô tả:** Khi đọc tham số trong ROM encoder, bộ servo phát hiện không có tham số được lưu hoặc giá trị tham số không nhất quán với giá trị đặt.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Model bộ servo không tương thích với model động cơ. | Kiểm tra thiết bị đang dùng có phải bộ servo dòng SV660N và động cơ tương thích không. | Thay bộ servo và động cơ tương thích. |
+| 2. Kiểm tra tham số bị lỗi hoặc không có tham số được lưu trong ROM của encoder tăng dần loại serial. | Kiểm tra có dùng cáp encoder do Inovance cung cấp không; tham khảo mục “Matching Cables”. Cáp phải được kết nối chắc chắn, không trầy xước, đứt gãy hoặc tiếp xúc kém. Đo các tín hiệu **PS+, PS−, +5V và GND** ở hai đầu cáp; so sánh tín hiệu hai đầu. Tra sơ đồ chân trong chương “Wiring” của User Guide. | Dùng cáp encoder do Inovance cung cấp; bảo đảm đầu nối động cơ chắc chắn và vít bộ servo được siết đúng. Nếu cần, thay cáp encoder mới. Đi dây encoder tách biệt với cáp nguồn (R/S/T, U/V/W). |
+| 3. Bộ servo bị lỗi. | Khởi động lại bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 6.21 E136.1 – Lỗi đọc tham số động cơ trong ROM encoder
+*Trang PDF 39*
+
+**Mô tả:**
+- Cáp encoder bị ngắt kết nối.
+- Truyền thông encoder bị lỗi do nhiễu.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp encoder kết nối không đúng. | Kiểm tra kết nối cáp encoder. Kiểm tra rung động môi trường có quá lớn làm lỏng hoặc hư hỏng encoder/cáp không. | Đấu cáp encoder theo đúng sơ đồ. Kết nối lại và bảo đảm đầu nối encoder chắc chắn. |
+| 2. Bộ servo bị lỗi. | Khởi động lại bộ servo; nếu lỗi vẫn còn. | Thay bộ servo. |
+
+## 6.22 E140.0 – Lỗi kiểm tra chip mã hóa
+*Trang PDF 39–40*
+
+**Mô tả:** Kiểm tra chip mã hóa thất bại.
+
+- **Nguyên nhân:** Phần mềm mã hóa chưa được nạp.
+- **Cách xác nhận:** Tắt nguồn rồi cấp nguồn lại; kiểm tra lỗi còn xuất hiện không.
+- **Giải pháp:** Liên hệ nhà sản xuất để nạp lại phần mềm mã hóa.
+
+## 6.23 E140.1 – Tính toán khóa MCU thất bại
+*Trang PDF 40*
+
+**Mô tả theo phần mô tả của tài liệu:** Phiên bản chip mã hóa không chính xác.
+
+- **Nguyên nhân:** Truyền thông giữa MCU và chip mã hóa bị lỗi.
+- **Cách xác nhận:** Tắt nguồn rồi cấp nguồn lại; kiểm tra lỗi còn xuất hiện không.
+- **Giải pháp:** Liên hệ nhà sản xuất để nạp lại phần mềm mã hóa.
+
+## 6.24 E140.2 – Lỗi phiên bản chip mã hóa
+*Trang PDF 40*
+
+**Mô tả theo phần mô tả của tài liệu:** MCU không thiết lập được truyền thông với chip mã hóa.
+
+- **Nguyên nhân:** Phần mềm mã hóa chưa được nạp.
+- **Cách xác nhận:** Tắt nguồn rồi cấp nguồn lại; kiểm tra lỗi còn xuất hiện không.
+- **Giải pháp:** Liên hệ nhà sản xuất để nạp lại phần mềm mã hóa.
+
+> **Lưu ý đối chiếu:** phần mô tả của E140.1 và E140.2 trong tài liệu có vẻ không khớp hoàn toàn với tên mã lỗi và nguyên nhân trong bảng. Bản dịch giữ nguyên nội dung nguồn, không tự hoán đổi hai mô tả này.
+
+## 6.25 E150.0 – Trạng thái an toàn STO được kích hoạt
+*Trang PDF 40*
+
+**Mô tả:** Bảo vệ đầu vào STO được kích hoạt, đưa hệ thống về trạng thái an toàn.
+
+- **Nguyên nhân:** Hai nguồn đầu vào 24 V bị ngắt đồng thời, làm chức năng STO tác động.
+- **Cách xác nhận:**
+  1. Kiểm tra chức năng STO có đang được kích hoạt không.
+  2. Kiểm tra nguồn cấp 24 V cho STO có bình thường không.
+  3. Nếu đã xử lý các nguyên nhân trên mà lỗi vẫn còn, bộ servo có thể bị lỗi.
+- **Giải pháp theo tài liệu:**
+  - Không cần biện pháp khắc phục khi STO đang được kích hoạt đúng chủ đích. Sau khi terminal STO trở lại trạng thái bình thường, xóa lỗi bằng chức năng reset lỗi.
+  - Kiểm tra nguồn 24 V cấp cho STO ổn định; siết lại các dây bị lỏng hoặc mất kết nối.
+  - Nếu vẫn lỗi sau khi khắc phục các nguyên nhân trên, thay bộ servo.
+
+## 6.26 E150.1 – Trạng thái đầu vào STO bất thường
+*Trang PDF 40–41*
+
+**Mô tả:** Đầu vào đơn kênh của STO không hoạt động đúng.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Nguồn cấp đầu vào STO bất thường. | Kiểm tra nguồn cấp STO có bình thường không. | Kiểm tra nguồn 24 V cho STO ổn định; siết lại dây bị lỏng hoặc mất kết nối. |
+| 2. Điện trở đầu vào STO bất thường. | Sau khi STO được kích hoạt và nguồn 24 V bị ngắt do điện trở đầu vào bị trôi giá trị, chỉ có một tín hiệu STO được gửi tới MCU. | Thay bộ servo. |
+| 3. STO không hoạt động hiệu quả. | Nếu lỗi vẫn còn sau khi xử lý các nguyên nhân trước. | Thay bộ servo. |
+
+## 6.27 E150.2 – Điện áp 5 V của Buffer đo được bất thường
+*Trang PDF 41*
+
+**Mô tả:** MCU giám sát nguồn 5 V của PWM Buffer để phát hiện quá áp hoặc thấp áp. Khi điện áp bất thường, E150.2 xuất hiện.
+
+- **Nguyên nhân:** Điện áp 5 V cấp cho STO Buffer bất thường do thấp áp hoặc quá áp.
+- **Cách xác nhận:** Khởi động lại để kiểm tra lỗi có được xóa không. Nếu không, điện áp 5 V cấp cho Buffer bất thường.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.28 E150.3 – Chẩn đoán phần cứng mạch đầu vào STO thất bại
+*Trang PDF 41*
+
+**Mô tả:** Xảy ra ngắn mạch tại optocoupler của mạch phần cứng phía trước thuộc STO.
+
+- **Nguyên nhân:** Optocoupler phía trước của STO1 hoặc STO2 bị ngắn mạch.
+- **Cách xác nhận:** Khởi động lại; nếu lỗi vẫn còn và keypad tiếp tục hiển thị E150.3.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.29 E150.4 – Phát hiện phần cứng PWM Buffer thất bại
+*Trang PDF 41*
+
+**Mô tả:** IC PWM Buffer xảy ra lỗi trong quá trình kiểm tra khởi tạo khi cấp nguồn; tín hiệu PWM không thể bị chặn.
+
+- **Nguyên nhân:** Kiểm tra khi cấp nguồn của STO Buffer thất bại.
+- **Cách xác nhận:** Khởi động lại; nếu lỗi vẫn còn và keypad tiếp tục hiển thị E150.4.
+- **Giải pháp:** Thay bộ servo.
+
+## 6.30 E201.0 – Quá dòng pha P
+*Trang PDF 41–42*
+
+**Mô tả:** Dòng điện chạy qua cực dương của mạch DC-AC cao bất thường.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Gain cài không phù hợp làm động cơ dao động. | Kiểm tra rung hoặc tiếng ồn lớn khi khởi động/vận hành; hoặc xem “Current feedback” trong phần mềm. | Tài liệu liệt kê: 1) sửa các tham số động cơ; 2) sửa tham số vòng dòng điện; 3) sửa tham số vòng tốc độ nếu cài sai gây dao động; 4) nếu bộ servo hoạt động bất thường, thay bộ servo. |
+| 2. Cáp encoder bị lão hóa, ăn mòn, đấu sai hoặc lỏng. | Kiểm tra có dùng cáp encoder của Inovance không; kiểm tra cáp có lão hóa, ăn mòn hoặc kết nối lỏng không. Tắt tín hiệu S-ON và quay trục động cơ bằng tay; quan sát **H0b.17h (Electrical angle – góc điện)** có thay đổi theo chuyển động trục không. | Hàn lại, siết chặt hoặc thay cáp encoder. |
+
+## 6.31 E201.1 – Quá dòng pha U
+*Trang PDF 43*
+
+**Mô tả:** Dòng điện pha U được thu nhận cao hơn ngưỡng.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Cáp động cơ tiếp xúc kém. | Kiểm tra cáp nguồn bộ servo và cáp động cơ tại các pha U, V, W có bị lỏng không. | Siết chặt các cáp bị lỏng hoặc mất kết nối. |
+| 2. Cáp động cơ bị chạm đất. | Sau khi xác nhận cáp nguồn và cáp động cơ đã kết nối đúng, kiểm tra điện trở cách điện giữa phía U/V/W và dây PE có ở mức MΩ không. | Nếu cách điện động cơ kém, thay động cơ. |
+| 3. Các dây U/V/W của động cơ bị ngắn mạch. | Ngắt cáp động cơ; kiểm tra ngắn mạch giữa các pha U/V/W và kiểm tra có ba via trong phần đấu dây không. | Đấu cáp động cơ đúng cách. |
+| 4. Động cơ hư hỏng do quá nhiệt. | Ngắt cáp động cơ; đo điện trở giữa ba pha U, V, W và kiểm tra độ cân bằng. | Thay động cơ nếu điện trở giữa các pha không cân bằng. |
+
+## 6.32 E201.2 – Quá dòng pha V
+*Trang PDF 44*
+
+**Mô tả:** Dòng điện pha V được thu nhận cao hơn ngưỡng.
+
+Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu giống E201.1:
+
+1. **Cáp động cơ tiếp xúc kém:** kiểm tra cáp nguồn bộ servo và cáp động cơ ở U/V/W; siết chặt cáp lỏng hoặc mất kết nối.
+2. **Cáp động cơ chạm đất:** kiểm tra điện trở cách điện giữa phía U/V/W và PE sau khi xác nhận đấu dây; nếu cách điện động cơ kém, thay động cơ.
+3. **Các dây U/V/W ngắn mạch:** ngắt cáp động cơ, kiểm tra ngắn mạch giữa các pha và ba via; đấu dây lại đúng.
+4. **Động cơ hư hỏng do quá nhiệt:** ngắt cáp động cơ, đo điện trở giữa U/V/W; thay động cơ nếu điện trở không cân bằng.
+
+## 6.33 E201.4 – Quá dòng pha N
+*Trang PDF 45*
+
+**Mô tả:** Dòng điện chạy qua cực âm của mạch DC-AC cao bất thường.
+
+| Nguyên nhân có thể | Cách xác nhận | Giải pháp theo tài liệu |
+|---|---|---|
+| 1. Gain cài không phù hợp làm động cơ dao động. | Kiểm tra rung hoặc tiếng ồn lớn khi khởi động/vận hành; hoặc xem “Current feedback” trong phần mềm. | Điều chỉnh gain. |
+| 2. Cáp encoder bị lão hóa, ăn mòn, đấu sai hoặc lỏng. | Kiểm tra có dùng cáp encoder của Inovance không; kiểm tra cáp có lão hóa, ăn mòn hoặc kết nối lỏng không. | Hàn lại, siết chặt hoặc thay cáp encoder. |
+
+---
+
+## Đối chiếu nguồn và tiến độ
+
+- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Data Code: **19011908**
+- Revision: **B00 (04/2023)**
+- Phạm vi đã dịch: **trang PDF 1–45/93**.
+- Phần tiếp theo: **trang PDF 46–60**, tiếp tục chương Fault Codes.
+
+### Cảnh báo kỹ thuật khi áp dụng phần này
+
+1. Các kiểm tra điện trở cách điện chỉ thực hiện khi đã cô lập nguồn, xác nhận hết điện và tháo tách động cơ/cáp khỏi bộ servo theo đúng quy trình. **Không dùng megohmmeter đo trực tiếp đầu ra U/V/W của bộ servo hoặc đo qua encoder/bo điện tử.**
+2. Các kiểm tra STO liên quan trực tiếp đến chức năng an toàn. Không nối tắt, vô hiệu hóa hoặc giả lập tín hiệu STO để cho máy chạy.
+3. Không tự nạp firmware MCU/FPGA, phần mềm mã hóa hoặc tham số model khi chưa có đúng file, đúng phiên bản và quy trình của Inovance.
+4. Việc quay trục bằng tay chỉ thực hiện khi đã ngắt nguồn, giải phóng năng lượng nguy hiểm và bảo đảm cơ cấu máy không thể chuyển động gây tai nạn.
+5. Các đề xuất “thay bộ servo/động cơ” trong tài liệu là hướng xử lý của hãng sau khi xác nhận nguyên nhân; không thay linh kiện chỉ dựa trên một mã lỗi đơn lẻ.
