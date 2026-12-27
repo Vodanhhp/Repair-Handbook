@@ -211,3 +211,10 @@ Chọn **Inovance SV660N Troubleshooting Guide (93 trang)** làm bản dịch pi
 Sửa workflow để trích xuất toàn văn riêng PDF SV660N Troubleshooting Guide thành artifact tạm (không commit toàn bộ text có bản quyền vào repo). Tải artifact về để dịch tuần tự theo trang/chương, đối chiếu từng mã lỗi và cảnh báo với PDF gốc. Chỉ sau khi pilot được kiểm tra mới mở rộng sang manual dài hơn.
 
 Tính năng mời cài PWA trên Android vẫn để sau giai đoạn tài liệu; chưa triển khai.
+
+
+### Bổ sung bước lấy toàn văn nguồn pilot
+
+Đã sửa `.github/workflows/pages.yml` để trích xuất riêng toàn văn tiếng Anh của `INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf` bằng `pdftotext -layout`, sau đó tải lên GitHub Actions artifact tạm có tên `sv660n-troubleshooting-source-text`, thời hạn lưu 3 ngày. File text không được commit vào repo và không được đưa vào GitHub Pages; chỉ dùng nội bộ để dịch/đối chiếu theo trang.
+
+Commit workflow: `a38f0ac1d1944eabebef9f4af0cade4c0600e3d9`. Cần chờ workflow run mới hoàn tất, tải artifact, kiểm tra số dòng/số từ và bắt đầu dịch theo từng chương. Không khẳng định đã dịch xong cho đến khi đối chiếu đủ 93 trang.
