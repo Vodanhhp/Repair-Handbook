@@ -411,6 +411,7 @@ async function activateSession(session, claimNewDevice) {
     gate.hidden = true;
     document.body.classList.add('repair-auth-ready');
     addLogoutButton();
+    if (location.hash.startsWith('#/admin')) window.renderRepairAdmin?.();
     gateMessage = '';
     if (watchId !== null) clearInterval(watchId);
     watchId = setInterval(async () => {
