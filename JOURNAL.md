@@ -609,3 +609,15 @@ Nguồn: SMC CAT.EUS100-114E-UK và ISE20A product/operation manuals; SMC D-#S-T
 Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL. Đồng thời dọn các marker xung đột merge còn sót trong README/JOURNAL; giữ lại nội dung của cả hai nhánh thay vì xóa phần ghi chép Servo hoặc Linh phụ kiện.
 
 **Lưu ý kỹ thuật:** D-M9 không có short-circuit protection tích hợp; ISE20A IP40 không chống nước; Phoenix 2864273 là module có nguồn cấp riêng, không phải loop-powered.
+
+
+## 33. Mở rộng Linh kiện – encoder, cảm biến tốc độ và bộ đếm xung – 27/12/2026
+
+Bổ sung 3 profile và 9 pan tổng hợp, tất cả state hypothesis / **Chưa kiểm chứng**:
+- Omron E6B2-C: phân biệt CWZ6C NPN, CWZ5B PNP, CWZ3E voltage output, CWZ1X line-driver; ghi rõ A/B/Z, P/R, response frequency, tốc độ và tải trục.
+- Autonics PRD DC 2-wire: dùng phát hiện mục tiêu kim loại quay; ghi rõ response frequency theo Ø và flush/non-flush, nhấn mạnh không thay encoder khi cần chiều/vị trí góc.
+- Autonics CT Series: tốc độ đếm 1/30/1k/5k/10k cps, NPN/PNP, mode UD-C quadrature, prescale và cảnh báo dội tiếp điểm.
+
+Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL. Nguồn chính hãng: Omron E6B2-C Vietnam specifications; Autonics PRD Series catalogue; Autonics CT Series Product Manual TCD220014AC.
+
+Không gán mã lỗi OEM. Các tình huống là giả thuyết chẩn đoán, chưa được người dùng xác nhận ngoài hiện trường.
