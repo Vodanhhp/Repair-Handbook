@@ -2827,7 +2827,7 @@ const CATS=[
  {id:'machine',name:'Máy đồng bộ',icon:'⚙',sub:'Máy hoàn chỉnh',kind:'machine'},
  {id:'parts',name:'Linh phụ kiện',icon:'🔧',sub:'Linh kiện, phụ kiện, datasheet',kind:'parts'}
 ];
-const catItems=c=>c.id==='servo'?MODULES.filter(m=>!m.category||m.category==='servo'):c.id==='inverter'?MODULES.filter(m=>m.category==='inverter'):c.id==='plc'?MODULES.filter(m=>m.category==='plc'):c.id==='compressor'?MODULES.filter(m=>m.category==='compressor'):c.id==='machine'?MACHINES:[];
+const catItems=c=>c.id==='servo'?MODULES.filter(m=>!m.category||m.category==='servo'):c.id==='inverter'?MODULES.filter(m=>m.category==='inverter'):c.id==='plc'?MODULES.filter(m=>m.category==='plc'):c.id==='compressor'?MODULES.filter(m=>m.category==='compressor'):c.id==='machine'?MACHINES:c.id==='parts'?allParts().map(({m,d})=>({id:d.id,name:d.name,maker:d.maker,kind:'Linh kiện'})) : [];
 const catFaultCount=c=>c.id==='parts'?0:catItems(c).reduce((n,x)=>n+((x.faults||x.cases||[]).length),0);
 
 /* ---------- LINH KIEN DUNG CHUNG: BO DIEU KHIEN NHIET / SENSOR ---------- */
