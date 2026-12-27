@@ -220,6 +220,58 @@ jobs:
             git commit -m "Archive original inverter manuals [skip ci]"
             git push
           fi
+      - name: Extract metadata and text samples from archived PDFs
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+
+          root = Path("manuals/original")
+          pdfs = sorted(root.glob("*.pdf"))
+          out = ["# PDF source audit", "", "> Báo cáo tự động tạo từ các PDF đang lưu trong repo. Metadata và trích đoạn văn bản giúp nhận diện tài liệu; không thay thế việc dịch và đối chiếu toàn bộ từng trang.", ""]
+          for pdf in pdfs:
+              info_run = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True)
+              info = {}
+              for line in info_run.stdout.splitlines():
+                  if ":" in line:
+                      k, v = line.split(":", 1)
+                      info[k.strip()] = v.strip()
+              text_run = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True)
+              raw = text_run.stdout.replace("\r", "")
+              pages = [p for p in raw.split("\f") if p.strip()]
+              nonempty = [re.sub(r"\s+", " ", x).strip() for x in pages[0].splitlines() if x.strip()] if pages else []
+              out += [f"## {pdf.name}", "",
+                      f"- **Pages:** {info.get('Pages', 'unknown')}",
+                      f"- **Title metadata:** {info.get('Title', '(blank)')}",
+                      f"- **Author:** {info.get('Author', '(blank)')}",
+                      f"- **Subject:** {info.get('Subject', '(blank)')}",
+                      f"- **Creator / Producer:** {info.get('Creator', '(blank)')} / {info.get('Producer', '(blank)')}",
+                      f"- **Creation / modification:** {info.get('CreationDate', '(unknown)')} / {info.get('ModDate', '(unknown)')}",
+                      f"- **PDF page size:** {info.get('Page size', '(unknown)')}",
+                      f"- **Text extraction:** {'OK' if raw.strip() else 'No selectable text detected'}",
+                      "", "**Opening page text sample:**"]
+              out += [f"- {line[:240]}" for line in nonempty[:12]] or ["- (No selectable text extracted)"]
+              toc_idx = next((i for i, p in enumerate(pages[:30]) if re.search(r"table\s+of\s+contents|\bcontents\b", p, re.I)), None)
+              if toc_idx is not None:
+                  toc_lines = [re.sub(r"\s+", " ", x).strip() for x in pages[toc_idx].splitlines() if x.strip()]
+                  out += ["", f"**Contents sample (PDF page {toc_idx + 1}):**"]
+                  out += [f"- {line[:240]}" for line in toc_lines[:24]]
+              else:
+                  out += ["", "**Contents sample:** not detected in the first 30 PDF pages."]
+              out += [""]
+          Path("manuals/PDF-SOURCE-AUDIT.md").write_text("\n".join(out), encoding="utf-8")
+          print(f"Audited {len(pdfs)} PDF files")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manuals/PDF-SOURCE-AUDIT.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: extract metadata from archived source PDFs [skip ci]"
+            git push
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
