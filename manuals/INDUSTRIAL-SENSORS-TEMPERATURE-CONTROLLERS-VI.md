@@ -358,3 +358,65 @@ LS-7 là dòng công tắc phao đơn điểm lắp bên hông bồn, có nhiề
 3. **PLC đọc sai dù loop có dòng:** kiểm tra DIP output 4–20 mA, temperature span, AI range và tải dưới 500 Ω.
 
 **An toàn:** cô lập nguồn trước khi tháo dây; không đo điện trở Pt100 khi module đang cấp dòng đo. Không megger qua module hoặc đầu dò đang nối điện tử. IP20 chỉ dùng trong tủ điện phù hợp.
+
+
+## 19. Encoder vòng quay Omron E6B2-C
+
+**Tài liệu hãng**
+- [Omron Việt Nam – E6B2-C specifications](https://www.omron.com.vn/products/family/487/specification.html)
+- [Omron E6B2-CWZ6C 200 P/R model details](https://www.fa.omron.co.jp/product/item/E6B2-CWZ6C_200P_R_0.5M/en/)
+
+**Thông số cần phân biệt theo mã**
+- Incremental encoder Ø40 mm, trục Ø6 mm; pha A/B/Z.
+- CWZ6C: 5–24 VDC, NPN open-collector, tối đa 35 mA, tải tối đa 30 VDC.
+- CWZ5B: PNP open-collector; CWZ3E: voltage output NPN; CWZ1X: line-driver tương thích RS-422A.
+- P/R phụ thuộc mã; CWZ6C có dải 10–2.000 P/R; đáp ứng tối đa 100 kHz. CWZ5B tối đa 50 kHz.
+- Tốc độ cơ tối đa 6.000 r/min; IP50; tải trục hướng kính 30 N, hướng trục 20 N.
+- A/B lệch 90° ±45°; Z là xung mốc vòng.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Quay nhưng PLC không nhận xung:** kiểm tra nguồn, output type, common, A/B/Z và giới hạn high-speed input.
+2. **Đếm sai chiều/sai vòng:** kiểm tra pha A/B, mode quadrature, P/R và hệ số x1/x2/x4.
+3. **Mất xung khi tăng tốc:** tính tần số f = P/R × rpm / 60; so với response frequency, kiểm tra khớp nối, tải trục và nhiễu.
+
+**An toàn:** không chập thử pha A/B/Z; không vượt 6.000 r/min hoặc tải trục định mức; IP50 không chống nước/bụi.
+
+## 20. Cảm biến tiệm cận Autonics PRD dùng phát hiện tốc độ/xung
+
+**Tài liệu hãng**
+- [Autonics Product Catalog – PRD Series, page 96](https://www.autonics.com/web/tmp/Product_Catalog_EN_230110_Web_compressed_0526.pdf#page=96)
+- [Autonics Proximity Sensor Guide](https://www.autonics.com/web/tmp/PROXIMITY_SENSOR_GUIDE_KO_20230317_W.pdf)
+
+**Thông số theo kích thước/model trong catalogue**
+- PRD DC 2-wire, LED hoạt động màu đỏ, IP67.
+- Flush: Ø8 mm 2 mm/1 kHz; Ø12 mm 4 mm/450 Hz; Ø18 mm 7 mm/250 Hz; Ø30 mm 15 mm/100 Hz.
+- Non-flush: Ø8 mm 4 mm/800 Hz; Ø12 mm 8 mm/400 Hz; Ø18 mm 14 mm/200 Hz; Ø30 mm 25 mm/100 Hz.
+- Kích thước vật chuẩn, hysteresis và khoảng cách cài đặt phụ thuộc model. Điện áp nguồn/tải phải tra đúng suffix.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Trục quay nhưng không có xung:** kiểm tra vật liệu/kích thước mục tiêu, khe hở, wiring DC 2-wire và tần số.
+2. **Đếm dư/chập chờn:** kiểm tra độ đảo, rung, bracket, cáp nhiễu và dòng rò input.
+3. **Tốc độ hiển thị thấp/mất xung khi tăng tốc:** tính số răng/vòng × rpm / 60; so response frequency và filter PLC.
+
+**Lưu ý:** PRD là cảm biến phát hiện vật kim loại, không thay encoder khi cần chiều quay/vị trí góc. Không đưa tay/dụng cụ vào cơ cấu đang quay.
+
+## 21. Bộ đếm xung Autonics CT Series
+
+**Tài liệu hãng**
+- [Autonics CT Series Product Manual TCD220014AC](https://www.autonics.com/glb/data/manual/en/CT)
+
+**Thông số và chức năng**
+- Có bản 4/6 digit, các cỡ CTS 48×48, CTY 72×36, CTM 72×72 mm.
+- Nguồn theo suffix: 24 VAC hoặc 24–48 VDC; hoặc 100–240 VAC.
+- Chọn tốc độ 1, 30, 1k, 5k, 10k cps (1 cps = 1 Hz), duty ratio 1:1.
+- Input logic NPN no-voltage hoặc PNP voltage; chọn switch và tham số đồng nhất.
+- Các mode UP/DOWN/UP-DOWN; UD-C dùng hai pha A/B encoder.
+- Prescale 6 digit: 0.00001–99999.9; 4 digit: 0.001–999.9. Model communication hỗ trợ RS485 Modbus RTU.
+- Tốc độ đếm cao không phù hợp tiếp điểm cơ khí; manual yêu cầu contact input dùng 1 hoặc 30 cps để tránh dội tiếp điểm.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Bỏ xung khi chạy nhanh:** đo tần số/độ rộng xung, kiểm tra CPS, duty ratio, NPN/PNP và filter.
+2. **Nhảy số/đếm đôi:** kiểm tra dội tiếp điểm, nhiễu dây, input logic, RESET/INHIBIT.
+3. **Sai chiều/sai chiều dài:** kiểm tra UD-C, thứ tự A/B, PPR, chu vi pulley và prescale.
+
+**An toàn:** ngắt nguồn trước khi đấu dây; kiểm tra đúng sơ đồ CTS/CTY/CTM và đúng suffix nguồn. Khi đổi tham số, output có thể OFF và giá trị đếm có thể reset khi quay lại RUN theo manual.
