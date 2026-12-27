@@ -28,6 +28,16 @@ button{cursor:pointer}
 .wrap{max-width:960px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
 .hero{margin-bottom:16px}
 .eyebrow{font-size:11px;color:var(--g);font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.home-hero{margin:8px 0 18px;padding:8px 0 0}
+.home-kicker{display:flex;align-items:center;gap:8px;margin-bottom:9px;color:#c2ccd5;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.home-kicker:before{content:"";width:20px;height:2px;border-radius:2px;background:#aebbc6}
+.home-hero h1{max-width:680px;margin:0 0 10px;font-size:clamp(25px,6vw,36px);line-height:1.16;letter-spacing:-.6px}
+.home-hero .lead{max-width:620px;font-size:15px;line-height:1.55}
+.home-hero .lead strong{color:#e5edf3}
+.home-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.home-stat{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #465360;border-radius:8px;background:#232d36;color:#c4ced7;font-size:11.5px}
+.home-stat b{color:#f0c674;font-size:12px}
+@media(max-width:420px){.home-hero{margin-top:5px}.home-hero h1{font-size:26px}.home-hero .lead{font-size:14px}.home-stats{gap:6px}.home-stat{padding:5px 8px;font-size:10.5px}}
 h1{margin:4px 0 8px;font-size:24px;line-height:1.25}
 h2{font-size:17px;margin:0}
 h3{margin:0 0 8px;font-size:12px;letter-spacing:1px;color:var(--m);text-transform:uppercase}
@@ -2788,16 +2798,15 @@ function topbar(title,backHref){
 
 /* ---------- TRANG CHỦ ---------- */
 function renderHome(){
- topbar('Sổ tay sửa chữa thiết bị công nghiệp',null);
+ topbar('Sổ tay kỹ thuật',null);
  const totalF=MODULES.reduce((n,m)=>n+m.cases.length,0)+MACHINES.reduce((n,m)=>n+m.faults.length,0);
- app.innerHTML='<div class="hero"><div class="eyebrow">SỔ TAY SỬA CHỮA THIẾT BỊ CÔNG NGHIỆP 247</div><h1>Sổ tay sửa chữa thiết bị công nghiệp</h1><p class="lead">Chọn một mục để tra cứu. Vào từng mục sẽ có danh sách các dòng máy, thiết bị và linh kiện.</p></div>'+
+ app.innerHTML='<section class="hero home-hero"><div class="home-kicker">TRA CỨU KỸ THUẬT 247</div><h1>Tra cứu & sửa chữa<br>thiết bị công nghiệp</h1><p class="lead">Tìm mã lỗi, kiểm tra nguyên nhân và tra cứu manual, datasheet cho các dòng máy công nghiệp.</p><div class="home-stats"><span class="home-stat"><b>'+totalF+'</b> pan bệnh</span><span class="home-stat"><b>'+MODULES.length+'</b> dòng thiết bị</span><span class="home-stat"><b>'+MACHINES.length+'</b> máy</span></div></section>'+
   '<div class="search"><span class="sIcon">⌕</span><input id="q" type="search" placeholder="Tìm mã lỗi, tên máy, linh kiện..." autocomplete="off" enterkeyhint="search"></div>'+
   '<div id="sRes"></div>'+
-  '<div id="homeBody"><h2 class="secTitle">Danh mục</h2><div class="cats">'+CATS.map(c=>{
+  '<div id="homeBody"><h2 class="secTitle">Danh mục tra cứu</h2><div class="cats">'+CATS.map(c=>{
     const n=c.kind==='parts'?allParts().length:catItems(c).length;
     return '<a class="cat" href="#/c/'+c.id+'"><span class="ci">'+c.icon+'</span><b>'+esc(c.name)+'</b><span class="meta">'+esc(c.sub)+'</span><span class="cnt">'+(c.kind==='parts'?n+' linh kiện':n+' dòng · '+catFaultCount(c)+' pan lỗi')+'</span></a>';
   }).join('')+'</div>'+
-  '<p class="muted footNote">'+totalF+' pan bệnh · '+MODULES.length+' dòng thiết bị · '+MACHINES.length+' máy · '+allParts().length+' linh kiện.</p>'+
   '<p class="muted footNote"><a href="#/about" style="text-decoration:underline">Giới thiệu</a></p></div>'+
   '<p class="muted footNote" aria-live="polite">Lượt khách xem: <span id="visitorCount">—</span></p>';
  const q=$('#q');
