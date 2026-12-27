@@ -218,3 +218,74 @@
 - Phân biệt NPN, PNP, relay/reed contact, analog và IO-Link trước khi nối PLC.
 - Kiểm tra pinout theo đúng mã model và mode; đặc biệt pin 2 của E8FC có chức năng thay đổi.
 - Pan tổng hợp được gắn **Chưa kiểm chứng**; chỉ các mã lỗi E8FC ghi rõ là mã OEM trích manual. Không gán mã lỗi hãng cho PF3W hoặc IS10.
+
+
+---
+
+## 13. Cảm biến áp suất thủy lực Danfoss MBS 3000 / MBS 3050
+
+**Tài liệu hãng**
+- [Danfoss MBS 3000 / MBS 3050 Datasheet – AI308930736185en-000201](https://assets.danfoss.com/documents/latest/156946/AI308930736185en-000201.pdf)
+- [Trang sản phẩm Danfoss MBS 3000 / MBS 3050](https://designcenter.danfoss.com/products/sensing-solutions/pressure-transmitters-and-accessories/industrial-engines/pressure-transmitters/mbs-3000---mbs-3050)
+
+**Thông số cần đọc trên đúng mã đặt hàng**
+- Dải danh mục 0–1 đến 0–600 bar; có gauge (relative) và absolute.
+- Output tùy cấu hình: 4–20mA, 0–5V, 1–5V, 1–6V, 0–10V, 1–10V hoặc ratiometric.
+- Nguồn: 9–32VDC cho 4–20mA và một số output voltage thấp; 15–32VDC cho 0–10/1–10V; 4.5–5.5VDC cho ratiometric.
+- Độ chính xác tổng thể typ. ±0.5% FS, max. ±1% FS; vật liệu tiếp xúc chất lỏng AISI 316L; môi chất -40 đến 85°C.
+- MBS 3050 có pulse-snubber tích hợp, hướng tới ứng dụng có cavitation, liquid hammer và pressure peaks. MBS 3000 tiêu chuẩn không có pulse-snubber.
+- Quá áp tĩnh/burst theo datasheet là giới hạn chịu đựng, **không phải áp suất vận hành cho phép**.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **PLC mất tín hiệu 4–20mA/voltage:** kiểm tra nguồn theo đúng output version, loop, common, connector và AI type.
+2. **Áp suất hiển thị sai:** kiểm tra range, đơn vị, gauge/absolute, scaling 4–20mA và áp kế chuẩn.
+3. **Tín hiệu nhảy khi van đóng/bơm chạy:** phân biệt xung áp thủy lực thật với nhiễu analog; kiểm tra liquid hammer/cavitation, shield và cân nhắc MBS 3050 đúng ứng dụng.
+
+**An toàn:** xả áp hoàn toàn và khóa nguồn thủy lực trước khi tháo. Không dùng proof/burst pressure làm ngưỡng chạy. Không tự thêm tiết lưu làm chậm tín hiệu bảo vệ.
+
+## 14. Công tắc mức phao Gems Sensors LS-7
+
+**Tài liệu hãng**
+- [Gems LS-7 Series – official product page](https://www.gemssensors.com/products/ls-7)
+- [Gems LS-7 PN 139276 – model specifications and downloads](https://www.gemssensors.com/products/ls-7/139276)
+- [Gems LS-7 instructions/datasheets downloads](https://www.gemssensors.com/products/ls-7/253175)
+
+LS-7 là dòng công tắc phao đơn điểm lắp bên hông bồn, có nhiều kiểu lắp, ren, vật liệu phao và stem. Hầu hết model có thể chọn NO/NC bằng hướng lắp. Vật liệu có thể là polypropylene, nylon, Versaplast, Noryl, Ryton hoặc inox. Các giới hạn pressure, temperature, specific gravity và contact rating khác nhau theo part number.
+
+**Ví dụ đúng mã PN 139276:** phao nylon đường kính 0.69 inch, stem zinc, lắp ngang, ren 7/8-14 UNF-2A, NO reversible, SPST 20 VA, áp suất tối đa 150 PSI, specific gravity tối thiểu 0.75, nhiệt độ tối đa 225°F. Đây là ví dụ của một mã, không phải thông số chung toàn series.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Mức thay đổi nhưng tiếp điểm không đổi:** kiểm tra phao kẹt, cặn, tỷ trọng chất lỏng, hướng lắp và continuity reed contact.
+2. **Báo mức giả/chập chờn:** kiểm tra sóng chất lỏng, rung, khoảng hở quanh phao và vị trí lắp gần dòng nạp/xả.
+3. **Phao đo thông mạch tốt nhưng PLC không nhận:** kiểm tra common/DI, NO/NC, tải reed contact và dòng khởi động; dùng relay trung gian khi cần.
+
+**An toàn:** không lấy thông số PN 139276 áp cho toàn bộ LS-7. Không dùng contact trực tiếp đóng motor/bơm nếu chưa xác minh tải; cô lập điện, xả áp và kiểm tra môi chất trước khi tháo.
+
+## 15. Cảm biến lưu lượng khí nén SMC PFMB7
+
+**Tài liệu hãng**
+- [SMC PFMB7 Series Catalogue PDF](https://ca01.smcworld.com/catalog/SwitchSensor-en/mpv/CAT130-SW-PFMB_en/data/CAT130-SW-PFMB_en.pdf)
+- [SMC PFMB official Web Catalogue](https://www.smcworld.com/webcatalog/en-vn/nitrogen-n2-ompatible-equipment/flow-switches/PFMB-E)
+- [SMC flow sensor family overview](https://www.smcworld.com/products/pickup/en-my/switch_sensor/fu1558_1559.html)
+
+**Thông số theo catalogue PFMB7**
+- Môi chất: khí khô (dry air) và N₂; chất lượng khí theo JIS B 8392-1 / ISO 8573-1 cấp 1.1.2 đến 1.6.2.
+- PFMB7501: 5–500 L/min; PFMB7102: 10–1000 L/min; PFMB7202: 20–2000 L/min.
+- Áp suất định mức 0–0.8 MPa; proof pressure 1.2 MPa.
+- Nguồn 12–24 VDC ±10%, tiêu thụ tối đa 55 mA; nhiệt độ vận hành 0–50°C, không ngưng tụ/đóng băng.
+- Output NPN/PNP open collector tùy suffix; tối đa 80mA, NPN áp dụng tối đa 30VDC. Analog 1–5V hoặc 4–20mA tùy suffix.
+- PFMB7201 đời cũ đã discontinued từ 09/2021; SMC hướng dẫn chọn PF2M721 thay thế. Không nhầm PFMB7201 với PFMB7202.
+
+### Pan tham khảo (chưa kiểm chứng)
+1. **Hiển thị 0/thấp:** kiểm tra nguồn khí, van, lọc, rò, chiều IN/OUT, rated range và áp suất.
+2. **Có hiển thị nhưng PLC không nhận:** xác định suffix NPN/PNP/analog, kiểm tra nguồn, common, dây trắng và loại AI/DI.
+3. **Giá trị dao động/sai:** kiểm tra độ khô/sạch của khí, nhiệt độ, áp suất, reference condition Normal/Standard và response time.
+
+**An toàn:** không dùng cho oxygen, khí cháy hoặc khí khác dry air/N₂ nếu chưa xác nhận tương thích. Không vượt 0.8 MPa rated pressure; 1.2 MPa chỉ là proof pressure. Xả áp trước khi tháo.
+
+## Quy tắc chung cho cảm biến áp suất, mức phao và lưu lượng khí
+
+- Cảm biến áp suất: xác định range, gauge/absolute, output và connector từ full part number trước khi đo.
+- Phao mức: xác định NO/NC theo hướng lắp; contact rating và specific gravity phải tra đúng part number.
+- Flow khí: xác định loại khí, rated range, pressure range và reference condition; không so sánh hai lưu lượng kế khi điều kiện chuẩn hóa khác nhau.
+- Các pan trong 3 nhóm mới là **Chưa kiểm chứng**; không gán mã alarm OEM khi catalogue/manual không công bố.
