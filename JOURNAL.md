@@ -80,3 +80,21 @@ Trợ lý được chủ động đề xuất và phản biện, không chỉ đ
 - Dùng sự kiện cài đặt PWA của trình duyệt (ví dụ `beforeinstallprompt` khi được hỗ trợ), không tự tải APK.
 - Nếu trình duyệt không cung cấp lời mời cài đặt trực tiếp, có thể hiển thị hướng dẫn thêm vào màn hình chính.
 - Chỉ hiển thị khi trang đáp ứng điều kiện cài đặt PWA và không làm phiền người dùng; cần kiểm tra trên Android Chrome thực tế.
+
+
+## 8. Tiến độ kiểm kê cấu trúc repo – 27/12/2026
+
+Đã truy vấn trực tiếp danh sách file trên nhánh `main` của GitHub và xác nhận lại số lượng:
+
+- **21 PDF** trong `manuals/original/` (không phải 20 như số liệu cũ).
+- **39 file Markdown tổng cộng**, gồm **38 tài liệu kỹ thuật và 1 README** (không phải 39 tài liệu kỹ thuật).
+- Đã tạo `manuals/INVENTORY.md` với danh sách PDF và ghép sơ bộ theo model/series với các file Markdown.
+- Đã cập nhật `manuals/README.md` và nhật ký theo số lượng chính xác.
+- Ghép theo tên model chỉ là ứng viên, chưa chứng minh nội dung Markdown đã được dịch từ PDF đó.
+- Chưa xác minh số trang, tiêu đề bên trong PDF, revision chính xác và mức độ tương ứng theo từng chương. Chưa có cơ sở gọi file Markdown nào là bản dịch đầy đủ.
+
+**Nhận xét quan trọng:** trong 21 PDF có catalogue, tài liệu commissioning, operating instructions, troubleshooting và product/user manuals. Phải phân loại đúng loại tài liệu trước khi chọn bản dịch mẫu.
+
+### Việc tiếp theo duy nhất
+
+Tiếp tục Giai đoạn A: lấy metadata và mục lục của 21 PDF (số trang, tiêu đề, model, revision/ngày phát hành, loại tài liệu), sau đó so sánh nội dung từng file Markdown với nguồn phù hợp. Không bắt đầu dịch mới ở bước này.
