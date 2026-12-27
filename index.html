@@ -124,46 +124,62 @@ hr{border:0;border-top:1px solid var(--line);margin:22px 0}
  .menu-panel{position:fixed;top:58px;right:8px;width:min(290px,calc(100vw - 16px))}
 }
 \n@media(max-width:760px){.top{padding:0 10px;height:58px}.brand span{display:none}.wrap{padding:20px 15px 50px}.cols{grid-template-columns:1fr}.fcard{flex-direction:column;gap:8px}h1{font-size:22px}}
-.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}.pdf-viewer-panel{margin-top:16px}.pdf-viewer-panel iframe{display:block;width:100%;height:min(78vh,900px);min-height:560px;border:1px solid #566575;border-radius:8px;background:#fff;margin-top:14px}.pdf-viewer-panel[hidden]{display:none!important}.pdf-fallback{font-size:12px;margin-top:10px}.pdf-fallback a{color:#a9d4f5;text-decoration:underline}</style>
+.manual-reader{margin-bottom:14px}.manual-content{margin-top:18px;color:var(--t)}.manual-content h1{font-size:23px;margin:20px 0 10px}.manual-content h2{font-size:19px;margin:22px 0 9px;color:#e5edf4}.manual-content h3{font-size:14px;margin:18px 0 8px;color:#c8d3dd}.manual-content p{margin:8px 0 11px}.manual-content ul,.manual-content ol{padding-left:22px;margin:8px 0 14px}.manual-content li{margin:6px 0}.manual-content blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid #91a4b5;background:#303b46;color:#d0dae3;border-radius:0 7px 7px 0}.manual-content a{color:#a9d4f5;text-decoration:underline}.manual-content code{padding:2px 5px;background:#151c23;border:1px solid #485563;border-radius:4px}.manual-table-wrap{overflow-x:auto;margin:12px 0 18px}.manual-table{width:100%;border-collapse:collapse;font-size:13px}.manual-table th,.manual-table td{border:1px solid #53616e;padding:8px 10px;text-align:left;vertical-align:top}.manual-table th{background:#35414d;color:#eef3f7}.manual-table tr:nth-child(even) td{background:#252f39}.pdf-viewer-panel{margin-top:16px}.pdf-viewer-panel iframe{display:block;width:100%;height:min(78vh,900px);min-height:560px;border:1px solid #566575;border-radius:8px;background:#fff;margin-top:14px}.pdf-viewer-panel[hidden]{display:none!important}.pdf-fallback{font-size:12px;margin-top:10px}.pdf-fallback a{color:#a9d4f5;text-decoration:underline} 
+/* Android-first library layout */
+body{padding-left:0}
+.sidebar{transform:translateX(-105%);transition:transform .22s ease;z-index:60;width:min(310px,86vw)}
+.sidebar.open{transform:translateX(0)}
+.side-backdrop.open{display:block;position:fixed;inset:0;z-index:55;border:0;background:#080e14b8}
+.side-toggle{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #64717e;border-radius:12px;background:#303b46;color:#eef3f7;font-size:20px}
+.top{height:62px;padding:0 14px;gap:10px}
+.top .crumb{margin-left:auto;max-width:42%;font-size:11px}
+.wrap{max-width:980px;padding:22px 16px calc(48px + env(safe-area-inset-bottom))}
+.card{border-radius:14px;padding:17px}
+.btn,.tab,.side-item{min-height:44px}
+.home-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.home-category{display:flex;min-height:126px;flex-direction:column;justify-content:space-between;gap:12px;padding:16px;border:1px solid #536170;border-radius:16px;background:linear-gradient(145deg,#303b46,#202832);color:var(--t);box-shadow:inset 0 1px #ffffff0b,0 5px 14px #0002}
+.home-category:active{transform:scale(.985);background:#3a4652}
+.home-category .category-icon{font-size:27px;color:#f0c674}
+.home-category b{font-size:15px;line-height:1.25}
+.home-category small{color:var(--m);font-size:11px}
+.library-search{position:sticky;top:62px;z-index:12;padding:8px 0;background:linear-gradient(180deg,#202832 75%,transparent)}
+.library-search input{width:100%;min-height:48px;padding:12px 15px;border:1px solid #596674;border-radius:12px;background:#151d25;color:var(--t);font:inherit}
+.mobile-section-title{margin:20px 0 10px;font-size:12px;letter-spacing:1px;color:var(--m);font-weight:800}
+.tabs{gap:7px;margin:14px 0 16px;padding:0 0 8px}
+.tab{min-height:44px;padding:10px 13px;border:1px solid #4c5967;border-radius:10px;background:#27313b}
+.tab.on{border-color:#b0bdc9;background:#3a4652}
+.fcard{min-height:66px;border-radius:12px;padding:13px}
+.panel{border-radius:14px}
+.empty{border-radius:14px}
+@media(min-width:761px){
+ .wrap{padding:30px 24px 60px}
+ .home-categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .machines{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .brand{font-size:12px;gap:7px}
+ .brand .logo{width:34px;height:34px}
+ .top{height:58px;padding:0 10px}
+ .top .crumb{max-width:34%}
+ .wrap{padding:17px 12px calc(42px + env(safe-area-inset-bottom))}
+ .home-category{min-height:116px;padding:14px}
+ .home-category b{font-size:14px}
+ .tabs{margin-left:-2px;margin-right:-2px}
+}
+
+</style>
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
-  <a class="side-brand" href="#/" title="Về trang chủ"><span class="logo">R</span><span>REPAIR HANDBOOK<br><small style="font-size:9px;color:#aab5bf;letter-spacing:1.2px">TRUNG TÂM TRA CỨU</small></span></a>
-  <div class="side-label">DANH MỤC TRA CỨU</div>
-  <div class="side-group">
-    <button class="side-item side-parent" id="machinesToggle" type="button" aria-expanded="true" onclick="toggleSideGroup('machinesSubnav',this)"><span class="side-icon">▣</span><span>Danh sách máy</span><span class="side-chevron">⌄</span></button>
-    <nav class="side-subnav" id="machinesSubnav">
-      <a class="side-item" id="machineD8002S" href="#/m/d8002s" onclick="closeSidebar()"><span class="side-icon">✂</span><span>Bullmer D8002S</span></a>
-    </nav>
-  </div>
-  <div class="side-group">
-    <button class="side-item side-parent" id="modulesToggle" type="button" aria-expanded="true" onclick="toggleSideGroup('modulesSubnav',this)"><span class="side-icon">▦</span><span>Modules</span><span class="side-chevron">⌄</span></button>
-    <nav class="side-subnav" id="modulesSubnav">
-      <a class="side-item side-category" id="servoCategory" href="#/modules/servo" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Servo</span></a>
-      <a class="side-item" id="moduleASDAB2" href="#/modules/asda-b2" onclick="closeSidebar()"><span class="side-icon">·</span><span>Delta ASDA-B2</span></a>
-      <a class="side-item" id="moduleASDAA2" href="#/modules/asda-a2" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Delta ASDA-A2</span></a>
-      <a class="side-item" href="#/modules/mr-j4" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Mitsubishi MR-J4</span></a>
-      <a class="side-item" href="#/modules/minas-a6" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Panasonic MINAS A6</span></a>
-      <a class="side-item" href="#/modules/sigma-7" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Yaskawa Sigma-7</span></a>
-      <a class="side-item" href="#/modules/sv660n" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Inovance SV660N</span></a>
-      <a class="side-item" href="#/modules/omron-1s" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Omron 1S</span></a>
-      <a class="side-item" href="#/modules/sinamics-v90" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Siemens SINAMICS V90</span></a>
-      <a class="side-item" href="#/modules/fuji-alpha7" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Fuji ALPHA7</span></a>
-      <a class="side-item" href="#/modules/ls-l7nh" onclick="closeSidebar()"><span class="side-icon">◈</span><span>LS MECAPION L7NH</span></a>
-      <a class="side-item" href="#/modules/sanmotion-r3e" onclick="closeSidebar()"><span class="side-icon">◈</span><span>SANYO DENKI R 3E</span></a>
-      <a class="side-item" href="#/modules/mr-je" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Mitsubishi MR-JE</span></a>
-      <a class="side-item" href="#/modules/leadshine-el7" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Leadshine EL7</span></a>
-      <a class="side-item" href="#/modules/lexium-28e" onclick="closeSidebar()"><span class="side-icon">·</span><span>Schneider Lexium 28E</span></a>
-      <a class="side-item side-category" id="inverterCategory" href="#/modules/inverters" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Biến tần</span></a>
-      <a class="side-item" href="#/modules/delta-ms300" onclick="closeSidebar()"><span class="side-icon">·</span><span>Delta MS300</span></a>
-      <a class="side-item" href="#/modules/mitsubishi-fr-d700" onclick="closeSidebar()"><span class="side-icon">·</span><span>Mitsubishi FREQROL FR-D700</span></a>
-      <a class="side-item" href="#/modules/schneider-atv320" onclick="closeSidebar()"><span class="side-icon">·</span><span>Schneider Altivar Machine ATV320</span></a>
-      <a class="side-item" href="#/modules/siemens-g120c" onclick="closeSidebar()"><span class="side-icon">·</span><span>Siemens SINAMICS G120C</span></a>
-      <a class="side-item" href="#/modules/invt-gd20" onclick="closeSidebar()"><span class="side-icon">·</span><span>INVT Goodrive20 (GD20)</span></a>
-    </nav>
-  </div>
-  <a class="side-item" id="sideParts" href="#/parts" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Danh sách linh kiện</span></a>
-  <a class="side-item" id="sideAbout" href="#/about" onclick="closeSidebar()"><span class="side-icon">ⓘ</span><span>Giới thiệu</span></a>
+  <a class="side-brand" href="#/" title="Trang chủ"><span class="logo">R</span><span>REPAIR HANDBOOK<br><small style="font-size:9px;color:#aab5bf;letter-spacing:1.2px">TRUNG TÂM TRA CỨU</small></span></a>
+  <div class="side-label">DANH MỤC CHÍNH</div>
+  <a class="side-item" href="#/" onclick="closeSidebar()"><span class="side-icon">⌂</span><span>Trang chủ</span></a>
+  <a class="side-item" href="#/modules/servo" onclick="closeSidebar()"><span class="side-icon">◈</span><span>Servo</span></a>
+  <a class="side-item" href="#/modules/inverters" onclick="closeSidebar()"><span class="side-icon">▤</span><span>Biến tần</span></a>
+  <a class="side-item" href="#/machines" onclick="closeSidebar()"><span class="side-icon">⚙</span><span>Máy đồng bộ</span></a>
+  <a class="side-item" href="#/parts" onclick="closeSidebar()"><span class="side-icon">◇</span><span>Linh kiện & phụ kiện</span></a>
+  <div class="side-label">KHÁC</div>
+  <a class="side-item" href="#/about" onclick="closeSidebar()"><span class="side-icon">ⓘ</span><span>Giới thiệu</span></a>
   <div class="side-footer">REPAIR HANDBOOK 247<br>Sổ tay kỹ thuật và chẩn đoán sửa chữa</div>
 </aside>
 <button class="side-backdrop" id="sideBackdrop" aria-label="Đóng menu" onclick="closeSidebar()"></button>
@@ -1789,26 +1805,29 @@ function faultText(f){return [f.title,f.code,f.summary,(f.causes||[]).join(' '),
 
 /* ---------- TRANG CHỦ ---------- */
 function renderHome(){
-  crumb('<b>Danh sách máy</b>');
-  const total=MACHINES.reduce((n,m)=>n+m.faults.length,0);
-  app.innerHTML=
-    '<div class="eyebrow">REPAIR KNOWLEDGE BASE</div>'+
-    '<h1>Sổ tay sửa chữa theo máy</h1>'+
-    '<p class="lead">Chọn một máy để xem pán bệnh, manual và datasheet. Pán bệnh được ghi sẵn từ manual và datasheet; ca nào chưa đo thực tế thì ghi rõ là giả lập.</p>'+
-    '<div class="search"><input id="q" placeholder="Tìm pán bệnh, mã lỗi, linh kiện... (không cần dấu)" autocomplete="off"></div>'+
-    '<div id="sRes"></div>'+
-    '<div id="machines"></div>'+
-    '<div class="foot">Sổ tay 247 · '+total+' pán bệnh · '+MACHINES.length+' máy. Dữ liệu nằm trong file, chưa có máy chủ.</div>';
-  $('#machines').innerHTML='<h3 style="margin-bottom:10px">Máy / thiết bị</h3><div class="grid machines">'+
-    MACHINES.map(m=>
-      '<a class="card" href="#/m/'+m.id+'">'+
-        '<div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="icon">'+esc(m.icon||'⚙')+'</span></div>'+
-        '<div class="counts"><span><b>'+m.faults.length+'</b> pán bệnh</span><span><b>'+m.manuals.length+'</b> manual</span><span><b>'+m.datasheets.length+'</b> datasheet</span></div>'+
-      '</a>').join('')+
-    '</div>';
-  const q=$('#q');
-  q.oninput=()=>drawSearch(q.value.trim());
-  drawSearch('');
+ crumb('<b>Trang chủ</b>');
+ const servo=MODULES.filter(m=>m.category!=='inverter').length;
+ const inverters=MODULES.filter(m=>m.category==='inverter').length;
+ const machineFaults=MACHINES.reduce((n,m)=>n+m.faults.length,0);
+ const partCount=MACHINES.reduce((n,m)=>n+m.datasheets.length,0);
+ app.innerHTML=
+  '<div class="eyebrow">REPAIR KNOWLEDGE BASE</div>'+
+  '<h1>Tra cứu kỹ thuật sửa chữa</h1>'+
+  '<p class="lead">Chọn nhóm thiết bị để tra cứu model, pan lỗi, manual, datasheet và linh kiện liên quan.</p>'+
+  '<div class="search"><input id="q" placeholder="Tìm model, mã lỗi, linh kiện, alarm..." autocomplete="off"></div>'+
+  '<div id="sRes"></div>'+
+  '<div id="homeCategories" class="home-categories">'+
+   '<a class="home-category" href="#/modules/servo"><span class="category-icon">◈</span><span><b>Servo</b><small>'+servo+' dòng thiết bị</small></span></a>'+
+   '<a class="home-category" href="#/modules/inverters"><span class="category-icon">▤</span><span><b>Biến tần</b><small>'+inverters+' dòng thiết bị</small></span></a>'+
+   '<a class="home-category" href="#/machines"><span class="category-icon">⚙</span><span><b>Máy đồng bộ</b><small>'+MACHINES.length+' máy · '+machineFaults+' pan bệnh</small></span></a>'+
+   '<a class="home-category" href="#/parts"><span class="category-icon">◇</span><span><b>Linh kiện & phụ kiện</b><small>'+partCount+' mục đang lưu</small></span></a>'+
+  '</div>'+
+  '<div class="mobile-section-title">TRA CỨU NHANH</div>'+
+  '<div class="panel"><p style="margin:0 0 5px"><b>Thư viện kỹ thuật Repair Handbook</b></p><p class="muted" style="margin:0;font-size:13px">Chọn từng nhóm để mở danh sách model. Trong hồ sơ model có các mục pan bệnh, manual tiếng Việt, PDF gốc, datasheet và linh kiện tương thích. Dữ liệu chưa có sẽ được ghi rõ, không tự điền thông số chưa xác minh.</p></div>'+
+  '<div class="foot">REPAIR HANDBOOK 247 · '+MODULES.length+' module · '+MACHINES.length+' máy</div>';
+ const q=$('#q');
+ q.oninput=()=>drawSearch(q.value.trim());
+ drawSearch('');
 }
 
 function drawSearch(q){
@@ -1839,9 +1858,30 @@ function renderModules(category){
  const isInverter=category==='inverters';
  const title=isInverter?'Biến tần':'Servo';
  const items=MODULES.filter(m=>isInverter?m.category==='inverter':m.category!=='inverter');
- crumb('<a href="#/modules">Modules</a> / <b>'+title+'</b>');
- app.innerHTML='<a class="back" href="#/">← Về danh sách máy</a><div class="eyebrow">MODULE LIBRARY · '+(isInverter?'INVERTER':'SERVO')+'</div><h1>'+title+'</h1><p class="lead">'+(isInverter?'Khu vực tra cứu biến tần. Danh mục sẽ được bổ sung theo cùng quy chuẩn: thông số, pan bệnh, hướng dẫn kiểm tra và manual gốc.':'Danh mục servo drive hiện có, gồm tổng quan, pan bệnh, manual và tài liệu kỹ thuật.')+'</p>'+(items.length?'<div class="grid machines">'+items.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>1</b> ghi chú tiếng Việt</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu gốc</span></div></a>').join('')+'</div>':'<div class="panel"><h3>Chưa có dòng biến tần</h3><p class="muted">Khu vực này đã được tạo sẵn. Khi bổ sung từng dòng biến tần, tài liệu OEM và pan bệnh sẽ được tổ chức tại đây.</p></div>');
+ crumb('<a href="#/">Trang chủ</a> / <b>'+title+'</b>');
+ app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN THIẾT BỊ</div><h1>'+title+'</h1><p class="lead">Chọn đúng hãng và model trên nameplate để mở hồ sơ kỹ thuật.</p>'+
+ '<div class="library-search"><input id="moduleSearch" placeholder="Tìm hãng, model, mã thiết bị..." autocomplete="off"></div>'+
+ '<div class="counts" style="margin:0 0 12px"><span><b>'+items.length+'</b> dòng thiết bị</span><span>Chọn model để xem hồ sơ kỹ thuật</span></div>'+
+ '<div class="grid machines" id="moduleCards"></div>';
+ const draw=q=>{
+  const nq=norm(q);
+  const rows=items.filter(m=>!nq||norm([m.name,m.maker,m.kind,m.summary].join(' ')).includes(nq));
+  $('#moduleCards').innerHTML=rows.length?rows.map(m=>'<a class="card" href="#/modules/'+m.id+'/faults"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.kind)+' · '+esc(m.maker)+'</span></div><span class="icon">◈</span></div><p class="muted" style="margin:10px 0 0;font-size:13px">'+esc(m.summary)+'</p><div class="counts"><span><b>'+m.cases.length+'</b> pan bệnh</span><span><b>'+((m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length)+'</b> tài liệu</span></div></a>').join(''):'<div class="empty">Không tìm thấy model phù hợp.</div>';
+ };
+ $('#moduleSearch').oninput=e=>draw(e.target.value.trim());
+ draw('');
 }
+function renderMachineLibrary(){
+ crumb('<a href="#/">Trang chủ</a> / <b>Máy đồng bộ</b>');
+ app.innerHTML='<a class="back" href="#/">← Trang chủ</a><div class="eyebrow">THƯ VIỆN THIẾT BỊ</div><h1>Máy đồng bộ</h1><p class="lead">Danh sách máy và hệ thống đã có hồ sơ kỹ thuật trong Repair Handbook.</p><div class="library-search"><input id="machineSearch" placeholder="Tìm tên máy, model..." autocomplete="off"></div><div id="machineCards" class="grid machines"></div>';
+ const draw=q=>{
+  const nq=norm(q),rows=MACHINES.filter(m=>!nq||norm([m.name,m.model,m.desc].join(' ')).includes(nq));
+  $('#machineCards').innerHTML=rows.length?rows.map(m=>'<a class="card" href="#/m/'+m.id+'"><div class="machine"><div><b>'+esc(m.name)+'</b><span class="meta">'+esc(m.model||'')+'</span></div><span class="icon">'+esc(m.icon||'⚙')+'</span></div><p class="muted" style="margin:9px 0 0;font-size:13px">'+esc(m.desc||'')+'</p><div class="counts"><span><b>'+m.faults.length+'</b> pan bệnh</span><span><b>'+m.manuals.length+'</b> manual</span><span><b>'+m.datasheets.length+'</b> datasheet</span></div></a>').join(''):'<div class="empty">Chưa có máy phù hợp.</div>';
+ };
+ $('#machineSearch').oninput=e=>draw(e.target.value.trim());
+ draw('');
+}
+
 function renderModule(m,tab){
  const docsCount=(m.manual?1:0)+(m.catalog?1:0)+(m.extraDocs||[]).length;
  const tabs=[
@@ -2047,25 +2087,28 @@ function renderFault(m,f){
 /* ---------- ROUTER ---------- */
 function route(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
-  if(p[0]==='modules'){
-    if(p[1]){
-      const mod=MODULES.find(x=>x.id===p[1]);
-      if(!mod){renderModules();return}
-      if(p[2]==='f'&&p[3]){renderModuleFault(mod,mod.cases.find(x=>x.id===p[3]));return}
-      renderModule(mod,['manuals','info'].includes(p[2])?p[2]:'faults');return;
-    }
-    renderModules();return;
+ if(p[0]==='modules'){
+  if(p[1]==='servo'||p[1]==='inverters'){renderModules(p[1]);return}
+  if(p[1]){
+   const mod=MODULES.find(x=>x.id===p[1]);
+   if(!mod){renderModules('servo');return}
+   if(p[2]==='f'&&p[3]){renderModuleFault(mod,mod.cases.find(x=>x.id===p[3]));return}
+   renderModule(mod,['manuals','datasheets','parts','info'].includes(p[2])?p[2]:'faults');return;
   }
-  if(p[0]==='parts'){renderParts();return}
-  if(p[0]==='about'){renderAbout();return}
-  if(p[0]==='m'){
-    const m=machine(p[1]);
-    if(!m){renderHome();return}
-    if(p[2]==='f'&&p[3]){renderFault(m,m.faults.find(f=>f.id===p[3]));return}
-    renderMachine(m,(p[2]==='manuals'||p[2]==='datasheets')?p[2]:'faults');return;
-  }
-  renderHome();
+  renderHome();return;
+ }
+ if(p[0]==='machines'){renderMachineLibrary();return}
+ if(p[0]==='parts'){renderParts();return}
+ if(p[0]==='about'){renderAbout();return}
+ if(p[0]==='m'){
+  const m=machine(p[1]);
+  if(!m){renderMachineLibrary();return}
+  if(p[2]==='f'&&p[3]){renderFault(m,m.faults.find(f=>f.id===p[3]));return}
+  renderMachine(m,(p[2]==='manuals'||p[2]==='datasheets')?p[2]:'faults');return;
+ }
+ renderHome();
 }
+
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 route();
 </script>
