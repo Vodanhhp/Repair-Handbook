@@ -240,3 +240,22 @@ Workflow run #165 (`52064214775`) hoàn tất **success**. Artifact `sv660n-trou
 Lưu ý kỹ thuật: text extraction không thể hiện đầy đủ một số biểu tượng hình ảnh ở trang an toàn; bản dịch giữ định nghĩa bằng chữ và không tự gán nhãn biểu tượng chưa đọc được. Các mã, tham số, thời gian và điều kiện trong phần dịch được giữ theo nguồn gốc.
 
 **Nguyên tắc:** giữ file `INOVANCE-SV660N-VI.md` làm ghi chú tra cứu cũ; file mới là bản dịch theo từng trang, chỉ gắn nhãn “bản dịch đầy đủ” sau khi hoàn tất và đối chiếu đủ toàn bộ tài liệu.
+
+
+## 15. Mở rộng bản dịch pilot SV660N đến trang 30 – 27/12/2026
+
+Đã tiếp tục dịch trực tiếp từ file text trích xuất của PDF gốc và cập nhật:
+- `manuals/INOVANCE-SV660N-TROUBLESHOOTING-VI.md`: hoàn thành phần 1, trang PDF 1–15 và phần 2, trang PDF 16–30.
+- Nội dung mới bao gồm các mã cảnh báo E108.0–E108.4, E120.3, E121.0, E122.0, E600.0, E601.0–E601.2, E730.0, E900.0, E901.0, E902.0–E902.3, E908.0, E909.0, E910.0, E920.0, E922.0, E924.0, E941.0, E942.0, E950.0, E952.0, E980.0 và EA41.0.
+- Một câu trong bảng kiểm tra E600.0 ở trang PDF 19 bị lỗi bố cục khi trích xuất text; đã đánh dấu cần kiểm tra hình gốc, không tự tạo ngưỡng kỹ thuật.
+- Giữ nguyên file `INOVANCE-SV660N-VI.md` làm ghi chú cũ; không ghi đè hoặc gọi nhầm nó là bản dịch toàn văn.
+- Cập nhật `manuals/README.md` và `manuals/INVENTORY.md`: hiện có 42 file Markdown trong thư mục, gồm 39 tài liệu kỹ thuật, README, inventory và PDF audit report.
+
+Commits:
+- `7da476fdee16bdb372c6e2f7d61918f7aa32625b` — dịch cảnh báo SV660N trang 16–30.
+- `0c24be69bf9baa4499f63c1f689630873f32edfb` — cập nhật danh mục và tiến độ dịch.
+- `c76b5a695cc2c88e79f57f51af7100758d06f5d9` — cập nhật inventory và số lượng file.
+
+### Việc tiếp theo duy nhất
+
+Tiếp tục dịch **trang PDF 31–45**, thuộc chương Fault Codes. Giữ bảng nguyên nhân/cách xác nhận/giải pháp, ghi rõ tham số và trang gốc; khi gặp nội dung text extraction không rõ thì đánh dấu để kiểm tra hình PDF, không suy đoán. PWA install prompt vẫn để sau giai đoạn tài liệu.
