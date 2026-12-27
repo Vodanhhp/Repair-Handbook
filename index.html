@@ -2095,7 +2095,7 @@ function renderFault(m,f){
 }
 
 /* ---------- ROUTER ---------- */
-function route(){
+function renderRoute(){
  const p=location.hash.replace('#/','').split('/').filter(Boolean);
  if(p[0]==='modules'){
   if(p[1]==='servo'||p[1]==='inverters'){renderModules(p[1]);return}
@@ -2117,6 +2117,22 @@ function route(){
   renderMachine(m,(p[2]==='manuals'||p[2]==='datasheets')?p[2]:'faults');return;
  }
  renderHome();
+}
+
+
+function route(){
+ renderRoute();
+ const p=location.hash.replace('#/','').split('/').filter(Boolean);
+ document.querySelectorAll('#sidebar a.side-item').forEach(a=>a.classList.remove('active'));
+ const set=(href)=>document.querySelector('#sidebar a[href="'+href+'"]')?.classList.add('active');
+ if(!p.length)set('#/');
+ else if(p[0]==='modules'){
+  let mod=MODULES.find(x=>x.id===p[1]);
+  const cat=p[1]==='inverters'||mod?.category==='inverter'?'inverters':'servo';
+  set('#/modules/'+cat);
+ }else if(p[0]==='machines'||p[0]==='m')set('#/machines');
+ else if(p[0]==='parts')set('#/parts');
+ else if(p[0]==='about')set('#/about');
 }
 
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
