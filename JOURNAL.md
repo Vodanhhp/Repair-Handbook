@@ -621,3 +621,29 @@ Bổ sung 3 profile và 9 pan tổng hợp, tất cả state hypothesis / **Chư
 Đã cập nhật index.html, tài liệu linh kiện, README, INVENTORY và JOURNAL. Nguồn chính hãng: Omron E6B2-C Vietnam specifications; Autonics PRD Series catalogue; Autonics CT Series Product Manual TCD220014AC.
 
 Không gán mã lỗi OEM. Các tình huống là giả thuyết chẩn đoán, chưa được người dùng xác nhận ngoài hiện trường.
+
+## 34. Tạm dừng mở rộng danh mục Linh phụ kiện – 27/12/2026
+
+Theo yêu cầu của người dùng, tạm dừng việc bổ sung linh kiện mới tại đây. Giữ nguyên các nội dung đã triển khai; chưa mở thêm profile hoặc pan bệnh mới cho đến khi người dùng yêu cầu tiếp tục.
+
+### Điểm dừng hiện tại
+
+- Đợt cập nhật gần nhất đã bổ sung 3 profile:
+  - Omron E6B2-C – encoder vòng quay gia tăng.
+  - Autonics PRD – cảm biến tiệm cận dùng phát hiện tốc độ/vòng quay.
+  - Autonics CT Series – bộ đếm xung.
+- Đã thêm 9 pan chẩn đoán tổng hợp (3 pan mỗi profile); tất cả vẫn ở trạng thái `hypothesis` / **Chưa kiểm chứng**.
+- Đã cập nhật `index.html`, `manuals/INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md`, `manuals/README.md`, `manuals/INVENTORY.md` và nhật ký.
+- Commit gần nhất: `8c837f80b86c89eda2f1d53092e944469d9a70ca`.
+- Tại lần kiểm tra cuối cùng, GitHub Actions Pages run `52116542404` và APK run `52116542359` còn ở trạng thái `in_progress`. Chưa ghi nhận kết quả thành công; khi quay lại cần kiểm tra trạng thái hai workflow này trước khi kết luận triển khai.
+
+### Hướng tiếp tục đã dự kiến
+
+Khi người dùng yêu cầu tiếp tục, ưu tiên nghiên cứu theo thứ tự:
+1. Loadcell (cảm biến lực/cân).
+2. Bộ khuếch đại hoặc transmitter cân (weighing amplifier/transmitter).
+3. Cảm biến lực (force sensor).
+
+Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi profile phải ghi rõ mã model/suffix, nguyên lý, thông số và cách đấu nối theo tài liệu; không suy rộng thông số giữa các biến thể. Mỗi pan mới tiếp tục để **Chưa kiểm chứng** cho đến khi có bằng chứng sửa chữa thực tế. Không tự tạo mã lỗi OEM, ngưỡng đo hoặc quy trình hiệu chuẩn.
+
+**Trạng thái phiên:** Đã tạm dừng theo yêu cầu. Không tự động tiếp tục mở rộng; chờ người dùng quay lại và yêu cầu làm tiếp.
