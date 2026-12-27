@@ -448,3 +448,16 @@ Lưu ý: SVG là định dạng vector; Chromium hiện đại hỗ trợ SVG ma
 
 ### Trạng thái
 Bản dịch đã hoàn thành phần text extraction trang PDF 1–92/93; bảng mã lỗi trang 87–91 đã được rà soát đối chiếu ở lượt này. Đây vẫn là **bản dịch đang QA**, chưa được gắn nhãn hoàn tất/đã kiểm định. Việc còn lại: kiểm tra ảnh trang 93, rà soát tiếp các bảng thông số và giá trị trong những chương hướng dẫn xử lý, đối chiếu các cảnh báo an toàn và hoàn tất checklist kỹ thuật.
+
+
+## 24. Bổ sung nhóm máy nén khí công nghiệp – 27/12/2026
+
+Đã mở danh mục riêng **Máy nén khí** trong ứng dụng và bổ sung 5 nhóm máy thường gặp: Atlas Copco GA / GA+ / GA VSD; Ingersoll Rand R-Series / UP-Series; Hitachi OSP / NEXT-Series; Kobelco SG / VS-Series; Fusheng SA / SAV-Series.
+
+Đã bổ sung các tình huống pan ban đầu: không khởi động, không tải/không lên áp, nhiệt độ cao, lưu lượng thấp, dầu lẫn trong khí/hao dầu, áp suất dao động và bảo vệ motor/drive.
+
+Tạo tài liệu hướng dẫn hiện trường manuals/COMPRESSED-AIR-COMPRESSOR-DIAGNOSTICS-VI.md gồm nhận diện công nghệ máy nén, quy trình tiếp nhận pan, trình tự khoanh vùng, hạng mục bảo dưỡng và an toàn.
+
+**Quy tắc kỹ thuật:** các pan mới đều ở trạng thái hypothesis / **Chưa kiểm chứng**. Chúng là tình huống chẩn đoán tổng hợp, không được coi là mã alarm OEM hay hướng dẫn thay thế manual. Chưa đưa ra mã lỗi, ngưỡng nhiệt/áp, trị số đo hoặc tham số cài đặt khi chưa có manual đúng model/serial.
+
+**Việc cần làm tiếp:** lấy manual chính hãng theo từng model/serial thực tế; ưu tiên máy trục vít đang vận hành trong nhà xưởng, sau đó bổ sung dòng piston công nghiệp và máy không dầu theo tài liệu riêng. Kiểm tra GitHub Actions và giao diện danh mục sau deploy.
