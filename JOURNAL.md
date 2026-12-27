@@ -172,3 +172,14 @@ Các commit trong lượt này:
 Giai đoạn kiểm kê cấu trúc và rà soát sơ bộ 38 Markdown đã hoàn thành. **Giai đoạn A chưa thể đóng** vì còn thiếu bước đọc trực tiếp 21 PDF để xác nhận metadata và ghép nội dung theo trang.
 
 Khi có khả năng trích xuất PDF, tiếp tục đối chiếu từng file gốc; ưu tiên xác nhận Delta ASDA-A2 User Manual để làm ứng viên bản dịch mẫu. Không mở thêm dòng thiết bị, không dịch hàng loạt và không triển khai lời mời cài PWA ở thời điểm này.
+
+
+## 12. Sửa lỗi workflow GitHub Pages tự hủy – 27/12/2026
+
+Trong lúc kiểm tra các lần deploy sau khi cập nhật inventory, phát hiện workflow `.github/workflows/pages.yml` có hai bước tự tải PDF rồi commit ngược về `main`, nhưng message commit không có `[skip ci]`. Vì workflow dùng `concurrency.cancel-in-progress: true`, commit do chính workflow tạo có thể kích hoạt lượt chạy mới và hủy lượt deploy đang thực hiện.
+
+Đã sửa cả hai message commit đầu tiên để thêm `[skip ci]`, thống nhất với các bước archive phía sau. Mục tiêu là để workflow hiện tại tiếp tục đến bước upload/deploy, không tự kích hoạt vòng chạy mới chỉ vì nó lưu thêm PDF vào repo.
+
+Commit sửa workflow: `0f3e2a69f7e8005516e8659f7825ee8a52cf1cf6`.
+
+Các lần chạy trước đó đã có trạng thái `cancelled`; sau khi sửa, phải chờ một lượt chạy mới hoàn tất và kiểm tra `conclusion: success` mới xác nhận deploy thành công. Không được suy ra website đã cập nhật chỉ từ việc commit đã lên GitHub.
