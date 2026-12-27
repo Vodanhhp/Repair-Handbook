@@ -24,9 +24,12 @@
     var value = query.get(key);
     if (value) parts.push(key + "=" + encodeURIComponent(value));
   });
-  var target = "com.vieclamhp247.repairhandbook://auth/callback" + (parts.length ? "?" + parts.join("&") : "");
+  var schemeTarget = "com.vieclamhp247.repairhandbook://auth/callback" + (parts.length ? "?" + parts.join("&") : "");
+  // Dùng intent:// để Android mở thẳng app, không hiện hộp thoại "tiếp tục mở app?".
+  var intentTarget = "intent://auth/callback" + (parts.length ? "?" + parts.join("&") : "") +
+    "#Intent;scheme=com.vieclamhp247.repairhandbook;package=com.vieclamhp247.repairhandbook;end";
   var link = document.getElementById("open-app");
-  link.href = target;
+  link.href = schemeTarget;
   var timer = setTimeout(function () {
     if (!document.hidden) link.style.display = "inline-block";
   }, 1200);
@@ -34,7 +37,10 @@
     clearTimeout(timer);
     link.style.display = "none";
   });
-  window.location.href = target;
+  try { window.location.replace(intentTarget); } catch (e) {}
+  setTimeout(function () {
+    try { window.location.href = schemeTarget; } catch (e) {}
+  }, 150);
 })();
 </script>
 </body>
