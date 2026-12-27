@@ -67,3 +67,16 @@ Trợ lý được chủ động đề xuất và phản biện, không chỉ đ
 ## 6. Việc kế tiếp
 
 **Việc kế tiếp duy nhất: hoàn thành bảng kiểm kê 20 PDF gốc và ghép chúng với 39 tài liệu Markdown hiện có.** Chưa dịch tràn lan thêm tài liệu mới trước khi biết chính xác tài liệu gốc nào đang có, tài liệu nào thiếu và file tiếng Việt nào cần làm lại.
+
+
+## 7. Ý tưởng sản phẩm – lời mời cài đặt PWA trên Android (27/12/2026)
+
+Đã thống nhất đưa vào danh sách cải tiến sau, **chưa triển khai ngay** vì ưu tiên hiện tại vẫn là kiểm kê và đối chiếu tài liệu gốc.
+
+- Khi người dùng truy cập Repair Handbook bằng Android và đã sử dụng trang một lúc, hiển thị lời mời cài đặt PWA.
+- Không bật ngay khi vừa vào trang. Dự kiến chờ khoảng 30–45 giây và ưu tiên chỉ hiện sau khi người dùng có tương tác/tra cứu.
+- Lời mời dạng nhỏ, không che nội dung: “Cài Repair Handbook – Tra cứu tài liệu và lỗi máy nhanh hơn”.
+- Có lựa chọn “Cài đặt” và “Để sau”. Nếu từ chối, tạm ẩn khoảng 7 ngày; nếu đã cài thì không hiện lại.
+- Dùng sự kiện cài đặt PWA của trình duyệt (ví dụ `beforeinstallprompt` khi được hỗ trợ), không tự tải APK.
+- Nếu trình duyệt không cung cấp lời mời cài đặt trực tiếp, có thể hiển thị hướng dẫn thêm vào màn hình chính.
+- Chỉ hiển thị khi trang đáp ứng điều kiện cài đặt PWA và không làm phiền người dùng; cần kiểm tra trên Android Chrome thực tế.
