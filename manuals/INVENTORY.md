@@ -303,3 +303,14 @@ Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./IND
 ## Ghi chú mã lỗi OEM E8FC-25
 
 Instruction Manual 3129431-7F xác nhận các chỉ báo: `Err ↔ 545*` (lỗi nội bộ; kiểm tra wiring, nguồn và specification), `Err ↔ oUL` (ngắn mạch tải output), `Err ↔ dAL` (lỗi vùng nhớ; initialize set values), `Err ↔ tUnE` (tuning thất bại; kiểm tra điều kiện tại mục tuning). Các trường hợp đã được thêm vào giao diện/tài liệu. Đây là nguồn OEM, nhưng tình trạng ca sửa chữa vẫn **Chưa kiểm chứng tại hiện trường**.
+
+
+## Linh kiện dùng chung – bổ sung áp suất thủy lực, phao mức và lưu lượng khí
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Ghi chú |
+|---|---|---|---|
+| Danfoss MBS 3000 / 3050 | Transmitter áp suất thủy lực | Datasheet AI308930736185en-000201 + product page | Range/output/reference/connector tùy mã; MBS3050 có pulse-snubber |
+| Gems LS-7 | Công tắc phao mức đơn điểm | Series page + PN 139276 specifications + downloads | NO/NC theo hướng lắp trên đa số model; thông số điện/cơ khác theo part number |
+| SMC PFMB7 | Cảm biến lưu lượng khí nén | Catalogue CAT130-SW-PFMB + Web Catalogue | Dry air/N₂; PFMB7201 discontinued 09/2021, không nhầm PFMB7202 |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). 9 pan mới ở trạng thái giả thuyết / Chưa kiểm chứng.
