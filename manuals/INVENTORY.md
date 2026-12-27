@@ -287,3 +287,14 @@ Tài liệu tổng hợp: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./I
 | Omron E8F2 | Cảm biến áp suất khí đời cũ | Official datasheet + instruction sheet | Đã ngừng sản xuất 09/2024; chỉ hỗ trợ bảo trì thiết bị hiện hữu; pan chưa kiểm chứng |
 
 Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
+
+
+## Linh kiện dùng chung – bổ sung lưu lượng và công tắc áp suất
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng |
+|---|---|---|---|
+| Omron E8FC-25 | Cảm biến lưu lượng + nhiệt độ chất lỏng | Instruction Manual 3129431-7F + product page | Có manual chính hãng; có mã lỗi OEM và 4 pan điện/đo lường; xác định NPN/PNP/IO-Link theo suffix |
+| SMC PF3W | Công tắc lưu lượng nước | Catalogue + Web Catalogue | Có catalogue; rated flow theo model; dự kiến discontinued cuối 09/2027 |
+| SMC IS10 | Công tắc áp suất cơ khí reed | Catalogue IS10 | Có catalogue; tiếp điểm 1a thụ động, không phải NPN/PNP/analog |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Tất cả pan tổng hợp vẫn chưa kiểm chứng.
