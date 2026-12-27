@@ -23,7 +23,7 @@ Người dùng muốn xây dựng **sổ tay sửa chữa máy thực dụng**, 
 
 - Repo: [Vodanhhp/Repair-Handbook](https://github.com/Vodanhhp/Repair-Handbook)
 - Thư mục tài liệu: [manuals/](https://github.com/Vodanhhp/Repair-Handbook/tree/main/manuals)
-- Đã có 39 file Markdown kỹ thuật và 20 PDF trong `manuals/original/` theo lần rà soát gần nhất.
+- Đã có 39 file Markdown tổng cộng (38 tài liệu kỹ thuật và 1 README) và 21 PDF trong `manuals/original/` theo lần rà soát gần nhất.
 - Đã nhận ra nhiều file tiếng Việt trước đây chỉ là bản tóm tắt/hướng dẫn ngắn, không tương xứng với manual gốc. Không được tiếp tục giới thiệu các file đó là bản dịch đầy đủ.
 - Đã mở rộng 6 hướng dẫn PLC (Siemens, Mitsubishi, Omron, Delta, Schneider, LS) theo hướng tra cứu thực địa. **Đây vẫn là hướng dẫn biên soạn, chưa phải bản dịch toàn văn manual.**
 - Đã tạo `manuals/README.md` để giải thích trạng thái và quy tắc tài liệu.
