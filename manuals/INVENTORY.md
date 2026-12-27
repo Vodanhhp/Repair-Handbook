@@ -275,3 +275,15 @@ Tài liệu tổng hợp: [PLC-ADDITIONAL-PLATFORMS-VI.md](./PLC-ADDITIONAL-PLAT
 | Panasonic CX-400 | Cảm biến quang | CX-400 Ver.2 specifications, catalogue và instruction manuals | Có tài liệu theo từng nhóm model; pan chưa kiểm chứng |
 
 Tài liệu tổng hợp: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md). Không thêm RKC/Autonics hoặc dòng khác trong đợt này vì chưa hoàn tất xác minh tài liệu đúng model trong nguồn đã tra; sẽ bổ sung khi tìm được datasheet/manual hãng đủ tin cậy.
+
+
+## Linh kiện dùng chung – bổ sung áp suất, mức và đầu dò nhiệt
+
+| Hãng / dòng | Nhóm | Nguồn tài liệu | Tình trạng |
+|---|---|---|---|
+| Panasonic DP-100 | Cảm biến áp suất khí | DP-100 Ver.2 specs + Instruction Manual | Có tài liệu; dải low/high, NPN/PNP và analog tùy suffix; pan chưa kiểm chứng |
+| Omron E2K-L | Cảm biến mức điện dung ngoài ống | Official specs, lineup, instruction sheet | Có tài liệu; chỉ dùng với ống phi kim đúng kích thước và chất lỏng phù hợp; pan chưa kiểm chứng |
+| Omron E52 | Pt100 / thermocouple K/J/R | E52 datasheet CSM_E52_DS_E_22_9 | Có datasheet chi tiết; model quyết định dải nhiệt/kết cấu; pan chưa kiểm chứng |
+| Omron E8F2 | Cảm biến áp suất khí đời cũ | Official datasheet + instruction sheet | Đã ngừng sản xuất 09/2024; chỉ hỗ trợ bảo trì thiết bị hiện hữu; pan chưa kiểm chứng |
+
+Tài liệu chi tiết: [INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md](./INDUSTRIAL-SENSORS-TEMPERATURE-CONTROLLERS-VI.md).
