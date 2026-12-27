@@ -409,3 +409,14 @@ Trong lượt rà soát, phát hiện dấu ngắt trang đầu file text tạo 
 
 ### Việc tiếp theo
 Chờ GitHub Actions chạy xong, kiểm tra website thực tế trên Android Chrome: manifest, Service Worker, lời mời sau 40 giây tương tác, thao tác “Để sau”, cài đặt và mở lại ở chế độ standalone. Chỉ xác nhận PWA hoạt động hoàn chỉnh sau khi kiểm tra các bước này.
+
+
+### Bổ sung – xác nhận GitHub Pages deploy thành công (27/12/2026)
+
+- GitHub Actions run `52067612034` hoàn tất với kết quả `success`.
+- Commit được deploy: `3e1459133e998729345aeb98ef4621bea855e92d`.
+- Các bước tải manual, trích xuất metadata, xuất text SV660N, Setup Pages, upload artifact và Deploy đều hoàn tất.
+- Artifact `github-pages` đã được tạo (389,550,076 bytes), chưa hết hạn.
+- Artifact `sv660n-troubleshooting-source-text` cũng được tạo (43,897 bytes), chưa hết hạn.
+- Đã kiểm tra lại trên nhánh main: HTML có liên kết manifest, banner và pwa.js; manifest là JSON hợp lệ; mã lời mời có giới hạn Android, chờ 40 giây sau tương tác và thời gian hoãn 7 ngày.
+- Chưa xác nhận cài đặt thực tế trên điện thoại Android. Cần thử trên thiết bị để kiểm tra trình duyệt có cung cấp lời mời cài đặt gốc và icon hiển thị đúng.
