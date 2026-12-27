@@ -68,6 +68,8 @@ jobs:
               }
             },
             "server": {
+              "url": "https://repair.vieclamhp247.com/",
+              "cleartext": false,
               "androidScheme": "https",
               "hostname": "app.repairhandbook247.local"
             }
