@@ -1862,6 +1862,404 @@ const GENERATOR_MACHINES=[
 ];
 MACHINES.push(...GENERATOR_MACHINES);
 
+/* AI repair review: override copied generic fix lists with case-specific steps.
+   Manufacturer manual for the exact model/revision takes priority over these suggestions. */
+const AI_FIX_OVERRIDES={};
+const setAIFixes=(ids,steps)=>ids.forEach(id=>AI_FIX_OVERRIDES[id]=steps);
+setAIFixes(['c-axis'],[
+ 'Kiểm tra đúng gốc máy và trạng thái home của trục C trước khi đánh giá sai góc.',
+ 'Đánh dấu một vị trí chuẩn trên đầu dao, ra lệnh quay các góc nhỏ theo cả hai chiều rồi đo góc thực tế; ghi sai số và độ lặp lại.',
+ 'Kiểm tra khớp nối, dây đai / bộ truyền, độ rơ và độ trượt cơ khí khi đã cô lập nguồn.',
+ 'Đối chiếu tham số zero, hướng quay, tỉ số truyền và bù góc với bản sao lưu; chỉ hiệu chỉnh theo quy trình Bullmer.'
+]);
+setAIFixes(['tool-offset'],[
+ 'Tách riêng sai lệch light pointer và sai lệch đường cắt: kiểm tra vị trí đèn trước, sau đó mới kiểm tra bù dao X/Y.',
+ 'Dùng đúng file QUAD200.ISO và quy trình manual; ghi tọa độ dấu đèn, điểm bắt đầu và sai lệch theo từng trục.',
+ 'Kiểm tra đúng loại dao, chiều lắp, độ nhô dao và knife width trước khi sửa compensation.',
+ 'Lưu giá trị bù gốc; hiệu chỉnh từng trục một, cắt mẫu giấy lặp lại để xác nhận.'
+]);
+setAIFixes(['xy-scale'],[
+ 'Đo riêng cạnh X và Y của mẫu QUAD400.ISO; tính sai số theo từng trục thay vì chỉnh đồng thời.',
+ 'Xác nhận đơn vị, tỉ lệ nhập file và kích thước chuẩn của file thử trước khi kết luận sai scale.',
+ 'Kiểm tra độ căng / trượt dây đai, khớp nối, bánh răng và độ rơ cơ khí của trục bị sai.',
+ 'Sao lưu tham số axis scaling; chỉ hiệu chỉnh theo manual rồi cắt lại mẫu chuẩn và ghi kết quả.'
+]);
+setAIFixes(['notch-file'],[
+ 'Mở file gốc và kiểm tra kích thước notch, tọa độ, hướng đặt, đơn vị và phiên bản dữ liệu trước khi chỉnh máy.',
+ 'So sánh đường chạy dao mô phỏng với mẫu cắt thực tế để phân biệt lỗi dữ liệu với lỗi cơ khí / dao.',
+ 'Kiểm tra loại dao, knife width, độ nhô dao, độ sắc và thông số tool đang được chọn.',
+ 'Cắt thử một mẫu nhỏ trên giấy; chỉ sửa bù dao hoặc tham số notch sau khi xác định sai lệch xuất phát từ đâu.'
+]);
+setAIFixes(['sharp-wheel-uneven'],[
+ 'Kiểm tra đúng loại đá / dây mài, chiều lắp, độ mòn, bề mặt bám bẩn và độ đồng tâm; không dùng đá nứt hoặc sai tốc độ cho phép.',
+ 'Kiểm tra vị trí tiếp xúc hai bên dao, hành trình xy-lanh và lực ép / thời gian mài theo cấu hình manual.',
+ 'Kiểm tra motor mài, tốc độ thực, độ đảo trục và độ rung của cụm gá trước khi thay đá.',
+ 'Sau khi chỉnh, mài thử trên dao mẫu; đánh giá độ sắc và độ đồng đều hai bên, ghi lại thông số ban đầu.'
+]);
+setAIFixes(['axis-repeatability'],[
+ 'Ra lệnh về cùng một tọa độ từ hai hướng tiếp cận khác nhau; ghi sai số để phân biệt backlash với sai số home / encoder.',
+ 'Kiểm tra độ rơ vít me, dây đai, khớp nối, ray và bạc đạn; tìm điểm nặng theo toàn hành trình.',
+ 'Kiểm tra cảm biến home, limit, encoder feedback và độ chắc của cáp khi cầu di chuyển.',
+ 'So sánh sai số khi máy nguội và sau khi chạy; kiểm tra nhiệt, tải và tham số servo trước khi hiệu chuẩn lại.'
+]);
+setAIFixes(['knife-size-not-reset'],[
+ 'Đo chiều rộng dao mới bằng dụng cụ phù hợp và nhập lại Knife width theo đúng hướng dẫn thay dao trong Chapter V.',
+ 'Kiểm tra đúng dao / tool profile đang chọn; không dùng giá trị dao cũ cho dao khác mã hoặc khác bề rộng.',
+ 'Kiểm tra độ nhô, chiều lắp và tình trạng holder; dao lắp lệch có thể tạo sai số dù nhập đúng width.',
+ 'Sao lưu thông số trước khi sửa; chạy mẫu kiểm tra QUAD / mẫu chuẩn và ghi giá trị hiệu chỉnh.'
+]);
+setAIFixes(['knife-wear-factor-drift'],[
+ 'Đo lại chiều rộng thực tế của dao tại nhiều vị trí; kiểm tra mòn không đều hoặc lưỡi dao bị sứt.',
+ 'Đối chiếu Knife wear factor với phép đo thực nghiệm theo manual; không tự đặt hệ số theo cảm giác.',
+ 'Kiểm tra đúng loại dao và lịch sử mài / thay dao; thay đổi dao phải đánh giá lại hệ số.',
+ 'Lưu giá trị cũ, hiệu chỉnh theo từng bước nhỏ và xác nhận bằng mẫu cắt chuẩn.'
+]);
+setAIFixes(['sharpening-side-position'],[
+ 'Xác định bên trái / phải đang sai bằng cách quan sát dấu tiếp xúc và vị trí dao sau chu trình mài.',
+ 'Đối chiếu tham số vị trí mài trái / phải với đúng phiên bản NextGen và cấu hình đầu mài trong manual.',
+ 'Kiểm tra gá dao, hành trình xy-lanh, cảm biến home và độ song song của cụm mài.',
+ 'Ghi tham số ban đầu; hiệu chỉnh từng bên riêng và chạy thử nhiều chu kỳ ở chế độ an toàn.'
+]);
+setAIFixes(['sharpening-interval-wrong'],[
+ 'Kiểm tra chiều dài cắt / số chu kỳ giữa các lần mài và các giới hạn tối thiểu, tối đa trong cấu hình NextGen.',
+ 'Đối chiếu vật liệu, số lớp, loại dao và chế độ cắt; vật liệu mài mòn cao có thể cần chu kỳ khác.',
+ 'Kiểm tra counter, trạng thái dây mài / đá mài và thông báo thay vật tư; không reset bộ đếm khi chưa thay đúng vật tư.',
+ 'Thử trên mẫu cùng vật liệu, ghi số mét cắt và chất lượng mép cắt trước khi thay đổi interval.'
+]);
+setAIFixes(['synthetic-fabric-edge-melt'],[
+ 'Xác nhận loại vải, số lớp, tốc độ cắt và tần số dao; so sánh với công thức đã chạy tốt trên cùng vật liệu.',
+ 'Kiểm tra dao có sắc, sạch và đúng loại; dao cùn làm tăng ma sát và nhiệt tại mép cắt.',
+ 'Kiểm tra độ nhô dao, góc dao, áp lực / độ sâu cắt và khả năng giữ vật liệu bằng vacuum.',
+ 'Giảm tốc độ hoặc điều chỉnh tần số chỉ theo giới hạn manual và thử từng biến số trên mẫu nhỏ; không thay nhiều tham số cùng lúc.'
+]);
+setAIFixes(['tool-parameter-mismatch'],[
+ 'Đọc đúng loại tool đang chọn trên NextGen và đối chiếu với dao / đầu công cụ đang lắp thực tế.',
+ 'So sánh bộ thông số của tool profile: knife width, độ nhô, tốc độ, tần số và bù hình học.',
+ 'Kiểm tra file có gọi đúng tool number / tool station hay không; không chỉ nhìn tên file.',
+ 'Sao lưu profile; chọn đúng bộ tham số của dụng cụ rồi cắt thử trên giấy / vật liệu mẫu.'
+]);
+setAIFixes(['knife-rotation-center'],[
+ 'Dùng đúng CTEST.ISO / MT.ISO theo manual; ghi sai lệch giữa hai hướng cắt và vị trí tâm quay.',
+ 'Kiểm tra dao có lắp đúng tâm holder, đúng chiều và đúng độ nhô hay không.',
+ 'Kiểm tra độ rơ cơ khí trục C, khớp nối, dây đai và encoder quay.',
+ 'Chỉ hiệu chỉnh tâm / bù trục C sau khi loại trừ lắp dao lệch; sao lưu giá trị cũ và xác nhận bằng mẫu tròn.'
+]);
+setAIFixes(['drill-helpdrill-offset'],[
+ 'Xác nhận đúng loại mũi khoan M43 / Helpdrill, đường kính và tool station được chọn trong chương trình.',
+ 'Dùng đúng file KREUZ43.ISO; đo độ lệch tâm lỗ so với giao điểm theo cả X và Y.',
+ 'Kiểm tra gá mũi khoan, độ đảo, độ thẳng và độ rơ của cụm khoan.',
+ 'Đối chiếu tham số drill offset / tool compensation với manual; chỉnh từng trục và khoan thử trên vật liệu mẫu.'
+]);
+setAIFixes(['pen-trace-offset'],[
+ 'Kiểm tra bút / phấn được lắp đúng holder, độ nhô và độ nghiêng; xác định sai lệch riêng theo X và Y.',
+ 'Dùng QUADPEN.ISO theo manual để đo bù trừ bút so với đường cắt.',
+ 'Kiểm tra đúng tool profile / pen offset, gốc máy và hướng đặt marker.',
+ 'Lưu giá trị cũ, chỉnh offset bút riêng; không thay knife compensation để sửa lỗi của bút.'
+]);
+setAIFixes(['feed-step-length-drift'],[
+ 'Đo sai số sau từng bước cấp vải để xác định sai số tích lũy hay trượt xảy ra tại một lần cấp.',
+ 'Kiểm tra lực kẹp, bề mặt con lăn / thanh kẹp, độ căng vải và khả năng trượt giữa các lớp.',
+ 'Đối chiếu feed axis scaling / step length với manual; xác nhận đúng đơn vị và chiều cấp.',
+ 'Chạy mẫu có vạch chuẩn, ghi chiều dài thực tế sau nhiều bước rồi hiệu chỉnh theo quy trình hãng.'
+]);
+setAIFixes(['reference-pattern-shift'],[
+ 'Kiểm tra điểm reference đầu tiên, hướng marker và điểm gốc đã chọn; xác nhận thao tác tham chiếu đúng trình tự.',
+ 'So sánh file giác mẫu với dấu chuẩn trên vật liệu để phân biệt lỗi xoay / tịnh tiến với biến dạng vải.',
+ 'Kiểm tra cảm biến / camera / light pointer liên quan và trạng thái tín hiệu trước khi hiệu chuẩn.',
+ 'Đối chiếu tham số reference, góc xoay và bù dịch chuyển với manual; lưu cấu hình trước khi thay đổi.'
+]);
+setAIFixes(['feed-window-margin'],[
+ 'Ghi chiều dài marker, chiều dài cửa sổ, vùng an toàn và phần chồng lấn; xác định chính xác phần mềm thiếu bao nhiêu.',
+ 'Kiểm tra tham số window length / margin / feed allowance theo manual và cấu hình máy.',
+ 'Kiểm tra có chi tiết nào vượt vùng làm việc hoặc bị đặt ngoài cửa sổ do xoay / nesting hay không.',
+ 'Thử với bản sao file và thay đổi một tham số mỗi lần; không giảm margin an toàn để ép máy chạy.'
+]);
+setAIFixes(['clamp-bar-feed-offset'],[
+ 'Đánh dấu vạch trên vải trước và sau lần cấp để xác định trượt tại thanh kẹp hay sai số điều khiển trục cấp.',
+ 'Kiểm tra mặt kẹp, áp lực kẹp, độ song song thanh kẹp và tình trạng vải / lớp lót.',
+ 'Đối chiếu tham số Ax4ACtrl và feed offset theo đúng manual / phiên bản máy; xác nhận đúng chế độ cấp.',
+ 'Chạy thử từng bước cấp ngắn, đo sai số thực tế rồi hiệu chỉnh theo quy trình; không bù bằng thay đổi scale khi chưa xác định cơ chế trượt.'
+]);
+setAIFixes(['soft-limit-axis-stop'],[
+ 'Ghi tọa độ lệnh, tọa độ thực và trạng thái limit tại thời điểm trục dừng; xác định dừng do soft limit hay hard limit.',
+ 'Kiểm tra gốc máy / home và chiều dương trục; sai gốc có thể làm vùng làm việc bị dịch.',
+ 'Đối chiếu giới hạn min/max theo manual và vùng cơ khí thực tế; không nới giới hạn vượt hành trình cho phép.',
+ 'Nếu limit kích hoạt sai, kiểm tra cảm biến, dây DI và tín hiệu encoder trước khi sửa tham số.'
+]);
+setAIFixes(['correspondence-reject'],[
+ 'Ghi chế độ correspondence đang chọn (1–4), điểm chuẩn và thông báo từ chối; không chỉ thử lại liên tục.',
+ 'Kiểm tra hoa văn / điểm matching trên các lớp, độ căng và độ dịch chuyển của vật liệu.',
+ 'Đối chiếu bù dải vật liệu và tham số matching theo đúng manual / phiên bản phần mềm.',
+ 'Thử với mẫu ngắn, ít biến dạng để phân biệt lỗi dữ liệu, cảm biến và thao tác tham chiếu.'
+]);
+setAIFixes(['zoom-flip-rotate-wrong'],[
+ 'Kiểm tra đơn vị file nguồn (mm/inch), tỉ lệ import và kích thước chuẩn trước khi nạp vào NextGen.',
+ 'Xác nhận trạng thái zoom, mirror/flip, rotate và điểm gốc được áp dụng lúc nạp file.',
+ 'So sánh bounding box của file gốc và file sau import; kiểm tra phần mềm CAD / nesting xuất sai tỉ lệ.',
+ 'Nạp bản sao file gốc với toàn bộ biến đổi đặt về mặc định; chỉ sửa cấu hình sau khi xác định bước gây sai.'
+]);
+
+const servoOvercurrent=[
+ 'Ghi mã alarm đầy đủ, thời điểm phát sinh và trạng thái Servo ON / tăng tốc / chạy ổn định; không reset lặp lại để xóa dấu vết.',
+ 'Cô lập nguồn, chờ DC bus xả theo thời gian manual; tháo cáp motor khỏi drive trước khi kiểm tra chạm chập.',
+ 'Kiểm tra cáp U/V/W, đầu cos và motor có chạm pha / chạm đất; phép đo cách điện chỉ thực hiện khi motor đã tách khỏi drive và encoder.',
+ 'Kiểm tra tải cơ khí, phanh motor, bạc đạn, vít me / dây đai và thời gian tăng tốc; so sánh dòng tải với định mức.',
+ 'Đối chiếu đúng cặp drive–motor, dòng định mức và tham số theo manual; chỉ kết luận hỏng công suất sau khi loại trừ cáp, motor và tải.'
+];
+setAIFixes(['servo-overcurrent','b2-overcurrent','a2-overcurrent','j4-overcurrent','s7-overcurrent','el7-overcurrent','l28e-overcurrent'],servoOvercurrent);
+const servoRegeneration=[
+ 'Ghi DC bus / alarm và thời điểm lỗi (giảm tốc, dừng nhanh hay tải kéo ngược); xác định lỗi xảy ra theo chu kỳ nào.',
+ 'Kiểm tra thời gian giảm tốc, quán tính tải và tần suất dừng; thử tăng thời gian giảm tốc trong giới hạn công nghệ nếu quy trình cho phép.',
+ 'Cô lập nguồn và chờ xả DC bus; kiểm tra điện trở tái sinh đúng trị số, công suất, dây nối và relay / transistor đóng cắt theo manual.',
+ 'Kiểm tra điện áp nguồn đầu vào và tình trạng mất cân bằng / tăng áp lưới; không thay điện trở chỉ dựa vào alarm.',
+ 'Không đo điện trở khi còn nối với drive; không thay đổi tham số bảo vệ hoặc lắp điện trở ngoài thông số hãng.'
+];
+setAIFixes(['b2-overvoltage','a2-regeneration','j4-overvoltage','a6-regeneration','s7-regeneration','mrje-regeneration','el7-overvoltage','sv660n-regeneration'],servoRegeneration);
+setAIFixes(['s7-voltage'],[
+ 'Xác định rõ alarm là quá áp hay thấp áp DC bus và ghi giá trị monitor tại thời điểm xảy ra.',
+ 'Nếu quá áp khi giảm tốc: kiểm tra deceleration time, quán tính tải và mạch điện trở tái sinh theo manual.',
+ 'Nếu thấp áp: đo nguồn AC tại đầu vào drive trong lúc tải hoạt động, kiểm tra cầu chì, contactor và sụt áp từng pha.',
+ 'Kiểm tra DC bus chỉ theo điểm đo / quy trình an toàn của hãng; điện áp bus có thể còn nguy hiểm sau khi ngắt nguồn.'
+]);
+setAIFixes(['b2-undervoltage','a2-undervoltage','mrje-undervoltage','l28e-undervoltage'],[
+ 'Đo điện áp nguồn tại đầu vào drive khi không tải và đúng thời điểm tải tăng; ghi lại từng pha.',
+ 'Kiểm tra cầu chì, MCCB, contactor, terminal và dây nguồn có nóng / lỏng / sụt áp.',
+ 'Phân biệt mất nguồn mạch lực với mất nguồn điều khiển; kiểm tra nguồn control theo đúng sơ đồ của model.',
+ 'Nếu nhiều drive cùng báo thấp áp, ưu tiên kiểm tra nguồn chung; nếu chỉ một drive, kiểm tra nhánh cấp riêng.',
+ 'Không mở drive khi DC bus chưa xả hết theo thời gian quy định của manual.'
+]);
+const servoEncoder=[
+ 'Ghi alarm encoder cụ thể và xác định lỗi xuất hiện ngay khi cấp nguồn, Servo ON hay khi motor rung / di chuyển.',
+ 'Tắt nguồn theo manual; kiểm tra đầu cắm feedback hai đầu, chân cong, khóa connector, dầu / bụi và cáp bị gập hoặc kéo căng.',
+ 'Kiểm tra nguồn encoder và dây tín hiệu theo đúng pinout của motor/drive; không suy đoán chân hoặc cấp nguồn ngoài.',
+ 'Kiểm tra shield, nối đất và tuyến cáp encoder tách khỏi cáp U/V/W; kiểm tra nhiễu khi motor tăng tốc.',
+ 'Không dùng megger lên encoder hoặc cáp feedback; chỉ thay cáp / encoder đúng mã sau khi xác nhận lỗi.'
+];
+setAIFixes(['b2-encoder','a2-encoder','a6-encoder','sv660n-encoder','mrje-encoder','el7-encoder','encoder-feedback-intermittent'],servoEncoder);
+const servoOverload=[
+ 'Ghi dòng / torque monitor, tốc độ, chu kỳ tải và thời gian từ lúc chạy đến khi báo overload.',
+ 'Kiểm tra tải thực tế, điểm kẹt, phanh motor, bạc đạn, vít me, dây đai và cơ cấu truyền động.',
+ 'So sánh dòng RMS / peak với định mức motor; kiểm tra duty cycle, tăng tốc, giảm tốc và chu kỳ làm việc.',
+ 'Xác nhận motor đúng mã, đúng công suất và tham số motor / inertia ratio theo manual; không tăng ngưỡng bảo vệ để tránh trip.',
+ 'Nếu alarm chỉ xuất hiện sau thời gian dài, kiểm tra nhiệt motor, quạt drive, tản nhiệt và điều kiện thông gió.'
+];
+setAIFixes(['b2-overload','a2-match-overload','j4-overload','a6-overload','s7-overload','sv660n-overload','mrje-overload','el7-overload','l28e-overload'],servoOverload);
+setAIFixes(['b2-limit-estop','a2-limit-emgs'],[
+ 'Theo dõi trạng thái DI của E-stop, positive/negative limit và Servo Enable; xác định đúng input đang giữ trạng thái không cho phép.',
+ 'Kiểm tra tiếp điểm NC/NO, relay an toàn, dây chung và terminal theo sơ đồ đúng model; không câu tắt mạch bảo vệ.',
+ 'Kiểm tra trục có đang chạm giới hạn cơ khí hoặc tọa độ soft limit; giải phóng theo quy trình manual.',
+ 'Sau khi khôi phục, xác nhận chuỗi an toàn và reset đúng trình tự; thử Servo ON ở tốc độ thấp trong vùng an toàn.'
+]);
+setAIFixes(['b2-match'],[
+ 'Đọc đầy đủ mã drive và mã motor trên nameplate; kiểm tra suffix, điện áp, công suất và loại encoder.',
+ 'Đối chiếu motor combination table của đúng series / firmware; không chỉ so công suất danh định.',
+ 'Kiểm tra tham số motor type / motor ID và lịch sử thay drive hoặc motor.',
+ 'Nạp lại bộ tham số đúng model sau khi backup; nếu vẫn báo lỗi, xác minh firmware / phần cứng tương thích với nhà sản xuất.'
+]);
+setAIFixes(['b2-pulse-speed','a2-egear','a2-speed-pulse','j4-position-deviation','sv660n-position','l28e-position','axis-following-deviation-error'],[
+ 'Ghi lệnh pulse / tốc độ, vị trí command và vị trí feedback ngay lúc lỗi; xác định sai số tăng dần hay nhảy tức thời.',
+ 'Kiểm tra nguồn phát xung, dạng pulse/direction hay CW/CCW, cực tính, tần số, độ rộng xung và common theo đúng manual.',
+ 'Đối chiếu electronic gear ratio, đơn vị, số xung/vòng và hướng quay giữa PLC/CNC với drive; backup trước khi sửa.',
+ 'Kiểm tra tải cơ khí, backlash, phanh, limit và khả năng tăng tốc; thử ở tốc độ thấp trong vùng an toàn.',
+ 'Không tăng position deviation limit để che lỗi; xử lý nguyên nhân lệnh, feedback hoặc cơ khí trước.'
+]);
+setAIFixes(['b2-adjustment','sv660n-eeprom','b2-eeprom-crash'],[
+ 'Ghi mã lỗi nguyên văn và giai đoạn xảy ra (power-on, lưu tham số, Servo ON); không factory reset ngay.',
+ 'Backup tham số nếu drive còn cho phép; ghi firmware, model drive, motor và phiên bản phần mềm cấu hình.',
+ 'Kiểm tra nguồn điều khiển có sụt / mất trong lúc ghi EEPROM hay không; kiểm tra tiếp địa và nhiễu nguồn.',
+ 'Đối chiếu quy trình adjustment / EEPROM recovery đúng manual và firmware; chỉ nạp lại tham số sau khi xác nhận file tương thích.',
+ 'Nếu lỗi nội bộ lặp lại sau nguồn ổn định và đúng quy trình hãng, dừng sửa tại chỗ và đánh giá bảo hành / sửa board.'
+]);
+setAIFixes(['b2-thermal','a2-adjust-thermal'],[
+ 'Ghi nhiệt độ hiển thị, tải / dòng motor và thời gian từ lúc khởi động đến khi alarm.',
+ 'Kiểm tra quạt làm mát, lọc gió, khe tản nhiệt, bụi bẩn và khoảng hở lắp đặt.',
+ 'Kiểm tra nhiệt độ môi trường, tủ điện, chu kỳ tải và dòng motor có vượt định mức hay không.',
+ 'Để drive nguội và kiểm tra lại; nếu báo ngay khi máy nguội, kiểm tra cảm biến nhiệt / mạch đo theo quy trình hãng.',
+ 'Không tiếp tục chạy hoặc vô hiệu hóa bảo vệ nhiệt khi chưa tìm ra nguyên nhân.'
+]);
+setAIFixes(['b2-communication','a2-communication-phase'],[
+ 'Ghi mã alarm và xác định lỗi thuộc truyền thông, output signal hay mất pha; không gộp các cảnh báo khác bản chất.',
+ 'Với truyền thông: kiểm tra loại giao thức, địa chỉ, baud rate, parity, termination, connector và trạng thái master/PLC.',
+ 'Với mất pha: đo nguồn đầu vào drive, cầu chì và contactor; kiểm tra pha tại đầu cực khi tải hoạt động bằng quy trình an toàn.',
+ 'Kiểm tra cáp tín hiệu, shield, mass tham chiếu và tách tuyến khỏi cáp động lực.',
+ 'Đối chiếu đúng mã lỗi và trang troubleshooting trong manual model / firmware trước khi thay board.'
+]);
+setAIFixes(['a2-resonance','a6-vibration','s7-vibration','xy-amplifier'],[
+ 'Ghi tần số / tốc độ / tải tại vùng rung; xác định rung chỉ ở một tốc độ hay toàn dải.',
+ 'Kiểm tra chân đế motor, khớp nối, đồng tâm, độ rơ, bạc đạn và độ cứng kết cấu trước khi chỉnh gain.',
+ 'Kiểm tra inertia ratio và đáp ứng monitor; sao lưu tham số trước khi chạy auto-tuning.',
+ 'Chỉ thực hiện tuning theo manual, ở vùng máy trống và điều kiện an toàn; thay đổi từng nhóm gain một.',
+ 'Nếu rung cơ khí còn tồn tại khi servo disable / quay tay theo quy trình, xử lý cơ khí trước khi tinh chỉnh servo.'
+]);
+setAIFixes(['phase-imbalance'],[
+ 'Đo điện áp L-L cả ba cặp tại đầu vào máy khi không tải và khi máy tăng tải; ghi độ lệch và thời điểm xuất hiện.',
+ 'Kiểm tra cầu chì, MCCB, contactor, đầu cos, dây nguồn và điểm nối có nóng / oxy hóa / lỏng.',
+ 'Đo dòng từng pha để phân biệt mất cân bằng nguồn với tải một pha phân bố lệch.',
+ 'Nếu nhiều drive cùng lỗi, kiểm tra nguồn cấp chung / biến áp; nếu một drive, kiểm tra nhánh riêng.',
+ 'Không siết hoặc đo trực tiếp phần mang điện nếu không có năng lực, PPE và thiết bị đo đúng cấp.'
+]);
+setAIFixes(['xy-no-move'],[
+ 'Kiểm tra trạng thái máy, chế độ vận hành, Servo Ready / Enable, E-stop và limit trước khi kết luận drive hỏng.',
+ 'Theo dõi command pulse / speed reference và feedback position; nếu không có lệnh, truy ngược PLC/CNC và điều kiện liên động.',
+ 'Nếu có lệnh nhưng không chuyển động, kiểm tra alarm drive, phanh motor, nguồn lực và cơ cấu bị kẹt.',
+ 'Đối chiếu đúng model drive–motor và sơ đồ trục; chạy thử từng trục ở tốc độ thấp trong vùng an toàn.'
+]);
+setAIFixes(['bearing-guide-friction'],[
+ 'Cô lập nguồn và giải phóng tải; kiểm tra độ trượt dọc toàn hành trình để tìm điểm kẹt cục bộ.',
+ 'Kiểm tra bụi vải, mạt, thiếu bôi trơn, lệch ray, bạc đạn hỏng và độ đồng tâm.',
+ 'Đo độ rơ / độ đảo và so sánh hai bên dẫn hướng; không ép chạy bằng cách tăng torque servo.',
+ 'Thay bạc / ray đúng mã và căn chỉnh theo quy trình cơ khí của máy; kiểm tra lại dòng servo sau sửa.'
+]);
+setAIFixes(['interpolation-error-sharp-corner'],[
+ 'Ghi vị trí góc, tốc độ, feed rate và alarm; kiểm tra lỗi chỉ xảy ra ở góc nhọn hay cả đường thẳng.',
+ 'Kiểm tra chất lượng file / đoạn vector, điểm trùng, đoạn quá ngắn và đơn vị hình học.',
+ 'Đối chiếu giới hạn gia tốc, giảm tốc, jerk và tốc độ góc theo manual; không tăng ngưỡng drive để bỏ alarm.',
+ 'Chạy lại một bản sao file với tốc độ thấp hơn có kiểm soát; nếu vẫn lỗi, kiểm tra servo following và cơ khí.'
+]);
+setAIFixes(['gantry-skew-parallelogram'],[
+ 'Dùng mẫu vuông chuẩn và đo hai đường chéo; xác định sai lệch là cầu bị xoay hay scale X/Y không đều.',
+ 'Kiểm tra cơ cấu đồng bộ hai bên cầu, dây đai / trục truyền, khớp nối và độ căng hai bên.',
+ 'Kiểm tra gốc trục, home sensor và tham số squareness theo đúng quy trình căn chỉnh máy.',
+ 'Không chỉnh riêng một bên khi chưa khóa cơ cấu và có quy trình căn vuông; xác nhận lại bằng mẫu QUAD.'
+]);
+setAIFixes(['grinding-belt-counter-not-reset'],[
+ 'Xác nhận đúng vật tư đã thay (dây mài / đá mài) và đúng bộ đếm được manual gắn với vật tư đó.',
+ 'Thực hiện đúng thao tác reset / acknowledge counter trong NextGen theo manual; không reset nhầm counter khác.',
+ 'Kiểm tra quyền người dùng và trạng thái bảo trì nếu menu reset không khả dụng.',
+ 'Chạy thử một chu kỳ mài và xác nhận counter bắt đầu đếm lại; ghi ngày thay và mã vật tư.'
+]);
+setAIFixes(['interval-mode-pause'],[
+ 'Kiểm tra máy đang bật Interval Mode hay không; manual mô tả F9 dùng bật / tắt chế độ này.',
+ 'Xác nhận việc dừng ở cuối mỗi cửa sổ là hành vi cài đặt hay alarm thật; ghi thông báo trên màn hình.',
+ 'Kiểm tra tham số feed window / interval và quy trình cấp vải của đơn hàng.',
+ 'Chỉ thay đổi chế độ sau khi xác nhận yêu cầu sản xuất; không chỉnh servo hoặc giới hạn trục để xử lý hành vi Pause theo thiết kế.'
+]);
+setAIFixes(['fabric-end-split'],[
+ 'Kiểm tra trạng thái cảm biến hết vải và tín hiệu DI tại thời điểm vật liệu kết thúc; đối chiếu đúng cấu hình máy.',
+ 'Đối chiếu tham số phát hiện hết vải và chế độ tách phần còn lại theo Chapter VI mục 18.6.',
+ 'Kiểm tra vật liệu có bị che / gấp làm cảm biến nhận sai hay không; kiểm tra đường đi vật liệu và thanh cấp.',
+ 'Thử bằng bản sao job và lượng vật liệu xác định; không vô hiệu hóa cảm biến để tiếp tục chạy.'
+]);
+setAIFixes(['vacuum-no-ready','vacuum-weak','vacuum-zone-leak','vacuum-filter-restriction','vacuum-tolerance-pause','vacuum-zone-width-mismatch','vacuum-calibration-drift','vacuum-open-contour-drop'],[
+ 'Ghi giá trị vacuum tại đồng hồ độc lập và trên HMI ở cùng thời điểm; đo cả khi không tải, phủ vật liệu và lúc dao cắt.',
+ 'Khoanh vùng từng van / zone để xác định rò rỉ; kiểm tra gioăng, spoilboard, ống, fitting, van và bề mặt bàn.',
+ 'Kiểm tra lọc, đường hút, bộ xả và tình trạng bơm; so sánh áp suất trước và sau bộ lọc nếu có điểm đo.',
+ 'Đối chiếu ngưỡng vacuum, tolerance, zone width và cấu hình vùng theo đúng manual; không hạ ngưỡng bảo vệ để che rò rỉ.',
+ 'Với contour mở, kiểm tra đường cắt có mở vùng rò lớn hay không và tối ưu cách chia vùng / thứ tự cắt theo tài liệu máy.'
+]);
+setAIFixes(['z-brush','z-blocked-vacuum','brush-intermittent'],[
+ 'Xác nhận vacuum đã bật và đạt điều kiện mà manual yêu cầu trước khi ra lệnh dịch chuyển băng chổi Z.',
+ 'Theo dõi lệnh và feedback trục Z; kiểm tra Servo Ready, limit, home và alarm drive.',
+ 'Cô lập nguồn, kiểm tra cơ cấu băng chổi, dây đai, con lăn, bạc đạn và vật cản; không kéo cưỡng bức.',
+ 'Nếu chỉ gián đoạn khi vacuum tụt, xử lý mạch vacuum / interlock; nếu vacuum ổn định, kiểm tra motor, drive và cáp.'
+]);
+setAIFixes(['cut-path-repeat'],[
+ 'So sánh gốc máy / reference, trạng thái homing và vị trí bắt đầu giữa hai lần chạy cùng file.',
+ 'Kiểm tra vật liệu có trượt do vacuum, thanh kẹp hoặc feed không; đánh dấu vật liệu để quan sát dịch chuyển.',
+ 'Kiểm tra backlash, encoder feedback và độ lặp lại trục ở cùng tọa độ.',
+ 'Chạy cùng file trên giấy / vật liệu mẫu, ghi sai số theo từng lần để tách lỗi dữ liệu, giữ vật liệu và truyền động.'
+]);
+setAIFixes(['cut-dimension-axis-vs-material'],[
+ 'Đo kích thước file chuẩn và kích thước chi tiết sau cắt; phân biệt sai số scale máy với biến dạng do vật liệu.',
+ 'Kiểm tra độ dày, số lớp, độ nén, độ trượt và độ căng vật liệu trước khi cắt.',
+ 'Kiểm tra vacuum, độ sắc / độ nhô dao và độ sâu cắt; nhiều lớp có thể làm dao lệch hoặc kéo vật liệu.',
+ 'So sánh QUAD test trên giấy với mẫu vải cùng cấu hình; chỉ hiệu chỉnh scale khi mẫu chuẩn xác nhận lỗi thuộc trục.'
+]);
+setAIFixes(['air','air-cylinder-slow','air-pressure-simultaneous','drill-no-return','sharp-cylinder-no-return','locked-festo'],[
+ 'Đo áp suất tại FRL và gần cơ cấu khi nhiều van hoạt động đồng thời; ghi sụt áp động và thời gian hồi / tiến.',
+ 'Kiểm tra bộ lọc, regulator, lưu lượng cấp, ống nhỏ / gập, fitting, van xả nhanh và bộ giảm thanh bị tắc.',
+ 'Kiểm tra rò rỉ, tiết lưu một chiều và tải cơ khí; so sánh tốc độ hai chiều của xy-lanh.',
+ 'Theo dõi coil / DO và đèn cảm biến hành trình; phân biệt van không chuyển với xy-lanh bị kẹt.',
+ 'Cô lập và xả khí trước khi tháo; không điều chỉnh tiết lưu hoặc áp suất vượt giới hạn của đúng model.'
+]);
+setAIFixes(['do-no-actuation'],[
+ 'Đọc đúng địa chỉ DO và xác định loại ngõ ra (relay, transistor PNP/NPN) theo sơ đồ; không suy đoán chân terminal.',
+ 'Đo trạng thái điện tại đầu ra và tại tải theo quy trình an toàn; kiểm tra nguồn chung, cầu chì và tải.',
+ 'Nếu DO đổi trạng thái nhưng không có điện áp / tiếp điểm, kiểm tra module output và nguồn cấp; nếu có đầu ra nhưng tải không chạy, kiểm tra relay / coil / dây tải.',
+ 'Kiểm tra interlock và điều kiện cho phép; không ép DO hoặc bypass safety để làm cơ cấu chạy.'
+]);
+setAIFixes(['controller-supply-drop','24v-drop'],[
+ 'Đo 24VDC ngay tại PSU và tại tải trong thời điểm van / relay / cảm biến cùng tác động; ghi mức sụt áp.',
+ 'Tách từng nhánh tải theo sơ đồ để tìm nhánh chập, coil tiêu thụ bất thường hoặc dòng khởi động lớn.',
+ 'Kiểm tra công suất PSU, dòng định mức, đấu song song / dự phòng nếu có, terminal và tiết diện dây.',
+ 'Kiểm tra ripple / nhiễu và điện áp AC đầu vào của PSU; thay PSU chỉ sau khi xác nhận tải không quá dòng.'
+]);
+setAIFixes(['control-fuse-open'],[
+ 'Xác định chính xác nhánh và trị số cầu chì theo sơ đồ; không thay cầu chì lớn hơn hoặc nối tắt.',
+ 'Trước khi thay, cô lập tải từng nhánh và đo tìm chạm chập ở coil, dây, relay hoặc module.',
+ 'Kiểm tra nguyên nhân quá dòng / dòng khởi động; cầu chì đứt lặp lại là dấu hiệu còn lỗi.',
+ 'Sau khi khắc phục, lắp đúng loại và định mức cầu chì rồi kiểm tra từng nhánh riêng.'
+]);
+setAIFixes(['solenoid-coil-open'],[
+ 'Đọc điện áp và mã coil trên thân van; xác định AC/DC, điện áp và công suất đúng biến thể.',
+ 'Cô lập nguồn, tháo giắc và đo điện trở coil; so với dữ liệu nhà sản xuất hoặc coil cùng mã còn tốt.',
+ 'Kiểm tra diode / LED chống ngược cực trong giắc DC, đầu cắm DIN, nguồn 24V và lệnh DO.',
+ 'Nếu coil đúng điện áp nhưng van không chuyển, kiểm tra kẹt spool, áp pilot và đường xả trước khi thay cả cụm van.'
+]);
+setAIFixes(['di-static','di-wiring-open','di-noise-chatter','sensor-flicker'],[
+ 'Xác định loại cảm biến và sơ đồ PNP/NPN hoặc tiếp điểm; kiểm tra đúng điện áp cấp và common.',
+ 'Đo nguồn ngay tại cảm biến khi đang có tải; đo tín hiệu output tại cảm biến rồi tại terminal DI để khoanh vùng dây.',
+ 'Kiểm tra chân giắc, terminal, rung cơ khí, khoảng cách tác động và gá cảm biến; không chỉ dựa vào LED.',
+ 'Tách cáp tín hiệu khỏi cáp động lực, kiểm tra shield / nối đất theo manual và tìm nhiễu do coil / contactor.',
+ 'Nếu tín hiệu tại terminal đúng nhưng HMI DI sai, kiểm tra module input, common và cấu hình logic.'
+]);
+setAIFixes(['mains','phase-imbalance'],[
+ 'Đo điện áp ba pha tại đầu vào máy và tại đầu vào drive khi máy chạy; ghi L1-L2, L2-L3, L3-L1.',
+ 'Kiểm tra cầu chì, MCCB, contactor, terminal và dây nguồn có sụt áp / phát nhiệt; so sánh dòng từng pha.',
+ 'Phân biệt lỗi nguồn chung với lỗi một nhánh; nếu nhiều drive cùng lỗi, ưu tiên kiểm tra nguồn cấp trước.',
+ 'Đối chiếu điện áp / tần số nameplate và manual đúng phiên bản; không tự đổi đấu nối hoặc tap biến áp.'
+]);
+setAIFixes(['e-stop-not-reset'],[
+ 'Kiểm tra từng kênh E-stop và relay an toàn; xác định tiếp điểm nào chưa trở về trạng thái bình thường.',
+ 'Kiểm tra công tắc cửa, dây an toàn, reset button và nguồn relay safety theo sơ đồ đúng phiên bản.',
+ 'Theo dõi DI / safety status trên HMI nhưng không coi DI thường là bằng chứng thay thế kiểm tra safety relay.',
+ 'Không câu tắt E-stop; sau khi sửa, kiểm tra chức năng dừng khẩn cấp theo quy trình nghiệm thu.'
+]);
+setAIFixes(['loose-electrical-terminal'],[
+ 'Cô lập nguồn và kiểm tra terminal / giắc tại vùng rung hoặc dây chuyển động; tìm dấu cháy, oxy hóa và vết kéo căng.',
+ 'Kiểm tra lực siết theo thông số nhà sản xuất; không siết quá lực hoặc siết khi đang mang điện.',
+ 'Kiểm tra dây xích cáp, bán kính uốn, điểm cọ xát và đứt lõi bên trong khi cầu di chuyển.',
+ 'Sau khi đóng tủ, kiểm tra lại DI / DO và chạy thử ở chế độ an toàn để xác nhận lỗi không tái diễn.'
+]);
+setAIFixes(['do-load-short'],[
+ 'Cô lập nguồn và tách tải khỏi DO trước khi kiểm tra; xác định ngõ ra relay hay transistor và dòng tải cho phép.',
+ 'Đo kiểm coil / tải và dây dẫn tìm chạm chập, quá dòng hoặc diode bảo vệ đấu ngược.',
+ 'Kiểm tra cầu chì / bảo vệ nhánh và nguồn chung; không thay module trước khi loại trừ tải ngoài.',
+ 'Thử lại với tải đúng định mức và sơ đồ; không nối tắt transistor hoặc relay output.'
+]);
+setAIFixes(['relay-contact-burn'],[
+ 'Kiểm tra điện áp coil và lệnh điều khiển; phân biệt coil không hút với tiếp điểm công suất bị cháy / tăng điện trở.',
+ 'Cô lập nguồn, kiểm tra tiếp điểm, dấu hồ quang, độ đổi màu và tải thực tế; thay đúng mã và cấp tải.',
+ 'Kiểm tra dòng khởi động, tải cảm, mạch dập xung và số lần đóng cắt; bổ sung bảo vệ đúng khuyến cáo hãng.',
+ 'Không mài / chập tắt tiếp điểm để dùng tạm; xác minh chức năng sau khi thay relay / contactor.'
+]);
+setAIFixes(['cabinet-overheat-electrical'],[
+ 'Ghi nhiệt độ trong tủ khi máy chạy tải và khi dừng; xác định nhiệt tập trung ở PSU, drive, contactor hay khu vực thông gió.',
+ 'Kiểm tra quạt, lọc gió, khe hút/xả, khoảng cách lắp đặt và bụi vải; xác nhận quạt quay đúng chiều.',
+ 'Kiểm tra dòng tải, đầu nối phát nhiệt và nhiệt độ môi trường theo giới hạn manual.',
+ 'Không mở cửa tủ để chạy lâu dài nếu làm thay đổi luồng gió thiết kế; xử lý nguyên nhân tản nhiệt và tải.'
+]);
+setAIFixes(['protective-earth-continuity'],[
+ 'Đo liên tục PE từ thanh tiếp địa tủ đến vỏ máy / cửa tủ / khung theo tiêu chuẩn và quy trình an toàn áp dụng.',
+ 'Kiểm tra đầu cos PE, dây bện cửa tủ, điểm sơn phủ / oxy hóa và các mối nối bị lỏng.',
+ 'Kiểm tra cách đi dây PE và shield theo sơ đồ; không tự ý tháo PE để thử hết nhiễu.',
+ 'Nếu nghi có dòng rò, dùng thiết bị đo phù hợp và kiểm tra bộ lọc EMC / drive theo manual; không bỏ nối đất bảo vệ.'
+]);
+setAIFixes(['fabric-end-split'],[
+ 'Kiểm tra cảm biến hết vải và trạng thái DI tại thời điểm hết vật liệu; xác nhận cảm biến nhận đúng mép cuối.',
+ 'Đối chiếu tham số phát hiện hết vải và cách chia phần còn lại theo manual; ghi lại thông báo trên NextGen.',
+ 'Kiểm tra vật liệu bị gấp, cuộn lệch hoặc che cảm biến; kiểm tra thanh kẹp và cơ cấu cấp vải.',
+ 'Thử trên bản sao job với lượng vật liệu đã biết; không bỏ qua cảm biến / liên động để chạy tiếp.'
+]);
+setAIFixes(['locked','sharpen','drill-m43','helpdrill-m44','auto-not-start'],[
+ 'Ghi trạng thái máy, thông báo và các điều kiện liên động ngay trước khi lệnh bị từ chối; không reset liên tục.',
+ 'Kiểm tra chế độ vận hành, quyền / điều kiện cho phép, trạng thái E-stop, cửa bảo vệ, vacuum và khí nén theo đúng chức năng.',
+ 'Theo dõi DI trước khi ra lệnh và DO sau khi ra lệnh; xác định tín hiệu nào không chuyển theo sơ đồ I/O.',
+ 'Kiểm tra cơ cấu chấp hành (motor, van, xy-lanh, drill) riêng biệt sau khi cô lập và bảo đảm an toàn.',
+ 'Đối chiếu đúng phím / chức năng trong manual: Ctrl+F5 Sharpening, Ctrl+F1 Drill M43, Ctrl+F2 Helpdrill M44; không ép chạy khi chưa đủ liên động.'
+]);
+const fixesOf=f=>AI_FIX_OVERRIDES[f.id]||f.fixes||[];
+
 const CATS=[
  {id:'servo',name:'Servo',icon:'◈',sub:'Servo drive / amplifier',kind:'module'},
  {id:'inverter',name:'Biến tần',icon:'▤',sub:'Biến tần / VFD',kind:'module'},
@@ -2045,7 +2443,7 @@ function renderModuleFault(m,c){
  app.innerHTML='<a class="back" href="#/modules/'+m.id+'/faults">← Pan lỗi '+esc(m.name)+'</a><div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(c.code)+'</div><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p><p style="margin:10px 0 0">'+tagOf(c.state)+'</p></div>'+
  verificationPanel(c)+
  '<div class="cols"><div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+c.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div></div>'+
- (c.fixes&&c.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+c.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
+ (fixesOf(c).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[c.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+fixesOf(c).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
  '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(c.safe)+'</p></div>'+
  '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(c.source)+'</p><div class="chips"><a href="'+esc(m.manual)+'" target="_blank" rel="noopener">Manual gốc ↗</a><a href="'+esc(m.manualVi)+'" target="_blank" rel="noopener">Bản dịch tiếng Việt ↗</a><a href="#/modules/'+m.id+'/manuals">Tất cả tài liệu</a></div></div>'+
  '<p class="muted" style="font-size:13px">'+(c.state==='manual'?'Mã / nhóm lỗi được ghi theo tài liệu hãng. Trình tự khoanh vùng là hướng dẫn tham khảo; cần đối chiếu đúng model và revision trước khi thao tác.':'Đây là kịch bản chẩn đoán tham khảo, chưa phải ca đã xác nhận trên một máy cụ thể. Mã alarm được giữ theo tài liệu hãng; nội dung pan bệnh là hướng khoanh vùng, không tự tạo mã alarm OEM.')+'</p>';
@@ -2094,7 +2492,7 @@ function renderFault(m,f){
    '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
    '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
   '</div>'+
-  (f.fixes&&f.fixes.length?'<div class="panel"><h3>Gợi ý sửa chữa chi tiết</h3><ol>'+f.fixes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
+  (fixesOf(f).length?'<div class="panel"><h3>'+(AI_FIX_OVERRIDES[f.id]?'Gợi ý xử lý bổ sung (AI + manual)':'Gợi ý sửa chữa chi tiết')+'</h3><ol>'+fixesOf(f).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+
   '<div class="panel safe"><h3>Lưu ý an toàn</h3><p style="margin:0">'+esc(f.safe)+'</p></div>'+
   (parts.length?'<div class="panel"><h3>Linh kiện liên quan</h3><div class="list">'+parts.map(p=>'<a class="item" href="#/m/'+m.id+'/d/'+p+'"><div class="txt"><b>'+esc(partName(m,p))+'</b><span class="meta">Mở datasheet linh kiện</span></div><span class="go">›</span></a>').join('')+'</div></div>':'')+
   '<div class="panel"><h3>Nguồn / căn cứ</h3><p style="margin:0;color:var(--m);font-size:13.5px">'+esc(f.source)+'</p></div>'+
