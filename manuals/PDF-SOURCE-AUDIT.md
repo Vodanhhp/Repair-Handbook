@@ -398,6 +398,57 @@
 - 2.2.2.1 Servo Motor with 17-bit Magnetic Single-turn Encoder for Frame 40/60/80 ........................ 15
 - 2.2.2.2 Servo Motor with 23-bit Optical Multi-turn Encoder for Frame 40/60/80............................. 17
 
+## MITSUBISHI_FR-D700_Basic_Instruction_Manual_IB-0600426ENG.pdf
+
+- **Pages:** 60
+- **Title metadata:** FR-D700 INSTRUCTION MANUAL (BASIC)
+- **Author:** (blank)
+- **Subject:** IB-0600438ENG-D
+- **Creator / Producer:** (blank) / (blank)
+- **Creation / modification:** Fri Mar 15 07:32:27 2019 UTC / Wed Dec 13 09:37:50 2023 UTC
+- **PDF page size:** 423 x 598 pts
+- **Text extraction:** OK
+
+**Opening page text sample:**
+- INVERTER
+- FR-D700
+- INSTRUCTION MANUAL (BASIC) 1
+- FR-D720-0.1K to 15K
+- FR-D740-0.4K to 15K
+- FR-D720S-0.1K to 2.2K 2
+- FR-D710W-0.1K to 0.75K
+- 3
+- Thank you for choosing this Mitsubishi Electric Inverter.
+- This Instruction Manual (Basic) provides handling information and precautions for use of the equipment.
+- Please forward this Instruction Manual (Basic) to the end user.
+- CONTENTS
+
+**Contents sample (PDF page 1):**
+- INVERTER
+- FR-D700
+- INSTRUCTION MANUAL (BASIC) 1
+- FR-D720-0.1K to 15K
+- FR-D740-0.4K to 15K
+- FR-D720S-0.1K to 2.2K 2
+- FR-D710W-0.1K to 0.75K
+- 3
+- Thank you for choosing this Mitsubishi Electric Inverter.
+- This Instruction Manual (Basic) provides handling information and precautions for use of the equipment.
+- Please forward this Instruction Manual (Basic) to the end user.
+- CONTENTS
+- 1 OUTLINE ...................................................................................1
+- 4
+- 2 INSTALLATION AND WIRING ...................................................5
+- 3 PRECAUTIONS FOR USE OF THE INVERTER.........................19
+- 4 FAILSAFE OF THE SYSTEM WHICH USES THE INVERTER ...22
+- 5
+- 5 DRIVING THE MOTOR.............................................................23
+- 6 ENERGY SAVING OPERATION FOR FANS AND PUMPS ........31
+- 7 PARAMETERS .........................................................................32
+- 6
+- 700
+- 8 TROUBLESHOOTING ..............................................................36
+
 ## MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf
 
 - **Pages:** 446
