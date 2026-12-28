@@ -407,11 +407,24 @@ function addLogoutButton() {
   button.textContent = '↪';
   button.addEventListener('click', async () => {
     button.disabled = true;
-    await supabase.rpc('repair_release_device', { p_device_id: deviceId });
-    await supabase.auth.signOut({ scope: 'local' });
-    gateMessage = 'Bạn đã đăng xuất khỏi Repair.';
-    showGate(gateMessage);
-    button.remove();
+    try {
+      // Device release is best-effort: a temporary network error must not
+      // prevent the user from ending the local session.
+      try {
+        const { error: releaseError } = await supabase.rpc('repair_release_device', { p_device_id: deviceId });
+        if (releaseError) console.warn('Repair device release failed:', releaseError);
+      } catch (releaseError) {
+        console.warn('Repair device release failed:', releaseError);
+      }
+      const { error: signOutError } = await supabase.auth.signOut({ scope: 'local' });
+      if (signOutError) throw signOutError;
+      gateMessage = 'Bạn đã đăng xuất khỏi Repair.';
+      showGate(gateMessage);
+      button.remove();
+    } catch (error) {
+      button.disabled = false;
+      alert('Chưa đăng xuất được: ' + (error?.message || 'Vui lòng thử lại.'));
+    }
   });
   document.querySelector('.topbar')?.appendChild(button);
   addAdminButton();
