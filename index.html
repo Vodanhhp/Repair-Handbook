@@ -3424,7 +3424,7 @@ function repairRemoteManualPaths(value) {
 }
 [MACHINES, MODULES].forEach(group => group.forEach(item => repairRemoteManualPaths(item)));
 
-window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);setTimeout(renderApprovedContributions,350)});
+window.addEventListener('hashchange',()=>{route();ensureContributionFab();window.scrollTo(0,0);setTimeout(renderApprovedContributions,350)});
 route();
 setTimeout(()=>{if(document.body.classList.contains('repair-auth-ready'))renderApprovedContributions()},700);
 </script>
