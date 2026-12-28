@@ -907,7 +907,7 @@ const MACHINES=[{
     }
   ],
   manuals:[
-    {id:'nextgen',title:'Bullmer D8002S – Manual NextGen',sub:'GA-CU-0809-01-EN · Topcut-Bullmer · 208 trang',note:'Bản gốc tiếng Bồ Đào Nha (in kèm tiếng Anh). Đã dịch đủ 7 chương (I–VII) sang tiếng Việt, kèm bảng thuật ngữ và bảng từ khóa gốc của từng chương. Bản dịch mở ở trang riêng.',act:'D8002S-ban-dich-tieng-Viet.html',actLabel:'Mở bản dịch tiếng Việt (7 chương)',status:'Đã dịch đủ 7 chương'}
+    {id:'nextgen',title:'Bullmer D8002S – Manual NextGen',sub:'GA-CU-0809-01-EN · Topcut-Bullmer · 208 trang',note:'Bản gốc tiếng Bồ Đào Nha (in kèm tiếng Anh). Đã dịch đủ 7 chương (I–VII) sang tiếng Việt, kèm bảng thuật ngữ và bảng từ khóa gốc của từng chương. Bản dịch mở ở trang riêng. Bản PDF gốc được mở từ nguồn lưu trữ bên ngoài; kiểm tra đúng model và phiên bản trước khi áp dụng.',act:'D8002S-ban-dich-tieng-Viet.html',actLabel:'Mở bản dịch tiếng Việt (7 chương)',url:'https://www.silmaq.com.br/wp-content/uploads/downloads/MANUAIS/BULLMER/Manual%20de%20Instru%C3%A7%C3%A3o/d8002s-manual-de-instrucao.pdf',urlLabel:'Mở manual gốc (PDF)',status:'Đã dịch đủ 7 chương'}
   ],
   faults:[
     {
@@ -3435,7 +3435,7 @@ function renderMachine(m,tab){
  if(tab==='manuals'){
   body=m.manuals.length?'<div class="list">'+m.manuals.map(d=>
    '<div class="panel docCard"><div class="doc"><div class="txt"><b>▤ '+esc(d.title)+'</b><span class="meta">'+esc(d.sub)+'</span><p class="muted" style="margin:8px 0 0;font-size:13.5px">'+esc(d.note)+'</p></div><span class="tag '+(d.act?'ok':'dim')+'">'+esc(d.status||'')+'</span></div>'+
-   (d.act?'<div class="act"><a class="btn primary" href="'+esc(d.act)+'" target="_blank" rel="noopener">'+esc(d.actLabel||'Mở tài liệu')+' ↗</a></div>':'')+'</div>'
+   ((d.act||d.url)?'<div class="act">'+(d.act?'<a class="btn primary" href="'+esc(d.act)+'" target="_blank" rel="noopener">'+esc(d.actLabel||'Mở tài liệu')+' ↗</a>':'')+(d.url?'<a class="btn" href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.urlLabel||'Mở manual gốc (PDF)')+' ↗</a>':'')+'</div>':'')+'</div>'
   ).join('')+'</div>':'<div class="empty">Chưa có manual cho máy này.</div>';
  }else if(tab==='parts'){
   body=parts.length?'<div class="list">'+parts.map(d=>'<a class="item" href="#/m/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'—')+' · Mã: '+esc(d.pn||'—')+'</span><p>'+esc(d.use||'')+'</p></div><span class="tag dim">Datasheet</span></a>').join('')+'</div>':'<div class="empty">Chưa có linh kiện cho máy này.</div>';
