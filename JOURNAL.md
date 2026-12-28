@@ -706,3 +706,15 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - 94 pan còn lại đã có 3–4 bước riêng theo pan, có dấu tiếng Việt; đã đối chiếu nội dung và giữ nguyên.
 - Bỏ pan trùng id (f80-cad, f80-start, e80-comms, e80-unlock, inv-input-phase-loss, inv-output-phase-loss): giữ bản manual/mô tả đầy đủ hơn.
 - Kiểm tra: cả hai khối script trong index.html phân tích cú pháp thành công; không còn pan nào dùng bước chung chung kiểu 1–2 dòng.
+
+## 28/12/2026 — Rà soát kỹ thuật website và gia cố liên kết đóng góp
+
+- Rà soát source index.html, pwa.js, sw.js, manifest, trang OAuth callback và workflow GitHub Pages.
+- Kiểm tra cú pháp thành công cho cả 3 thẻ script trong index, pwa.js và sw.js; không phát hiện ID HTML tĩnh bị trùng hoặc tham chiếu getElementById không tồn tại.
+- Kiểm tra 14 đường dẫn manual tiếng Việt khai báo trong dữ liệu; tất cả đều có tệp tương ứng trong repository.
+- Kiểm tra dữ liệu: 15 nhóm máy, 55 nhóm module và 15 nhóm linh kiện dùng chung; các bản ghi pan bệnh kiểm tra đều có trường mô tả, nguyên nhân, bước kiểm tra, an toàn và nguồn.
+- Phát hiện đường dẫn tài liệu do người dùng đóng góp được đưa vào liên kết HTML mà chưa giới hạn giao thức. Đã bổ sung safeExternalUrl và externalDocLink: chỉ cho phép HTTP/HTTPS, từ chối URL có thông tin đăng nhập nhúng, kiểm tra khi gửi và lọc lại khi hiển thị ở hàng chờ / nội dung đã duyệt.
+- Đã kiểm tra thử bộ lọc URL với HTTPS/HTTP hợp lệ và các giao thức javascript, data, ftp cùng URL chứa credentials; chỉ URL HTTP/HTTPS hợp lệ được chấp nhận.
+- Supabase Edge Function repair-feedback đang ở trạng thái ACTIVE. Các cảnh báo advisor khác thuộc bảng/chức năng LotoLab hoặc cấu hình Auth dùng chung; không tự ý sửa để tránh ảnh hưởng các dịch vụ khác.
+- Commit sửa bảo vệ URL: 894c6d615d04e77be47104af6b5c2bc586593614.
+- Đã kiểm tra cú pháp sau sửa; cần xác nhận workflow GitHub Pages triển khai commit mới thành công. Chưa thực hiện kiểm thử tương tác thực tế trên điện thoại trong phiên rà soát này.
