@@ -450,7 +450,8 @@ function openContributionForm() {
 }
 async function loadMyContributionStatus(modal){
   const el=modal.querySelector('#repairMyContributionStatus'); if(!el)return;
-  const {data:{user}}=await supabase.auth.getUser(); if(!user)return;\n  const {data,error}=await supabase.from('repair_contributions').select('title,status,review_note,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8);
+  const {data:{user}}=await supabase.auth.getUser(); if(!user)return;
+  const {data,error}=await supabase.from('repair_contributions').select('title,status,review_note,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8);
   if(error)return;
   el.innerHTML='<b>Nội dung đã gửi gần đây</b>'+(data||[]).map(r=>'<div class="community-item">'+adminEsc(r.title)+' · '+({pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Từ chối'}[r.status]||r.status)+(r.review_note?' — '+adminEsc(r.review_note):'')+'</div>').join('');
 }
