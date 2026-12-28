@@ -504,6 +504,19 @@ window.renderRepairAdmin = async function() {
 function adminEsc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
+function safeExternalUrl(value) {
+  try {
+    const url = new URL(String(value || '').trim());
+    if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) return '';
+    return url.href;
+  } catch {
+    return '';
+  }
+}
+function externalDocLink(value, label) {
+  const url = safeExternalUrl(value);
+  return url ? '<a href="' + adminEsc(url) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>' : '';
+}
 
 
 function contributionContext() {
@@ -559,7 +572,9 @@ function openContributionForm() {
     const parent=contributionContext();
     try{
       const {data:{user}}=await supabase.auth.getUser(); if(!user)throw new Error('Vui lòng đăng nhập lại.');
-      const payload={user_id:user.id,user_email:user.email,kind:v.kind,title:v.title.trim(),code:v.code.trim()||null,description:v.description.trim(),source_url:v.source_url.trim()||null,status:'pending'};
+      const sourceUrl=v.source_url.trim();
+      if(sourceUrl&&!safeExternalUrl(sourceUrl))throw new Error('Đường dẫn tài liệu phải bắt đầu bằng http:// hoặc https://.');
+      const payload={user_id:user.id,user_email:user.email,kind:v.kind,title:v.title.trim(),code:v.code.trim()||null,description:v.description.trim(),source_url:sourceUrl||null,status:'pending'};
       if(parent.parent_kind){payload.parent_kind=parent.parent_kind;payload.parent_id=parent.parent_id;}
       const {error}=await supabase.from('repair_contributions').insert(payload); if(error)throw error;
       document.getElementById('repairContributionStatus').textContent='Đã gửi thành công. Nội dung đang chờ Super Admin duyệt.';
@@ -582,7 +597,7 @@ async function renderContributionQueue(app){
     (error?'<p class="muted">Không tải được hàng chờ: '+adminEsc(error.message)+'</p>':(data||[]).map(r=>'<article class="admin-card"><div class="admin-email">'+adminEsc(r.title)+'</div><div class="admin-meta">'+adminEsc(r.kind)+' · '+adminEsc(r.user_email)+' · '+formatRepairDate(r.created_at)+'</div>'+
     (r.parent_id?'<div class="admin-meta">Thuộc '+adminEsc(r.parent_kind)+' / '+adminEsc(r.parent_id)+'</div>':'')+
     (r.code?'<p><b>Mã:</b> '+adminEsc(r.code)+'</p>':'')+'<p>'+adminEsc(r.description)+'</p>'+
-    (r.source_url?'<p><a href="'+adminEsc(r.source_url)+'" target="_blank" rel="noopener">Mở tài liệu đính kèm ↗</a></p>':'')+
+    (r.source_url?(safeExternalUrl(r.source_url)?'<p>'+externalDocLink(r.source_url,'Mở tài liệu đính kèm ↗')+'</p>':'<p class="muted">Đường dẫn không an toàn đã được ẩn.</p>'):'')+
     '<div class="admin-actions"><button class="btn" data-contribution-review="approved" data-contribution-id="'+r.id+'">Duyệt</button><button class="btn" data-contribution-review="rejected" data-contribution-id="'+r.id+'">Từ chối</button></div></article>').join('')||'<div class="empty">Không có nội dung chờ duyệt.</div>')+'</section>';
   const anchor=app.querySelector('.hero'); if(anchor)anchor.insertAdjacentHTML('afterend',html); else app.insertAdjacentHTML('afterbegin',html);
   if(!app.dataset.contributionReviewBound){
@@ -606,7 +621,7 @@ async function renderApprovedContributions(){
   const rows=(p[0]==='m'||p[0]==='modules')?data.filter(r=>r.parent_id===p[1]):p[0]==='parts'&&p[1]?data.filter(r=>r.parent_kind==='component'&&r.parent_id===p[1]):(!p.length?data:[]);
   if(!rows.length)return;
   const section=document.createElement('section'); section.className='community-section';
-  section.innerHTML='<h2>Nội dung cộng đồng đã được duyệt</h2>'+rows.map(r=>'<article class="community-item"><b>'+adminEsc(r.title)+'</b><div class="community-status">'+({machine:'Máy',module:'Module',manual:'Manual',fault:'Pan bệnh',datasheet:'Datasheet'}[r.kind]||r.kind)+(r.code?' · '+adminEsc(r.code):'')+'</div><p>'+adminEsc(r.description)+'</p>'+(r.source_url?'<a href="'+adminEsc(r.source_url)+'" target="_blank" rel="noopener">Mở tài liệu ↗</a>':'')+'</article>').join('');
+  section.innerHTML='<h2>Nội dung cộng đồng đã được duyệt</h2>'+rows.map(r=>'<article class="community-item"><b>'+adminEsc(r.title)+'</b><div class="community-status">'+({machine:'Máy',module:'Module',manual:'Manual',fault:'Pan bệnh',datasheet:'Datasheet'}[r.kind]||r.kind)+(r.code?' · '+adminEsc(r.code):'')+'</div><p>'+adminEsc(r.description)+'</p>'+(r.source_url?(safeExternalUrl(r.source_url)?externalDocLink(r.source_url,'Mở tài liệu ↗'):'<span class="muted">Đường dẫn không an toàn đã được ẩn.</span>'):'')+'</article>').join('');
   app.appendChild(section);
 }
 
