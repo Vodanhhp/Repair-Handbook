@@ -2173,6 +2173,431 @@ const MACHINES=[{
 
 }];
 
+/* ---------- BULLMER: CAC MAY DONG BO BO SUNG ---------- */
+const BULLMER_EXTRA_MACHINES=[
+  {
+    "id": "bullmer-w1800",
+    "name": "Bullmer W1800",
+    "icon": "✂",
+    "model": "Máy trải vải tự động – W1800",
+    "desc": "Máy trải vải tự động; đối chiếu đúng cấu hình và revision.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "w1800",
+        "title": "W1800 Operation Manual (English)",
+        "sub": "Topcut Bullmer · Silmaq archive",
+        "note": "Bản tiếng Anh lưu tại kho phân phối, không phải cổng tải trực tiếp của Bullmer GmbH.",
+        "act": "https://www.silmaq.com.br/wp-content/uploads/downloads/MANUAIS/BULLMER/Manual%20de%20Instru%C3%A7%C3%A3o/w1800-manual-ingles.pdf",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "support",
+        "title": "Bullmer – Service & Support",
+        "sub": "Trang hỗ trợ chính hãng",
+        "note": "Liên hệ hãng để lấy sơ đồ / revision đúng serial.",
+        "act": "https://www.bullmer.de/en/service/",
+        "actLabel": "Mở trang hỗ trợ hãng",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": [
+      {
+        "id": "w1800-start",
+        "code": "POWER / START",
+        "state": "manual",
+        "title": "Máy không khởi động hoặc không vào chế độ tự động",
+        "summary": "Khoanh vùng nguồn cấp và điều kiện cho phép trước khi nghi bo điều khiển.",
+        "causes": [
+          "Nguồn hoặc cầu chì không đạt.",
+          "E-stop / công tắc an toàn chưa được nhả.",
+          "Cảm biến hoặc liên động chưa xác nhận."
+        ],
+        "checks": [
+          "Ghi trạng thái đèn / thông báo.",
+          "Kiểm tra nguồn, cầu chì và đầu nối theo sơ đồ đúng phiên bản.",
+          "Kiểm tra E-stop và công tắc bảo vệ; không câu tắt."
+        ],
+        "fixes": [
+          "Khôi phục nguồn, thay cầu chì đúng định mức sau khi tìm nguyên nhân.",
+          "Khôi phục bảo vệ theo hướng dẫn.",
+          "Kiểm tra mạch điều khiển theo sơ đồ nếu vẫn lỗi."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "W1800 Operation Manual, phần vận hành và troubleshooting; không phải mã alarm OEM."
+      }
+    ]
+  },
+  {
+    "id": "bullmer-g7",
+    "name": "Bullmer G7",
+    "icon": "✂",
+    "model": "Máy trải vải tự động thông minh – G7",
+    "desc": "Máy trải vải tự động G7; alarm lấy từ Operation Manual.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "g7",
+        "title": "G7 Operation Manual (English)",
+        "sub": "Bullmer G7 · ManualsLib archive",
+        "note": "Bản sao manual trên kho tài liệu bên thứ ba.",
+        "act": "https://www.manualslib.com/manual/4678332/Bullmer-G7.html",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "support",
+        "title": "Bullmer – Service & Support",
+        "sub": "Trang hỗ trợ chính hãng",
+        "note": "Liên hệ hãng để lấy sơ đồ / revision đúng serial.",
+        "act": "https://www.bullmer.de/en/service/",
+        "actLabel": "Mở trang hỗ trợ hãng",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": [
+      {
+        "id": "g7-overrun",
+        "code": "TRAVEL OVERRUN",
+        "state": "manual",
+        "title": "G7 báo Travel Overrun – xe trải vượt giới hạn",
+        "summary": "Manual mô tả cảnh báo khi máy chạy vượt phạm vi chiều dài đặt.",
+        "causes": [
+          "Phạm vi hành trình cài đặt không phù hợp.",
+          "Encoder / bánh đo bị trượt, lỏng hoặc bẩn.",
+          "Bánh xe có dị vật hoặc zero chưa đúng."
+        ],
+        "checks": [
+          "Ghi alarm và trạng thái origin.",
+          "Kiểm tra encoder, bánh đo và bánh dẫn hướng.",
+          "Kiểm tra motor status / phản hồi vị trí.",
+          "Thực hiện homing theo manual nếu có origin alarm."
+        ],
+        "fixes": [
+          "Vệ sinh mép bàn, bánh đo và encoder.",
+          "Xác nhận zero / homing và chiều dài bàn.",
+          "Kiểm tra dây và driver nếu lỗi còn."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "Bullmer G7 Operation Manual, mục 3.5 Alarm Information: Travel Overrun / Origin Position Alarm."
+      },
+      {
+        "id": "g7-deviation",
+        "code": "POSITION DEVIATION TOO LARGE",
+        "state": "manual",
+        "title": "G7 báo Position Deviation Too Large",
+        "summary": "Manual yêu cầu kiểm tra encoder và motor khi phản hồi vị trí không khớp.",
+        "causes": [
+          "Encoder bẩn hoặc đọc không ổn định.",
+          "Motor / truyền động bất thường.",
+          "Bánh đo trượt."
+        ],
+        "checks": [
+          "Ghi alarm và vị trí xảy ra.",
+          "Kiểm tra encoder và motor status.",
+          "Làm sạch mép bàn, bánh di chuyển và bánh encoder.",
+          "Kiểm tra dây sau khi cô lập nguồn."
+        ],
+        "fixes": [
+          "Vệ sinh / căn chỉnh encoder.",
+          "Khắc phục dây hoặc đầu nối lỏng.",
+          "Chạy thử tốc độ thấp."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "Bullmer G7 Operation Manual, mục 3.5 Alarm Information: Position Deviation Too Large."
+      }
+    ]
+  },
+  {
+    "id": "bullmer-kw2000e",
+    "name": "Bullmer KW2000E",
+    "icon": "✂",
+    "model": "Máy trải vải tự động – KW2000E",
+    "desc": "Manual có mục Simple Troubleshooting cho bàn đối diện và cụm mài.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "kw2000e",
+        "title": "KW2000E Operation Manual I (English)",
+        "sub": "Bullmer KW2000E · Silmaq archive",
+        "note": "Manual tiếng Anh lưu tại kho phân phối.",
+        "act": "https://www.silmaq.com.br/wp-content/uploads/2025/01/KW2000E-BULLMER-Manual-de-operacao-I-Ingles.pdf",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "support",
+        "title": "Bullmer – Service & Support",
+        "sub": "Trang hỗ trợ chính hãng",
+        "note": "Liên hệ hãng để lấy sơ đồ / revision đúng serial.",
+        "act": "https://www.bullmer.de/en/service/",
+        "actLabel": "Mở trang hỗ trợ hãng",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": [
+      {
+        "id": "kw-table",
+        "code": "OPPOSITE TABLE NOT MOVING",
+        "state": "manual",
+        "title": "Bàn đối diện không di chuyển",
+        "summary": "Manual liệt kê cầu chì F2 và bo mạch trong trình tự kiểm tra.",
+        "causes": [
+          "Cầu chì F2 đứt.",
+          "Bo mạch / ngõ ra lỗi.",
+          "Cảm biến hoặc tín hiệu điều khiển không xác nhận."
+        ],
+        "checks": [
+          "Kiểm tra F2 khi đã cô lập nguồn.",
+          "Đo tín hiệu / điện áp DC đầu ra theo manual bởi người đủ chuyên môn.",
+          "Kiểm tra cảm biến và dây."
+        ],
+        "fixes": [
+          "Thay cầu chì đúng loại sau khi tìm nguyên nhân.",
+          "Sửa dây / cảm biến hoặc thay bo khi đo xác nhận lỗi."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "KW2000E Operation Manual, Simple Troubleshooting – Opposite cloth table does not move."
+      },
+      {
+        "id": "kw-sharpen",
+        "code": "CANNOT SHARPEN",
+        "state": "manual",
+        "title": "Cụm mài dao không hoạt động",
+        "summary": "Manual hướng dẫn kiểm tra cầu chì và đầu ra DC cụm mài.",
+        "causes": [
+          "Cầu chì nhánh mài đứt.",
+          "Bo mạch không cấp DC.",
+          "Dây hoặc motor mài lỗi."
+        ],
+        "checks": [
+          "Kiểm tra cầu chì theo sơ đồ.",
+          "Đo đầu ra DC tại giắc cụm mài theo manual.",
+          "Nếu có nguồn mà motor không chạy, kiểm tra dây / motor sau khi cô lập."
+        ],
+        "fixes": [
+          "Tìm nguyên nhân quá dòng trước khi thay cầu chì.",
+          "Sửa dây hoặc thay motor / bo khi xác nhận lỗi."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "KW2000E Operation Manual, Simple Troubleshooting – Can’t sharpen."
+      }
+    ]
+  },
+  {
+    "id": "bullmer-f80",
+    "name": "Bullmer PROCUT F80",
+    "icon": "✂",
+    "model": "Máy cắt vải tự động tốc độ cao – F80",
+    "desc": "Pan bệnh lấy từ FAQ và mục Industrial Control Computer / Driver Issues.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "f80",
+        "title": "F80 User Manual (English)",
+        "sub": "Bullmer F80 · ManualsLib archive",
+        "note": "Bản sao manual tiếng Anh; Silmaq cũng liệt kê F80 trong kho manual.",
+        "act": "https://www.manualslib.com/manual/4580526/Bullmer-F80.html",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "f80-library",
+        "title": "Silmaq – Bullmer Manuals Library",
+        "sub": "Kho manual nhà phân phối",
+        "note": "Danh mục manual F80 và các máy Bullmer.",
+        "act": "https://www.silmaq.com.br/downloads/manuais-de-maquinas-0-1/manuais-bullmer/",
+        "actLabel": "Mở kho manual",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": [
+      {
+        "id": "f80-driver",
+        "code": "DRIVER RED LED FLASHING",
+        "state": "manual",
+        "title": "Phần mềm không phản hồi, đèn đỏ driver nhấp nháy",
+        "summary": "Manual nêu mất truyền thông giữa máy tính điều khiển và driver.",
+        "causes": [
+          "Cáp truyền thông CNC–driver lỏng / hỏng.",
+          "Dây nguồn driver hoặc kết nối nguồn không chắc."
+        ],
+        "checks": [
+          "Ghi trạng thái đèn và thông báo.",
+          "Dừng máy an toàn; kiểm tra cáp truyền thông và nguồn.",
+          "Kiểm tra kết nối trước khi khởi động lại CNC."
+        ],
+        "fixes": [
+          "Cắm chắc / thay cáp đúng loại.",
+          "Khởi động lại CNC theo manual.",
+          "Lưu log và liên hệ hỗ trợ nếu lỗi tái diễn."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "Bullmer F80 User Manual, mục 3.5.2 Industrial Control Computer / Driver Issues."
+      },
+      {
+        "id": "f80-cad",
+        "code": "CAD FILE NOT OPENING",
+        "state": "manual",
+        "title": "File CAD chọn nhưng không mở",
+        "summary": "Manual hướng dẫn chờ file lớn tải xong và xác nhận định dạng tương thích.",
+        "causes": [
+          "File lớn tải chậm.",
+          "Định dạng không được hỗ trợ.",
+          "File lỗi."
+        ],
+        "checks": [
+          "Chờ file lớn tải.",
+          "Xác nhận định dạng CAD.",
+          "Thử file mẫu đã biết hoạt động."
+        ],
+        "fixes": [
+          "Xuất lại đúng định dạng được hỗ trợ.",
+          "Gửi file và mô tả lỗi cho hỗ trợ kỹ thuật nếu vẫn lỗi."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "Bullmer F80 User Manual, mục 3.5.1 Cutting Machine Software Issues."
+      },
+      {
+        "id": "f80-start",
+        "code": "POWER START / UNLOCK",
+        "state": "manual",
+        "title": "Power Start không tác động hoặc phần mềm không mở khóa",
+        "summary": "Manual yêu cầu xác nhận E-stop đã nhả và kiểm tra module / tín hiệu.",
+        "causes": [
+          "E-stop chưa reset hoàn toàn.",
+          "Module / tín hiệu liên động chưa đạt."
+        ],
+        "checks": [
+          "Kiểm tra toàn bộ E-stop.",
+          "Dùng công cụ I/O tìm tín hiệu bất thường.",
+          "Đối chiếu sơ đồ điện đúng phiên bản."
+        ],
+        "fixes": [
+          "Khôi phục E-stop và xử lý nguyên nhân.",
+          "Sửa module / mạch tín hiệu sau khi xác định lỗi."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "Bullmer F80 User Manual, mục 3.5.3 Operation Process Issues."
+      }
+    ]
+  },
+  {
+    "id": "bullmer-e80",
+    "name": "Bullmer PROCUT E80",
+    "icon": "✂",
+    "model": "Máy cắt vải tự động – E80",
+    "desc": "Manual có mục CNC controller, phần mềm, CAD và khôi phục sau E-stop.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "e80",
+        "title": "E80 BullmerCut Instruction Manual (English)",
+        "sub": "Bullmer E80 · PDF lưu tại Silmaq",
+        "note": "Bản tiếng Anh trong kho tài liệu phân phối.",
+        "act": "https://www.silmaq.com.br/wp-content/uploads/downloads/MANUAIS/BULLMER/Manual%20de%20Instru%C3%A7%C3%A3o/e80-bullmercut-manual-de-instrucoes-ingles.pdf",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "support",
+        "title": "Bullmer – Service & Support",
+        "sub": "Trang hỗ trợ chính hãng",
+        "note": "Liên hệ hãng để lấy sơ đồ / revision đúng serial.",
+        "act": "https://www.bullmer.de/en/service/",
+        "actLabel": "Mở trang hỗ trợ hãng",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": [
+      {
+        "id": "e80-comms",
+        "code": "CNC / DRIVER COMMUNICATION",
+        "state": "manual",
+        "title": "Phần mềm không hoạt động, driver nhấp nháy",
+        "summary": "Manual mô tả mất truyền thông giữa CNC control và driver.",
+        "causes": [
+          "Cáp truyền thông / nguồn driver lỏng.",
+          "CNC controller mất kết nối."
+        ],
+        "checks": [
+          "Dừng máy an toàn; kiểm tra cáp và nguồn.",
+          "Đối chiếu trạng thái driver / CNC.",
+          "Khởi động lại controller theo manual khi dây và nguồn đã kiểm tra."
+        ],
+        "fixes": [
+          "Cắm lại / thay cáp đúng chuẩn.",
+          "Khởi tạo lại truyền thông; kiểm tra controller nếu tái diễn."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "BullmerCut E80 Instruction Manual, mục 8.4.2 CNC controller problem."
+      },
+      {
+        "id": "e80-unlock",
+        "code": "SOFTWARE UNLOCK",
+        "state": "manual",
+        "title": "Phần mềm cắt không mở khóa",
+        "summary": "Manual hướng dẫn dùng digital I/O để xác định module / tín hiệu bất thường.",
+        "causes": [
+          "Tín hiệu số liên động chưa đạt.",
+          "Module điều khiển không phản hồi."
+        ],
+        "checks": [
+          "Mở công cụ digital I/O.",
+          "Ghi tín hiệu bất thường và đối chiếu sơ đồ.",
+          "Kiểm tra cảm biến, 24VDC, dây và module."
+        ],
+        "fixes": [
+          "Sửa dây / cảm biến / module đã xác định lỗi.",
+          "Chỉ mở khóa khi bảo vệ hoạt động đúng."
+        ],
+        "safe": "Cô lập nguồn trước khi tháo lắp. Không câu tắt E-stop, interlock hoặc giới hạn hành trình; chỉ đo điện khi đủ chuyên môn.",
+        "source": "BullmerCut E80 Instruction Manual, mục 8.4.3 Operation process questions."
+      }
+    ]
+  },
+  {
+    "id": "bullmer-s80",
+    "name": "Bullmer S80",
+    "icon": "✂",
+    "model": "Máy cắt vải tự động – S80 High-Level",
+    "desc": "Manual mô tả bảng điều khiển, quy trình vận hành, Log và thiết lập phần mềm; chưa thêm pan chưa có căn cứ rõ.",
+    "datasheets": [],
+    "manuals": [
+      {
+        "id": "s80",
+        "title": "S80 High-Level Automatic Cutting Machine User Manual (English)",
+        "sub": "Bullmer S80 · Silmaq archive",
+        "note": "Manual tiếng Anh; phím / trình tự có thể khác theo option máy.",
+        "act": "https://www.silmaq.com.br/wp-content/uploads/2024/10/S80-Manual-Operacao-1.pdf",
+        "actLabel": "Mở manual",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "s80-library",
+        "title": "S80 – Spare Parts / Bullmer Manuals",
+        "sub": "Kho tài liệu Silmaq",
+        "note": "Tra cứu manual và phụ tùng S80; không thay thế sơ đồ điện OEM.",
+        "act": "https://www.silmaq.com.br/downloads/manuais-de-maquinas-0-1/manuais-bullmer/page/4/",
+        "actLabel": "Mở kho tài liệu",
+        "status": "Manual – bản lưu trữ"
+      },
+      {
+        "id": "support",
+        "title": "Bullmer – Service & Support",
+        "sub": "Trang hỗ trợ chính hãng",
+        "note": "Liên hệ hãng để lấy sơ đồ / revision đúng serial.",
+        "act": "https://www.bullmer.de/en/service/",
+        "actLabel": "Mở trang hỗ trợ hãng",
+        "status": "Manual – bản lưu trữ"
+      }
+    ],
+    "faults": []
+  }
+];
+MACHINES.push(...BULLMER_EXTRA_MACHINES);
+
 const AVR_MACHINES=[
 {
  id:'stamford-avr-sx-as-mx',name:'STAMFORD AVR – SX460 / AS440 / MX321 / MX341',icon:'⚡',
