@@ -687,3 +687,13 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Supabase tiếp tục phục vụ đăng nhập và dữ liệu nghiệp vụ cần thiết, không làm kho kiến thức kỹ thuật chính.
 - Xóa workflow build APK theo yêu cầu chỉ duy trì website; giữ workflow triển khai website/PWA.
 - Đã thay các tham chiếu PDF gốc trong index bằng trang hãng tương ứng; tiếp tục kiểm tra đường dẫn và triển khai website.
+
+
+## 2026-12-28 – Bổ sung 6 dòng máy Bullmer
+
+- Thêm Bullmer W1800, G7, KW2000E, PROCUT F80, PROCUT E80 và S80 vào danh mục máy.
+- Bổ sung pan bệnh dựa trên các mục troubleshooting/fault/FAQ trong manual tương ứng; giữ mã trạng thái `manual` khi manual nêu trực tiếp.
+- Manual gốc để link mở ngoài, không tải PDF gốc về GitHub. Nguồn gồm website Bullmer Đức, kho manual Silmaq và bản xem manual trên ManualsLib.
+- Với W1800/G7/KW2000E, ghi rõ các lỗi liên quan cảm biến gốc, công tắc an toàn, relay, cầu chì, motor dao, bàn canh biên, mài dao, nâng hạ và thanh ép vải theo từng manual.
+- Với F80/E80/S80, ghi lỗi CNC/driver mất truyền thông, phần mềm crash, file CAD không mở và liên động E-stop theo manual.
+- Lưu ý model/đời máy và cấu hình điện có thể khác nhau; trước khi đo hoặc thay linh kiện phải đối chiếu tem máy, sơ đồ điện và revision manual. Các hướng dẫn đo điện áp sống chỉ dành cho kỹ thuật viên đủ chuyên môn.
