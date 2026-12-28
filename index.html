@@ -411,7 +411,7 @@ function contributionContext() {
     return {parent_kind:'machine',parent_id:p[1],parent_name:component?component.name:(machine(p[1])?.name||p[1]),kind:tab,allowed:[tab],label:kindLabel[tab]};
   }
   if(p[0]==='modules'&&p[1]&&!['servo','inverters','plc'].includes(p[1])){
-    const tab=p[2]==='manuals'?'manual':p[2]==='parts'||p[2]==='d'?'datasheet':'fault';
+    const tab=p[2]==='manuals'?'manual':p[2]==='parts'?'datasheet':'fault';
     const component=p[2]==='d'&&p[3]?(mod(p[1])?.datasheets||[]).find(x=>x.id===p[3]):null;
     return {parent_kind:'module',parent_id:p[1],parent_name:component?component.name:(mod(p[1])?.name||p[1]),kind:tab,allowed:[tab],label:kindLabel[tab]};
   }
