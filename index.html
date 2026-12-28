@@ -3553,7 +3553,46 @@ const savedRepairSteps=(item,scope)=>readVerificationRecords(scope,item).map(r=>
  if(r.result)parts.push('Kết quả: '+r.result);
  return parts.join(' — ');
 }).filter(Boolean);
-const faultFixes=(item,scope)=>(fixesOf(item)||[]).concat(savedRepairSteps(item,scope));
+
+function smartMachineFixes(item,scope){
+ const ownerId=String(scope||'').startsWith('machine:')?String(scope).slice(8):'';
+ const m=MACHINES.find(x=>x.id===ownerId);if(!m)return [];
+ const id=m.id,steps=[];
+ if(['bullmer-w1800','bullmer-g7','bullmer-kw2000e'].includes(id)){
+  steps.push('Trước khi thay linh kiện, ghi lại mode manual/auto, single/double pull, loại vải, đơn vị, chiều dài đặt và alarm nguyên văn.');
+  steps.push('Phân nhánh jog/manual: nếu jog được nhưng auto không chạy, kiểm tra sequence, điều kiện liên động và input; nếu jog cũng không chạy, kiểm tra nguồn, E-stop/limit, drive và cơ khí.');
+  steps.push('So sánh lệnh và phản hồi: khi có command mà motor/con lăn không chạy thì đo nguồn/drive; khi cơ cấu chạy nhưng sensor/encoder không đổi thì kiểm tra feedback, gá và dây.');
+  steps.push('Với sai chiều dài/vị trí, xác nhận zero và encoder trước khi chỉnh scale; với vải nhăn/trượt, kiểm tra đường luồn, tension và lực ép trước khi đổi parameter.');
+  steps.push('Sau sửa, thử jog chậm, một chu kỳ ngắn rồi vài lớp vải; xác nhận phanh, E-stop, dây dừng và limit vẫn hoạt động.');
+ }else if(['d8002s','bullmer-f80','bullmer-e80','bullmer-s80'].includes(id)){
+  steps.push('Lưu file job, alarm, vị trí trục, mode, trạng thái CNC/driver, vacuum và tool đang chọn trước khi reset.');
+  steps.push('Thử file mẫu đã biết tốt: nếu file mẫu chạy được, kiểm tra CAD/ISO/GBR, đơn vị, marker và tool profile của file gốc.');
+  steps.push('Phân biệt lệnh và phản hồi trục: command có nhưng feedback không đổi thì kiểm tra drive, cáp động lực/encoder và cơ cấu; mất communication thì kiểm tra cáp/nguồn CNC-driver trước.');
+  steps.push('Với lỗi mép cắt, kiểm tra vacuum/giữ vải, dao, độ nhô, knife width, cụm mài và bristle bed trước khi chỉnh bù dao hoặc scale.');
+  steps.push('Chỉ chỉnh origin/offset/servo parameter sau khi backup và xác nhận sensor, encoder, cơ cấu truyền động bình thường; chạy test không tải và mẫu chuẩn sau sửa.');
+ }else if(['stamford-avr-sx-as-mx','leroy-somer-r450-avr','mecc-alte-dsr-der-avr'].includes(id)){
+  steps.push('Chụp tem đầu phát (frame/winding/serial) và AVR (model/revision); xác định self-excited, PMG, AREP hay SHUNT trước khi đo.');
+  steps.push('Đo đồng thời Hz và V: nếu Hz thấp/dao động cùng điện áp thì xử lý prime mover/governor trước; không chỉnh VOLTS để bù tốc độ.');
+  steps.push('Nếu Hz ổn định nhưng V thấp/cao, kiểm tra sensing, fuse, terminal, jumper và nguồn AVR theo sơ đồ đúng model.');
+  steps.push('Lần theo đường kích từ theo manual: nguồn PMG/auxiliary → AVR → exciter → diode/rectifier → main field; không áp trị số/terminal của AVR khác.');
+  steps.push('Chỉ chỉnh VOLT/STAB/UFRO/DROOP hoặc parameter số sau khi loại trừ tốc độ, tải, wiring và cuộn kích từ; backup giá trị gốc.');
+ }else if(id==='dse-genset-controller'){
+  steps.push('Ghi đúng mã DSE/firmware, lưu event log và backup file cấu hình trước khi reset hoặc thay đổi parameter.');
+  steps.push('Đo nguồn DC ngay tại module trong lúc crank; kiểm tra battery, mass, fuse và sụt áp, không chỉ đo điện áp không tải.');
+  steps.push('Theo dõi digital input/output và mode Manual/Auto: nếu module không phát lệnh thì kiểm tra permissive/interlock/config; nếu output có nhưng thiết bị ngoài không chạy thì kiểm tra relay, solenoid và dây.');
+  steps.push('Với alarm sensor, so sánh giá trị hiển thị bằng thiết bị đo độc lập rồi đo tín hiệu tại sensor và terminal module để phân biệt sensor, dây hay cấu hình.');
+  steps.push('Không bypass E-stop, oil pressure, temperature, overspeed hoặc shutdown; xác nhận protection hoạt động trước khi đưa tổ máy vào Auto.');
+ }else{
+  steps.push('Ghi model/frame, serial, winding, AVR, Hz, điện áp từng pha, dòng tải và điều kiện phát sinh; không dùng thông số series khác.');
+  steps.push('Nếu Hz thấp thì xử lý tốc độ/governor trước; nếu Hz ổn định nhưng V sai thì kiểm tra sensing và excitation; nếu chỉ tụt khi tải vào thì kiểm tra tải, cosφ và khả năng kích từ.');
+  steps.push('Kiểm tra breaker, terminal, jumper, dây sensing và nguồn AVR theo sơ đồ đúng model trước khi tháo đầu phát.');
+  steps.push('Nếu nguồn/sensing đúng, kiểm tra diode quay, exciter, rotor/stator theo manual; chỉ đo cách điện sau khi tách AVR và linh kiện điện tử.');
+  steps.push('Nghiệm thu không tải rồi tăng tải từng bước; ghi Hz, V từng pha, dòng, nhiệt và rung sau sửa.');
+ }
+ return steps;
+}
+const faultFixes=(item,scope)=>smartMachineFixes(item,scope).concat(fixesOf(item)||[]).concat(savedRepairSteps(item,scope));
+
 const effectiveState=(item,scope)=>(item.state==='confirmed'||readVerificationRecords(scope,item).length>0)?'confirmed':item.state;
 
 const CATS=[
@@ -3881,6 +3920,17 @@ function drawFaults(m,q){
   '<a class="item" href="#/m/'+m.id+'/f/'+f.id+'"><div class="txt"><b>'+esc(f.title)+'</b><span class="meta">'+esc(f.code)+' · '+(effectiveState(f,'machine:'+m.id)==='confirmed'?'Từ kinh nghiệm thực tế':(f.state==='hypothesis'?'Hướng kiểm tra tham khảo':'Ghi sẵn từ manual / datasheet'))+'</span><p>'+esc(f.summary)+'</p></div>'+tagOf(effectiveState(f,'machine:'+m.id))+'</a>'
  ).join(''):'<div class="empty">Không có pán bệnh nào khớp.</div>';
 }
+
+function machineDiagnosticGuide(m){
+ const id=m.id||'';let title='Định hướng chẩn đoán đầu phát đồng bộ',items=[];
+ if(['bullmer-w1800','bullmer-g7','bullmer-kw2000e'].includes(id)){title='Cách phân nhánh lỗi máy trải vải';items=['Jog chạy, Auto không chạy → ưu tiên kiểm tra trình tự auto, điều kiện cho phép và input liên động.','Jog cũng không chạy → kiểm tra E-stop/dây dừng/limit, nguồn điều khiển, drive, phanh và vật cản cơ khí.','Con lăn chạy nhưng vải không đi → kiểm tra đường luồn, lực ép, ma sát và trượt; không vội thay motor.','Chiều dài sai → kiểm tra đơn vị, zero và encoder trước khi hiệu chỉnh calibration.'];}
+ else if(['d8002s','bullmer-f80','bullmer-e80','bullmer-s80'].includes(id)){title='Cách phân nhánh lỗi máy cắt CNC';items=['Chỉ một file không mở/chạy → kiểm tra file CAD, đơn vị, marker, layer và tool profile; thử file mẫu chuẩn.','Phần mềm treo kèm đèn driver bất thường → kiểm tra communication cable và nguồn driver theo FAQ/manual.','Có lệnh trục nhưng không có chuyển động/feedback → kiểm tra alarm drive, nguồn, cáp encoder và cơ khí.','Cắt sai/nhăn/xê dịch → kiểm tra vacuum, bristle bed, dao, knife width và sharpening trước bù dao/scale.'];}
+ else if(['stamford-avr-sx-as-mx','leroy-somer-r450-avr','mecc-alte-dsr-der-avr'].includes(id)){title='Cách phân nhánh lỗi AVR';items=['Hz thấp cùng V thấp → xử lý tốc độ/governor trước, không tăng VOLTS.','Hz ổn định nhưng V không lên → kiểm tra sensing, nguồn cấp AVR và đường kích từ theo đúng topology.','V đúng không tải nhưng tụt khi tải → kiểm tra tải, cosφ, dòng kích từ, diode quay và cuộn field theo manual.','V dao động nhưng Hz ổn định → kiểm tra sensing/terminal, stability và tải; chỉ chỉnh sau khi backup setting.'];}
+ else if(id==='dse-genset-controller'){title='Cách phân nhánh lỗi bộ điều khiển DSE';items=['Không có lệnh đề → xem mode, remote start, permissive, E-stop và input.','Có output đề nhưng máy không crank → kiểm tra relay trung gian, dây, solenoid và starter.','Module báo sensor bất thường → so sánh bằng đồng hồ độc lập rồi đo sensor và terminal input.','Không sửa bằng cách nới shutdown hoặc bypass protection.'];}
+ else{title='Cách phân nhánh lỗi tổ máy/đầu phát';items=['Không crank / crank không nổ / nổ rồi tắt là ba nhánh khác nhau; theo flowchart đúng model.','Động cơ chạy nhưng không có AC → xác nhận rated RPM/Hz, breaker, sensing và excitation.','Điện áp không ổn định → đo đồng thời Hz, V từng pha và dòng tải để phân biệt governor, AVR và tải.','Quá nhiệt/rung → ghi tải, dòng pha, thông gió, nhiệt độ và tình trạng ổ bi trước khi tháo.'];}
+ return '<section class="panel diagGuide"><h3>'+esc(title)+'</h3><p class="muted" style="margin:0 0 8px;font-size:13px">Các nhánh dưới đây giúp chọn đúng hướng kiểm tra; kết luận cuối cùng phải dựa vào phép đo và manual đúng model/revision.</p><ol>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></section>';
+}
+
 function renderFault(m,f){
  if(!f){renderMachine(m,'faults');return}
  topbar(m.name+' · '+f.code,'#/m/'+m.id);
@@ -3889,6 +3939,7 @@ function renderFault(m,f){
   '<a class="back" href="#/m/'+m.id+'">← Pan lỗi của '+esc(m.name)+'</a>'+
   '<div class="hero"><div class="eyebrow">'+esc(m.name)+' · '+esc(f.code)+'</div><h1>'+esc(f.title)+'</h1><p class="lead">'+esc(f.summary)+'</p><p style="margin:10px 0 0">'+tagOf(effectiveState(f,'machine:'+m.id))+'</p></div>'+
   verificationPanel(f,'machine:'+m.id)+
+  machineDiagnosticGuide(m)+
   '<div class="cols">'+
    '<div class="panel"><h3>Nguyên nhân cần xem xét</h3><ul>'+f.causes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
    '<div class="panel"><h3>Trình tự đo kiểm</h3><ol>'+f.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'+
