@@ -403,7 +403,7 @@ function adminEsc(value) {
 
 
 function contributionContext() {
-  const p=location.hash.replace(/^#\\/?/,'').split('/').filter(Boolean);
+  const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   if (p[0] === 'm' && p[1]) return { parent_kind:'machine', parent_id:p[1], parent_name:p[1], allowed:['manual','fault','datasheet'] };
   if (p[0] === 'modules' && p[1] && !['servo','inverters','plc'].includes(p[1])) return { parent_kind:'module', parent_id:p[1], parent_name:p[1], allowed:['manual','fault','datasheet'] };
   return { allowed:['machine','module'] };
@@ -478,7 +478,7 @@ async function renderContributionQueue(app){
 }
 async async function renderApprovedContributions(){
   const app=document.getElementById('app'); if(!app||!ready)return;
-  const p=location.hash.replace(/^#\\/?/,'').split('/').filter(Boolean);
+  const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const {data,error}=await supabase.from('repair_contributions').select('id,kind,parent_kind,parent_id,title,code,description,source_url,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(80);
   if(error||!data?.length)return;
   const rows=p[0]==='m'||p[0]==='modules'?data.filter(r=>r.parent_id===p[1]):(!p.length?data:[]);
