@@ -218,7 +218,7 @@ body:not(.repair-auth-ready) #pwaInstallBanner{visibility:hidden!important}
 
 
 /* ---------- COMMUNITY CONTRIBUTIONS ---------- */
-#repairAddFab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:1250;width:58px;height:58px;border:0;border-radius:50%;background:#d6e0e8;color:#17212a;font-size:32px;font-weight:500;line-height:1;box-shadow:0 6px 22px #0008}
+#repairAddFab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1250;width:46px;height:46px;border:0;border-radius:50%;background:var(--y);color:#292117;font-size:26px;font-weight:600;line-height:1;box-shadow:0 4px 16px #0007}
 #repairAddFab:active{transform:scale(.96)}
 #repairContributionModal[hidden]{display:none}
 #repairContributionModal{position:fixed;inset:0;z-index:1450;background:#080d12df;display:flex;align-items:center;justify-content:center;padding:14px}
@@ -404,15 +404,32 @@ function adminEsc(value) {
 
 function contributionContext() {
   const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
-  if (p[0] === 'm' && p[1]) return { parent_kind:'machine', parent_id:p[1], parent_name:p[1], allowed:['manual','fault','datasheet'] };
-  if (p[0] === 'modules' && p[1] && !['servo','inverters','plc'].includes(p[1])) return { parent_kind:'module', parent_id:p[1], parent_name:p[1], allowed:['manual','fault','datasheet'] };
-  return { allowed:['machine','module'] };
+  const kindLabel={machine:'Máy mới',module:'Module mới',manual:'Manual',fault:'Pan bệnh',datasheet:'Datasheet'};
+  if(p[0]==='m'&&p[1]){
+    const tab=p[2]==='manuals'?'manual':p[2]==='parts'?'datasheet':'fault';
+    const component=p[2]==='d'&&p[3]?(machine(p[1])?.datasheets||[]).find(x=>x.id===p[3]):null;
+    return {parent_kind:'machine',parent_id:p[1],parent_name:component?component.name:(machine(p[1])?.name||p[1]),kind:tab,allowed:[tab],label:kindLabel[tab]};
+  }
+  if(p[0]==='modules'&&p[1]&&!['servo','inverters','plc'].includes(p[1])){
+    const tab=p[2]==='manuals'?'manual':p[2]==='parts'||p[2]==='d'?'datasheet':'fault';
+    const component=p[2]==='d'&&p[3]?(mod(p[1])?.datasheets||[]).find(x=>x.id===p[3]):null;
+    return {parent_kind:'module',parent_id:p[1],parent_name:component?component.name:(mod(p[1])?.name||p[1]),kind:tab,allowed:[tab],label:kindLabel[tab]};
+  }
+  if(p[0]==='parts'&&p[1]){
+    const d=PART_MODULES.find(x=>x.id===p[1]);
+    return {parent_kind:'component',parent_id:p[1],parent_name:d?.name||p[1],kind:'fault',allowed:['fault'],label:'Pan bệnh'};
+  }
+  if(p[0]==='c'&&p[1]==='parts') return {kind:'datasheet',allowed:['datasheet'],label:'Datasheet'};
+  if(p[0]==='c'&&p[1]==='machine') return {kind:'machine',allowed:['machine'],label:'Máy mới'};
+  if(p[0]==='modules'&&['servo','inverters','plc'].includes(p[1])) return {kind:'module',allowed:['module'],label:'Module mới'};
+  if(p[0]==='c') return {kind:'machine',allowed:['machine'],label:'Máy mới'};
+  return {allowed:['machine','module'],label:'Thêm máy / module'};
 }
 function ensureContributionFab() {
-  if (document.getElementById('repairAddFab')) return;
-  const b=document.createElement('button'); b.id='repairAddFab'; b.type='button'; b.textContent='+';
-  b.title='Thêm nội dung'; b.setAttribute('aria-label','Thêm nội dung');
-  b.addEventListener('click',openContributionForm); document.body.appendChild(b);
+  let b=document.getElementById('repairAddFab');
+  if(!b){b=document.createElement('button');b.id='repairAddFab';b.type='button';b.textContent='+';b.addEventListener('click',openContributionForm);document.body.appendChild(b);}
+  const ctx=contributionContext();
+  b.title=ctx.label;b.setAttribute('aria-label',ctx.label);
 }
 function openContributionForm() {
   const ctx=contributionContext();
@@ -421,7 +438,7 @@ function openContributionForm() {
   if(!modal){modal=document.createElement('div');modal.id='repairContributionModal';modal.hidden=true;document.body.appendChild(modal);}
   modal.innerHTML='<section class="feedback-dialog" role="dialog" aria-modal="true"><div class="feedback-head"><div><h2>Đóng góp nội dung</h2><p>Nội dung sẽ chờ Super Admin kiểm duyệt trước khi hiển thị.</p></div><button class="feedback-close" type="button" data-close>×</button></div>'+
     '<form id="repairContributionForm"><div class="feedback-field"><label>Loại nội dung</label><select name="kind" required>'+opts+'</select></div>'+
-    (ctx.parent_kind?'<div class="feedback-field"><label>Thuộc '+(ctx.parent_kind==='machine'?'máy':'module')+'</label><input value="'+adminEsc(ctx.parent_name)+'" disabled></div>':'')+
+    (ctx.parent_kind?'<div class="feedback-field"><label>Thuộc '+(ctx.parent_kind==='machine'?'máy':ctx.parent_kind==='component'?'linh kiện':'module')+'</label><input value="'+adminEsc(ctx.parent_name)+'" disabled></div>':'')+
     '<div class="feedback-field"><label>Tên / tiêu đề</label><input name="title" required maxlength="180" placeholder="Nhập tên máy, manual hoặc nội dung pan bệnh"></div>'+
     '<div class="feedback-field"><label>Mã máy / mã lỗi / mã tài liệu</label><input name="code" maxlength="120" placeholder="Không bắt buộc"></div>'+
     '<div class="feedback-field"><label>Mô tả / nội dung kỹ thuật</label><textarea name="description" required maxlength="12000" placeholder="Ghi rõ model, triệu chứng, nguyên nhân, cách xử lý hoặc thông tin tài liệu..."></textarea></div>'+
@@ -430,7 +447,7 @@ function openContributionForm() {
     '<div class="community-status" id="repairMyContributionStatus"></div></section>';
   modal.hidden=false;
   const kind=modal.querySelector('[name="kind"]');
-  if(ctx.parent_kind){kind.value='manual';kind.addEventListener('change',()=>{});}
+  if(ctx.kind)kind.value=ctx.kind;
   modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>modal.hidden=true));
   modal.querySelector('#repairContributionForm').addEventListener('submit',async e=>{
     e.preventDefault(); const form=e.currentTarget,btn=form.querySelector('[type="submit"]'); btn.disabled=true;
@@ -482,7 +499,7 @@ async function renderApprovedContributions(){
   const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const {data,error}=await supabase.from('repair_contributions').select('id,kind,parent_kind,parent_id,title,code,description,source_url,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(80);
   if(error||!data?.length)return;
-  const rows=p[0]==='m'||p[0]==='modules'?data.filter(r=>r.parent_id===p[1]):(!p.length?data:[]);
+  const rows=(p[0]==='m'||p[0]==='modules')?data.filter(r=>r.parent_id===p[1]):p[0]==='parts'&&p[1]?data.filter(r=>r.parent_kind==='component'&&r.parent_id===p[1]):(!p.length?data:[]);
   if(!rows.length)return;
   const section=document.createElement('section'); section.className='community-section';
   section.innerHTML='<h2>Nội dung cộng đồng đã được duyệt</h2>'+rows.map(r=>'<article class="community-item"><b>'+adminEsc(r.title)+'</b><div class="community-status">'+({machine:'Máy',module:'Module',manual:'Manual',fault:'Pan bệnh',datasheet:'Datasheet'}[r.kind]||r.kind)+(r.code?' · '+adminEsc(r.code):'')+'</div><p>'+adminEsc(r.description)+'</p>'+(r.source_url?'<a href="'+adminEsc(r.source_url)+'" target="_blank" rel="noopener">Mở tài liệu ↗</a>':'')+'</article>').join('');
