@@ -537,7 +537,7 @@ async function validateDevice() {
   if (error) throw error;
   return data === true;
 }
-async function activateSession(session, claimNewDevice) {
+async async function activateSession(session, claimNewDevice) {
   if (!session || busy) return;
   busy = true;
   try {
