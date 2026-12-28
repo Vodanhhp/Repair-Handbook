@@ -5,11 +5,11 @@
 Các file `.md` trong thư mục này hiện **không đồng nghĩa với bản dịch toàn văn manual gốc**. Phần lớn là ghi chú tra cứu, tóm tắt mã lỗi hoặc hướng dẫn khoanh vùng do biên soạn từ tài liệu hãng. Không được hiểu chúng là bản dịch đầy đủ nếu chưa có đối chiếu trang-mục với PDF gốc.
 
 Tôi đã rà soát danh mục hiện có:
-- Có **42 file Markdown tổng cộng**: 39 tài liệu kỹ thuật, 1 README, 1 file kiểm kê (`INVENTORY.md`) và 1 báo cáo trích xuất PDF (`PDF-SOURCE-AUDIT.md`).
-- Có 21 PDF trong `manuals/original/`; trong đó có manual, troubleshooting guide và cả catalogue, không phải tất cả đều là manual dịch tương ứng.
+- Có 41 file Markdown: 39 tài liệu kỹ thuật, 1 README và 1 file kiểm kê (`INVENTORY.md`).
+- Chỉ giữ PDF tiếng Việt đã biên soạn/được phép lưu. Manual, catalogue và datasheet gốc được liên kết đến trang tài liệu chính thức của nhà sản xuất, không lưu bản PDF gốc trên GitHub.
 - Nhóm PLC tổng quát (Siemens S7, Mitsubishi MELSEC, Omron SYSMAC, Delta PLC, Schneider Modicon, LS XGB/XGT) trước đây chỉ là ghi chú rất ngắn. Các file này đã được mở rộng thành hướng dẫn chẩn đoán thực địa, nhưng **vẫn không phải bản dịch toàn văn** và hiện chưa có PDF gốc tương ứng được lưu trong thư mục `original`.
 - Nhóm INVT GD10/GD20/GD200A/GD27/GD350 và nhóm AVR/máy phát cũng là tài liệu tóm lược/tra cứu. Cần bổ sung PDF đúng revision và đối chiếu từng chương trước khi gọi là bản dịch.
-- Nhóm servo có một số PDF gốc tương ứng trong `original/`; cần đối chiếu theo đúng model, revision và số trang. Catalogue không thay thế User Manual hoặc Troubleshooting Manual.
+- Nhóm servo sử dụng liên kết tài liệu chính hãng; cần đối chiếu đúng model, revision và số trang. Catalogue không thay thế User Manual hoặc Troubleshooting Manual.
 
 ## Quy ước trạng thái từ nay
 
