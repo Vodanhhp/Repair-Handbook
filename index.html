@@ -433,7 +433,7 @@ function openContributionForm() {
   if(ctx.parent_kind){kind.value='manual';kind.addEventListener('change',()=>{});}
   modal.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>modal.hidden=true));
   modal.querySelector('#repairContributionForm').addEventListener('submit',async e=>{
-    e.preventDefault(); const form=e.currentTarget,btn=form.querySelector('[type="submit]'); btn.disabled=true;
+    e.preventDefault(); const form=e.currentTarget,btn=form.querySelector('[type="submit"]'); btn.disabled=true;
     const v=Object.fromEntries(new FormData(form).entries());
     const parent=contributionContext();
     try{
@@ -450,7 +450,7 @@ function openContributionForm() {
 }
 async function loadMyContributionStatus(modal){
   const el=modal.querySelector('#repairMyContributionStatus'); if(!el)return;
-  const {data,error}=await supabase.from('repair_contributions').select('title,status,review_note,created_at').order('created_at',{ascending:false}).limit(8);
+  const {data:{user}}=await supabase.auth.getUser(); if(!user)return;\n  const {data,error}=await supabase.from('repair_contributions').select('title,status,review_note,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8);
   if(error)return;
   el.innerHTML='<b>Nội dung đã gửi gần đây</b>'+(data||[]).map(r=>'<div class="community-item">'+adminEsc(r.title)+' · '+({pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Từ chối'}[r.status]||r.status)+(r.review_note?' — '+adminEsc(r.review_note):'')+'</div>').join('');
 }
@@ -476,7 +476,7 @@ async function renderContributionQueue(app){
     });
   }
 }
-async function renderApprovedContributions(){
+async async function renderApprovedContributions(){
   const app=document.getElementById('app'); if(!app||!ready)return;
   const p=location.hash.replace(/^#\\/?/,'').split('/').filter(Boolean);
   const {data,error}=await supabase.from('repair_contributions').select('id,kind,parent_kind,parent_id,title,code,description,source_url,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(80);
@@ -569,6 +569,7 @@ async function activateSession(session, claimNewDevice) {
     gate.hidden = true;
     document.body.classList.add('repair-auth-ready');
     addLogoutButton();
+    setTimeout(renderApprovedContributions, 300);
     if (location.hash.startsWith('#/admin')) window.renderRepairAdmin?.();
     gateMessage = '';
     if (watchId !== null) clearInterval(watchId);
