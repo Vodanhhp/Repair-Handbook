@@ -3136,6 +3136,11 @@ const GENERATOR_MACHINES=[
 }
 ];
 MACHINES.push(...GENERATOR_MACHINES);
+/* Drop duplicate fault ids that exist in both the manual list and the THAM KHẢO list.
+   Keep the entry with the higher state (manual) and, at equal state, the more complete one. */
+const dedupeFaultIds=list=>{if(!Array.isArray(list))return list;const seen=new Map();for(const f of list){const prev=seen.get(f.id);if(!prev){seen.set(f.id,f);continue;}const score=x=>(x.state==="manual"?1:0)*1000000+JSON.stringify(x).length;if(score(f)>score(prev))seen.set(f.id,f);}return [...seen.values()];};
+MACHINES.forEach(m=>{m.faults=dedupeFaultIds(m.faults);});
+MODULES.forEach(m=>{if(m.cases)m.cases=dedupeFaultIds(m.cases);if(m.faults)m.faults=dedupeFaultIds(m.faults);});
 
 /* AI repair review: override copied generic fix lists with case-specific steps.
    Manufacturer manual for the exact model/revision takes priority over these suggestions. */
@@ -3546,6 +3551,711 @@ setAIFixes(['sharp-motor-no-start'],[
  'Cô lập nguồn, kiểm tra motor quay tự do, bạc đạn, đá mài bị bó và độ đồng tâm trục.',
  'Đối chiếu đúng điện áp, chiều quay và mã motor 054509 / 70133029; không cấp thử điện áp ngoài khi chưa xác nhận driver tương thích.'
 ]);
+/* AI + manual review – phần 1: 40 pan servo/biến tần từng để trống gợi ý.
+   Bước nêu ở đây là suy luận kỹ thuật từ manual hãng; luôn đối chiếu đúng mã/revision. */
+setAIFixes(['omron-overcurrent'],[
+ 'Đọc mã 14.00 kèm thời điểm nhảy (khi Servo ON, khi tăng tốc, khi chạy đều); reset đúng một lần rồi tái hiện ở tải nhỏ để khoanh vùng.',
+ 'Cô lập nguồn, chờ đèn DC bus tắt hẳn; đo cách điện và kiểm tra ngắn mạch cáp U/V/W, đầu nối motor, so sánh ba pha.',
+ 'Kiểm tra motor quay tự do, phanh đã nhả, kẹt cơ khí, tải và thời gian tăng tốc; đối chiếu dòng định mức motor với tham số bảo vệ.',
+ 'Kiểm tra điện trở hãm, nhiệt độ module và bụi trên tản nhiệt; nếu cáp và motor tốt, đánh giá drive theo bảng chẩn đoán 14.00 của manual Omron 1S.'
+]);
+setAIFixes(['omron-overload'],[
+ 'Ghi mã 16.00, thời gian xuất hiện sau Servo ON và mức tải thực tế; phân biệt quá tải motor với quá tải drive.',
+ 'Đo dòng từng pha khi chạy tải và so với dòng định mức motor trên nameplate; kiểm tra kẹt cơ khí, phanh bó, ma sát ray và căn chỉnh.',
+ 'Đối chiếu tham số dòng bảo vệ và đường cong quá tải với motor đúng model; chỉ nâng ngưỡng sau khi xác nhận tải không vượt thiết kế.',
+ 'Kiểm tra thông gió tủ, nhiệt độ môi trường và chân tiếp xúc; dùng bảng quá tải trong manual 1S để phân biệt lỗi motor, cáp và drive.'
+]);
+setAIFixes(['omron-regeneration'],[
+ 'Ghi đúng mã 18.00, 18.01 hay 18.02 và thời điểm nhảy (khi giảm tốc, khi tải quán tính lớn); so với bảng tái sinh trong manual 1S.',
+ 'Đo điện áp DC bus khi giảm tốc và kiểm tra điện trở tái sinh, cầu chì nhiệt, đầu nối và cáp; xác nhận đúng mã trở theo bảng chọn của Omron.',
+ 'Kiểm tra tham số điện trở tái sinh, công suất và thời gian giảm tốc; tăng thời gian giảm tốc từng bước nhỏ nếu điện trở đã đúng.',
+ 'Kiểm tra nguồn cấp có vượt dải và nhiệt độ tủ; reset chỉ sau khi xử lý nguyên nhân, không nối tắt trở tái sinh hoặc nâng ngưỡng quá áp.'
+]);
+setAIFixes(['v90-power'],[
+ 'Đọc mã lỗi và giá trị chẩn đoán trên V-ASSISTANT hoặc BOP; xác định đang báo quá áp, thấp áp hay mất nguồn DC link.',
+ 'Đo nguồn điều khiển 24 VDC, nguồn chính ba pha và điện áp DC link khi drive chưa chạy; kiểm tra cầu chì, contactor và đầu nối.',
+ 'Kiểm tra bộ lọc EMC, cuộn kháng, điện trở tái sinh và cầu chì tích hợp; so điện áp đo với dải ghi trong manual V90.',
+ 'Cô lập nguồn, chờ xả tụ; kiểm tra module nguồn theo hướng dẫn hãng nếu nguồn vào đúng mà DC link không lên.'
+]);
+setAIFixes(['v90-motor-cable'],[
+ 'Ghi mã lỗi khi Servo ON và chạy thử không tải; phân biệt ngắn mạch pha-pha, chạm đất và lỗi encoder.',
+ 'Cô lập nguồn, chờ xả điện; đo điện trở ba pha cáp và motor, cách điện với vỏ, kiểm tra đầu nối và shield.',
+ 'Kiểm tra cáp encoder, đầu nối 15/20 chân và chiều dài cáp so với giới hạn trong manual V90; thử bằng cáp đã biết tốt.',
+ 'Kiểm tra motor bị kẹt, phanh bó và mạch từ; nếu cả cáp và motor đạt, xem bảng chẩn đoán F30001/F30005 và giá trị r0949.'
+]);
+setAIFixes(['v90-communication'],[
+ 'Ghi trạng thái LED, mã cảnh báo PROFINET trên TIA Portal và thời điểm mất lệnh; xác nhận đang dùng PTI hay PROFINET.',
+ 'Kiểm tra tên thiết bị, địa chỉ IP, telegram và tham số truyền thông trong TIA đối chiếu với manual V90.',
+ 'Đo nguồn 24 V và kiểm tra cáp mạng, đầu RJ45, switch; thử thay cáp/port và xác nhận module nhận chương trình.',
+ 'Nếu mất lệnh theo nhịp ngẫu nhiên, kiểm tra tuyến cáp gần cáp động lực, nối đất và shield theo hướng dẫn EMC của hãng.'
+]);
+setAIFixes(['alpha7-overcurrent'],[
+ 'Ghi mã OC1 hay OC2 kèm giai đoạn chạy (tăng tốc, chạy đều, giảm tốc); reset rồi thử không tải để khoanh vùng.',
+ 'Cô lập nguồn, chờ đèn CHARGE tắt; đo cách điện và kiểm tra ngắn mạch cáp U/V/W, đầu nối motor.',
+ 'Kiểm tra motor quay tự do, phanh, kẹt cơ khí, thời gian tăng tốc và tham số quá dòng theo manual ALPHA7.',
+ 'Kiểm tra điện trở tái sinh và nhiệt độ module; nếu cáp, motor và tham số đúng, đánh giá power module theo bảng OC của ALPHA7.'
+]);
+setAIFixes(['alpha7-encoder'],[
+ 'Ghi đúng mã Et1, Et2 hay EC trên HMI; phân biệt lỗi truyền thông encoder với lỗi nhiễu hoặc mất nguồn encoder.',
+ 'Cô lập nguồn; kiểm tra cáp encoder, đầu nối, shield, độ căng và tuyến cáp gần cáp động lực.',
+ 'Kiểm tra nguồn encoder 5 V và ắc quy encoder nếu dùng encoder tuyệt đối; đối chiếu tham số encoder với manual ALPHA7.',
+ 'Thử cáp/motor encoder đã biết tốt; nếu vẫn lỗi, giữ dữ liệu và liên hệ hãng vì có thể hỏng encoder hoặc board nhận.'
+]);
+setAIFixes(['alpha7-overload'],[
+ 'Ghi mã OL1, OL2 hay OL3; phân biệt quá tải motor, quá tải bộ cấp và quá tải phần công suất.',
+ 'Đo dòng từng pha khi chạy tải, so với dòng định mức trên nameplate và tham số bảo vệ quá tải.',
+ 'Kiểm tra kẹt cơ khí, phanh bó, ma sát, căn chỉnh và thông gió tủ; đối chiếu đường cong quá tải của ALPHA7.',
+ 'Chỉ nâng ngưỡng hoặc giảm tải sau khi xác nhận tải thực tế không vượt thiết kế; ghi lại thay đổi tham số.'
+]);
+setAIFixes(['alpha7-regeneration'],[
+ 'Ghi mã rH1, rH2, rH3 hay Hv và thời điểm nhảy; đối chiếu bảng tái sinh/quá áp của manual ALPHA7.',
+ 'Đo điện áp DC bus khi giảm tốc; kiểm tra điện trở tái sinh, cầu chì nhiệt, đầu nối và tham số công suất trở.',
+ 'Kiểm tra nguồn cấp vượt dải, tải quán tính lớn và thời gian giảm tốc; tăng thời gian giảm tốc từng bước.',
+ 'Không nối tắt hay nâng ngưỡng quá áp; nếu trở và tham số đúng, kiểm tra transistor hãm theo bảng chẩn đoán hãng.'
+]);
+setAIFixes(['l7nh-overcurrent'],[
+ 'Ghi mã và thời điểm nhảy; reset rồi chạy thử không tải để xác định lỗi ở cáp, motor hay module công suất.',
+ 'Cô lập nguồn, chờ hết đèn; đo cách điện và ngắn mạch cáp U/V/W, đầu nối motor, so sánh ba pha.',
+ 'Kiểm tra kẹt cơ khí, phanh, thời gian tăng tốc và tham số bảo vệ trong manual L7NH.',
+ 'Nếu cáp và motor đạt, kiểm tra nhiệt độ và bảng chẩn đoán quá dòng của L7NH trước khi kết luận hỏng drive.'
+]);
+setAIFixes(['l7nh-ethercat'],[
+ 'Ghi trạng thái LED và state EtherCAT (INIT/PREOP/SAFEOP/OP), mã lỗi AL Status trên master.',
+ 'Kiểm tra cáp EtherCAT, đầu nối, thứ tự node và cổng IN/OUT; thử cáp và port đã biết tốt.',
+ 'Đối chiếu ESI file, địa chỉ node, tham số PDO và chu kỳ master với manual L7NH; xác nhận đúng firmware.',
+ 'Kiểm tra nguồn 24 V cho phần truyền thông và nhiễu từ cáp động lực; chỉ khi cáp và cấu hình đúng mới xem xét module truyền thông.'
+]);
+setAIFixes(['l7nh-encoder'],[
+ 'Ghi mã lỗi encoder và thời điểm xuất hiện (khi cấp nguồn, khi chuyển động, khi rung).',
+ 'Cô lập nguồn; kiểm tra cáp encoder, đầu nối, shield, tuyến cáp và độ căng dây.',
+ 'Kiểm tra nguồn encoder, ắc quy tuyệt đối và tham số encoder so với manual L7NH; thử cáp hoặc motor đã biết tốt.',
+ 'Không xoay trục bằng tay khi đang giữ vị trí nếu chưa rõ quy trình; nếu thay encoder, thực hiện lại hiệu chỉnh theo hãng.'
+]);
+setAIFixes(['r3e-overcurrent'],[
+ 'Ghi mã quá dòng và giai đoạn chạy; reset rồi thử không tải để tách lỗi tải và lỗi drive.',
+ 'Cô lập nguồn, chờ xả điện; đo cách điện, ngắn mạch cáp U/V/W và đầu nối motor.',
+ 'Kiểm tra motor quay tự do, phanh, kẹt cơ khí, thời gian tăng tốc và tham số bảo vệ theo manual SANMOTION R 3E.',
+ 'Kiểm tra nhiệt độ và nguồn module công suất; nếu cáp, motor và tham số đúng, đánh giá power module.'
+]);
+setAIFixes(['r3e-regeneration'],[
+ 'Ghi mã tái sinh/quá áp và thời điểm nhảy; đối chiếu bảng alarm của SANMOTION R 3E.',
+ 'Đo DC bus khi giảm tốc; kiểm tra điện trở tái sinh, cầu chì nhiệt, đầu nối và tham số công suất trở.',
+ 'Kiểm tra nguồn cấp vượt dải, tải quán tính và thời gian giảm tốc; điều chỉnh từng bước nhỏ.',
+ 'Không nối tắt trở tái sinh; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm và module công suất theo hãng.'
+]);
+setAIFixes(['r3e-vibration'],[
+ 'Ghi alarm, tần số rung và điều kiện xuất hiện (tăng tốc, dừng, giữ vị trí); phân biệt rung cơ khí với sai vị trí.',
+ 'Kiểm tra độ rơ khớp nối, bạc đạn, ray, căn chỉnh motor và độ chặt của gối đỡ trước khi chỉnh gain.',
+ 'Đối chiếu tham số gain, bộ lọc notch và độ phân giải encoder với manual R 3E; chỉ chỉnh sau khi cơ khí ổn định.',
+ 'Đo sai lệch vị trí sau mỗi chu trình; nếu sai tăng dần, kiểm tra encoder, cáp feedback và phanh.'
+]);
+setAIFixes(['ms300-oca'],[
+ 'Ghi mã ocA và thời điểm nhảy khi tăng tốc; reset rồi chạy thử không tải để tách lỗi tải và lỗi drive.',
+ 'Cô lập nguồn, chờ đèn DC bus tắt; đo cách điện và kiểm tra ngắn mạch cáp motor, đầu nối.',
+ 'Kiểm tra kẹt cơ khí, phanh, thời gian tăng tốc và tham số quá dòng (nhóm 01 và 06) theo manual MS300.',
+ 'Kiểm tra nguồn vào và nhiệt độ module; nếu cáp, motor và tham số đúng, đánh giá IGBT theo bảng ocA.'
+]);
+setAIFixes(['ms300-ova'],[
+ 'Ghi mã ovA hay ovd và thời điểm nhảy khi tăng tốc hay giảm tốc; so với bảng ov của manual MS300.',
+ 'Đo DC bus khi giảm tốc; kiểm tra điện trở hãm, cầu chì nhiệt, đầu nối và tham số hãm.',
+ 'Tăng thời gian giảm tốc từng bước nhỏ; kiểm tra nguồn cấp vượt dải và tải quán tính lớn.',
+ 'Không nối tắt trở hãm hoặc nâng ngưỡng quá áp; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm theo hãng.'
+]);
+setAIFixes(['ms300-gff'],[
+ 'Ghi mã GFF và điều kiện xuất hiện; phân biệt dòng rò qua cáp, motor với dòng rò trong drive.',
+ 'Cô lập nguồn, chờ xả điện; đo cách điện cáp và motor với vỏ bằng đồng hồ cách điện phù hợp.',
+ 'Tách cáp motor khỏi drive và chạy thử không tải; nếu còn GFF, kiểm tra module và bộ lọc EMC, nối đất theo manual MS300.',
+ 'Kiểm tra chiều dài cáp motor và tham số giảm dòng rò; không nâng ngưỡng bảo vệ để che lỗi cách điện.'
+]);
+setAIFixes(['frd700-oc1'],[
+ 'Ghi mã E.OC1 và thời điểm nhảy khi tăng tốc; reset rồi thử không tải.',
+ 'Cô lập nguồn, chờ đèn tắt; đo cách điện, ngắn mạch cáp U/V/W và đầu nối motor.',
+ 'Kiểm tra kẹt tải, phanh và thời gian tăng tốc Pr.7 theo manual FR-D700; đối chiếu dòng định mức motor với Pr.9.',
+ 'Nếu cáp, motor và tham số đúng, kiểm tra nhiệt độ và module công suất theo bảng chẩn đoán E.OC1.'
+]);
+setAIFixes(['frd700-ov1'],[
+ 'Ghi mã E.OV1 và thời điểm nhảy khi tăng tốc; kiểm tra tải quán tính và nguồn cấp.',
+ 'Đo DC bus khi chạy; kiểm tra điện trở hãm, đầu nối và tham số hãm theo manual FR-D700.',
+ 'Tăng thời gian tăng tốc Pr.7 hoặc giảm mô men khởi động từng bước; kiểm tra thắng cơ khí nhả đúng.',
+ 'Không nâng ngưỡng quá áp; nếu vẫn lỗi, kiểm tra mạch hãm và module nguồn theo hãng.'
+]);
+setAIFixes(['frd700-tht'],[
+ 'Ghi mã E.THT hay E.THM; phân biệt quá tải biến tần với quá tải motor.',
+ 'Đo dòng từng pha khi chạy tải và so với dòng định mức motor; kiểm tra kẹt cơ khí và tải vượt thiết kế.',
+ 'Đối chiếu tham số dòng bảo vệ nhiệt Pr.9 với nameplate motor; kiểm tra thông gió tủ và nhiệt độ môi trường.',
+ 'Chỉ nâng ngưỡng sau khi xác nhận tải không vượt thiết kế; kiểm tra quạt và tản nhiệt nếu E.THT.'
+]);
+setAIFixes(['atv320-ocf'],[
+ 'Ghi OCF và thời điểm nhảy; reset rồi chạy thử không tải để tách lỗi cáp, motor và drive.',
+ 'Cô lập nguồn, chờ đèn tắt; đo cách điện và kiểm tra ngắn mạch cáp motor, đầu nối.',
+ 'Kiểm tra kẹt tải, phanh, thời gian tăng tốc (nhóm ACC) và dòng bảo vệ motor trong menu ATV320.',
+ 'Nếu cáp, motor và tham số đúng, kiểm tra theo bảng chẩn đoán OCF của manual ATV320 trước khi thay drive.'
+]);
+setAIFixes(['atv320-usf'],[
+ 'Ghi USF và thời điểm nhảy; đo điện áp nguồn từng pha khi drive chưa chạy và khi tải đóng.',
+ 'Kiểm tra cầu chì, contactor, đầu nối và sụt áp trên dây; đối chiếu dải nguồn cho phép trong manual ATV320.',
+ 'Kiểm tra tham số điện áp nguồn, thời gian khởi động và tải khởi động nặng; xác nhận nguồn không sụt khi đóng.',
+ 'Reset chỉ sau khi nguồn ổn định; nếu nguồn đúng mà vẫn USF, kiểm tra mạch đo DC bus theo hãng.'
+]);
+setAIFixes(['atv320-ohf'],[
+ 'Ghi OHF và nhiệt độ môi trường/tủ tại thời điểm lỗi; kiểm tra quạt, lưới lọc bụi và luồng gió.',
+ 'Cô lập nguồn; làm sạch tản nhiệt đúng cách và kiểm tra quạt quay, tiếng ồn và nguồn quạt.',
+ 'Kiểm tra tải và dòng motor so với định mức; đối chiếu tham số tần số sóng mang và nhiệt độ cảnh báo trong manual ATV320.',
+ 'Chạy lại không tải để xác nhận nhiệt giảm; nếu OHF lặp lại dù thông gió tốt, kiểm tra cảm biến nhiệt và module.'
+]);
+setAIFixes(['g120c-f30021'],[
+ 'Ghi mã F30021 và giá trị r0949; reset rồi chạy thử không tải để tách lỗi chạm đất bên ngoài và trong drive.',
+ 'Cô lập nguồn, chờ đèn DC link tắt; đo cách điện cáp motor và motor với vỏ; kiểm tra đầu nối, hộp nối.',
+ 'Tách cáp motor và chạy thử; nếu F30021 còn, kiểm tra bộ lọc EMC, nối đất và module theo manual G120C.',
+ 'Không nâng ngưỡng hay bỏ bảo vệ chạm đất; ghi lại kết quả đo và giá trị r0949 vào hồ sơ sửa chữa.'
+]);
+setAIFixes(['g120c-f30005'],[
+ 'Ghi mã F30005 và r0949; phân biệt quá tải I2t biến tần với quá tải motor.',
+ 'Đo dòng từng pha khi chạy tải và so với dòng định mức; kiểm tra kẹt cơ khí, phanh và tải thực tế.',
+ 'Đối chiếu tham số bảo vệ nhiệt motor (p0610, p0640) và thời gian tăng tốc với manual G120C; chỉ nâng sau khi xác nhận tải hợp lệ.',
+ 'Kiểm tra thông gió tủ, nhiệt độ và bụi tản nhiệt; chạy lại tải thử và theo dõi dòng qua BOP/IOP.'
+]);
+setAIFixes(['g120c-f30011'],[
+ 'Ghi F30011 và r0949; đo điện áp ba pha đầu vào khi drive chưa chạy và khi tải đóng.',
+ 'Kiểm tra cầu chì, contactor, đầu nối và sụt áp trên từng pha; so dải nguồn với manual G120C.',
+ 'Kiểm tra tham số nguồn, thời gian khởi động và tải khởi động nặng; xác nhận không mất pha khi đóng contactor.',
+ 'Reset chỉ sau khi nguồn ba pha ổn định; nếu nguồn đúng mà vẫn báo, kiểm tra mạch đo nguồn theo hãng.'
+]);
+const invtOcSteps=[
+ 'Ghi OC1, OC2 hay OC3 và thời điểm nhảy (tăng tốc, giảm tốc, chạy đều); reset rồi chạy thử không tải.',
+ 'Cô lập nguồn, chờ đèn DC bus tắt; đo cách điện và kiểm tra ngắn mạch cáp U/V/W, đầu nối motor.',
+ 'Kiểm tra kẹt cơ khí, phanh, thời gian tăng tốc và tham số bảo vệ quá dòng (nhóm P0/P1) theo manual INVT đúng dòng.',
+ 'Nếu cáp, motor và tham số đúng, kiểm tra nhiệt độ và module công suất theo bảng chẩn đoán OC của hãng.'
+];
+setAIFixes(['gd20-oc1','invt-gd10-oc1','invt-gd200a-oc1','invt-gd350-oc1'],invtOcSteps);
+const invtOvSteps=[
+ 'Ghi OV1, OV2 hay OV3 và thời điểm nhảy; so với bảng quá áp của manual INVT đúng dòng.',
+ 'Đo DC bus khi giảm tốc; kiểm tra điện trở hãm, cầu chì nhiệt, đầu nối và tham số hãm.',
+ 'Tăng thời gian giảm tốc (nhóm P0) từng bước nhỏ; kiểm tra nguồn cấp vượt dải và tải quán tính lớn.',
+ 'Không nối tắt trở hãm hoặc nâng ngưỡng quá áp; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm theo hãng.'
+];
+setAIFixes(['gd20-ov2','invt-gd10-ov2','invt-gd200a-ov2','invt-gd350-ov2'],invtOvSteps);
+const invtOlSteps=[
+ 'Ghi OL1 hay OL2; phân biệt quá tải motor với quá tải biến tần.',
+ 'Đo dòng từng pha khi chạy tải, so với dòng định mức motor và tham số bảo vệ nhiệt.',
+ 'Kiểm tra kẹt cơ khí, phanh, ma sát, căn chỉnh và thông gió tủ; đối chiếu đường cong quá tải trong manual INVT.',
+ 'Chỉ nâng ngưỡng sau khi xác nhận tải không vượt thiết kế; ghi lại thay đổi tham số và chạy thử có tải.'
+];
+setAIFixes(['gd20-ol1-ol2','invt-gd10-ol1-ol2','invt-gd200a-ol1-ol2','invt-gd350-ol1-ol2'],invtOlSteps);
+
+/* AI + manual review – phần 2: pan bệnh các dòng Bullmer W1800 / G7 / KW2000E.
+   Căn cứ: mục vận hành và troubleshooting trong manual từng model, ghi trong trường source của pan.
+   Manual không đặt mã alarm OEM cho các mục ghi THAM KHẢO; bước dưới đây là suy luận kỹ thuật cần đối chiếu máy thực. */
+setAIFixes(['w1800-start'],[
+ 'Ghi trạng thái đèn nguồn, màn hình và thông báo; xác nhận công tắc nguồn, aptomat và cầu chì F theo sơ đồ W1800.',
+ 'Kiểm tra chuỗi E-stop và công tắc bảo vệ đã nhả hết; không câu tắt, không giữ nút bằng vật ngoài.',
+ 'Theo dõi đèn input của cảm biến an toàn/liên động; đối chiếu đúng trang sơ đồ I/O của W1800 để biết tín hiệu nào thiếu.',
+ 'Chỉ sau khi nguồn và liên động đạt mới kiểm tra bo điều khiển; ghi lại mã đèn báo trước khi thay bất kỳ bo nào.'
+]);
+setAIFixes(['g7-zero','w1800-zero','kw2000e-zero'],[
+ 'Chạy jog bằng inch ở tốc độ chậm, quan sát vị trí hiển thị và đèn proximity khi đi qua điểm zero.',
+ 'Kiểm tra khe hở và giá đỡ proximity switch điểm zero; siết lại nếu lệch, vệ sinh mặt cảm biến và bánh/thước',
+ 'Kiểm tra dây và giắc cảm biến zero tới tủ; đo nguồn cảm biến và tín hiệu input theo sơ đồ đúng model.',
+ 'Thực hiện homing lại theo đúng trình tự manual; nếu vẫn lệch, kiểm tra trôi cơ khí và phanh trước khi thay cảm biến.'
+]);
+setAIFixes(['g7-prox','w1800-prox','kw2000e-prox'],[
+ 'Ghi đèn báo và thông báo; xác định máy đứng ở trục nào và đang chờ tín hiệu định vị hay tín hiệu bảo vệ.',
+ 'Kiểm tra đèn trên hai proximity switch định vị và an toàn, khe hở và giá đỡ; vệ sinh và căn lại theo manual.',
+ 'Đo nguồn và tín hiệu từng cảm biến tới input theo sơ đồ; kiểm tra giắc, dây bị kéo căng hoặc đứt.',
+ 'Kiểm tra cơ cấu có kẹt hoặc chưa hồi vị; chỉ chạy thử khi đủ liên động và không có người trong vùng nguy hiểm.'
+]);
+setAIFixes(['g7-feed','w1800-feed','kw2000e-feed'],[
+ 'Xác nhận chức năng Cloth Sending đã bật đúng chế độ và đúng chiều theo manual model.',
+ 'Chạy jog con lăn cấp vải khi không tải; quan sát con lăn, dây đai và khớp nối có quay theo lệnh không.',
+ 'Kiểm tra motor cấp vải, relay/contactor và cầu chì theo sơ đồ; đo nguồn tại motor khi có lệnh.',
+ 'Kiểm tra kẹt vải, thanh kẹp và cảm biến nhả vải; ghi lại tín hiệu DO/DI trước khi kết luận hỏng motor.'
+]);
+setAIFixes(['w1800-edge'],[
+ 'Xác định chức năng chỉnh biên đang dùng cảm biến PH3 hay PH4; quan sát đèn cảm biến hai phía khi đưa mép vải qua.',
+ 'Vệ sinh mặt cảm biến và reflector; căn lại vị trí theo manual W1800, kiểm tra giá đỡ không rung.',
+ 'Kiểm tra cầu chì F3 và relay ER/EL theo sơ đồ; đo cuộn relay và nguồn cấp khi có lệnh chỉnh biên.',
+ 'Kiểm tra motor chỉnh biên và cơ cấu trượt khi cô lập; xác nhận không kẹt trước khi cấp thử.'
+]);
+setAIFixes(['g7-edge','kw2000e-edge'],[
+ 'Quan sát đèn cảm biến biên khi đưa mép vải qua; xác định cảm biến không nhận hay cơ cấu không chạy.',
+ 'Vệ sinh cảm biến và reflector, căn lại khe hở và giá đỡ theo manual model; kiểm tra dây tín hiệu.',
+ 'Kiểm tra cầu chì và relay điều khiển chỉnh biên theo sơ đồ; đo nguồn và tín hiệu khi có lệnh.',
+ 'Kiểm tra motor chỉnh biên, khớp nối và cơ cấu trượt khi cô lập máy; không thử khi người ở gần thanh biên.'
+]);
+setAIFixes(['g7-tension','w1800-tension','kw2000e-tension'],[
+ 'Đối chiếu đường luồn vải và chế độ spreading đang dùng (single hay double) với manual model.',
+ 'Kiểm tra cài đặt Loose/Tight và chỉnh từng bước nhỏ; ghi lại giá trị trước và sau để so sánh.',
+ 'Kiểm tra con lăn ép, gioăng và bề mặt tiếp xúc: bẩn, mòn hay lắp sai chiều đều gây nhăn.',
+ 'Thử với cuộn vải mẫu ở tốc độ thấp; nếu vẫn nhăn, kiểm tra độ căng hai bên và căn chỉnh thanh dẫn.'
+]);
+setAIFixes(['g7-length','w1800-length','kw2000e-length'],[
+ 'Đo chiều dài thực tế sau khi trải và so với giá trị nhập; kiểm tra đơn vị mm/inch và cách nhập.',
+ 'Vệ sinh bánh đo và mặt bàn tại vùng bánh chạy; kiểm tra bánh có trượt hoặc kênh khi chạy.',
+ 'Homing lại và chạy thử một đoạn ngắn để so sai số; đối chiếu cách đặt length trong manual model.',
+ 'Nếu sai số tăng theo chiều dài, kiểm tra encoder/bánh đo và hiệu chỉnh theo quy trình hãng.'
+]);
+setAIFixes(['g7-layer','w1800-layer','kw2000e-layer'],[
+ 'Đối chiếu COUNT và WANTED trên màn hình với số lớp thực tế; kiểm tra chế độ trải đang dùng.',
+ 'Xem lại thao tác reset hoặc tăng/giảm bộ đếm và thao tác cắt tay gần nhất theo manual.',
+ 'Chạy thử vài lớp với số lớp đặt nhỏ; nếu bộ đếm tăng sai, kiểm tra cảm biến đếm và tín hiệu DI.',
+ 'Ghi lại cách tái hiện lỗi trước khi thay linh kiện; không reset bộ đếm giữa chu trình đang chạy.'
+]);
+setAIFixes(['g7-limit','w1800-limit','kw2000e-limit'],[
+ 'Ghi đúng thông báo (Input Length Exceeds Limit hay Travel Overrun) và vị trí xe khi dừng.',
+ 'Kiểm tra chiều dài và đơn vị nhập so với chiều dài bàn; nhập lại giá trị hợp lệ theo manual.',
+ 'Kiểm tra bánh đo/encoder có tì đúng mép bàn, không trượt hoặc vênh; kiểm tra bánh dẫn hướng và ray.',
+ 'Homing lại rồi chạy chậm tới cuối bàn để xác nhận; nếu vẫn vượt, kiểm tra cảm biến giới hạn theo sơ đồ.'
+]);
+setAIFixes(['g7-encoder','w1800-encoder','kw2000e-encoder'],[
+ 'Chạy jog chậm và theo dõi vị trí hiển thị; xác định vị trí nhảy khi qua mối nối bàn hay khi đổi chiều.',
+ 'Vệ sinh mép bàn, bánh đo và bánh dẫn hướng; kiểm tra bánh có lỏng, mòn hoặc trượt.',
+ 'Kiểm tra đầu nối encoder và cáp tín hiệu, tránh tuyến cáp gần cáp động lực; đối chiếu manual cho lỗi Position Deviation.',
+ 'Nếu sai lệch lặp lại theo chu kỳ, kiểm tra khớp nối encoder và hiệu chỉnh theo quy trình hãng.'
+]);
+setAIFixes(['g7-sensor-cloth','w1800-sensor-cloth','kw2000e-sensor-cloth'],[
+ 'Kiểm tra cảm biến tồn vải (PH1 theo manual) và reflector: vệ sinh, căn thẳng và kiểm tra giá đỡ.',
+ 'Đưa vải qua và quan sát đèn cảm biến chuyển trạng thái; đo nguồn cảm biến và tín hiệu input tại tủ.',
+ 'Kiểm tra cáp, giắc và hộp nối; xác nhận đúng loại NPN/PNP và đúng cổng input theo sơ đồ.',
+ 'Chỉ thay cảm biến sau khi đã đo tín hiệu; ghi lại trạng thái DI trước và sau khi thay.'
+]);
+setAIFixes(['g7-sensor-unroll','w1800-sensor-unroll','kw2000e-sensor-unroll'],[
+ 'Kiểm tra cảm biến nhả vải (PH2 theo manual), vệ sinh và căn lại theo đường vải thực tế.',
+ 'Quan sát đèn cảm biến trong lúc cấp và nhả vải; xác định lúc nào tín hiệu mất.',
+ 'Kiểm tra con lăn, trục và giắc cắm; dây tín hiệu bị kéo theo cơ cấu nhả vải thường lỏng hoặc đứt.',
+ 'Đo nguồn và tín hiệu tới input theo sơ đồ; chạy thử với cuộn vải mẫu trước khi kết luận hỏng cảm biến.'
+]);
+setAIFixes(['g7-brake','w1800-brake','kw2000e-brake'],[
+ 'Chèn giữ máy an toàn trước mọi thao tác; xác định phanh không nhả hay không giữ.',
+ 'Kiểm tra cầu chì và nguồn cấp phanh theo sơ đồ; đo điện áp tại cuộn phanh khi có và không có lệnh.',
+ 'Cô lập nguồn, đo điện trở cuộn phanh và kiểm tra khe hở má phanh theo manual model.',
+ 'Kiểm tra relay/bo điều khiển phanh; chỉ thay phanh khi cuộn hoặc má phanh đã được đo và xác nhận lỗi.'
+]);
+setAIFixes(['g7-lift','w1800-lift','kw2000e-lift'],[
+ 'Kiểm tra vật cản, hành trình và cơ cấu nâng khi máy đã cô lập; xác định kẹt cơ khí hay mất lệnh.',
+ 'Kiểm tra cầu chì F1 và nguồn cấp motor nâng theo sơ đồ model.',
+ 'Đo lệnh DO và nguồn tại motor khi bấm nâng; phân biệt mất lệnh với mất nguồn hoặc motor hỏng.',
+ 'Kiểm tra công tắc giới hạn và liên động an toàn; chỉ cấp thử khi khu vực nâng không có người.'
+]);
+setAIFixes(['w1800-press'],[
+ 'Kiểm tra hành trình ép và vật cản khi cô lập; xác định cụm ép không chạy hay chạy không đủ lực.',
+ 'Kiểm tra cầu chì F1 và nguồn cấp motor/bo điều khiển ép theo sơ đồ W1800.',
+ 'Đo lệnh DO và nguồn tại motor khi bấm ép; kiểm tra relay và đầu nối trên đường điều khiển.',
+ 'Kiểm tra cảm biến hành trình ép và cơ cấu cơ khí; chạy thử không vải trước khi chạy với vải thật.'
+]);
+setAIFixes(['g7-overrun'],[
+ 'Ghi thông báo Travel Overrun, vị trí xe và chế độ trải ngay trước khi dừng; đối chiếu mục 3.5 Alarm của manual G7.',
+ 'Kiểm tra phạm vi hành trình và chiều dài đặt so với chiều dài bàn; sửa giá trị nhập nếu sai.',
+ 'Vệ sinh bánh đo và encoder, kiểm tra bánh có trượt hoặc có dị vật; kiểm tra trạng thái origin.',
+ 'Homing lại theo manual rồi chạy chậm tới cuối bàn; nếu vẫn vượt, kiểm tra cảm biến giới hạn và motor status.'
+]);
+setAIFixes(['g7-deviation'],[
+ 'Ghi thông báo Position Deviation Too Large và thời điểm xuất hiện (tăng tốc, chạy đều, đổi chiều).',
+ 'Vệ sinh và căn encoder/bánh đo; kiểm tra khớp nối, độ rơ và dây feedback.',
+ 'Kiểm tra tuyến cáp encoder xa cáp động lực, shield và nối đất theo manual G7.',
+ 'Chạy jog chậm để so vị trí thực và hiển thị; nếu sai tăng dần, kiểm tra cơ khí và hiệu chỉnh theo hãng.'
+]);
+setAIFixes(['kw-table'],[
+ 'Ghi trạng thái bàn đối diện và thời điểm không di chuyển; xác nhận có lệnh từ chế độ vận hành.',
+ 'Kiểm tra cầu chì theo sơ đồ KW2000E II sau khi đã tìm nguyên nhân quá dòng, không thay cầu chì lớn hơn định mức.',
+ 'Đo lệnh DO và nguồn tại motor/contactor của bàn khi có lệnh; kiểm tra relay và đầu nối.',
+ 'Cô lập nguồn, kiểm tra kẹt cơ khí, ray trượt và phanh; chạy thử không tải trước khi đặt vải.'
+]);
+setAIFixes(['kw-sharpen'],[
+ 'Ghi mã/đèn báo và thời điểm bấm mài; xác nhận chức năng CANNOT SHARPEN xuất hiện đúng lúc gọi lệnh.',
+ 'Kiểm tra điều kiện cho phép mài (vị trí đầu mài, liên động, chế độ) theo manual KW2000E II.',
+ 'Kiểm tra cầu chì và relay cấp cho motor mài; tìm nguyên nhân quá dòng trước khi thay cầu chì.',
+ 'Đo nguồn tại motor mài khi có lệnh; cô lập và kiểm tra đá mài bó, bạc đạn và cơ cấu dẫn hướng.'
+]);
+
+/* AI + manual review – phần 3: pan bệnh Bullmer PROCUT F80 / E80 / S80.
+   Căn cứ: các mục troubleshooting/FAQ trong manual F80, E80, S80 ghi ở trường source.
+   Mã trạng thái THAM KHẢO là nhóm hiện tượng, không phải mã alarm OEM. */
+setAIFixes(['f80-driver','e80-comms','s80-comms'],[
+ 'Ghi trạng thái đèn driver, thông báo trên CNC và thời điểm mất điều khiển; dừng máy an toàn trước khi mở tủ.',
+ 'Kiểm tra cáp truyền thông CNC-driver hai đầu, chân tiếp xúc và dây nguồn driver theo sơ đồ manual F80/E80/S80.',
+ 'Đo nguồn cấp driver khi có tải; kiểm tra cầu chì, relay và đầu nối nguồn của driver.',
+ 'Thử bằng cáp đã biết tốt; khởi động lại CNC theo đúng trình tự manual (control computer trước, driver sau) và ghi kết quả.'
+]);
+setAIFixes(['f80-cad','e80-cad','s80-cad'],[
+ 'Xác định file CAD/marker có mở được trên máy tính khác và đúng định dạng manual hỗ trợ.',
+ 'Kiểm tra đơn vị, tỷ lệ và phiên bản phần mềm CAD xuất file; xuất lại ở định dạng được liệt kê trong manual.',
+ 'Kiểm tra đường dẫn, tên file có ký tự đặc biệt và quyền đọc file trên máy điều khiển.',
+ 'Đối chiếu kích thước file với kích thước chi tiết mẫu; nếu vẫn lỗi, ghi mã lỗi phần mềm để đối chiếu mục FAQ.'
+]);
+setAIFixes(['f80-start','e80-start','s80-start'],[
+ 'Ghi thông báo trên màn hình và trạng thái đèn nguồn; xác nhận chuỗi E-stop, cửa bảo vệ và nút Power Start.',
+ 'Kiểm tra nguồn điều khiển, cầu chì và aptomat theo sơ đồ; đo nguồn tại CNC và driver khi bấm khởi động.',
+ 'Kiểm tra tín hiệu Unlock, vacuum và các điều kiện cho phép theo đúng trình tự manual trước khi vào chế độ cắt.',
+ 'Không giữ hoặc câu tắt công tắc an toàn; nếu các điều kiện đạt mà vẫn không khởi động, ghi mã lỗi để kiểm tra bo điều khiển.'
+]);
+setAIFixes(['f80-sw-crash','e80-sw-crash','s80-sw-crash'],[
+ 'Ghi thời điểm treo, thao tác ngay trước đó và thông báo; chụp màn hình nếu còn hiển thị.',
+ 'Dừng máy an toàn, lưu dữ liệu còn dùng được và khởi động lại theo đúng trình tự manual.',
+ 'Kiểm tra dung lượng ổ đĩa, nhiệt độ máy tính điều khiển, quạt và nguồn; kiểm tra file log của phần mềm cắt.',
+ 'Không chạy lại job khi chưa xác nhận gốc và vị trí; ghi lại bước tái hiện để báo hãng nếu lỗi lặp lại.'
+]);
+setAIFixes(['f80-unlock','e80-unlock','s80-unlock'],[
+ 'Ghi thông báo Unlock và trạng thái các điều kiện: E-stop, cửa, vacuum, nhiệt độ, vị trí đầu cắt.',
+ 'Kiểm tra cảm biến/tiếp điểm của từng điều kiện theo đúng trình tự manual; đo tín hiệu tại input tủ.',
+ 'Kiểm tra nguồn và relay của mạch liên động; không nối tắt công tắc an toàn để ép Unlock.',
+ 'Sau khi xử lý điểm lỗi, chạy lại trình tự khởi động trong manual và ghi lại tín hiệu đã thay đổi.'
+]);
+setAIFixes(['f80-vacuum','e80-vacuum','s80-vacuum'],[
+ 'Đo áp chân không khi không tải và khi phủ vải; so với giá trị ghi khi máy còn tốt.',
+ 'Kiểm tra rò ở ống, fitting, van vùng và gioăng; cô lập từng vùng để tìm vùng yếu.',
+ 'Vệ sinh bộ lọc, spoilboard/bàn chải và lỗ hút bị bít; kiểm tra bơm không quá nhiệt.',
+ 'Che vùng không dùng và kiểm tra vật liệu thấm khí; nếu một vùng yếu, kiểm tra van và gioăng vùng đó trước khi thay bơm.'
+]);
+setAIFixes(['f80-knife','e80-knife','s80-knife'],[
+ 'Đo mép cắt trên vải mẫu; xác định dao cùn, mẻ hay lắp sai chiều/độ nhô theo manual.',
+ 'Kiểm tra áp suất khí, hành trình và góc dao; kiểm tra bạc đạn, thanh dẫn và độ rung đầu cắt.',
+ 'Mài hoặc thay dao đúng mã; siết đúng lực và kiểm tra độ đồng tâm sau khi lắp.',
+ 'Chạy cắt mẫu và đo lại mép; nếu vẫn xơ, kiểm tra tốc độ cắt, vật liệu lót và bàn chải đỡ vải.'
+]);
+setAIFixes(['f80-sharpener','e80-sharpener','s80-sharpener'],[
+ 'Ghi điều kiện khi gọi lệnh mài: vị trí đầu cắt, chế độ, liên động và thông báo trên màn hình.',
+ 'Kiểm tra cơ cấu mài theo manual: hành trình, cảm biến vị trí, motor và đá mài có bó hay lệch.',
+ 'Đo nguồn và lệnh DO tới motor mài, relay và cầu chì; phân biệt mất lệnh với motor/đá bị kẹt.',
+ 'Chạy mài thử và kiểm tra độ đều của mép dao; nếu mài lệch, căn lại đá theo quy trình hãng.'
+]);
+setAIFixes(['f80-conveyor','e80-conveyor','s80-conveyor'],[
+ 'Xác định bàn chải/conveyor có lệnh chạy nhưng đứng hay chạy sai tốc độ; ghi trạng thái biến tần nếu có.',
+ 'Cô lập nguồn, kiểm tra kẹt bàn chải, xơ vải cuốn trục và dây đai; xác nhận cơ cấu quay tay được.',
+ 'Kiểm tra motor, cầu chì, relay và biến tần theo sơ đồ; ghi mã lỗi biến tần trước khi reset.',
+ 'Chạy thử không tải, sau đó có tải; theo dõi dòng motor để phát hiện kẹt tái diễn.'
+]);
+setAIFixes(['f80-bristle','e80-bristle','s80-bristle'],[
+ 'Kiểm tra bàn chải: mòn, dồn cục, xơ vải bám và độ phẳng so với mặt bàn theo manual.',
+ 'Vệ sinh hoặc thay block bàn chải đúng mã; kiểm tra chiều cao và độ căng khi lắp.',
+ 'Kiểm tra vùng hút chân không tương ứng vì bàn chải mòn làm giảm lực giữ vải.',
+ 'Chạy thử cắt mẫu và kiểm tra vải không xê dịch; ghi lại vị trí block đã thay.'
+]);
+setAIFixes(['f80-origin','e80-origin','s80-origin'],[
+ 'Ghi tọa độ hiển thị và vị trí thực của đầu cắt; xác định lệch ngay sau khi đặt gốc hay sau khi chạy.',
+ 'Đặt lại origin đúng trình tự manual; kiểm tra cảm biến/điểm zero và dao cắt đúng vị trí.',
+ 'Kiểm tra độ rơ cơ khí trục X/Y/C và khớp nối encoder; kiểm tra vacuum giữ vải không xê dịch.',
+ 'Cắt mẫu hình vuông và đo hai chiều để xác nhận; nếu lệch lặp lại, kiểm tra backlash và hiệu chỉnh theo hãng.'
+]);
+setAIFixes(['f80-scale','e80-scale','s80-scale'],[
+ 'Đo kích thước chi tiết cắt và so với file thiết kế; xác định sai theo một chiều hay cả hai chiều.',
+ 'Kiểm tra đơn vị và tỷ lệ xuất file, marker đang chọn và offset dao theo manual.',
+ 'Kiểm tra tham số hiệu chỉnh trục và độ rơ; chạy cắt mẫu có kích thước đã biết.',
+ 'Chỉ sửa tham số sau khi sao lưu; ghi lại giá trị trước và sau để đối chiếu với manual.'
+]);
+setAIFixes(['e80-notch','s80-notch'],[
+ 'Xác định marker có chứa dấu notch/lỗ và đúng lớp cắt; kiểm tra chế độ cắt notch đã bật theo manual.',
+ 'Kiểm tra đầu cắt/lưỡi notch, hành trình và áp khí; xác nhận lệnh DO khi tới vị trí notch.',
+ 'Kiểm tra dao và bộ chuyển đổi notch có kẹt hoặc mài mòn; đo nguồn và khí tại cơ cấu.',
+ 'Cắt mẫu có notch ở vị trí biết trước; nếu không đúng vị trí, kiểm tra offset notch và hiệu chỉnh theo hãng.'
+]);
+setAIFixes(['s80-estop'],[
+ 'Ghi vị trí các trục trước khi E-stop và thông báo sau khi nhả; đối chiếu quy trình Continue after Emergency Stop trong manual.',
+ 'Nhả E-stop, cấp lại nguồn và Unlock theo đúng thứ tự manual; xác nhận vacuum và điểm bắt đầu.',
+ 'Kiểm tra origin và vị trí lay/vải sau khi dừng; không chạy tiếp nếu vị trí không khớp.',
+ 'Chạy chậm từng trục để xác nhận, sau đó mới chạy tiếp job; ghi lại nếu vị trí vẫn lệch sau E-stop.'
+]);
+setAIFixes(['s80-axis'],[
+ 'Ghi trục lỗi (X, Y hay C), mã alarm drive và thời điểm xuất hiện; dừng máy an toàn.',
+ 'Cô lập nguồn, kiểm tra kẹt cơ khí, ray, dây đai và phanh của trục; xác nhận trục quay tay được.',
+ 'Kiểm tra cáp feedback và cáp động lực của trục; đo nguồn drive và đối chiếu alarm trên cửa sổ test của manual.',
+ 'Chạy jog chậm và kiểm tra vị trí hiển thị; nếu drive báo lỗi, xử lý theo bảng alarm hãng trước khi thay drive.'
+]);
+
+/* AI + manual review – phần 4: pan PLC, biến tần và Panasonic A6/A7B từng có quá ít bước.
+   Bước nêu là quy trình chẩn đoán chung, phải đối chiếu manual đúng mã/revision ghi ở từng pan. */
+setAIFixes(['s7-profinet'],[
+ 'Đọc chẩn đoán online trong TIA Portal: module nào mất, lỗi BF hay SF, thời điểm mất; giữ nguyên trạng thái trước khi sửa.',
+ 'Kiểm tra cáp PROFINET, đầu RJ45, switch và nguồn 24 V của remote I/O; thử port hoặc cáp đã biết tốt.',
+ 'Đối chiếu device name, IP và cấu hình topo với thiết kế; xác nhận module đúng mã thay thế.',
+ 'Chỉ tải cấu hình sau khi sao lưu project; ghi lại lỗi và kết quả kiểm tra vào hồ sơ.'
+]);
+setAIFixes(['melsec-io'],[
+ 'Ghi địa chỉ X/Y, trạng thái LED I/O và thời điểm sai; so với bảng device trong chương trình.',
+ 'Kiểm tra common, nguồn 24 V, cầu chì và đấu dây theo sơ đồ module; đo điện áp tại common và tại input.',
+ 'Kiểm tra địa chỉ I/O trong cấu hình phần cứng và monitor online; xác nhận không trùng hoặc thiếu module.',
+ 'Sửa wiring hoặc địa chỉ sau khi sao lưu chương trình; chạy thử từng điểm I/O và ghi kết quả.'
+]);
+setAIFixes(['omron-io'],[
+ 'Ghi module mất/nhóm I/O lỗi và trạng thái LED trên CPU; xác định lỗi bus hay lỗi nguồn module.',
+ 'Kiểm tra connector module mở rộng, nguồn 24 V và đấu dây; lắp lại đúng thứ tự theo manual SYSMAC.',
+ 'Đối chiếu I/O table trong CX-Programmer với module thực tế; tạo lại I/O table nếu cần.',
+ 'Chạy thử từng điểm vào/ra sau khi sao lưu; ghi lại mã lỗi trước và sau khi sửa.'
+]);
+setAIFixes(['delta-error','delta-comm'],[
+ 'Ghi mã lỗi chi tiết trên WPLSoft/ISPSoft và thời điểm xuất hiện; giữ nguyên chương trình trước khi sửa.',
+ 'Kiểm tra nguồn, đấu dây và cấu hình cổng (baud, parity, station) hai đầu thiết bị.',
+ 'Thử từng node trên bus, thay cáp/đầu nối đã biết tốt và xác nhận khớp giao thức.',
+ 'Sao lưu project và ghi lại thay đổi; không nạp chương trình của model khác.'
+]);
+setAIFixes(['modicon-stop','modicon-comm'],[
+ 'Đọc lỗi ứng dụng hoặc lỗi mạng trên EcoStruxure/SoMachine và trạng thái đèn PLC; giữ nguyên dự án trước khi sửa.',
+ 'Kiểm tra nguồn, đấu dây và cấu hình Modbus TCP/Ethernet hai đầu; xác nhận địa chỉ IP và subnet.',
+ 'Kiểm tra lỗi chương trình theo dòng chỉ báo; so sánh ứng dụng đang chạy với bản backup.',
+ 'Chỉ tải lại sau khi sao lưu; chạy thử từng kết nối và ghi lại nguyên nhân.'
+]);
+setAIFixes(['ls-error','ls-comm'],[
+ 'Ghi mã lỗi/đèn ERR trên CPU và thời điểm; xác định lỗi chương trình, parameter hay truyền thông.',
+ 'Kiểm tra nguồn, đấu dây và tham số truyền thông (tốc độ, station) ở cả hai đầu.',
+ 'Đối chiếu parameter với bản backup và model CPU; không nạp chương trình của model khác.',
+ 'Sao lưu trước khi sửa; chạy thử và ghi lại kết quả kiểm tra từng node.'
+]);
+setAIFixes(['rockwell-controller-fault','rockwell-io-network'],[
+ 'Ghi mã fault, module lỗi và trạng thái đèn trên Studio 5000/Connected Components Workbench; giữ nguyên project.',
+ 'Kiểm tra nguồn, cáp EtherNet/IP, switch và địa chỉ IP thiết bị; thử port đã biết tốt.',
+ 'Đối chiếu module, firmware và cấu hình I/O với thiết kế; xác nhận đúng revision.',
+ 'Chỉ sau khi sao lưu mới sửa cấu hình hoặc tải lại; ghi lại mã fault trước và sau khi xử lý.'
+]);
+setAIFixes(['keyence-kv-error','keyence-kv-comm'],[
+ 'Đọc mã lỗi CPU hoặc lỗi truyền thông trên KV Studio; ghi trạng thái LED và thời điểm.',
+ 'Kiểm tra nguồn, đấu dây, cấu hình cổng Ethernet/nối tiếp và địa chỉ hai đầu.',
+ 'Đối chiếu chương trình với bản backup; không nạp chương trình của model khác.',
+ 'Sao lưu trước khi sửa; chạy thử từng điểm và ghi lại kết quả.'
+]);
+setAIFixes(['panasonic-fp-error','panasonic-fp-io'],[
+ 'Đọc mã lỗi/đèn ERROR trên FPWIN Pro và trạng thái input/output; ghi lại trước khi sửa.',
+ 'Kiểm tra nguồn, common, đấu dây và địa chỉ I/O theo manual FP đúng model.',
+ 'Đối chiếu chương trình và system register với bản backup; xác nhận module đúng loại.',
+ 'Sao lưu trước khi sửa; chạy thử từng điểm vào/ra và ghi kết quả.'
+]);
+setAIFixes(['abb-ac500-stop','abb-ac500-fieldbus'],[
+ 'Đọc diagnostic trên Automation Builder/Control Builder và trạng thái đèn CPU/module; ghi mã lỗi.',
+ 'Kiểm tra nguồn, đấu dây fieldbus và cấu hình node hai đầu; thử cáp/port đã biết tốt.',
+ 'Đối chiếu project đang chạy với bản backup và đúng firmware CPU.',
+ 'Sao lưu trước khi sửa; chạy thử và ghi lại kết quả từng node.'
+]);
+setAIFixes(['beckhoff-runtime','beckhoff-ethercat'],[
+ 'Ghi trạng thái TwinCAT (Config/Run), mã lỗi task hoặc AL Status EtherCAT; giữ nguyên project.',
+ 'Kiểm tra cáp EtherCAT, thứ tự terminal, nguồn E-bus và địa chỉ; xác nhận đúng revision terminal.',
+ 'Đối chiếu file cấu hình và license với bản backup; không đổi thứ tự terminal khi chưa có phương án.',
+ 'Sao lưu trước khi sửa; chạy thử và ghi lại trạng thái từng slave.'
+]);
+setAIFixes(['wago-pfc-stop','wago-750-io'],[
+ 'Đọc log lỗi trên WAGO Web-based Management và trạng thái LED coupler/module; ghi mã lỗi.',
+ 'Kiểm tra nguồn 24 V, cáp fieldbus, thứ tự module 750 và địa chỉ node.',
+ 'Đối chiếu application và module với bản backup; xác nhận compatibility firmware.',
+ 'Sao lưu trước khi tải application; chạy thử và ghi lại kết quả.'
+]);
+setAIFixes(['inv-input-phase-loss','inv-output-phase-loss'],[
+ 'Ghi mã lỗi (COL/SPI/Lin/OPF...) và thời điểm; đo điện áp ba pha đầu vào và đầu ra khi có tải.',
+ 'Cô lập nguồn; kiểm tra cầu chì, contactor, đầu nối và từng pha cáp motor theo sơ đồ.',
+ 'Đo độ sụt áp và dòng từng pha khi chạy; xác định pha hở, terminal lỏng hay tiếp điểm contactor cháy.',
+ 'Chỉ thay linh kiện đã xác nhận lỗi và siết đúng moment của hãng; chạy thử có tải và ghi kết quả.'
+]);
+setAIFixes(['inv-short-circuit','inv-short-circuit-scf4'],[
+ 'Ghi mã ngắn mạch và thời điểm; tuyệt đối không reset lặp lại khi chưa kiểm tra cách điện.',
+ 'Cô lập nguồn, chờ đèn DC bus tắt; đo cách điện và ngắn mạch cáp motor, motor với vỏ.',
+ 'Tách cáp motor khỏi biến tần: nếu mã còn khi không tải, module IGBT có vấn đề theo manual hãng.',
+ 'Chỉ cấp lại sau khi loại trừ ngắn mạch bên ngoài và ghi kết quả đo vào hồ sơ.'
+]);
+setAIFixes(['inv-pid-feedback'],[
+ 'Ghi mã mất phản hồi và giá trị đặt/phản hồi; xác nhận cảm biến và dải tín hiệu theo cấu hình.',
+ 'Đo tín hiệu 4–20 mA/0–10 V tại cảm biến và tại terminal biến tần; kiểm tra dây và shield.',
+ 'Đối chiếu tham số PID, dải đo và kiểu tín hiệu với manual đúng dòng biến tần.',
+ 'Chạy thử vòng hở trước, sau đó đóng PID và theo dõi; chỉ thay cảm biến khi tín hiệu tại nguồn sai.'
+]);
+setAIFixes(['inv-current-detection'],[
+ 'Ghi mã ItE và điều kiện xuất hiện; reset rồi chạy không tải để xác định lỗi bên ngoài hay trong drive.',
+ 'Cô lập nguồn, chờ xả điện; kiểm tra cáp motor, đầu nối, bụi ẩm trên board và tiếp xúc cảm biến dòng.',
+ 'Đối chiếu bảng chẩn đoán ItE của manual hãng; kiểm tra nguồn cảm biến dòng nếu có.',
+ 'Chỉ vệ sinh theo quy trình điện tử của hãng; nếu lỗi còn, đánh giá board công suất.'
+]);
+setAIFixes(['inv-cooling-fan'],[
+ 'Ghi mã quạt và thời điểm; kiểm tra quạt có quay, tiếng ồn và luồng gió qua tản nhiệt.',
+ 'Cô lập nguồn; vệ sinh tản nhiệt và lỗ thông gió, kiểm tra giắc quạt và nguồn quạt.',
+ 'Thay quạt đúng mã, đúng chiều gió theo manual; kiểm tra nhiệt độ tủ và môi trường.',
+ 'Chạy thử có tải và theo dõi nhiệt độ; ghi lại mã quạt và ngày thay.'
+]);
+setAIFixes(['invt-gd200a-out','invt-gd350-out'],[
+ 'Ghi mã OUT1/OUT2/OUT3 và thời điểm; tách lỗi ở motor, cáp hay module IGBT.',
+ 'Cô lập nguồn, chờ xả điện; đo cách điện và kiểm tra đầu nối từng pha U/V/W.',
+ 'Tách cáp motor và chạy thử không tải; nếu mã còn, kiểm tra module theo bảng chẩn đoán INVT.',
+ 'Chỉ thay hoặc sửa sau khi đã xác định đúng pha và nguyên nhân; ghi kết quả đo.'
+]);
+setAIFixes(['invt-gd200a-spo','invt-gd350-spo'],[
+ 'Ghi mã SPO và thời điểm; đo dòng từng pha khi chạy để xác định pha mất.',
+ 'Cô lập nguồn; kiểm tra cáp, đầu nối, reactor và contactor phía motor theo sơ đồ.',
+ 'Đo điện trở cách điện và độ liên tục từng pha; xác nhận motor ba pha cân bằng.',
+ 'Sửa hoặc thay đoạn đã xác định hỏng, sau đó chạy thử có tải và ghi kết quả.'
+]);
+setAIFixes(['pan-a7b-err11','pan-a7b-err13'],[
+ 'Ghi mã Err và thời điểm; đo nguồn điều khiển (Err11) hoặc nguồn động lực (Err13) tại đầu nối driver.',
+ 'Kiểm tra cầu chì, contactor, đầu nối và sụt áp trên dây khi đóng tải; xác nhận đúng dải nguồn theo manual A7B.',
+ 'Nếu nguồn đạt mà alarm còn, kiểm tra tham số và mạch đo nguồn theo bảng chẩn đoán Panasonic.',
+ 'Chỉ reset khi nguồn đã ổn định; ghi lại giá trị đo trước và sau khi xử lý.'
+]);
+setAIFixes(['pan-a7b-err12'],[
+ 'Ghi mã Err12.0.0 và thời điểm (khi giảm tốc, khi tắt nguồn); đo DC bus.',
+ 'Kiểm tra nguồn cấp, surge, điện trở tái sinh, cầu chì nhiệt và đầu nối theo manual A7B.',
+ 'Đối chiếu tham số điện trở tái sinh và thời gian giảm tốc; tăng thời gian giảm tốc từng bước.',
+ 'Không nối tắt trở tái sinh; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm theo hãng.'
+]);
+setAIFixes(['pan-a7b-err16'],[
+ 'Ghi mã Err16.0.0 và mức tải thực tế; đo dòng từng pha khi chạy.',
+ 'Kiểm tra kẹt cơ khí, phanh bó, căn chỉnh và ma sát; đối chiếu dòng định mức motor.',
+ 'Đối chiếu tham số bảo vệ quá tải, gain và thời gian tăng/giảm tốc theo manual A7B.',
+ 'Chỉ nâng ngưỡng sau khi xác nhận tải hợp lệ; chạy thử và theo dõi dòng qua phần mềm cấu hình.'
+]);
+setAIFixes(['pan-a6-a2-battery','pan-a6s-a2-battery'],[
+ 'Ghi mã A2 và thời điểm; xác nhận đây là cảnh báo pin encoder tuyệt đối theo manual Panasonic.',
+ 'Cấp nguồn điều khiển trong lúc thay pin để giữ dữ liệu vị trí; dùng đúng loại pin hãng chỉ định.',
+ 'Kiểm tra đầu nối pin, hộp pin và tuổi pin; ghi lại ngày thay.',
+ 'Sau khi thay, kiểm tra alarm và xác nhận dữ liệu vị trí còn đúng; nếu mất vị trí, thực hiện lại hiệu chỉnh theo hãng.'
+]);
+setAIFixes(['pan-a6-a3-fan','pan-a6s-a3-fan'],[
+ 'Ghi mã A3; xác định quạt trong driver hay quạt tủ, kiểm tra quạt quay và tiếng ồn.',
+ 'Cô lập nguồn; vệ sinh đường gió, tản nhiệt và kiểm tra giắc quạt.',
+ 'Đo nguồn quạt; thay quạt đúng mã và đúng chiều gió theo manual Panasonic.',
+ 'Chạy thử có tải và theo dõi nhiệt độ; ghi lại mã quạt và ngày thay.'
+]);
+
+/* AI + manual review – phần 5: sửa các pan còn quá ngắn hoặc thiếu dấu, viết lại theo manual.
+   Panasonic A5: bảng alarm trong Operating Instructions A5II/A5IIE/A5/A5E.
+   Nhóm pan điện biến tần: quy trình đo kiểm chung, phải đối chiếu manual đúng dòng ghi ở pan. */
+setAIFixes(['f80-comms'],[
+ 'Ghi trạng thái đèn driver và thông báo trên CNC; dừng máy an toàn trước khi mở tủ.',
+ 'Kiểm tra cáp truyền thông CNC-driver hai đầu, chân tiếp xúc và dây nguồn driver theo sơ đồ F80/E80/S80.',
+ 'Đo nguồn cấp driver khi có tải; kiểm tra cầu chì, relay và đầu nối; thử cáp đã biết tốt.',
+ 'Khởi động lại CNC theo đúng trình tự manual và ghi kết quả; nếu lỗi lặp, kiểm tra cổng truyền thông của controller.'
+]);
+setAIFixes(['invt-gd350-ite'],[
+ 'Ghi mã ItE và điều kiện xuất hiện; cô lập nguồn và chờ đèn DC bus tắt hẳn.',
+ 'Kiểm tra bụi ẩm hoặc bụi dẫn điện ở khu vực mạch phát hiện dòng phía sau drive board theo FAQ INVT cho GD350.',
+ 'Kiểm tra connector cảm biến dòng và đường tín hiệu; đo nguồn phụ và xác nhận tiếp xúc.',
+ 'Chỉ vệ sinh theo quy trình điện tử của hãng; nếu ItE còn sau khi làm sạch và kiểm tra, đánh giá board theo hãng.'
+]);
+setAIFixes(['pan-a5-a0'],[
+ 'Đọc thời điểm và tần suất alarm A0; đo dòng từng pha khi chạy tải và so với dòng định mức motor.',
+ 'Kiểm tra kẹt cơ khí, phanh bó, ma sát, căn chỉnh và duty cycle; đối chiếu bảng A0 trong manual A5.',
+ 'Kiểm tra thông gió tủ, nhiệt độ môi trường và tham số bảo vệ quá tải, gain, profile tăng giảm tốc.',
+ 'Chỉ nâng ngưỡng sau khi xác nhận tải hợp lệ; chạy lại có tải và theo dõi dòng qua phần mềm cấu hình.'
+]);
+setAIFixes(['pan-a5-a1'],[
+ 'Ghi thời điểm alarm A1 (khi giảm tốc, khi dừng) và đo điện áp DC bus.',
+ 'Kiểm tra điện trở tái sinh, cầu chì nhiệt, đầu nối và tham số công suất trở theo bảng chọn Panasonic.',
+ 'Tăng thời gian giảm tốc từng bước nhỏ; kiểm tra nguồn cấp vượt dải và tải quán tính lớn.',
+ 'Không nối tắt trở tái sinh; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm theo hãng.'
+]);
+setAIFixes(['pan-a5-a2'],[
+ 'Xác nhận A2 là cảnh báo pin absolute encoder; ghi thời điểm và trạng thái alarm.',
+ 'Cấp nguồn điều khiển trong lúc thay pin để giữ dữ liệu vị trí; dùng đúng loại pin Panasonic chỉ định.',
+ 'Kiểm tra đầu nối pin, hộp pin và tuổi pin; ghi ngày thay vào hồ sơ.',
+ 'Sau khi thay, kiểm tra alarm và dữ liệu vị trí; nếu mất vị trí, thực hiện lại hiệu chỉnh theo manual A5.'
+]);
+setAIFixes(['pan-a5-a3'],[
+ 'Ghi mã A3; xác định quạt trong driver hay quạt tủ, kiểm tra quạt quay, tiếng ồn và luồng gió.',
+ 'Cô lập nguồn; vệ sinh tản nhiệt, lưới lọc và đường gió; kiểm tra giắc quạt.',
+ 'Thay quạt đúng mã, đúng chiều gió theo manual A5; kiểm tra nhiệt độ tủ và môi trường.',
+ 'Chạy thử có tải và theo dõi nhiệt độ; ghi lại mã quạt và ngày thay.'
+]);
+setAIFixes(['pan-a5-a4'],[
+ 'Ghi mã A4 và thời điểm (khi cấp nguồn, khi chạy, khi rung); dừng máy an toàn.',
+ 'Cô lập nguồn; kiểm tra cáp encoder, đầu nối, shield, độ căng dây và tuyến cáp gần cáp động lực.',
+ 'Kiểm tra nguồn encoder và tham số encoder so với manual A5; thử cáp hoặc motor đã biết tốt.',
+ 'Nếu vẫn A4 với cáp tốt, kiểm tra encoder và board nhận theo hãng; không thay encoder khi chưa xác nhận.'
+]);
+setAIFixes(['pan-a5-a5'],[
+ 'Ghi mã A5 và nhiệt độ motor/encoder tại thời điểm alarm; kiểm tra tải và duty cycle.',
+ 'Kiểm tra thông gió motor, bụi trên encoder và nhiệt độ môi trường; so dòng chạy với định mức.',
+ 'Đối chiếu tham số bảo vệ nhiệt và profile chạy trong manual A5; giảm tải hoặc điều chỉnh profile nếu cần.',
+ 'Chỉ reset khi nhiệt độ đã giảm; nếu A5 lặp lại dù tải bình thường, kiểm tra encoder theo hãng.'
+]);
+setAIFixes(['pan-a5-a6'],[
+ 'Ghi tần số rung và điều kiện xuất hiện (tăng tốc, giữ vị trí, đổi chiều).',
+ 'Kiểm tra độ rơ khớp nối, bạc đạn, ray và độ chặt gối đỡ trước khi chỉnh gain.',
+ 'Đối chiếu tham số gain, bộ lọc notch và độ phân giải encoder với manual A5; chỉnh từng bước nhỏ.',
+ 'Chạy lại và đo sai lệch vị trí; nếu rung còn, kiểm tra cộng hưởng cơ khí và phản hồi encoder.'
+]);
+setAIFixes(['pan-a5-a7'],[
+ 'Ghi mã A7; đối chiếu cách đọc cảnh báo tuổi thọ tụ và quạt trong manual A5.',
+ 'Kiểm tra giờ chạy, nhiệt độ tủ và điều kiện thông gió; ghi lại thông số chẩn đoán trước khi xóa.',
+ 'Lên kế hoạch thay quạt hoặc bảo dưỡng tụ theo khuyến nghị hãng; không xóa cảnh báo khi chưa xử lý.',
+ 'Sau khi thay, chạy thử và kiểm tra nhiệt độ; lưu hồ sơ bảo dưỡng.'
+]);
+setAIFixes(['pan-a5-a8'],[
+ 'Ghi mã A8 và trạng thái thước đo ngoài; xác định lỗi cáp, đầu đọc hay căn chỉnh scale.',
+ 'Cô lập nguồn; kiểm tra cáp feedback, đầu nối, shield và khe hở đầu đọc theo manual A5.',
+ 'Đối chiếu tham số scale và quy trình căn chỉnh; chạy chậm để kiểm tra tín hiệu.',
+ 'Chỉ hiệu chỉnh lại sau khi cáp và khe hở đạt; ghi lại giá trị trước và sau.'
+]);
+setAIFixes(['servo-emi'],[
+ 'Ghi loại alarm và thời điểm xuất hiện so với lúc đóng cắt tải lớn hoặc chạy cạnh biến tần.',
+ 'Kiểm tra tuyến cáp tín hiệu, encoder tách khỏi cáp động lực; kiểm tra shield đấu đúng một đầu theo manual.',
+ 'Kiểm tra nối đất tủ, PE motor và bộ lọc EMC; không tháo PE để thử hết nhiễu.',
+ 'Lắp bộ lọc ferrite hoặc EMC đúng theo hướng dẫn hãng; chạy lại và so sánh tần suất alarm.'
+]);
+setAIFixes(['inv-overcurrent'],[
+ 'Ghi OC1, OC2 hay OC3 và giai đoạn nhảy; reset rồi chạy thử không tải để tách lỗi tải và lỗi drive.',
+ 'Cô lập nguồn, chờ đèn DC bus tắt; đo cách điện và ngắn mạch cáp U/V/W, đầu nối motor.',
+ 'Kiểm tra kẹt cơ khí, phanh bó và thời gian tăng/giảm tốc; đối chiếu dòng định mức motor với thông số drive.',
+ 'Chỉ sửa hoặc thay cáp/motor đã xác nhận lỗi; sao lưu tham số trước khi chỉnh profile.'
+]);
+setAIFixes(['inv-overvoltage'],[
+ 'Ghi OV1, OV2 hay OV3 và thời điểm nhảy; đo DC bus khi giảm tốc.',
+ 'Kiểm tra điện trở hãm, cầu chì nhiệt, đầu nối và tham số hãm; kiểm tra nguồn cấp vượt dải.',
+ 'Tăng thời gian giảm tốc từng bước nhỏ sau khi sao lưu tham số; kiểm tra tải quán tính lớn.',
+ 'Không nối tắt trở hãm; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm và module theo manual hãng.'
+]);
+setAIFixes(['inv-undervoltage'],[
+ 'Ghi mã thấp áp và thời điểm; đo điện áp ba pha đầu vào khi chưa chạy và khi tải đóng.',
+ 'Kiểm tra cầu chì, contactor, đầu nối R/S/T và sụt áp trên dây; xác nhận đúng dải nguồn theo manual.',
+ 'Kiểm tra tham số điện áp nguồn và tải khởi động nặng; xác nhận nguồn máy không sụt khi thiết bị khác đóng.',
+ 'Reset chỉ khi nguồn ổn định; nếu nguồn đúng mà vẫn báo, kiểm tra mạch đo DC bus theo hãng.'
+]);
+setAIFixes(['inv-ground-fault'],[
+ 'Ghi mã chạm đất và thời điểm; tuyệt đối không reset lặp lại khi chưa kiểm tra cách điện.',
+ 'Cô lập nguồn, chờ xả điện; đo cách điện cáp U/V/W và motor với vỏ bằng đồng hồ cách điện phù hợp.',
+ 'Kiểm tra đầu nối motor bị ẩm, bẩn hoặc xơ dây; kiểm tra chiều dài cáp và dòng rò ký sinh.',
+ 'Tách cáp motor để xác định lỗi bên ngoài hay trong drive; chỉ cấp lại sau khi khắc phục và ghi kết quả đo.'
+]);
+setAIFixes(['inv-motor-overload'],[
+ 'Ghi mã quá tải motor và mức tải thực tế; đo dòng từng pha khi chạy.',
+ 'Kiểm tra kẹt cơ khí, ma sát, bạc đạn và phanh; đối chiếu dòng định mức motor với tham số bảo vệ.',
+ 'Kiểm tra thông gió motor và tủ; đối chiếu đường cong quá tải, cài đặt V/f hoặc vector theo manual.',
+ 'Chỉ nâng ngưỡng sau khi xác nhận tải hợp lệ; chạy lại có tải và theo dõi dòng.'
+]);
+setAIFixes(['inv-inverter-overload'],[
+ 'Ghi mã quá tải biến tần và thời gian chạy trước khi nhảy; đo dòng và nhiệt độ tủ.',
+ 'Kiểm tra quạt, tản nhiệt, lưới lọc bụi và khoảng hở lắp đặt theo manual.',
+ 'Đối chiếu công suất drive với tải và duty cycle; kiểm tra derating theo nhiệt độ môi trường.',
+ 'Chỉ thay hoặc nâng công suất sau khi phép đo chứng minh drive thiếu; ghi lại nhiệt độ và dòng.'
+]);
+setAIFixes(['inv-overheat'],[
+ 'Ghi mã quá nhiệt và nhiệt độ tại thời điểm nhảy; kiểm tra quạt và luồng gió.',
+ 'Cô lập nguồn; làm sạch tản nhiệt đúng cách, kiểm tra bụi và khoảng hở tủ.',
+ 'Đối chiếu tải và derating theo nhiệt độ môi trường trong manual; kiểm tra tham số tần số sóng mang.',
+ 'Chạy lại không tải, sau đó có tải; nếu vẫn quá nhiệt dù thông gió tốt, kiểm tra cảm biến nhiệt và module.'
+]);
+setAIFixes(['inv-braking-resistor'],[
+ 'Ghi mã dbH và thời điểm; kiểm tra điện trở hãm có đúng trị số và công suất theo manual.',
+ 'Đo điện trở, kiểm tra đầu nối, cầu chì nhiệt và thông gió quanh điện trở.',
+ 'Tăng thời gian giảm tốc từng bước nhỏ sau khi sao lưu tham số; kiểm tra tải quán tính lớn.',
+ 'Không nối tắt hoặc dùng trở nhỏ hơn chỉ định; nếu trở đúng mà vẫn lỗi, kiểm tra mạch hãm.'
+]);
+setAIFixes(['inv-motor-cable-length'],[
+ 'Ghi mã dòng rò/chạm đất và chiều dài cáp motor thực tế; so với giới hạn trong manual.',
+ 'Kiểm tra cáp đúng loại có shield, tuyến cáp và đầu nối; đo cách điện.',
+ 'Bổ sung AC output reactor hoặc bộ lọc theo khuyến nghị manual nếu cáp vượt giới hạn.',
+ 'Chạy thử và theo dõi dòng rò, nhiệt độ; ghi lại chiều dài cáp và linh kiện đã thêm.'
+]);
+setAIFixes(['inv-eeprom-param'],[
+ 'Ghi mã lỗi bộ nhớ/tham số và thời điểm; kiểm tra nguồn có dao động khi lưu tham số không.',
+ 'Đối chiếu firmware và danh sách tham số với bản backup đúng model/revision.',
+ 'Khởi động lại theo manual, thử đọc/ghi tham số và kiểm tra keypad/cáp truyền thông.',
+ 'Chỉ nạp lại tham số từ bản backup hợp lệ; nếu lỗi lặp, đánh giá bo nhớ theo hãng.'
+]);
+setAIFixes(['inv-communication'],[
+ 'Ghi mã truyền thông và thời điểm; xác định lỗi với keypad hay RS-485.',
+ 'Kiểm tra cáp, đầu nối, địa chỉ, baud rate và giao thức hai đầu theo manual.',
+ 'Thử cáp đã biết tốt và từng node trên bus; kiểm tra nhiễu từ cáp động lực, shield và nối đất.',
+ 'Chỉ sửa cấu hình sau khi sao lưu; chạy thử và ghi lại tốc độ/địa chỉ đã dùng.'
+]);
+setAIFixes(['inv-terminal-contactor'],[
+ 'Ghi vị trí terminal/contactor nóng hoặc không đóng; cô lập nguồn trước khi kiểm tra.',
+ 'Kiểm tra vít, đầu cốt, dấu oxy hóa và moment siết theo manual; kiểm tra dòng tải so với định mức.',
+ 'Đo điện áp cuộn contactor và kiểm tra tiếp điểm; xác nhận điều kiện interlock.',
+ 'Thay linh kiện biến dạng hoặc hỏng đúng mã; siết đúng lực và chạy thử có tải.'
+]);
+
 const fixesOf=f=>AI_FIX_OVERRIDES[f.id]||f.fixes||[];
 const savedRepairSteps=(item,scope)=>readVerificationRecords(scope,item).map(r=>{
  const parts=[];

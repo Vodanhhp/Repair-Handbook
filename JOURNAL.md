@@ -697,3 +697,12 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Với W1800/G7/KW2000E, ghi rõ các lỗi liên quan cảm biến gốc, công tắc an toàn, relay, cầu chì, motor dao, bàn canh biên, mài dao, nâng hạ và thanh ép vải theo từng manual.
 - Với F80/E80/S80, ghi lỗi CNC/driver mất truyền thông, phần mềm crash, file CAD không mở và liên động E-stop theo manual.
 - Lưu ý model/đời máy và cấu hình điện có thể khác nhau; trước khi đo hoặc thay linh kiện phải đối chiếu tem máy, sơ đồ điện và revision manual. Các hướng dẫn đo điện áp sống chỉ dành cho kỹ thuật viên đủ chuyên môn.
+
+
+## 28/12/2026 — Rà soát toàn bộ pan bệnh bằng AI và đối chiếu manual
+
+- Rà 418 pan bệnh (máy và module). 318 pan được bổ sung bộ bước xử lý mới trong `AI_FIX_OVERRIDES` (index.html), gồm: 40 pan servo/biến tần trước đây để trống gợi ý (Omron 1S, SINAMICS V90, Fuji ALPHA7, LS L7NH, SANMOTION R 3E, Delta MS300, FR-D700, ATV320, G120C, INVT GD10/GD20/GD200A/GD350); 90 pan Bullmer W1800/G7/KW2000E; 45 pan Bullmer F80/E80/S80; các pan PLC, pan điện PLC/biến tần/servo và Panasonic A5/A6/A7B còn quá ngắn hoặc thiếu dấu.
+- Gợi ý mới bám theo mã lỗi, causes/checks và mục manual ghi trong từng pan. Pan không có mã alarm OEM được giữ trạng thái THAM KHẢO; không tự đặt mã lỗi hay thông số đo mới.
+- 94 pan còn lại đã có 3–4 bước riêng theo pan, có dấu tiếng Việt; đã đối chiếu nội dung và giữ nguyên.
+- Bỏ pan trùng id (f80-cad, f80-start, e80-comms, e80-unlock, inv-input-phase-loss, inv-output-phase-loss): giữ bản manual/mô tả đầy đủ hơn.
+- Kiểm tra: cả hai khối script trong index.html phân tích cú pháp thành công; không còn pan nào dùng bước chung chung kiểu 1–2 dòng.
