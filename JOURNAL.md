@@ -677,3 +677,13 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Đây là lỗi do policy RLS bị thiếu khi thay đổi logic Super Admin ở mục 35; không phải lỗi Google OAuth hoặc do người dùng thao tác sai.
 - Cần xác nhận lại đăng nhập trên website sau khi triển khai commit sửa lỗi. Không kết luận hoàn tất trước khi kiểm tra đăng nhập thực tế.
 - Theo quyết định trước đó của người dùng, workflow build APK được chuyển sang chỉ chạy thủ công (`workflow_dispatch`), không tự build APK theo mỗi lần push. GitHub Pages vẫn tự triển khai website.
+
+
+## 28/12/2026 — Chốt lại kiến trúc dữ liệu và tài liệu Repair Handbook
+
+- GitHub là nguồn chính thức lưu mã nguồn và dữ liệu kỹ thuật dạng chữ (máy, module, pan bệnh, manual tiếng Việt, datasheet và metadata).
+- Không lưu PDF manual/catalogue/datasheet gốc của nhà sản xuất trong repository; nút tài liệu gốc mở trang tài liệu chính hãng ở tab mới.
+- Chỉ giữ PDF tiếng Việt do dự án biên soạn hoặc có quyền lưu trữ. PDF Mitsubishi MR-J4 tiếng Việt hiện tại được giữ lại.
+- Supabase tiếp tục phục vụ đăng nhập và dữ liệu nghiệp vụ cần thiết, không làm kho kiến thức kỹ thuật chính.
+- Xóa workflow build APK theo yêu cầu chỉ duy trì website; giữ workflow triển khai website/PWA.
+- Đã thay các tham chiếu PDF gốc trong index bằng trang hãng tương ứng; tiếp tục kiểm tra đường dẫn và triển khai website.
