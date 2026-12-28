@@ -476,7 +476,7 @@ async function renderContributionQueue(app){
     });
   }
 }
-async async function renderApprovedContributions(){
+async function renderApprovedContributions(){
   const app=document.getElementById('app'); if(!app||!ready)return;
   const p=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   const {data,error}=await supabase.from('repair_contributions').select('id,kind,parent_kind,parent_id,title,code,description,source_url,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(80);
