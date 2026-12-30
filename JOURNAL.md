@@ -729,3 +729,24 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Bổ sung các chi tiết có manual xác nhận trong đúng phạm vi: Mitsubishi FX5U Module Diagnostics/PWR/BAT; Delta DVP scan error và special device chỉ áp dòng được manual hỗ trợ; Schneider M221 %SW118/%SW120 cho TM3; Siemens S7-1200 diagnostic instructions; Panasonic FP0H operation error; ABB AC500 error classes; Beckhoff EtherCAT WcState; Rockwell Logix I/O connection/RPI.
 - Cập nhật liên kết manual gốc theo hãng trong dữ liệu PLC. Tạo 6 tài liệu tiếng Việt riêng cho Rockwell, KEYENCE, Panasonic FP, ABB AC500, Beckhoff TwinCAT và WAGO PFC; 6 nhóm PLC còn lại tiếp tục dùng manual tiếng Việt riêng hiện có.
 - Không tải PDF manual gốc vào GitHub. Không thay đổi Supabase, BAOTRImini hoặc MyFinance. Không build APK.
+
+
+## 8. Mở rộng PLC theo model cụ thể (30/12/2026)
+
+Đã rà danh mục PLC hiện có và bổ sung 7 series/model cụ thể thuộc các hãng đang có, không tạo thêm hãng mới:
+
+1. Siemens S7-200 SMART / SMART G2.
+2. Mitsubishi MELSEC-F FX3U / FX3UC.
+3. Omron SYSMAC CP1E (E/N/NA).
+4. Delta DVP-ES2 / EX2 / SS2 / SA2 / SX2.
+5. Panasonic FP-XH.
+6. KEYENCE KV Nano.
+7. LS ELECTRIC XGB XBC / XEC / XBM.
+
+Mỗi series có 11 pan bệnh theo triệu chứng (77 pan mới), gồm nguồn/khởi động, CPU STOP/error, DI, DO, expansion, analog, truyền thông, HSC/pulse, memory/backup, project compatibility và scan/task. Tất cả để `state: hypothesis` (tick vàng), không tự tạo mã alarm OEM.
+
+Đã tạo 7 hướng dẫn tiếng Việt riêng tương ứng trong `manuals/`. Các manual gốc tiếp tục dẫn tới trang PDF/cổng tài liệu chính hãng theo quy ước, không lưu PDF OEM trong repo.
+
+Căn cứ OEM đã đối chiếu gồm Siemens S7-200 SMART System Manual; Mitsubishi FX3U Hardware Manual JY997D16501; Omron CP1E W479/W480 manuals; Delta DVP-PLC Application Manual; Panasonic FP-XH manual catalog; KEYENCE KV Nano User Manuals; LS ELECTRIC XGB Main Units. Các hướng dẫn biên soạn không được gọi là bản dịch toàn văn.
+
+Tổng danh mục hiện có 20 nhóm PLC (12 nền tảng trước đó + 7 series model cụ thể + module điện PLC dùng chung). Không sửa Baotrimini, MyFinance hoặc cấu hình Supabase; không build APK.
