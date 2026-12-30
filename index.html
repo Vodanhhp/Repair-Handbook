@@ -4785,6 +4785,28 @@ function repairRemoteManualPaths(value) {
 }
 [MACHINES, MODULES].forEach(group => group.forEach(item => repairRemoteManualPaths(item)));
 
+function normalizeRepairData(){
+ // Bảo vệ giao diện trước các bản ghi cũ/mới thiếu mảng tùy chọn.
+ const asArray=(obj,key)=>{if(obj&&!Array.isArray(obj[key]))obj[key]=[]};
+ const normalizeFault=f=>{
+  if(!f||typeof f!=='object')return;
+  ['causes','checks','fixes','steps','links'].forEach(k=>asArray(f,k));
+ };
+ (Array.isArray(MODULES)?MODULES:[]).forEach(m=>{
+  ['cases','manuals','features','datasheets','docs'].forEach(k=>asArray(m,k));
+  m.cases.forEach(normalizeFault);
+ });
+ (Array.isArray(MACHINES)?MACHINES:[]).forEach(m=>{
+  ['faults','manuals','datasheets'].forEach(k=>asArray(m,k));
+  m.faults.forEach(normalizeFault);
+ });
+ (Array.isArray(PART_MODULES)?PART_MODULES:[]).forEach(d=>{
+  ['faults','specs','links'].forEach(k=>asArray(d,k));
+  d.faults.forEach(normalizeFault);
+ });
+}
+normalizeRepairData();
+
 function safeRoute(){
  try{
   route();
