@@ -769,3 +769,8 @@ Tổng danh mục hiện có 20 nhóm PLC (12 nền tảng trước đó + 7 ser
 Nguồn model: trang sản phẩm chính hãng SWAN (TS-AD/TMV/SN) và Fusheng Việt Nam (GW/Piston); DYNA manufacturer listing trên Taiwantrade; PUMA PK catalogue nhà phân phối. Với DYNA/PUMA, đã ghi rõ giới hạn tài liệu: chưa xác minh service manual OEM công khai; PUMA catalogue không chứng minh xuất xứ toàn bộ máy, cần kiểm tra nameplate/nhà nhập khẩu. Không lấy catalogue thay manual sửa chữa.
 
 Không lưu PDF/catalogue OEM vào repository; chỉ dẫn link nguồn theo quy ước. Không sửa Baotrimini, MyFinance hoặc Supabase; không build APK.
+
+
+## 10. Sửa lỗi nạp danh mục máy nén khí (30/12/2026)
+
+Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, Fusheng Piston, DYNA B-Series, PUMA PK) bị lồng trong một mảng con của `COMPRESSOR_MODULES`, khiến bộ lọc danh mục chỉ nhận 9 nhóm cũ (21 pan). Đã sửa điểm nạp thành `MODULES.push(...COMPRESSOR_MODULES.flat())` để bung mảng con một cấp và đưa đủ 7 series vào danh mục. Tổng dự kiến sau sửa: 16 nhóm máy nén khí, 98 pan (21 cũ + 77 mới). Không thay đổi nội dung pan, không đụng dữ liệu tài khoản hoặc dự án khác.
