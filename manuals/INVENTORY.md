@@ -30,3 +30,22 @@
 - Tài liệu gốc mở trang hãng trong tab mới.
 - PDF tiếng Việt còn lại mở được trên website.
 - Không còn đường dẫn website trỏ tới các file PDF gốc đã xóa.
+
+
+## PLC – manual và pan bệnh
+
+- 12 nhóm PLC trong danh mục; mỗi nhóm có tối thiểu 11 pan bệnh theo triệu chứng.
+- Siemens S7: [System Manual S7-1200](https://cache.industry.siemens.com/dl/files/221/107623221/att_69705/v1/s71200_system_manual_en-US_en-US.pdf).
+- Mitsubishi MELSEC FX5U: [Hardware/Troubleshooting Manual](https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d55301/jy997d55301u.pdf).
+- Omron SYSMAC: [Manuals & Resources](https://automation.omron.com/en/us/support/resources/manuals).
+- Delta DVP: [DVP-PLC Application Manual](https://filecenter.deltaww.com/Products/download/06/060301/Manual/DELTA_IA-PLC_DVP-PLC_PM_EN_20220407.pdf).
+- Schneider M221: [Programming Guide EIO0000003297](https://download.se.com/doc/EIO0000003297/M221-Programming-Guide-EN-EIO0000003297-04.pdf).
+- LS XGB: [XGB Hardware User Manual](https://www.ls-electric.com/upload/customer/download/1236/XGB-%20HARDWARE%28IEC%29_ENG_V1.2.pdf).
+- Rockwell Logix: [Major, Minor, and I/O Faults 1756-PM014](https://literature.rockwellautomation.com/idc/groups/literature/documents/pm/1756-pm014_-en-p.pdf).
+- KEYENCE KV: [PLC User Manuals](https://www.keyence.com/support/user/controls/plc/manual/building/).
+- Panasonic FP0H: [CPU Basic User's Manual](https://industry.panasonic.eu/storage/download-files/import/mn_fp0h_cpu_basic_pid_en.pdf).
+- ABB AC500: [Diagnosis System](https://help.plc.abb.com/AC500_Diagnosis_System_general.html).
+- Beckhoff: [EtherCAT WcState](https://infosys.beckhoff.com/content/1033/b110_ethercat_optioninterface/1984417163.html).
+- WAGO PFC/750: [I/O System 750/753 documentation](https://www.wago.com/wagoweb/documentation/navigate/nm0750p___en.htm).
+
+PDF/manual gốc vẫn mở từ website hãng; repository chỉ giữ tài liệu hướng dẫn tiếng Việt và metadata, không lưu PDF gốc của nhà sản xuất.
