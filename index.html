@@ -4790,7 +4790,7 @@ function safeRoute(){
   route();
  }catch(error){
   console.error('Repair page render failed:',error);
-  app.innerHTML='<section class="panel safe"><h2>Không tải được nội dung trang</h2><p>Ứng dụng đã mở nhưng phần nội dung gặp lỗi khi khởi tạo. Vui lòng tải lại trang; nếu lỗi tiếp diễn, gửi mã lỗi dưới đây cho quản trị viên.</p><p class="muted" style="font-size:12px;overflow-wrap:anywhere">'+esc(error?.message||String(error))+'</p></section>';
+  const detail=error&&error.stack?String(error.stack):String(error?.message||error);\n  app.innerHTML='<section class="panel safe"><h2>Không tải được nội dung trang</h2><p>Ứng dụng đã mở nhưng phần nội dung gặp lỗi khi khởi tạo. Gửi cả mã lỗi và vị trí bên dưới cho quản trị viên.</p><pre class="muted" style="font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto">'+esc(detail)+'</pre></section>';
  }
 }
 window.addEventListener('hashchange',()=>{safeRoute();ensureContributionFab();window.scrollTo(0,0);setTimeout(renderApprovedContributions,350)});
