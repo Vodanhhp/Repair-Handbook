@@ -750,3 +750,22 @@ Mỗi series có 11 pan bệnh theo triệu chứng (77 pan mới), gồm nguồ
 Căn cứ OEM đã đối chiếu gồm Siemens S7-200 SMART System Manual; Mitsubishi FX3U Hardware Manual JY997D16501; Omron CP1E W479/W480 manuals; Delta DVP-PLC Application Manual; Panasonic FP-XH manual catalog; KEYENCE KV Nano User Manuals; LS ELECTRIC XGB Main Units. Các hướng dẫn biên soạn không được gọi là bản dịch toàn văn.
 
 Tổng danh mục hiện có 20 nhóm PLC (12 nền tảng trước đó + 7 series model cụ thể + module điện PLC dùng chung). Không sửa Baotrimini, MyFinance hoặc cấu hình Supabase; không build APK.
+
+
+## 9. Bổ sung máy nén khí Đài Loan theo series (30/12/2026)
+
+Đã rà các dòng máy nén khí Đài Loan có sản phẩm/hiện diện trên thị trường Việt Nam và bổ sung 7 series/model cụ thể, tổng cộng 77 pan chẩn đoán mới (11 pan/series):
+
+1. SWAN TS-AD – trục vít direct-drive fixed-speed.
+2. SWAN TMV – trục vít biến tần nam châm vĩnh cửu.
+3. SWAN SN/N-Type – piston bôi trơn cưỡng bức.
+4. Fusheng GW – scroll không dầu.
+5. Fusheng Piston – piston một/hai/ba cấp.
+6. DYNA B-Series – trục vít B40–B400.
+7. PUMA PK – piston truyền động dây đai.
+
+Đã tạo 7 hướng dẫn tiếng Việt riêng trong `manuals/`; tất cả ghi rõ là hướng dẫn tra cứu biên soạn, không phải bản dịch đầy đủ/service manual OEM. Mỗi pan mới có nguyên nhân, trình tự đo kiểm, hướng xử lý, an toàn và nguồn tham chiếu; tất cả để `state: hypothesis` (tick vàng), không tự tạo alarm code.
+
+Nguồn model: trang sản phẩm chính hãng SWAN (TS-AD/TMV/SN) và Fusheng Việt Nam (GW/Piston); DYNA manufacturer listing trên Taiwantrade; PUMA PK catalogue nhà phân phối. Với DYNA/PUMA, đã ghi rõ giới hạn tài liệu: chưa xác minh service manual OEM công khai; PUMA catalogue không chứng minh xuất xứ toàn bộ máy, cần kiểm tra nameplate/nhà nhập khẩu. Không lấy catalogue thay manual sửa chữa.
+
+Không lưu PDF/catalogue OEM vào repository; chỉ dẫn link nguồn theo quy ước. Không sửa Baotrimini, MyFinance hoặc Supabase; không build APK.
