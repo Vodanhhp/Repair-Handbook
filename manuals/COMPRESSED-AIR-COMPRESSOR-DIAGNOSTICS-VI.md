@@ -155,3 +155,18 @@ Kiểm tra cánh tản nhiệt, quạt bánh đà, dây đai, bôi trơn, van x�
 
 ### Máy trục vít không dầu báo nhiệt độ/chất lượng khí
 Phân biệt cảnh báo máy nén với sự cố bộ lọc, máy sấy và hệ thống xử lý khí sau máy. Chất lượng khí phải được đo/đánh giá theo tiêu chuẩn yêu cầu; không kết luận đạt chuẩn chỉ dựa vào nhãn “oil-free”.
+
+
+## 10. Các series Đài Loan mới được tách riêng
+
+Không dùng chung checklist máy trục vít cho piston hoặc scroll. Các series sau có hồ sơ riêng trên website và file hướng dẫn tiếng Việt trong `manuals/`:
+
+- **SWAN TS-AD:** direct-drive fixed-speed; [trang hãng](https://www.swan-aircompressor.com/en/products/screw/direct-driven-screw).
+- **SWAN TMV:** PM-VSD; lưu riêng lỗi VFD/motor PM và cấu hình TU; [trang hãng](https://www.swan-aircompressor.com/en/products/screw/variable-speed-screw).
+- **SWAN SN/N-Type:** piston bôi trơn cưỡng bức, có lọc dầu và low-oil-pressure switch theo mô tả hãng; [trang hãng](https://www.swan-aircompressor.com/en/products/piston/pressure-lubricated-piston).
+- **Fusheng GW:** scroll oil-free; không áp quy trình separator/dầu của trục vít ngâm dầu; [trang Fusheng Việt Nam](https://fusheng.com.vn/may-nen-khi-khong-dau-fusheng-dong-gw/).
+- **Fusheng Piston:** có cấu hình một/hai/ba cấp; phải xác định đúng áp suất và cấp nén; [trang hãng](https://fusheng.com.vn/en/piston/).
+- **DYNA B-Series:** listing nhà sản xuất trên Taiwantrade; chưa có service manual công khai được xác minh, phải lấy tài liệu đúng serial từ hãng/nhà phân phối.
+- **PUMA PK:** catalogue nhà phân phối chỉ dùng nhận dạng model; không coi là service manual, xác minh nguồn gốc qua nameplate.
+
+Tất cả pan mới ở trạng thái giả thuyết chẩn đoán (tick vàng). Không sử dụng ngưỡng áp/nhiệt, mã alarm, torque hoặc part number nếu chưa có manual đúng model/revision. Với máy nén và bình chịu áp: LOTO, xả áp, chờ nguội; tuyệt đối không bịt van an toàn hoặc hàn vá bình.
