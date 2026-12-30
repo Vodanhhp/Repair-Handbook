@@ -67,7 +67,7 @@
 
 ## Trạng thái xác thực
 
-Các pan trong tài liệu và ứng dụng là **giả thuyết chẩn đoán – Chưa kiểm chứng**. Chỉ chuyển sang “Đã kiểm chứng” khi có hồ sơ sửa chữa thực tế, bằng chứng đo/kiểm tra, nguyên nhân được xác nhận và kết quả vận hành sau sửa. Không tự động xác thực chỉ vì đã ghi chú cách sửa.
+Các pan suy luận từ triệu chứng/manual nhưng chưa có hồ sơ sửa chữa thực tế mang trạng thái tick vàng. Chỉ chuyển sang tick xanh khi có hồ sơ sửa chữa, bằng chứng đo/kiểm tra, nguyên nhân được xác nhận và kết quả vận hành sau sửa. Không tự động xác thực chỉ vì đã ghi chú cách sửa.
 
 ## Cổng tài liệu chính hãng
 
@@ -79,3 +79,12 @@ Các pan trong tài liệu và ứng dụng là **giả thuyết chẩn đoán �
 - [WAGO – Downloads](https://www.wago.com/global/service/downloads)
 
 **Lưu ý:** cổng tài liệu là điểm bắt đầu tìm manual. Trước khi ghi mã alarm, trị số điện áp/dòng, thời gian watchdog, terminal hoặc quy trình thay module vào sổ tay riêng, phải tải và kiểm tra đúng tài liệu theo model/serial/revision.
+
+
+## Mở rộng dữ liệu PLC – 30/12/2026
+
+Mỗi một trong 12 nền tảng PLC trong ứng dụng hiện có ít nhất 11 pan bệnh: Siemens S7, Mitsubishi MELSEC, Omron SYSMAC, Delta DVP/AS/AH, Schneider Modicon, LS XGB/XGT, Rockwell Logix, KEYENCE KV, Panasonic FP, ABB AC500, Beckhoff TwinCAT và WAGO PFC.
+
+Các nhóm triệu chứng mới gồm: nguồn CPU/reset, CPU STOP/watchdog, DI, DO, expansion/I/O bus, analog, Ethernet, serial/fieldbus và memory/firmware. Đây là pan theo triệu chứng, không phải mã lỗi OEM. Trường source trong từng pan dẫn tới tài liệu hãng và công cụ chẩn đoán tương ứng. Các địa chỉ đặc biệt hoặc mã lỗi chỉ được nêu trong phạm vi CPU/manual xác nhận.
+
+Tài liệu hướng dẫn riêng đã tạo cho Rockwell, KEYENCE, Panasonic FP, ABB AC500, Beckhoff TwinCAT và WAGO PFC. Sáu dòng PLC còn lại tiếp tục dùng tài liệu tiếng Việt riêng đã có trong thư mục manuals.
