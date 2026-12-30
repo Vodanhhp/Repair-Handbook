@@ -49,3 +49,18 @@
 - WAGO PFC/750: [I/O System 750/753 documentation](https://www.wago.com/wagoweb/documentation/navigate/nm0750p___en.htm).
 
 PDF/manual gốc vẫn mở từ website hãng; repository chỉ giữ tài liệu hướng dẫn tiếng Việt và metadata, không lưu PDF gốc của nhà sản xuất.
+
+
+### PLC – mở rộng theo model cụ thể (30/12/2026)
+
+Ngoài 12 nền tảng PLC đã có, danh mục bổ sung 7 model/series riêng (mỗi series 11 pan bệnh, tổng 77 pan mới):
+
+- Siemens S7-200 SMART / SMART G2 – [System Manual](https://cache.industry.siemens.com/dl/files/610/109745610/att_1154700/v1/s7-200_SMART_system_manual_en-US.pdf).
+- Mitsubishi MELSEC-F FX3U / FX3UC – [Hardware Manual JY997D16501](https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d16501/jy997d16501y.pdf).
+- Omron SYSMAC CP1E E/N/NA – [CP1E Manuals W479/W480](https://www.omron.com.vn/products/family/2064/download/manual.html).
+- Delta DVP-ES2 / EX2 / SS2 / SA2 / SX2 – [DVP-PLC Application Manual](https://filecenter.deltaww.com/Products/download/06/060301/Manual/DELTA_IA-PLC_DVP-PLC_PM_EN_20220407.pdf).
+- Panasonic FP-XH – [FP-XH product/manual page](https://industry.panasonic.eu/products/automation-devices-solutions/programmable-logic-controllers-plc/fp-series-plcs/plc-fp-xh).
+- KEYENCE KV Nano – [KV Nano Manuals](https://www.keyence.com/support/user/controls/plc/manual/terminal/).
+- LS ELECTRIC XGB XBC/XEC/XBM – [XGB Main Units](https://www.ls-electric.com/products/category/Smart_Automation_Solution/PLC/XGB_Main_Units).
+
+Mỗi dòng có file hướng dẫn tiếng Việt riêng trong `manuals/`; manual OEM vẫn mở từ trang/cổng chính hãng, không tải PDF gốc vào repository.
