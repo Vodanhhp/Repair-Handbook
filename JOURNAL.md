@@ -718,3 +718,14 @@ Chỉ thêm model có manual/datasheet chính hãng đủ căn cứ. Với mỗi
 - Supabase Edge Function repair-feedback đang ở trạng thái ACTIVE. Các cảnh báo advisor khác thuộc bảng/chức năng LotoLab hoặc cấu hình Auth dùng chung; không tự ý sửa để tránh ảnh hưởng các dịch vụ khác.
 - Commit sửa bảo vệ URL: 894c6d615d04e77be47104af6b5c2bc586593614.
 - Đã kiểm tra cú pháp sau sửa; cần xác nhận workflow GitHub Pages triển khai commit mới thành công. Chưa thực hiện kiểm thử tương tác thực tế trên điện thoại trong phiên rà soát này.
+
+
+## 30/12/2026 — Mở rộng toàn bộ nhóm PLC theo manual hãng
+
+- Kiểm kê lại repo: 12 nền tảng PLC; 11 nền tảng ban đầu chỉ có 2 pan bệnh mỗi nhóm, pan điện PLC tổng quát có 9 pan.
+- Bổ sung 9 pan mới cho từng nền tảng PLC, nâng mỗi nhóm lên tối thiểu 11 pan: Siemens S7, Mitsubishi MELSEC, Omron SYSMAC, Delta DVP/AS/AH, Schneider Modicon, LS XGB/XGT, Rockwell Logix, KEYENCE KV, Panasonic FP, ABB AC500, Beckhoff TwinCAT và WAGO PFC.
+- Pan mới tập trung vào nguồn CPU/reset, STOP/watchdog, DI, DO, expansion/I/O bus, analog, Ethernet, serial/fieldbus và memory/firmware.
+- Tất cả pan mới giữ trạng thái giả thuyết/tick vàng vì là hướng dẫn khoanh vùng theo triệu chứng; không tự gán mã alarm OEM. Mỗi pan có summary, causes, checks, fixes, safe và source.
+- Bổ sung các chi tiết có manual xác nhận trong đúng phạm vi: Mitsubishi FX5U Module Diagnostics/PWR/BAT; Delta DVP scan error và special device chỉ áp dòng được manual hỗ trợ; Schneider M221 %SW118/%SW120 cho TM3; Siemens S7-1200 diagnostic instructions; Panasonic FP0H operation error; ABB AC500 error classes; Beckhoff EtherCAT WcState; Rockwell Logix I/O connection/RPI.
+- Cập nhật liên kết manual gốc theo hãng trong dữ liệu PLC. Tạo 6 tài liệu tiếng Việt riêng cho Rockwell, KEYENCE, Panasonic FP, ABB AC500, Beckhoff TwinCAT và WAGO PFC; 6 nhóm PLC còn lại tiếp tục dùng manual tiếng Việt riêng hiện có.
+- Không tải PDF manual gốc vào GitHub. Không thay đổi Supabase, BAOTRImini hoặc MyFinance. Không build APK.
