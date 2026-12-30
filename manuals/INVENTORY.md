@@ -64,3 +64,26 @@ Ngoài 12 nền tảng PLC đã có, danh mục bổ sung 7 model/series riêng 
 - LS ELECTRIC XGB XBC/XEC/XBM – [XGB Main Units](https://www.ls-electric.com/products/category/Smart_Automation_Solution/PLC/XGB_Main_Units).
 
 Mỗi dòng có file hướng dẫn tiếng Việt riêng trong `manuals/`; manual OEM vẫn mở từ trang/cổng chính hãng, không tải PDF gốc vào repository.
+
+
+## Máy nén khí Đài Loan – bổ sung theo series/model (30/12/2026)
+
+Đã thêm 7 nhóm series cụ thể, mỗi nhóm 11 pan chẩn đoán theo triệu chứng (77 pan mới). Tài liệu tiếng Việt là **hướng dẫn tra cứu biên soạn**, không tuyên bố là bản dịch/service manual OEM.
+
+| Series/model | Công nghệ | Tài liệu tiếng Việt | Nguồn model |
+|---|---|---|---|
+| SWAN TS-AD (TS-22/37/55/75-AD) | Trục vít direct-drive fixed-speed | `SWAN-TS-AD-VI.md` | [SWAN TS-AD](https://www.swan-aircompressor.com/en/products/screw/direct-driven-screw) |
+| SWAN TMV (TMV11Z–TMV160TU) | Trục vít PM-VSD | `SWAN-TMV-VI.md` | [SWAN TMV](https://www.swan-aircompressor.com/en/products/screw/variable-speed-screw) |
+| SWAN SN / N-Type | Piston bôi trơn cưỡng bức | `SWAN-SN-PISTON-VI.md` | [SWAN SN](https://www.swan-aircompressor.com/en/products/piston/pressure-lubricated-piston) |
+| Fusheng GW | Scroll oil-free | `FUSHENG-GW-SCROLL-VI.md` | [Fusheng GW](https://fusheng.com.vn/may-nen-khi-khong-dau-fusheng-dong-gw/) |
+| Fusheng Piston | Piston 1/2/3 cấp | `FUSHENG-PISTON-VI.md` | [Fusheng Piston](https://fusheng.com.vn/en/piston/) |
+| DYNA B40–B400 | Trục vít | `DYNA-B-SERIES-VI.md` | [DYNA manufacturer listing](https://www.taiwantrade.com/products/detail.html?productid=1057611) |
+| PUMA PK2–PK15 | Piston truyền động dây đai | `PUMA-PK-PISTON-VI.md` | [PUMA catalogue reference](https://www.transnationalasso.com/PDF/Puma/CataloguePuma.pdf) |
+
+### Phân loại độ tin cậy nguồn
+- SWAN và Fusheng: trang sản phẩm chính hãng; thông số chỉ dùng ở phạm vi hãng công bố, vẫn cần đối chiếu nhãn/serial.
+- DYNA: Taiwantrade listing của nhà sản xuất xác nhận series/model và xuất xứ; chưa xác minh service manual công khai. Không coi listing là manual sửa chữa.
+- PUMA: catalogue nhà phân phối tham chiếu model PK và motor Taiwan; chưa xác minh service manual OEM hoặc xuất xứ toàn bộ máy. Bắt buộc kiểm tra nameplate/nhà nhập khẩu trước khi áp dụng.
+- Không tạo mã alarm, giá trị trip, torque, part number hoặc trình tự đại tu khi không có manual đúng model/revision.
+
+PDF/catalogue gốc không được lưu trong repo; link hãng/nguồn tham chiếu mở ở tab mới theo quy ước.
