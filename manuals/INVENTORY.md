@@ -133,3 +133,25 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | Panasonic CX-400 / CX-400 Ver.2 | Connector M8/M12, wire color, NPN/PNP; CX-44□ có input chọn BGS/FGS trên pin 2 M8 | [CX-400 Ver.2 – Panasonic Industry](https://industry.panasonic.com/ap/en/products/fasys/sensor/photoelectric/cx-400) |
 
 **Cảnh báo phạm vi:** Lexium 28E không dùng chung sơ đồ với 28A/28S; CN1 Reserved/NC không đấu và VDD là nguồn nội bộ. CX-400 phải xác định đúng full model và connector; M8 pin 2 chỉ là sensing-mode input trên CX-44□, còn M12 pin 2 NC. Emitter của through-beam không có output black. Không suy ra NPN/PNP khi chưa xác định suffix.
+
+
+## Hộp servo máy may HIKARI / JUKI (31/12/2026)
+
+| Hãng / dòng | Đăng ký trong app | Phạm vi và tài liệu |
+|---|---|---|
+| HIKARI H9VI | Servo · HIKARI H9VI | [Electrical Control System manual](https://www.chinahikari.com/uploads/upload/files/20251104/6abcfbf9c47876c87a56b2a4f03d3fe6.pdf) |
+| HIKARI H9VIA | Servo · HIKARI H9VIA | [Electrical Control Box manual](https://en.chinahikari.com/uploads/upload/files/20260304/910424216eef5743ef1f0b3ec72a8fbe.pdf) |
+| HIKARI H9VII | Servo · HIKARI H9VII | [Electrical Control System manual V1.01](https://en.chinahikari.com/uploads/upload/files/20250530/b2905c1b6326f827373a26e0ab6d3e3c.pdf) |
+| HIKARI H9VIIA | Servo · HIKARI H9VIIA | [Electrical Control manual V1.00](https://en.chinahikari.com/uploads/upload/files/20261013/f9ecaac29f2926cc255abb95f679978e.pdf) |
+| HIKARI H99V | Servo · HIKARI H99V | [H99V Parts Book](https://www.chinahikari.com/uploads/upload/files/20251120/8f5351efd1346014fe3b01e07f09971d.pdf) – có fault codes và socket definitions |
+| HIKARI H9VIII / H9VIIC | Servo · đăng ký model, chưa có fault/pinout | [HIKARI Download Center](https://en.chinahikari.com/download) |
+| JUKI SC-500 / M50 | Servo · JUKI SC-500/M50 | [SC-500 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc500.pdf) |
+| JUKI SC-800 / 804 / 810 / 900 / 901 / 910 | Servo · nhóm control box cũ | [JUKI WebPartsList](https://www.juki.co.jp/partslist/?language=en); xác minh motor/head compatibility theo part number |
+| JUKI SC-920 / M92; SC-921 / M51N; SC-922 / M51N | Servo · JUKI SC-920/921/922 | [JUKI manual directory](https://www.juki.co.jp/industrial_j/download_j/manual_j/sc920_921_922_923/) và [SC-921/922 product page](https://www.juki.co.jp/industrial_e/products_e/related_e/controlbox_motor_panel_e/detail.php?cd=SC-921_SC-922_M51N_CP-18_180_E) |
+| JUKI SC-923 | Servo · JUKI SC-923 | [SC-923 Instruction Manual](https://www.juki.co.jp/industrial_j/download_j/manual_j/sc920_921_922_923/menu/sc923/pdf/instruction_eg.pdf) |
+| JUKI SC-950 / SC-951 | Servo · JUKI SC-950/951 | [DDL-9000C manual](https://juki.com/pub/media/wysiwyg/products/DDL9000CSeries_manual.pdf) |
+| JUKI SC-952 | Servo · đăng ký model, chưa có fault/pinout | [JUKI WebPartsList](https://www.juki.co.jp/partslist/?language=en) |
+| JUKI SC-955 / SC-956A / SC-957 | Servo · đăng ký model, chưa có fault/pinout | [JUKI WebPartsList](https://www.juki.co.jp/partslist/?language=en) |
+| JUKI LIMISERVO X G | Servo · XC-GMF / XL-G554 / XL-G754 | [LIMISERVO X G catalog](https://www.juki.co.jp/industrial_e/admin/pdata/filedata/524/LimiServoXG.pdf) |
+
+**Phân loại:** Các bộ HIKARI H9 và JUKI SC/LIMISERVO được tài liệu hãng xác định là direct-drive/digital servo hoặc AC servo control system. Chưa tìm được model VFD độc lập đủ bằng chứng trong hai nhóm này, vì vậy không đưa nhầm vào category Biến tần. Những mã chưa có manual riêng được hiển thị như model tra cứu, không dùng chung alarm/pinout của model khác.
