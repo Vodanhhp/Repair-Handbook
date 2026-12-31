@@ -300,7 +300,7 @@ Trạng thái tín hiệu:
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (2023-04)**
 - Phần đã dịch: **trang PDF 1–15/93**
@@ -675,7 +675,7 @@ Các bảng dưới đây được dịch theo cấu trúc của tài liệu g�
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phần đã dịch: **trang PDF 1–30/93**
@@ -1027,7 +1027,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phạm vi đã dịch: **trang PDF 1–44/93**.
@@ -1301,7 +1301,7 @@ Các nguyên nhân, cách xác nhận và giải pháp được tài liệu nêu
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phạm vi đã dịch: **trang PDF 1–59/93**.
@@ -1601,7 +1601,7 @@ Tài liệu liệt kê các nguyên nhân và kiểm tra tương tự EB00.0, g�
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phạm vi đã dịch: **trang PDF 1–74/93**.
@@ -2039,7 +2039,7 @@ Bảng mã lỗi ở trang PDF 90–91 được tiếp tục tại mục 10 bên
 
 ## Đối chiếu nguồn và tiến độ
 
-- Nguồn: `manuals/original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf`
+- Nguồn: `cổng tải OEM Inovance (https://www.inovance.eu/south-korea/downloads)`
 - Data Code: **19011908**
 - Revision: **B00 (04/2023)**
 - Phạm vi đã dịch: **trang PDF 1–92/93**.
