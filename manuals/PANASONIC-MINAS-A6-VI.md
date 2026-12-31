@@ -41,5 +41,5 @@
 
 ## 6. Nguồn
 - Panasonic, *MINAS A6 Series Operating Instructions (Overall)*: [PDF chính hãng](https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6_operation_instruction_pid_en.pdf).
-- Panasonic, *MINAS A6 Family Catalogue*, [PDF gốc trong repo](original/PANASONIC_MINAS_A6_Catalogue_EN.pdf).
+- Panasonic, *MINAS A6 Family Catalogue*, [Panasonic MINAS A6 Family Catalogue – official download portal](https://industry.panasonic.eu/).
 - Panasonic download center: https://industry.panasonic.com/global/en/downloads?series_cd=3514&tab=manual
