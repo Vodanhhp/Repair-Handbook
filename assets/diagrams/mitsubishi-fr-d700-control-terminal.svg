@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#172936"/><stop offset="1" stop-color="#0b141c"/></linearGradient><style>
+text{font-family:Arial,sans-serif;fill:#edf4f8}.muted{fill:#afc0ca}.title{font-size:30px;font-weight:700}.sub{font-size:20px}.block{fill:#263b49;stroke:#8ea2af;stroke-width:3}.pin{fill:#101a22;stroke:#9aadb8;stroke-width:2}.pintext{font-size:22px;font-weight:700}.head{font-size:22px;font-weight:700}.small{font-size:18px}
+</style></defs>
+<rect width="1400" height="850" rx="24" fill="url(#bg)"/>
+<text x="55" y="60" class="title">MITSUBISHI FREQROL FR-D700 · CONTROL TERMINAL BLOCK LAYOUT</text>
+<text x="55" y="95" class="sub muted">Sơ đồ vị trí các nhóm terminal điều khiển · nhìn theo hướng lắp đặt như manual</text>
+<rect x="70" y="145" width="1260" height="570" rx="22" fill="#1d2b35" stroke="#607989" stroke-width="3"/>
+<text x="700" y="190" text-anchor="middle" class="head">CONTROL CIRCUIT TERMINAL BLOCKS</text>
+<g transform="translate(130 245)">
+<text x="0" y="-25" class="head">ANALOG / METER</text>
+<rect x="0" y="0" width="150" height="90" rx="8" class="pin"/><text x="75" y="54" text-anchor="middle" class="pintext">10</text><rect x="175" y="0" width="150" height="90" rx="8" class="pin"/><text x="250" y="54" text-anchor="middle" class="pintext">+</text><rect x="350" y="0" width="150" height="90" rx="8" class="pin"/><text x="425" y="54" text-anchor="middle" class="pintext">2</text><rect x="525" y="0" width="150" height="90" rx="8" class="pin"/><text x="600" y="54" text-anchor="middle" class="pintext">5</text><rect x="700" y="0" width="150" height="90" rx="8" class="pin"/><text x="775" y="54" text-anchor="middle" class="pintext">4</text><rect x="875" y="0" width="150" height="90" rx="8" class="pin"/><text x="950" y="54" text-anchor="middle" class="pintext">FM</text>
+<text x="0" y="125" class="small muted">10: +5V reference · 2: voltage input · 5: analog common · 4: current input · FM: meter output</text>
+</g>
+<g transform="translate(130 445)">
+<text x="0" y="-25" class="head">DIGITAL INPUT / SAFETY / OUTPUT</text>
+<rect x="0" y="0" width="140" height="90" rx="8" class="pin"/><text x="70" y="54" text-anchor="middle" class="pintext">RUN</text><rect x="160" y="0" width="140" height="90" rx="8" class="pin"/><text x="230" y="54" text-anchor="middle" class="pintext">SE</text><rect x="320" y="0" width="140" height="90" rx="8" class="pin"/><text x="390" y="54" text-anchor="middle" class="pintext">SO</text><rect x="480" y="0" width="140" height="90" rx="8" class="pin"/><text x="550" y="54" text-anchor="middle" class="pintext">S1</text><rect x="640" y="0" width="140" height="90" rx="8" class="pin"/><text x="710" y="54" text-anchor="middle" class="pintext">S2</text><rect x="800" y="0" width="140" height="90" rx="8" class="pin"/><text x="870" y="54" text-anchor="middle" class="pintext">SC</text><rect x="960" y="0" width="140" height="90" rx="8" class="pin"/><text x="1030" y="54" text-anchor="middle" class="pintext">SD</text>
+<text x="0" y="125" class="small muted">RUN: open collector run · SE: common · S1/S2/SC: safety stop · SO: safety monitor · SD: input common</text>
+</g>
+<g transform="translate(130 640)">
+<text x="0" y="-20" class="head">RELAY + DIGITAL COMMAND INPUTS</text>
+<rect x="0" y="0" width="100" height="58" rx="7" class="pin"/><text x="50" y="37" text-anchor="middle" class="pintext">A</text><rect x="112" y="0" width="100" height="58" rx="7" class="pin"/><text x="162" y="37" text-anchor="middle" class="pintext">B</text><rect x="224" y="0" width="100" height="58" rx="7" class="pin"/><text x="274" y="37" text-anchor="middle" class="pintext">C</text><rect x="336" y="0" width="100" height="58" rx="7" class="pin"/><text x="386" y="37" text-anchor="middle" class="pintext">RL</text><rect x="448" y="0" width="100" height="58" rx="7" class="pin"/><text x="498" y="37" text-anchor="middle" class="pintext">RM</text><rect x="560" y="0" width="100" height="58" rx="7" class="pin"/><text x="610" y="37" text-anchor="middle" class="pintext">RH</text><rect x="672" y="0" width="100" height="58" rx="7" class="pin"/><text x="722" y="37" text-anchor="middle" class="pintext">SD</text><rect x="784" y="0" width="100" height="58" rx="7" class="pin"/><text x="834" y="37" text-anchor="middle" class="pintext">PC</text><rect x="896" y="0" width="100" height="58" rx="7" class="pin"/><text x="946" y="37" text-anchor="middle" class="pintext">STF</text><rect x="1008" y="0" width="100" height="58" rx="7" class="pin"/><text x="1058" y="37" text-anchor="middle" class="pintext">STR</text>
+</g>
+<text x="700" y="785" text-anchor="middle" class="small muted">Redrawn from Mitsubishi FR-D700 Instruction Manual (Basic), IB-0600438ENG, pp.8, 13. Verify exact unit and terminal functions before wiring.</text>
+</svg>
