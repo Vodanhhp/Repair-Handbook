@@ -95,3 +95,19 @@ PDF/catalogue gốc không được lưu trong repo; link hãng/nguồn tham chi
 
 
 **Hiệu chỉnh nguồn/biến thể sau rà soát:** GD200A 015G/018P-and-lower dùng sơ đồ main R/S/T, (+)/PB, U/V/W/PE; không hiển thị P1/DC− như nhóm 037G/045P trở lên. GD27 dùng Quick Start Guide V1.4, Table 2-1 (p.3), có R/S/T hoặc L/N, (+)/(-), PB, U/V/W/PE, +10V, AI1/AI2, AO1, S1–S4, HDIA, Y1, relay, RS485 và H1/H2. Các giới hạn này được cập nhật trong SVG renderer.
+
+
+## Sơ đồ chân – phạm vi đã đối chiếu manual (31/12/2026)
+
+Renderer: `assets/diagrams/device-pinouts.js`.
+
+| Thiết bị/model | Phạm vi được hiển thị | Tài liệu căn cứ |
+|---|---|---|
+| Delta ASDA-B2 | Mạch lực, CN3/CN5; CN1 ghi rõ phụ thuộc mode/parameter | [ASDA-B2 User Manual – Chapter 3](https://www.mouser.com/pdfDocs/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf) |
+| Mitsubishi MR-J4-A / 03A6 | TE1/TE2 và chức năng các connector; CN1 phụ thuộc control mode | [Manual SH030107](https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030107/sh030107u.pdf) |
+| Panasonic MINAS A6 | X1–X6 và một số chân X4 được manual xác nhận; frame/variant caveat | [MINAS A6 Operating Instructions](https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6_operation_instruction_pid_en.pdf) |
+| Siemens S7-1200 CPU 1212C AC/DC/Relay 6ES7212-1BE40-0XB0 | X10/X11/X12 | [S7-1200 System Manual](https://cache.industry.siemens.com/dl/files/593/109741593/att_895681/v1/s71200_system_manual_en-US_en-US.pdf) |
+| Omron E5CC | Terminal cơ bản/option, phụ thuộc suffix | [E5CC Instruction Manual](https://files.omron.eu/downloads/latest/manual/en/3686257-7_e5cc_instruction_manual_en.pdf?v=2) |
+| Omron E3Z DC | Wire color/pin M8, phụ thuộc suffix NPN/PNP | [E3Z Instruction Sheet](https://files.omron.eu/downloads/latest/manual/en/5724207-2_e3z_instruction_sheet_en.pdf?v=1) |
+
+**Chưa bật sơ đồ** cho các model khác khi chưa có đúng manual/hardware wiring diagram. Đặc biệt không dùng wiring diagram DSE6120 cho DSE6110; manual DSE ghi terminal 33–36 không có trên 6110. SX460 manual A043Y696 yêu cầu xem alternator wiring diagram để xác định đấu nối, nên chưa dựng pinout riêng chỉ từ tài liệu AVR. Compressor và máy đồng bộ cần đúng model/controller/serial diagram.
