@@ -871,3 +871,17 @@ Nguồn OEM:
 - JUKI: [SC-923 Instruction Manual](https://www.juki.co.jp/industrial_j/download_j/manual_j/sc920_921_922_923/menu/sc923/pdf/instruction_eg.pdf), [SC-921/922/M51N catalog](https://www.juki.co.jp/industrial_e/products_e/related_e/controlbox_motor_panel_e/detail.php?cd=SC-921_SC-922_M51N_CP-18_180_E), [LIMISERVO X G catalog](https://www.juki.co.jp/industrial_e/admin/pdata/filedata/524/LimiServoXG.pdf), [DDL-9000C manual (SC-950/951)](https://juki.com/pub/media/wysiwyg/products/DDL9000CSeries_manual.pdf), [JUKI WebPartsList](https://www.juki.co.jp/partslist/?language=en).
 
 Kiểm tra code: 14 module mới có category servo; các script classic của index.html qua kiểm tra cú pháp. Cần chờ GitHub Pages deployment và kiểm tra dữ liệu live sau deploy.
+
+
+### Mở rộng thêm HIKARI direct-drive sewing servo
+
+Bổ sung thêm 4 module model family vào category Servo:
+- H8V / H8VF / H8VH: HIKARI Europe mô tả direct-drive single-feed lockstitch.
+- HT92V1 / HT92V2 / HT92V5 / HT92V6: double-needle digital-drive, HT92V2 có automatic corner sewing.
+- HW78V: direct-drive interlock family; manual máy chính hãng có sẵn.
+- HW76V / HW72V: digital-drive coverstitch/interlock family.
+Các module này hiện là model registry + tài liệu sản phẩm/manual máy; để trống fault cases/pinout do chưa xác minh được electrical-control manual/pin assignment đúng từng series. Không sao chép fault codes H9VI/H9VII sang chúng.
+
+Không đưa HX8V vào Servo: HIKARI service page mô tả HX8V là overlock dùng stepper motor. Đây là nhóm stepper control, không phải servo drive hoặc VFD; chờ khi có mục stepper riêng để phân loại chính xác.
+
+Nguồn: [HIKARI H8V](https://hikarisewing.eu/en/hikari-h8v-lockstitch/), [HT92V1/HT92V2](https://hikarisewing.eu/en/hikari-ht92v-lockstitch/), [HW78V manual](https://www.chinahikari.com/uploads/upload/files/20250530/43f42cf0fae89027134771d4dcd7d632.pdf), [HW76V/HW72V](https://hikarisewing.eu/en/coverstitch-interlock-machines/), [HIKARI HX8V service manual index](https://www.hikarisewingmachine.com/service.html).
