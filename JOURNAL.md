@@ -1,5 +1,5 @@
 # NHẬT KÝ DỰ ÁN – REPAIR HANDBOOK
-*Cập nhật: 27/12/2026*
+*Cập nhật: 31/12/2026*
 
 ## 1. Định hướng đã thống nhất
 
@@ -514,7 +514,7 @@ Tất cả 9 pan mới được đặt state hypothesis / **Chưa kiểm chứng
 
 Đã bổ sung một nhóm pan điện Servo riêng gồm **15 tình huống**: nguồn AC chính sụt/reset khi đóng contactor; nguồn điều khiển L1c/L2c sụt; cáp U/V/W chập/chạm đất; lỗi cáp encoder/feedback; encoder chập chờn do nhiễu; điện trở tái sinh quá áp DC bus; mất pha nguồn; nối đất/shield không đúng; không nhận xung lệnh/chạy sai quãng đường; ngõ ra DO/relay không tác động; contactor chính không đóng/dính; quá nhiệt drive/motor; suy giảm cách điện motor/cáp; nhiễu EMC; terminal nóng/lỏng.
 
-Nguồn manual gốc tham khảo: Delta ASDA-B2 User Manual (2023), Chapter 3 Wiring; Chapter 5 Trial Operation; Chapter 7 alarm list; Chapter 9 Troubleshooting. PDF lưu trong repo: `manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf`.
+Nguồn manual gốc tham khảo: Delta ASDA-B2 User Manual (2023), Chapter 3 Wiring; Chapter 5 Trial Operation; Chapter 7 alarm list; Chapter 9 Troubleshooting. Manual gốc tham khảo: [Delta ASDA-B2 User Manual (PDF chính hãng)](https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf). PDF OEM không lưu trong repository.
 
 Tất cả 15 pan mới được đặt state hypothesis / **Chưa kiểm chứng**. Đây là tình huống chẩn đoán theo nguyên lý điện, không phải mã lỗi OEM và không phải kết luận đã được manual xác nhận cho mọi servo drive. Mỗi pan yêu cầu tra manual đúng model/revision trước khi đo hoặc thay thế.
 
@@ -904,3 +904,29 @@ Nguồn: [SC-510/M51](https://www.juki.co.jp/industrial_e/download_e/catalog_e/s
 Đã thêm SC-380 vào category Servo. JUKI OEM catalog mô tả đây là AC servomotor/controller, dùng trên một số máy như DU-141H-7 và các máy MO-3900 family. Catalog có các mã cấu hình nguồn và control panel XC-E500; không dùng chung sơ đồ/pinout với SC-800 hoặc SC-923. SC-920C/M92 cũng đã được ghi nhận trong nhóm SC-920/921/922 theo catalog riêng.
 
 Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/industrial_e/download_e/catalog_e/du140.pdf), [JUKI SC-920C/M92 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc920c_m92_cp18_cp180.pdf).
+
+
+## 14. Rà soát kỹ thuật và nguồn tài liệu – 31/12/2026
+
+### Các vấn đề đã phát hiện và xử lý trong đợt đầu
+
+1. **Hướng xử lý Servo bị lặp:** phát hiện 48 pan Servo dùng cùng một bộ sáu bước xử lý chung, không phân biệt loại alarm. Đã chặn bộ bước lặp này khỏi giao diện; các pan chỉ còn hiển thị trình tự kiểm tra có nội dung riêng. Tiếp tục thay thế bằng hướng xử lý theo manual đúng model khi có căn cứ.
+2. **HIKARI H9:** không dùng chung một bảng mã cho H9VI/H9VIA/H9VII/H9VIIA/H99V. H9VIA/H9VII giữ phạm vi mã trong manual tương ứng; H9VIIA/H99V có thêm E131, E607–E612 và E703 theo tài liệu riêng. H9VI tạm để trống fault list chờ đối chiếu độc lập.
+3. **JUKI SC-923:** mở rộng dữ liệu từ bảng lỗi OEM, bổ sung E008/E009, E499, E703/E704, E730/E731, E733, E799, E808, E811, E900/E902/E906/E912/E922/E924/E942/E955/E963/E977, E220/E221 và nhóm mã IT panel. E703 đã được ghi đúng là lỗi operation panel không khớp model đầu máy; E000/E053 và E204/E205 được phân biệt là trạng thái/thông báo, không gom thành fault drive.
+4. **Pan điện biến tần đa hãng:** thay bảng mã trộn giữa các hãng bằng hướng dẫn khoanh vùng theo triệu chứng. Không dùng mã OC/OV/UV/OL/PHF/OPF/SCF như mã chung; mã OEM phải nằm ở đúng model và manual.
+5. **Đường dẫn PDF gốc:** rà soát các tài liệu có đường dẫn local tới PDF gốc không còn trong repository. Đã thay bằng link tải/cổng tài liệu chính hãng hoặc bỏ tham chiếu local. Repository hiện chỉ giữ PDF tiếng Việt MELSERVO-J4 được dự án lưu lại; không lưu PDF OEM.
+
+### Kiểm tra cấu trúc repository
+
+- Lần kiểm tra GitHub tree ngày 31/12/2026: 92 file, gồm 73 Markdown và 1 PDF.
+- File PDF duy nhất: `manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf`.
+- Các manual OEM như INVT GD20, Omron 1S, SANYO DENKI R 3E, Siemens V90, Schneider ATV320 và Delta MS300 được dẫn qua link/cổng chính hãng, không tải vào repo.
+- Kiểm tra cú pháp inline JavaScript sau các chỉnh sửa: không có lỗi cú pháp ở script classic; script module dùng import ES module và cần được kiểm tra trong trình duyệt thực tế.
+
+### Việc còn phải làm – không được coi là đã hoàn tất
+
+- Đối chiếu riêng bảng lỗi HIKARI H9VI; không sao chép bảng H9VII/H9VIA.
+- Rà từng mã lỗi trong các module servo/biến tần theo đúng model, voltage class, frame và revision; catalogue không thay thế troubleshooting manual.
+- Rà các tài liệu dịch dài (đặc biệt Inovance SV660N) từng bảng mã, mã phụ, giá trị hex và số trang với PDF OEM; bản dịch chưa được kiểm định không được giới thiệu là bản dịch hoàn tất.
+- Kiểm tra các sơ đồ chân theo từng connector, revision và biến thể; không tạo pinout cho model chỉ có catalogue.
+- Kiểm tra các link OEM và kết quả triển khai Pages sau mỗi commit.
