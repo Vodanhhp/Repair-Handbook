@@ -10,17 +10,19 @@
 
 ## Các pan điện bổ sung
 
+> **Lưu ý về ký hiệu chân:** L1c/L2c, CN1, CN2 và P-D-C là ký hiệu xuất hiện trên một số dòng cụ thể (ví dụ Delta ASDA-B2); không phải terminal chung cho mọi servo drive. Chỉ dùng ký hiệu/chân đấu khi manual đúng model xác nhận.
+
 | Mã pan | Hiện tượng | Vùng khoanh |
 |---|---|---|
 | SERVO POWER / MAIN AC | Drive không lên nguồn hoặc reset khi đóng contactor | Nguồn AC, cầu chì, contactor, sụt áp |
-| CONTROL POWER / L1c L2c | Lên nguồn chính nhưng không Servo ON | Nguồn điều khiển, cầu chì, terminal |
+| CONTROL POWER | Lên nguồn chính nhưng không Servo ON | Nguồn điều khiển, cầu chì, terminal đúng model |
 | UVW SHORT / EARTH FAULT | Báo quá dòng/chạm đất khi Servo ON | Cáp U/V/W, motor, cách điện |
-| ENCODER CABLE / FEEDBACK | Báo lỗi encoder hoặc mất phản hồi | Giắc CN2, cáp feedback, shield |
+| ENCODER CABLE / FEEDBACK | Báo lỗi encoder hoặc mất phản hồi | Connector feedback đúng model, cáp và shield |
 | ENCODER NOISE | Encoder chập chờn khi rung/đóng tải | Tuyến cáp, shield, nối đất |
-| REGENERATIVE RESISTOR | Quá áp DC bus khi giảm tốc | Điện trở tái sinh, P-D-C, profile |
+| REGENERATIVE RESISTOR | Quá áp DC bus khi giảm tốc | Điện trở tái sinh, terminal theo đúng manual, profile |
 | PHASE LOSS | Báo mất pha hoặc reset khi tải tăng | Pha nguồn, cầu chì, contactor |
 | GROUNDING / SHIELDING | Nhiễu/alarm ngẫu nhiên | Nối đất, shield, EMC |
-| COMMAND INPUT / PULSE | Không nhận xung hoặc chạy sai quãng đường | Dạng xung, mức điện áp, CN1, gear ratio |
+| COMMAND INPUT / PULSE | Không nhận xung hoặc chạy sai quãng đường | Dạng xung, mức điện áp, connector lệnh, gear ratio |
 | DO / RELAY OUTPUT | Ngõ ra không tác động hoặc dính | Nguồn field, loại output, terminal |
 | CONTACTOR / MAIN RELAY | Contactor chính không đóng hoặc dính | Coil, nguồn, interlock |
 | THERMAL / OVERHEAT | Quá nhiệt, báo quá tải nhiệt | Thông gió, heatsink, tải, duty |
