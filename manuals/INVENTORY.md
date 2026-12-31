@@ -92,3 +92,6 @@ PDF/catalogue gốc không được lưu trong repo; link hãng/nguồn tham chi
 ## Sơ đồ chân biến tần – bản vẽ lại theo manual (31/12/2026)
 
 Đã bổ sung tab sơ đồ chân cho 12 dòng: Delta MS300, Mitsubishi FR-D700, Schneider ATV320, Siemens SINAMICS G120C, INVT GD20, GD10, GD200A, GD350, GD27, LS SV-iG5A, Fuji FRENIC-Mini C2 và Yaskawa GA500. Mỗi dòng có SVG riêng, chia nhóm terminal mạch động lực và điều khiển, thể hiện jack/vít đấu dây, manual nguồn và giới hạn biến thể. Đây là hình vẽ lại để tra cứu, không phải ảnh OEM. Layout có thể khác theo công suất, điện áp, frame, kiểu vỏ hoặc option; phải đọc nameplate và manual đúng mã trước khi đấu.
+
+
+**Hiệu chỉnh nguồn/biến thể sau rà soát:** GD200A 015G/018P-and-lower dùng sơ đồ main R/S/T, (+)/PB, U/V/W/PE; không hiển thị P1/DC− như nhóm 037G/045P trở lên. GD27 dùng Quick Start Guide V1.4, Table 2-1 (p.3), có R/S/T hoặc L/N, (+)/(-), PB, U/V/W/PE, +10V, AI1/AI2, AO1, S1–S4, HDIA, Y1, relay, RS485 và H1/H2. Các giới hạn này được cập nhật trong SVG renderer.

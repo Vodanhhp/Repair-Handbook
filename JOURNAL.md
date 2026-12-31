@@ -783,3 +783,9 @@ Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, F
 - Ghi rõ nguồn manual, vị trí tham chiếu và giới hạn frame/công suất/điện áp/kiểu vỏ. Không coi một layout áp dụng cho mọi biến thể.
 - Nguồn tham chiếu: Delta MS300; Mitsubishi FR-D700; Schneider ATV320 NVE41289; Siemens G120C Operating Instructions 02/2026; INVT GD20 V2.1, GD10 V2.9, GD200A V2.8, GD350 V2.0, GD27 V1.4; LS SV-iG5A; Fuji FRENIC-Mini C2; Yaskawa GA500 Technical Manual.
 - Không thay đổi pan lỗi, PLC, servo, Supabase hoặc workflow APK.
+
+
+## Hiệu chỉnh terminal GD200A và GD27 – 31/12/2026
+
+- GD200A 015G/018P-and-lower: sửa main circuit theo Figure 4-6; không đưa P1/DC− vào sơ đồ của nhóm công suất thấp. P1/DC reactor thuộc nhóm frame cao hơn.
+- GD27: chuyển sang Quick Start Guide V1.4 chính hãng, Table 2-1 p.3; bổ sung đúng input 1/3 pha, DC bus/braking, U/V/W/PE, AI1/AI2/AO1, S1–S4/HDIA, Y1, relay, RS485 và STO H1/H2.
