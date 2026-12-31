@@ -167,3 +167,15 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | HW76V / HW72V | Servo · model registry; fault/pinout pending | [HIKARI Coverstitch / Interlock series](https://hikarisewing.eu/en/coverstitch-interlock-machines/) |
 
 **Phân biệt:** HX8V overlock được HIKARI mô tả là stepper-motor machine, không xếp vào Servo/VFD. Chưa gắn alarm hoặc sơ đồ chân cho 4 nhóm mới vì chưa có electrical-control manual đúng series.
+
+
+### Bổ sung JUKI servo control box / motor
+
+| Model | Category | Nguồn hãng |
+|---|---|---|
+| SC-510 / M51 | Servo · AC servo 750 W | [JUKI SC-510/M51 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc510.pdf) |
+| SC-810 | Servo · direct-drive control box cho DDL-9000A | [JUKI SC-810 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc810.pdf) |
+| SC-910 / SC-910N / M-91 | Servo/control box · direct-drive hoặc belt-drive với M91 | [SC-910N catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc910n.pdf); [SC-910/M91 manual](https://www.juki.co.jp/industrial_j/download_j/manual_j/dlu5494nip100c/2_EG-INSTRUCTION.pdf) |
+| SV-520 / SV-71 / SV-72 / SV-82 | Servo motor/control systems | [JUKI Europe Control Box / Servomotor list](https://jukieurope.com/en/ism/products/control-box-servomotor) |
+
+SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive parts.
