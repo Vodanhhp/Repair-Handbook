@@ -123,3 +123,13 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | Omron E2E | DC 3-wire NPN/PNP và dây/pin theo family suffix | [E2E Datasheet D11E-EN-02A](https://edata.omron.com.au/eData/Prox/D11E-EN-02A.pdf) |
 
 **Ghi chú đối chiếu:** ASDA-A2 CN1 pin map theo manual section 3.4.1; các DI/DO lập trình được nên không gán mặc định một chức năng cụ thể. MR-JE-A pin 2/19/27/41 đổi designation theo mode P/S/T. EL7-RS***Z mới có CN4/CN5 serial. E2E suffix C/B phân biệt NPN/PNP trong nhóm datasheet này; không áp ra mọi dòng E2E.
+
+
+## Sơ đồ chân – bổ sung Lexium 28E và Panasonic CX-400 (31/12/2026)
+
+| Thiết bị/model | Phạm vi sơ đồ | Tài liệu hãng |
+|---|---|---|
+| Schneider Lexium 28E | CN1 Sub-D 50-pin, CN2 encoder 6-pin, chức năng các cổng CN1–CN9; chỉ dòng LXM28E EtherCAT | [User Guide EIO0000002454.04 (09/2025)](https://download.se.com/files?p_Doc_Ref=EIO0000002454) |
+| Panasonic CX-400 / CX-400 Ver.2 | Connector M8/M12, wire color, NPN/PNP; CX-44□ có input chọn BGS/FGS trên pin 2 M8 | [CX-400 Ver.2 – Panasonic Industry](https://industry.panasonic.com/ap/en/products/fasys/sensor/photoelectric/cx-400) |
+
+**Cảnh báo phạm vi:** Lexium 28E không dùng chung sơ đồ với 28A/28S; CN1 Reserved/NC không đấu và VDD là nguồn nội bộ. CX-400 phải xác định đúng full model và connector; M8 pin 2 chỉ là sensing-mode input trên CX-44□, còn M12 pin 2 NC. Emitter của through-beam không có output black. Không suy ra NPN/PNP khi chưa xác định suffix.
