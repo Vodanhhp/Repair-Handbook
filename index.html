@@ -4515,6 +4515,7 @@ function renderModule(m,tab){
  const tabs=[
   {id:'faults',label:'Pan lỗi',n:m.cases.length},
   {id:'manuals',label:'Manual',n:docs.length},
+  ...(m.category==='inverter'?[{id:'pinout',label:'Sơ đồ chân',n:1}]:[]),
   {id:'parts',label:'Linh phụ kiện',n:parts.length},
   {id:'info',label:'Thông tin',n:m.features.length}
  ];
@@ -4526,6 +4527,11 @@ function renderModule(m,tab){
    '<div class="list">'+docs.map((d,i)=>docCard(d,'doc'+i)).join('')+'</div>'+
    '<div class="panel"><h3>Phần mềm / công cụ</h3><p class="muted" style="margin:0 0 10px;font-size:13px">Liên kết tham khảo; kiểm tra nguồn và phiên bản trước khi cài.</p><a class="btn" href="'+esc(m.software)+'" target="_blank" rel="noopener">Mở trang phần mềm ↗</a></div>'+
    pdfViewerHtml();
+ }else if(tab==='pinout'&&m.category==='inverter'){
+  body='<section class="panel"><div class="doc"><div class="txt"><h2>Sơ đồ nhóm chân biến tần</h2><span class="meta">Hình minh họa tĩnh · tổng quan terminal</span></div><span class="tag warn">Tham khảo</span></div>'+
+   '<a href="./assets/diagrams/inverter-terminal-overview.svg" target="_blank" rel="noopener" aria-label="Mở sơ đồ chân biến tần kích thước đầy đủ"><img src="./assets/diagrams/inverter-terminal-overview.svg" alt="Sơ đồ tổng quan các nhóm terminal biến tần: nguồn vào, DC bus, ngõ ra motor, điều khiển và relay" style="display:block;width:100%;height:auto;margin-top:14px;border:1px solid #536575;border-radius:10px;background:#101923"></a>'+
+   '<p class="muted" style="font-size:12.5px;margin:10px 0 0">Chạm vào hình để mở bản SVG riêng, xem lớn. Ký hiệu terminal chỉ là ví dụ thường gặp; tên chân, vị trí và chức năng có thể khác hoàn toàn giữa các hãng/model.</p></section>'+
+   '<section class="panel safe"><h3>Quy tắc sử dụng sơ đồ</h3><ul><li>Không dùng hình tổng quan này để đấu dây hoặc cấp nguồn.</li><li>Trước khi đo/đấu, xác định đủ hãng, model, voltage class, suffix và revision.</li><li>Đối chiếu sơ đồ terminal trong manual đúng model; kiểm tra cả ký hiệu, common, mức điện áp và logic NPN/PNP.</li><li>Ngắt nguồn, khóa liên động và chờ DC bus xả theo thời gian quy định của hãng trước khi thao tác.</li></ul></section>';
  }else if(tab==='parts'){
   body=parts.length?'<div class="list">'+parts.map(d=>'<a class="item" href="#/modules/'+m.id+'/d/'+d.id+'"><div class="txt"><b>'+esc(d.name)+'</b><span class="meta">'+esc(d.maker||'')+(d.pn?' · '+esc(d.pn):'')+'</span><p>'+esc(d.use||'')+'</p></div><span class="tag dim">Datasheet</span></a>').join('')+'</div>'
    :'<div class="empty">Chưa có linh kiện / phụ kiện cho dòng này.</div>';
