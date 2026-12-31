@@ -179,3 +179,9 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | SV-520 / SV-71 / SV-72 / SV-82 | Servo motor/control systems | [JUKI Europe Control Box / Servomotor list](https://jukieurope.com/en/ism/products/control-box-servomotor) |
 
 SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive parts.
+
+
+| Model | Category | Tài liệu hãng |
+|---|---|---|
+| JUKI SC-380 | Servo · AC servomotor/controller | [DU-140/DU-141H-7 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/du140.pdf) |
+| JUKI SC-920C / M92 | Servo · control box / AC servomotor | [SC-920C/M92 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc920c_m92_cp18_cp180.pdf) |
