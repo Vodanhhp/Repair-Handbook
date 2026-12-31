@@ -37,5 +37,5 @@
 
 ## 6. Nguồn
 - Mitsubishi Electric, *MELSERVO-J4 Troubleshooting Guide* (Vietnamese), [PDF gốc trong repo](original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf).
-- Mitsubishi Electric, *MELSERVO-J4 Catalogue*, [PDF gốc trong repo](original/MITSUBISHI_MELSERVO-J4_Catalog_EN.pdf).
+- Mitsubishi Electric, *MELSERVO-J4 Catalogue*: [trang sản phẩm chính hãng](https://www.mitsubishielectric.com/fa/products/drv/servo/items/mr_j4/). Catalogue chỉ dùng để nhận dạng lineup/compatibility, không thay manual troubleshooting.
 - Hỗ trợ sản phẩm: https://www.mitsubishielectric.com/fa/products/drv/servo/items/mr_j4/
