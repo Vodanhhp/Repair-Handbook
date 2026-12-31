@@ -19,15 +19,18 @@
 | E108.0 | Parameter write error |
 | E108.1 | Parameter read error |
 | E108.2 | Invalid check on data written in EEPROM |
-| E902.3 | Invalid position comparison target – giá trị H19 sau electronic gear vượt giới hạn |
+| E108.3 | Invalid check on data read from EEPROM |
+| E108.4 (Warning) | Ghi cùng tham số/object dictionary vào EEPROM quá thường xuyên |
+| E902.3 (B00 only) | Invalid position comparison target – giá trị H19 sau electronic gear vượt giới hạn; phải kiểm tra lại nếu revision khác |
 | E909.0 | Motor overload warning |
 | E920.0 | Regenerative resistor overloaded |
 | E922.0 | External regenerative resistor resistance too small |
 
 ## 4. Hướng chẩn đoán
 - **E740.2:** kiểm tra H00.00 motor code, cáp/connector encoder, tiếp địa và nhiễu.
-- **E108.x:** backup parameter; xác minh ghi/đọc EEPROM sau power cycle có kiểm soát. Nếu lặp lại, liên hệ hãng.
-- **E902.3:** kiểm tra target position trong group H19 và electronic gear ratio; tính lại giới hạn số.
+- **E108.0–E108.3:** backup parameter; xác minh ghi/đọc EEPROM sau power cycle có kiểm soát. Nếu lỗi lặp lại, liên hệ hãng.
+- **E108.4:** kiểm tra H0b.90/H0b.91 và lệnh ghi lặp từ controller master; chỉ chỉnh H0E.01 hoặc bit cảnh báo H0A.71 theo đúng manual sau khi hiểu rõ ảnh hưởng tới tuổi thọ EEPROM.
+- **E902.3:** chỉ theo B00: kiểm tra target position trong group H19 và electronic gear ratio; tính lại giới hạn số. Không áp nghĩa này cho B01/revision khác nếu chưa đối chiếu manual.
 - **E909.0:** kiểm tra tích lũy nhiệt motor, tải cơ, phanh và duty cycle.
 - **E920.0/E922.0:** kiểm tra điện trở tái sinh, trị số tối thiểu, wiring và chu kỳ giảm tốc.
 
