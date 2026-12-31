@@ -199,3 +199,21 @@ SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive par
   - [Siemens SINAMICS V90 Support](https://support.industry.siemens.com/cs/ww/en/view/109480673) – chọn đúng PTI/PN và voltage class.
   - [Inovance SV660N Downloads](https://www.inovance.eu/south-korea/downloads) – có thể yêu cầu đăng nhập hoặc liên hệ hãng để lấy đúng troubleshooting guide.
 - Tài liệu nào chỉ là hướng dẫn tra cứu/triệu chứng phải giữ nhãn đó; không được gọi là bản dịch đầy đủ hoặc manual OEM.
+
+
+## Bổ sung nguồn OEM đã rà soát – 31/12/2026
+
+| Dòng/model | Tài liệu và phạm vi | Link OEM | Ghi chú xác thực |
+|---|---|---|---|
+| INVT Goodrive20 (GD20) | Operation Manual V2.1, Chapter 6.2.3, trang in 111–117 | [PDF chính hãng](https://www.invt.com/uploads/file1/20250902/GD20%20VFD%20Manual_V2.1.pdf) | Bảng fault đã nhập theo V2.1; không áp cho GD20-EU/GD200A. |
+| JUKI SC-923 | Instruction Manual, error code list và CN51 external I/O | [PDF chính hãng](https://www.juki.co.jp/industrial_j/download_j/manual_j/sc920_921_922_923/menu/sc923/pdf/instruction_eg.pdf) | Phân biệt E703/E704 IT panel; E731 không có quy trình đo riêng trong bảng. |
+| HIKARI H9VIA | Electrical Control Box Instruction Manual | [PDF OEM](https://en.chinahikari.com/uploads/upload/files/20260304/910424216eef5743ef1f0b3ec72a8fbe.pdf) | Mã STEP2 chỉ đến E606 theo tài liệu này; không dùng bảng H9VIIA. |
+| HIKARI H9VII | Electrical Control System Instruction Manual V1.01 | [PDF OEM](https://en.chinahikari.com/uploads/upload/files/20250530/b2905c1b6326f827373a26e0ab6d3e3c.pdf) | Bảng mã riêng; không gộp E131/E607–E612 của H9VIIA. |
+| HIKARI H9VIIA | Electrical Control Instruction Manual V1.00 | [PDF OEM](https://en.chinahikari.com/uploads/upload/files/20261013/f9ecaac29f2926cc255abb95f679978e.pdf) | Có mã E131, E607–E612 và E703; kiểm tra đúng đời. |
+| HIKARI H9VI | Electrical Control System Instruction Manual | [PDF OEM](https://www.chinahikari.com/uploads/upload/files/20251104/6abcfbf9c47876c87a56b2a4f03d3fe6.pdf) | Link tài liệu đã ghi nhận; bảng lỗi chưa nhập do chưa đối chiếu đủ. |
+| HIKARI H99V | Parts Book | [PDF OEM](https://www.chinahikari.com/uploads/upload/files/20251120/8f5351efd1346014fe3b01e07f09971d.pdf) | Parts book có fault/socket sections; không áp sơ đồ của H9VI/H9VII. |
+| Inovance SV660N | Troubleshooting Guide Data Code 19011908 B00 | [Official Downloads](https://www.inovance.eu/south-korea/downloads) | Bản dịch dài đang ở trạng thái working draft; module chỉ liên kết bản tóm tắt đã kiểm soát. E902.3 chỉ dùng cho B00. |
+
+### Trạng thái rà soát
+- Các mục trên đã được ưu tiên kiểm tra do phát hiện nhầm bảng mã hoặc thiếu bảng lỗi.
+- Các dòng còn lại trong inventory vẫn cần rà soát theo đúng manual/revision; việc có link catalogue không đồng nghĩa đã có fault table.
