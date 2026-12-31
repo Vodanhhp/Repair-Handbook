@@ -3053,8 +3053,10 @@ MODULES.push(...INVERTER_ELECTRICAL_MODULES);
 /* OEM fault expansion: JUKI SC-500 / SC-510 / SC-810 / SC-910N.
    Each group is tied to its own instruction manual and model scope. */
 const JUKI_OEM_FAULT_EXTENSIONS=true;
+const pendingJukiOEM=[];
 const addJukiOEM=(moduleId,source,cases)=>{
- const m=MODULES.find(x=>x.id===moduleId); if(!m) return;
+ const m=MODULES.find(x=>x.id===moduleId);
+ if(!m){pendingJukiOEM.push({moduleId,source,cases});return;}
  m.cases=m.cases||[];
  const safe='Tắt nguồn, rút nguồn vào và chờ ít nhất thời gian ghi trong manual của đúng hộp điều khiển (SC-810 yêu cầu tối thiểu 5 phút trước khi mở nắp). Không tháo/cắm connector khi đang có điện; chỉ thợ điện đủ chuyên môn kiểm tra mạch.';
  for(const c of cases) if(!m.cases.some(x=>x.id===c.id)) m.cases.push({...c,state:'manual',safe:c.safe||safe,source});
@@ -3110,8 +3112,10 @@ addJukiOEM('juki-sc910-m91','JUKI SC-910N Instruction Manual (English), Error co
 
 /* Panasonic MINAS fault cases: keep series and network variant separated. */
 const PANASONIC_OEM_FAULT_EXTENSIONS=true;
+const pendingPanasonicOEM=[];
 const addPanasonicOEM=(moduleId,source,cases)=>{
- const m=MODULES.find(x=>x.id===moduleId);if(!m)return;
+ const m=MODULES.find(x=>x.id===moduleId);
+ if(!m){pendingPanasonicOEM.push({moduleId,source,cases});return;}
  m.cases=m.cases||[];
  const safe='Cô lập nguồn, chờ thời gian xả theo đúng manual và đo xác nhận DC bus trước khi tháo connector. Không cắm/rút motor hoặc encoder khi drive đang có điện.';
  for(const c of cases)if(!m.cases.some(x=>x.id===c.id))m.cases.push({...c,state:'manual',safe:c.safe||safe,source});
@@ -3384,6 +3388,8 @@ const PANASONIC_MINAS_MODULES=[
  {id:'panasonic-minas-a7n',category:'servo',name:'Panasonic MINAS A7N (RTEX)',maker:'Panasonic Industry',kind:'Servo driver · A7N RTEX',summary:'Nhánh MINAS A7N sử dụng RTEX. Tài liệu vận hành, tuning và technical reference được Panasonic tách riêng theo A7N.',manual:'https://industry.panasonic.com/global/en/downloads?series_cd=3902&tab=manual',manualTitle:'Panasonic MINAS A7N Series – Manual Download',manualSub:'Operating Instructions Overall / Tuning · RTEX Rotary Motor',manualVi:'manuals/PANASONIC-MINAS-A7N-VI.md',software:'https://industry.panasonic.com/global/en/downloads?series_cd=3902&tab=software',extraDocs:[{title:'Panasonic MINAS A7N Series – Manuals',sub:'Trang tài liệu chính hãng · RTEX',url:'https://industry.panasonic.com/global/en/downloads?series_cd=3902&tab=manual'}],features:['A7N là nhánh RTEX; không dùng mã alarm hoặc quy trình A7B/EtherCAT thay thế.','Panasonic liệt kê Operating Instructions Overall, Tuning và Technical Reference cho A7N.','Ghi lại alarm drive và trạng thái RTEX/master trước khi reset; xác minh đúng manual và revision.'],cases:[],datasheets:[]}
 ];
 MODULES.push(...PANASONIC_MINAS_MODULES);
+for(const pending of pendingPanasonicOEM)addPanasonicOEM(pending.moduleId,pending.source,pending.cases);
+pendingPanasonicOEM.length=0;
 
 
 /* ---------- SEWING MACHINE SERVO CONTROL SYSTEMS: HIKARI + JUKI ---------- */
@@ -3472,6 +3478,8 @@ const JUKI_SEWING_SERVO_MODULES=[
 {id:'juki-sv520-sv71-sv72-sv82',category:'servo',name:'JUKI SV-520 / SV-71 / SV-72 / SV-82',maker:'JUKI',kind:'Sewing-machine servo motor and control systems',summary:'Các bộ servo máy may JUKI được hãng liệt kê trong nhóm Control Box / Servomotor. Chọn đúng mã motor, công suất, ứng dụng máy vắt sổ/coverstitch và bộ điều khiển; chưa dùng chung sơ đồ điện giữa các model.',manual:'https://jukieurope.com/en/ism/products/control-box-servomotor',manualTitle:'JUKI Control Box – Servomotor Product Family',manualSub:'JUKI Europe · SV-520, SV-71, SV-72, SV-82',features:['SV-520: programmable sewing servo motor; công suất và wiring theo đúng version.','SV-71/SV-72: servo system cho máy may công nghiệp; cấu hình output/động cơ khác nhau.','SV-82: servo system cho overlock family.','Chưa bật mã lỗi/pinout vì trang sản phẩm không cung cấp bảng terminal đủ chi tiết.'],cases:[],datasheets:[]}
 ];
 MODULES.push(...JUKI_SEWING_SERVO_MODULES);
+for(const pending of pendingJukiOEM)addJukiOEM(pending.moduleId,pending.source,pending.cases);
+pendingJukiOEM.length=0;
 
 const jukiSc923=MODULES.find(m=>m.id==='juki-sc923');
 if(jukiSc923){
