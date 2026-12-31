@@ -219,3 +219,21 @@ SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive par
 ### Trạng thái rà soát
 - Các mục trên đã được ưu tiên kiểm tra do phát hiện nhầm bảng mã hoặc thiếu bảng lỗi.
 - Các dòng còn lại trong inventory vẫn cần rà soát theo đúng manual/revision; việc có link catalogue không đồng nghĩa đã có fault table.
+
+
+## Servo / inverter audit sources – 31/12/2026 · Version 1.1.0
+
+| Dòng/model | Tài liệu / phạm vi | Link | Ghi chú |
+|---|---|---|---|
+| JUKI SC-380 | Engineer's Manual 29320900 No.01, Section 24 | [Bản lưu trữ](https://semsi.com.mx/Manuales/JUKI/SC-380EM01_e.pdf) · [JUKI catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/du140.pdf) | Bản manual archive ngoài JUKI; fault codes E1/E2/E3/E4/E6/E8/E9/M5. |
+| JUKI SC-800 | Engineer's Manual, Section 6, printed pp.39–43 | [Bản lưu trữ](https://manuals.plus/m/931e9a84bc75ac93d401cff5939e62e1de227bf18e80f3fd4b7ade01c9c27c58.pdf) | Riêng SC-800/CP-60/160/360; không áp sang SC-804/900/901. |
+| JUKI SC-950/951 | DDL-9000C Engineer's Manual 40177390 No.E424-00 | [JUKI official operator manual](https://juki.com/pub/media/wysiwyg/products/DDL9000CSeries_manual.pdf) · [Engineer manual archive](https://manualzz.com/doc/62146383/juki-ddl-9000c-fms--ddl-9000c-fsh--ddl-9000c-ssh-engineer-) | Error list, model SC-950/951; xác minh destination và revision. |
+| JUKI SC-952 | LU-2828V-7/LU-2860V-7 Instruction Manual; Engineer's Manual No.E434-01 | [JUKI official manual](https://www.juki.co.jp/industrial_j/download_j/manual_j/lu2800v/menu/lu2828V-7/pdf/instruction_eg.pdf) · [Engineer manual archive](https://www.scribd.com/document/1103560814/LU-2828V-7-LU-2860V-7-Engineer-s-Manual-No-E434-01-pdf) | SC-952 trên đầu LU-2828V-7/LU-2860V-7; các lỗi motor phụ phụ thuộc option. |
+| JUKI SC-956A | LZ-2290C-S/SC-956A Instruction Manual, Section 5-7 pp.98–102 | [Bản lưu trữ](https://www.manualzz.com/doc/59575162/juki-lz-2290cs--lz-2290cs-7-instruction-manual) | Không áp các lỗi riêng của SC-956A sang SC-955/SC-957. |
+| JUKI SV-520/550 | Instruction Manual Rev 6B, Er-1…Er-12 | [Bản lưu trữ](https://www.manuallib.com/file/sv-520-user-manual/) · [JUKI/ISM product page](https://jukieurope.com/en/ism/product/sv-520) | Không áp mã Er sang SV-71/SV-72/SV-82 hoặc SC-series. |
+| HIKARI H9VI | Electrical Control System Instruction Manual | [PDF OEM](https://www.chinahikari.com/uploads/upload/files/20251104/6abcfbf9c47876c87a56b2a4f03d3fe6.pdf) · [Official download center](https://en.chinahikari.com/download) | Manual link đã xác nhận; fault table chưa nhập vì chưa đối chiếu được nội dung đúng model. |
+
+### Ghi chú chất lượng
+- Manual archive ngoài trang hãng được ghi rõ là bản lưu trữ, không gọi là link OEM-hosted.
+- Catalogue/product page chỉ xác nhận model và ứng dụng, không thay thế error list.
+- Khi mã lỗi hoặc voltage class phụ thuộc destination/head/option, module phải ghi rõ phạm vi đó.
