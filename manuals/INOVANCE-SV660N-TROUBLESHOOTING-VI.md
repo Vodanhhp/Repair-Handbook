@@ -1,4 +1,4 @@
-> <badge> BẢN DỊCH LÀM VIỆC – CHƯA PHÊ DUYỆT </badge>
+## BẢN DỊCH LÀM VIỆC – CHƯA PHÊ DUYỆT
 >
 > File này là bản dịch nghiên cứu theo Data Code 19011908 B00, được ghép từ nhiều đợt biên soạn. Hiện còn các khối “Đối chiếu nguồn và tiến độ” lặp lại và chưa được rà soát bố cục toàn văn với PDF OEM. **Không dùng file này làm manual sửa chữa chính thức và không lấy riêng một đoạn để kết luận pan.**
 >
