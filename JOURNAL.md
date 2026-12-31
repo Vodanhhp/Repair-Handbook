@@ -980,3 +980,53 @@ Version được hiển thị ở dòng cuối giao diện website, theo định
 - Không tự tăng version chỉ vì sửa lỗi nội bộ không làm thay đổi giao diện hoặc dữ liệu người dùng nhìn thấy; nếu bản sửa ảnh hưởng pan bệnh/manual/linh kiện thì tăng PATCH.
 
 **Version khởi tạo:** `1.0.0`.
+
+
+## 16. Rà soát Servo / Biến tần – 31/12/2026 · Version 1.1.0
+
+### Phát hiện lỗi nạp dữ liệu (đã sửa)
+
+- Các hàm mở rộng lỗi OEM của JUKI và Panasonic được gọi trước khi các mảng module tương ứng được đưa vào `MODULES`. Do đó `MODULES.find(...)` trả về rỗng và các pan mở rộng không được nạp dù mã nguồn vẫn có mặt.
+- Đã sửa bằng hàng đợi `pendingJukiOEM` và `pendingPanasonicOEM`, phát lại các bộ lỗi sau khi đăng ký mảng module. Đây là lỗi logic dữ liệu, không phải lỗi cú pháp.
+- Đã chuyển SC-500 E924 vào cùng cơ chế hàng đợi để không bị bỏ sót.
+- Kiểm tra cú pháp sau chỉnh sửa: các script classic không có lỗi cú pháp.
+
+### JUKI – bổ sung theo manual đúng model
+
+- Tạo module riêng **SC-800** vì Engineer's Manual SC-800 có bảng lỗi riêng; không gộp alarm này sang SC-804/900/901.
+- Tách **SC-956A** khỏi SC-955/SC-957; manual LZ-2290C-S/SC-956A có bảng lỗi riêng.
+- Tách **SV-520/550** khỏi SV-71/SV-72/SV-82; manual Rev 6B có mã Er-1…Er-12 riêng.
+- Bổ sung fault table cho **SC-380**, **SC-950/951**, **SC-952**, **SC-800**, **SC-956A**, **SV-520/550**.
+- SC-952 chỉ được gắn phạm vi manual LU-2828V-7/LU-2860V-7; các mã E967/E979/E980/E986/E987 liên quan các trục phụ/option, không áp sang mọi đầu máy dùng SC-952.
+- SC-956A chỉ theo LZ-2290C-S/SC-956A manual. SC-950/951 vẫn theo DDL-9000C Engineer's Manual. Không dùng chung pinout hoặc voltage class giữa các dòng.
+- SC-380, SC-800 và SV-520/550 hiện liên kết bản manual OEM lưu trữ ở website bên thứ ba; ghi rõ là bản archive, không giả là link JUKI-hosted.
+
+### Panasonic MINAS – lỗi hàng đợi đã khắc phục
+
+- Các mở rộng MINAS A5/A6S/A7B/A7N trước đây không được áp dụng do lỗi thứ tự đăng ký module; nay được nạp sau khi module list được khởi tạo.
+- MINAS A6 có bộ alarm riêng được khai báo sau mảng module. Không áp mã A0–A6 của A6 sang A5/A7 nếu manual không xác nhận.
+
+### HIKARI – giữ ranh giới model
+
+- H9VIA, H9VII, H9VIIA và H99V giữ bộ mã theo manual/parts book tương ứng; không gộp H9VIIA/H99V với H9VII.
+- H9VI vẫn để trống fault list vì link OEM đã xác định nhưng bảng lỗi của đúng manual chưa được đọc/đối chiếu đủ. Không lấy mã của H9VIA/H9VII thay thế.
+- H9VIII/H9VIIC, H8V, HT92V, HW78V và HW76V/HW72V vẫn là registry model; chưa có bảng lỗi điều khiển đúng model/revision để nhập.
+- Không tạo pinout cho các hộp HIKARI/JUKI khi thiếu pin assignment đúng board/revision.
+
+### Biến tần – kết quả kiểm tra dữ liệu
+
+- 12 dòng biến tần OEM và 1 module chẩn đoán theo triệu chứng đều có nội dung pan bệnh.
+- Các bộ mở rộng OEM của Mitsubishi FR-D700, Siemens G120C, Schneider ATV320, INVT GD10/GD20/GD200A/GD350/GD27, Delta MS300, LS iG5A, Fuji FRENIC-Mini C2 và Yaskawa GA500 được giữ đúng model/manual.
+- Pan điện tổng quát không gán mã OC/OV/UV/OL/PHF/OPF/SCF thành mã chung; chỉ hướng dẫn khoanh vùng theo triệu chứng.
+- GD20 V2.1 được kiểm soát riêng; không áp sang GD20-EU hoặc model INVT khác.
+
+### Các nhóm Servo vẫn chờ manual lỗi đúng model
+
+- HIKARI H9VI, H9VIII/H9VIIC, H8V, HT92V, HW78V, HW76V/HW72V.
+- JUKI SC-804/SC-900/SC-901, SC-955/SC-957 và SV-71/SV-72/SV-82.
+- Các nhóm trên vẫn có model registry/đường dẫn tra cứu; không hiển thị alarm giả định. Khi có manual điều khiển đúng model hoặc ảnh tem hộp, bổ sung theo từng biến thể.
+
+### Quy ước version áp dụng
+
+- Release này thêm module/model độc lập nên tăng MINOR từ `1.0.0` lên `1.1.0`.
+- Các lần bổ sung pan/manual cho module đã tồn tại sẽ tăng PATCH; thay đổi giao diện tổng thể tăng MAJOR.
