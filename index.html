@@ -334,6 +334,21 @@ body:before{
 .verification-status{gap:8px;min-height:26px}
 .verification-status b{display:none}
 
+
+.pinout-compact{max-width:100%;overflow:hidden}
+.pinout-compact .pin-section{margin:14px 0 18px}
+.pinout-compact .pin-section h3{font-size:14px;letter-spacing:.35px;margin:0 0 7px;color:var(--text,#eaf0f5)}
+.pinout-compact .pin-table{border:1px solid var(--line,#405060);border-radius:9px;overflow:hidden}
+.pinout-compact .pin-row{display:grid;grid-template-columns:minmax(118px,30%) minmax(0,1fr);gap:9px;align-items:start;padding:7px 9px;border-bottom:1px solid var(--line,#405060);font-size:13px;line-height:1.4}
+.pinout-compact .pin-row:last-child{border-bottom:0}
+.pinout-compact .pin-row:nth-child(even){background:rgba(120,145,165,.07)}
+.pinout-compact .pin-code{font:600 12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent,#8ec5ed);overflow-wrap:anywhere}
+.pinout-compact .pin-desc{color:var(--text,#eaf0f5);min-width:0}
+.pinout-compact .pin-source,.pinout-compact .pin-warning{font-size:12.5px;line-height:1.5;margin-top:12px;padding:10px;border-radius:8px;background:rgba(120,145,165,.08)}
+.pinout-compact .pin-warning{border-left:3px solid #d8a34b}
+.pinout-compact .pin-source .btn{display:inline-block;margin-top:8px}
+@media(max-width:420px){.pinout-compact .pin-row{grid-template-columns:112px minmax(0,1fr);gap:7px;padding:7px;font-size:12px}.pinout-compact .pin-code{font-size:11px}}
+
 </style>
 </head>
 <body>
