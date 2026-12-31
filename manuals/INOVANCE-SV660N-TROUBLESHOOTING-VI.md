@@ -5,6 +5,7 @@
 > **Hãng:** Inovance  
 > **Data Code:** 19011908  
 > **Revision:** B00 – 04/2023  
+> **Nguồn tải OEM:** [Inovance official Downloads](https://www.inovance.eu/south-korea/downloads) / [SV660N product page](https://www.inovance.eu/south-korea/products/servo-drives-motors/sv660-servo-drives). Tài liệu có thể yêu cầu đăng nhập hoặc liên hệ hãng. PDF gốc không được lưu trong repository.  
 > **Phạm vi phần này:** trang PDF 1–15/93 (Lời nói đầu, an toàn, cấp độ lỗi/hiển thị và reset lỗi).
 >
 > Đây là bản dịch kỹ thuật theo từng phần, không phải bản dịch đã hoàn tất toàn bộ tài liệu. Mã lỗi, mã phụ, tên tham số, ký hiệu chân và tên chức năng được giữ nguyên như bản gốc. Những chỗ hình minh họa hoặc ký hiệu không trích xuất được từ văn bản sẽ không tự suy đoán.
