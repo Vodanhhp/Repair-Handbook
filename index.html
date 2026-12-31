@@ -3058,7 +3058,7 @@ const addJukiOEM=(moduleId,source,cases)=>{
  const m=MODULES.find(x=>x.id===moduleId);
  if(!m){pendingJukiOEM.push({moduleId,source,cases});return;}
  m.cases=m.cases||[];
- const safe='Tắt nguồn, rút nguồn vào và chờ ít nhất thời gian ghi trong manual của đúng hộp điều khiển (SC-810 yêu cầu tối thiểu 5 phút trước khi mở nắp). Không tháo/cắm connector khi đang có điện; chỉ thợ điện đủ chuyên môn kiểm tra mạch.';
+ const safe=moduleId==='juki-sc810'?'SC-810: tắt nguồn, rút nguồn và chờ tối thiểu 5 phút trước khi mở nắp theo manual; xác nhận hết điện trước khi chạm mạch.':'Tắt nguồn, rút nguồn; chờ thời gian xả ghi trong manual đúng model và đo xác nhận an toàn trước khi mở hộp. Không tháo/cắm connector khi đang có điện; chỉ kỹ thuật viên đủ chuyên môn kiểm tra mạch.';
  for(const c of cases) if(!m.cases.some(x=>x.id===c.id)) m.cases.push({...c,state:'manual',safe:c.safe||safe,source});
 };
 addJukiOEM('juki-sc500-m50','JUKI SC-500 Instruction Manual (English), Error code list pp.38–40; OEM PDF https://www.juki.co.jp/industrial_j/download_j/manual_j/sc500/SC500-EG.pdf',[
