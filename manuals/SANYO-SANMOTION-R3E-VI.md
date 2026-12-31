@@ -36,5 +36,5 @@ Manual R 3E M0010973C bao gồm: specifications, installation, wiring, operation
 
 ## Nguồn
 - SANYO DENKI, *SANMOTION R 3E Model Instruction Manual*, M0010973C.
-- [PDF gốc lưu trong repo](original/SANYO_DENKI_SANMOTION_R_3E_Manual_EN.pdf).
-- [Trang tài liệu SANMOTION](https://products.sanyodenki.com/info/download/en/sanmotion/manuals/)
+- [Manual M0010973C – PDF chính hãng, Type S / AC 200 V / linear motor](https://products.sanyodenki.com/info/unauth/sanmotion/manual/en/SANMOTION_R_3E_M0010973C.pdf).
+- [Trang tải SANMOTION R 3E chính hãng](https://products.sanyodenki.com/info/download/en/sanmotion/manuals/sanmotion_r_3e.html). Phải chọn đúng amplifier/rotary/linear/voltage variant; không dùng M0010973C cho rotary motor.
