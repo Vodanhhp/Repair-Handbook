@@ -373,7 +373,7 @@ body:before{
   <a class="iconbtn" id="barHome" href="#/" aria-label="Trang chủ" title="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
-<div class="repair-version" id="repairVersion" role="contentinfo">Version <strong>1.0.0</strong></div>
+<div class="repair-version" id="repairVersion" role="contentinfo">Version <strong>1.1.0</strong></div>
 <aside class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
   <div class="pwa-install-icon" aria-hidden="true">⚙</div>
   <div class="pwa-install-copy"><strong>Đưa sổ tay ra màn hình chính</strong><span id="pwaInstallMessage">Cài Sổ tay sửa chữa thiết bị công nghiệp để mở nhanh như một ứng dụng.</span></div>
@@ -3575,7 +3575,7 @@ const jukiSc952=MODULES.find(m=>m.id==='juki-sc952');
 if(jukiSc952){
  jukiSc952.manual='https://www.juki.co.jp/industrial_j/download_j/manual_j/lu2800v/menu/lu2828V-7/pdf/instruction_eg.pdf';
  jukiSc952.manualTitle='JUKI LU-2828V-7 / LU-2860V-7 Instruction Manual · SC-952';
- jukiSc952.manualSub='JUKI OEM · error list section 6-6; Engineer\'s Manual LU-2828V-7 / LU-2860V-7 No.E434-01 is an archived cross-reference';
+ jukiSc952.manualSub='JUKI OEM · error list section 6-6; Engineer\'s Manual LU-2828V-7 / LU-2860V-7 No.E434-01 is an archived cross-reference: https://www.scribd.com/document/1103560814/LU-2828V-7-LU-2860V-7-Engineer-s-Manual-No-E434-01-pdf';
  jukiSc952.features.push('Các lỗi E967/E979/E980/E986/E987 liên quan các trục phụ/option trên LU-2828V-7/LU-2860V-7; không áp sang đầu máy khác chỉ vì cùng SC-952.');
  const src="JUKI LU-2828V-7 / LU-2860V-7 Instruction Manual, Section 6-6 List of errors; Engineer's Manual No.E434-01 (archived cross-reference). Official manual: https://www.juki.co.jp/industrial_j/download_j/manual_j/lu2800v/menu/lu2828V-7/pdf/instruction_eg.pdf";
  const add=(id,code,title,summary,causes,checks,fixes)=>({id,code,state:'manual',title,summary,causes,checks,fixes,safe:'Cô lập nguồn, chờ ít nhất thời gian ghi trong manual và xác nhận DC bus an toàn trước khi mở hộp. SC-952 có nhiều voltage/destination; kiểm tra nameplate trước khi đo/cấp nguồn.',source:src});
