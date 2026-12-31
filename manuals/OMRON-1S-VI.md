@@ -34,5 +34,5 @@
 
 ## Nguồn
 - Omron, *1S-series with Built-in EtherCAT Communications User's Manual*, I586-E1-19, Chapter 12 Troubleshooting, PDF pp. 12-20–12-23 và Appendix.
-- [PDF gốc lưu trong repo](original/OMRON_1S_Series_Users_Manual_I586_EN.pdf).
-- [Trang sản phẩm Omron 1S](https://industrial.omron.eu/en/products/1s-servo-motor)
+- [Omron 1S User's Manual I586-E1-19 (PDF chính hãng)](https://files.omron.eu/downloads/latest/manual/en/i586_1s_series_users_manual_en.pdf?v=0).
+- [Trang sản phẩm Omron 1S](https://industrial.omron.eu/en/products/1s-servo-motor). PDF gốc không lưu trong repository.
