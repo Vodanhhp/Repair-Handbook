@@ -38,6 +38,6 @@
 - Không thay đổi electronic gear hoặc motor code khi servo đang enable.
 
 ## 6. Nguồn
-- Inovance, *SV660N Series Servo Drive Troubleshooting Guide*, 19011908B00: [PDF gốc trong repo](original/INOVANCE_SV660N_Troubleshooting_Guide_EN.pdf).
-- Inovance, *SV660N Series Servo Drive Commissioning Guide*, 19011433: [PDF gốc trong repo](original/INOVANCE_SV660N_Commissioning_Guide_EN.pdf).
-- Cổng hỗ trợ Inovance: https://www.inovance.com/
+- Inovance, *SV660N Series Servo Drive Troubleshooting Guide*, Data Code 19011908, revision B00 (04/2023): yêu cầu tải đúng tài liệu tại [cổng Downloads chính thức Inovance](https://www.inovance.eu/south-korea/downloads); trang có thể yêu cầu đăng nhập hoặc liên hệ hãng để cấp đúng guide.
+- Inovance, *SV660N Series Servo Drive Commissioning Guide*, Data Code 19011433: tra tại [SV660N official product/download page](https://www.inovance.eu/south-korea/products/servo-drives-motors/sv660-servo-drives).
+- Không lưu PDF OEM trong repository. Bản dịch Troubleshooting Guide tiếng Việt là tài liệu chọn lọc theo trang và vẫn cần kiểm định bảng mã/giá trị trước khi dùng làm quy trình sửa chữa.
