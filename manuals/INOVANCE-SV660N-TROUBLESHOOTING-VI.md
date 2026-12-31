@@ -1,3 +1,9 @@
+> <badge> BẢN DỊCH LÀM VIỆC – CHƯA PHÊ DUYỆT </badge>
+>
+> File này là bản dịch nghiên cứu theo Data Code 19011908 B00, được ghép từ nhiều đợt biên soạn. Hiện còn các khối “Đối chiếu nguồn và tiến độ” lặp lại và chưa được rà soát bố cục toàn văn với PDF OEM. **Không dùng file này làm manual sửa chữa chính thức và không lấy riêng một đoạn để kết luận pan.**
+>
+> Khi tra cứu trên ứng dụng, dùng bản tóm tắt đã kiểm soát tại `manuals/INOVANCE-SV660N-VI.md` và mở manual OEM đúng revision từ cổng Downloads Inovance. Bản dịch dài này chỉ giữ làm tài liệu nghiên cứu nội bộ cho đến khi được đối chiếu toàn văn.
+>
 # Inovance SV660N – Troubleshooting Guide
 ## Bản dịch tiếng Việt – Phần 1 (trang PDF 1–15)
 
