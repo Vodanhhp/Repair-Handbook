@@ -885,3 +885,15 @@ Các module này hiện là model registry + tài liệu sản phẩm/manual má
 Không đưa HX8V vào Servo: HIKARI service page mô tả HX8V là overlock dùng stepper motor. Đây là nhóm stepper control, không phải servo drive hoặc VFD; chờ khi có mục stepper riêng để phân loại chính xác.
 
 Nguồn: [HIKARI H8V](https://hikarisewing.eu/en/hikari-h8v-lockstitch/), [HT92V1/HT92V2](https://hikarisewing.eu/en/hikari-ht92v-lockstitch/), [HW78V manual](https://www.chinahikari.com/uploads/upload/files/20250530/43f42cf0fae89027134771d4dcd7d632.pdf), [HW76V/HW72V](https://hikarisewing.eu/en/coverstitch-interlock-machines/), [HIKARI HX8V service manual index](https://www.hikarisewingmachine.com/service.html).
+
+
+### Rà soát bổ sung JUKI servo model families
+
+Bổ sung thêm:
+- SC-510 / M51: tài liệu JUKI xác nhận M51 là AC servomotor 750 W; tách khỏi SC-500/M50 vì khác model/motor.
+- SC-810: control box dành riêng cho DDL-9000A direct-drive, nguồn single-phase 220–240 V theo catalog.
+- SC-910 / SC-910N / M-91: control box có thể chạy direct-drive head hoặc ghép M91 compact motor unit cho belt-drive head; manual yêu cầu kiểm tra revision và đúng cấu hình.
+- SV-520 / SV-71 / SV-72 / SV-82: JUKI Europe liệt kê trong nhóm Control Box / Servomotor.
+Các mục trên hiện được đăng ký trong category Servo với tài liệu hãng; chưa gán mã lỗi/pinout chung nếu manual chưa đủ bảng terminal cho đúng model.
+
+Nguồn: [SC-510/M51](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc510.pdf), [SC-810](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc810.pdf), [SC-910N](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc910n.pdf), [SC-910/M91 instruction](https://www.juki.co.jp/industrial_j/download_j/manual_j/dlu5494nip100c/2_EG-INSTRUCTION.pdf), [JUKI Control Box/Servomotor list](https://jukieurope.com/en/ism/products/control-box-servomotor).
