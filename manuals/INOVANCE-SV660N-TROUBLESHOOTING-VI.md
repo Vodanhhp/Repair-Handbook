@@ -40,6 +40,8 @@ Tài liệu này giới thiệu các cấp độ lỗi, quy trình xử lý sự
 | SV660N Series Servo Drive Safety Guide | 19011883 | Chức năng an toàn, chứng nhận và tiêu chuẩn liên quan, đấu dây, quy trình commissioning, xử lý sự cố và các chức năng an toàn. |
 | SV660N Series Servo Drive Manual Package | PS00005512 | Thông tin về lựa chọn, lắp đặt, commissioning, chức năng, xử lý sự cố và tham số của thiết bị. |
 
+> **Cảnh báo revision:** Nội dung dịch trong file này đang bám theo revision **B00 (04/2023)** của Data Code 19011908. Mã E902.3 trong B00 được mô tả là target position trong H19 sau quy đổi electronic gear vượt giới hạn; các bản sao/revision khác có thể mô tả E902.3 khác. Không áp mô tả B00 cho drive đang dùng B01 hoặc revision khác nếu chưa đối chiếu đúng PDF OEM.
+
 ## 1.3 Lịch sử sửa đổi
 
 | Ngày | Revision | Nội dung thay đổi |
