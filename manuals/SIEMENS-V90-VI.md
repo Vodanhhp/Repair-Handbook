@@ -36,6 +36,6 @@
 ## Nguồn
 - Siemens, *SINAMICS V90, SIMOTICS S-1FL6 Operating Instructions*, 6SL3298-0AV60-0BP0 (PTI, English).
 - Siemens, *SINAMICS V90, SIMOTICS S-1FL6 Operating Instructions*, A5E37208830 (PN, English).
-- [PDF PTI gốc lưu trong repo](original/SIEMENS_SINAMICS_V90_PTI_Operating_Instructions_EN.pdf).
-- [PDF PN gốc lưu trong repo](original/SIEMENS_SINAMICS_V90_PN_Operating_Instructions_EN.pdf).
-- [Siemens support](https://support.industry.siemens.com/cs/ww/en/view/109480673)
+- [SINAMICS V90 Operating Instructions – PTI, 6SL3298-0AV60-0BP0 (PDF Siemens)](https://support.industry.siemens.com/cs/attachments/93005218/SINAMICS_V90_OPI_en-US_en-US.pdf).
+- [Siemens Support – SINAMICS V90](https://support.industry.siemens.com/cs/ww/en/view/109480673): chọn đúng PTI/PN, voltage class và revision trước khi tải.
+- PDF OEM không lưu trong repository.
