@@ -103,7 +103,7 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 
 | Thiết bị/model | Phạm vi được hiển thị | Tài liệu căn cứ |
 |---|---|---|
-| Delta ASDA-B2 | Mạch lực, CN3/CN5; CN1 ghi rõ phụ thuộc mode/parameter | [ASDA-B2 User Manual – Chapter 3](https://www.mouser.com/pdfDocs/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf) |
+| Delta ASDA-B2 | Mạch lực, CN3/CN5; CN1 ghi rõ phụ thuộc mode/parameter | [ASDA-B2 User Manual – Chapter 3](https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf) |
 | Mitsubishi MR-J4-A / 03A6 | TE1/TE2 và chức năng các connector; CN1 phụ thuộc control mode | [Manual SH030107](https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030107/sh030107u.pdf) |
 | Panasonic MINAS A6 | X1–X6 và một số chân X4 được manual xác nhận; frame/variant caveat | [MINAS A6 Operating Instructions](https://mediap.industry.panasonic.eu/assets/custom-upload/Factory%20%26%20Automation/Industrial%20Motors/Manuals/mn_minas_a6_operation_instruction_pid_en.pdf) |
 | Siemens S7-1200 CPU 1212C AC/DC/Relay 6ES7212-1BE40-0XB0 | X10/X11/X12 | [S7-1200 System Manual](https://cache.industry.siemens.com/dl/files/593/109741593/att_895681/v1/s71200_system_manual_en-US_en-US.pdf) |
