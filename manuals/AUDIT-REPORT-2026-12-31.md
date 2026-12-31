@@ -97,7 +97,7 @@
 - SC-800 Engineer's Manual: E3/E4/E5/E6/E7/E10/E11/E13/E20/E22/E24/E30/E31/E33/E41/E42/E43. E43 chỉ khi có optional bobbin-thread remaining device AE-4/AE-5. Bản PDF là archive.
 - SC-950/951: bảng lỗi DDL-9000C Engineer's Manual 40177390 No.E424-00; đã phân biệt warning/status và fault.
 - SC-952: LU-2828V-7/LU-2860V-7 Instruction Manual và Engineer's Manual No.E434-01. Các mã motor phụ là theo ứng dụng/option của đầu LU này.
-- SC-956A: LZ-2290C-S/SC-956A Instruction Manual, Section 5-7, printed pp.98–102. Tách khỏi SC-955/SC-957.
+- SC-956A: LZ-2290C-S/SC-956A Instruction Manual, Section 5-7, printed pp.98–102. Tách khỏi SC-955/SC-957. Đối chiếu trực tiếp bảng pp.100–102 và loại E967/E979/E980/E986/E987 vì không có trong manual SC-956A; chỉ giữ E985/E988 cho return-to-origin. Các mã E967/E979/E980/E986/E987 thuộc manual LU-2828V-7/SC-952, không chuyển sang SC-956A.
 - SV-520/550: Instruction Manual Rev 6B, Er-1…Er-12. Tách khỏi SV-71/SV-72/SV-82.
 
 ### 7.3 Panasonic MINAS
