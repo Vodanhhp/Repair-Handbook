@@ -789,3 +789,11 @@ Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, F
 
 - GD200A 015G/018P-and-lower: sửa main circuit theo Figure 4-6; không đưa P1/DC− vào sơ đồ của nhóm công suất thấp. P1/DC reactor thuộc nhóm frame cao hơn.
 - GD27: chuyển sang Quick Start Guide V1.4 chính hãng, Table 2-1 p.3; bổ sung đúng input 1/3 pha, DC bus/braking, U/V/W/PE, AI1/AI2/AO1, S1–S4/HDIA, Y1, relay, RS485 và STO H1/H2.
+
+
+## Cập nhật chú thích chân biến tần dạng gọn – 31/12/2026
+
+- Thay các ô vít/jack phóng đại bằng bảng terminal tĩnh dạng chân nhỏ bên trái, chú thích chức năng bên phải; tách mạch động lực và mạch điều khiển.
+- Rà soát và sửa các điểm không đúng manual: GD10 dùng ROA/ROC, S5/Y và AI/AO; Siemens G120C FSAA–FSC dùng X136 cho analog input, X137 analog/digital output & motor temperature, X138 digital input, X139 digital output; GD200A phân biệt mạch lực 030G/037P trở xuống và 037G/045P trở lên; GD350 cập nhật manual V2.1 2026.
+- Chú thích chỉ nêu chức năng được manual xác nhận; ghi rõ chân lập trình được, phụ thuộc jumper, frame/công suất hoặc option. Không tự gán điện áp nguồn 220V cho mọi model.
+- Tài liệu nguồn được liên kết ngay trong mỗi sơ đồ; chưa đủ thông tin biến thể thì ghi giới hạn phạm vi, không suy diễn layout vật lý.
