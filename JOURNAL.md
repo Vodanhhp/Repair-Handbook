@@ -897,3 +897,10 @@ Bổ sung thêm:
 Các mục trên hiện được đăng ký trong category Servo với tài liệu hãng; chưa gán mã lỗi/pinout chung nếu manual chưa đủ bảng terminal cho đúng model.
 
 Nguồn: [SC-510/M51](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc510.pdf), [SC-810](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc810.pdf), [SC-910N](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc910n.pdf), [SC-910/M91 instruction](https://www.juki.co.jp/industrial_j/download_j/manual_j/dlu5494nip100c/2_EG-INSTRUCTION.pdf), [JUKI Control Box/Servomotor list](https://jukieurope.com/en/ism/products/control-box-servomotor).
+
+
+### Bổ sung JUKI SC-380
+
+Đã thêm SC-380 vào category Servo. JUKI OEM catalog mô tả đây là AC servomotor/controller, dùng trên một số máy như DU-141H-7 và các máy MO-3900 family. Catalog có các mã cấu hình nguồn và control panel XC-E500; không dùng chung sơ đồ/pinout với SC-800 hoặc SC-923. SC-920C/M92 cũng đã được ghi nhận trong nhóm SC-920/921/922 theo catalog riêng.
+
+Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/industrial_e/download_e/catalog_e/du140.pdf), [JUKI SC-920C/M92 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc920c_m92_cp18_cp180.pdf).
