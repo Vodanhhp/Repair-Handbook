@@ -4348,7 +4348,7 @@ setAIFixes(['inv-terminal-contactor'],[
  'Thay linh kiện biến dạng hoặc hỏng đúng mã; siết đúng lực và chạy thử có tải.'
 ]);
 
-const fixesOf=f=>AI_FIX_OVERRIDES[f.id]||f.fixes||[];
+const fixesOf=f=>{const override=AI_FIX_OVERRIDES[f.id];if(override)return override;const steps=f.fixes||[];const repeated=['Ghi lại alarm, thời điểm xuất hiện và điều kiện máy; không reset liên tục.','Kiểm tra nguồn AC/DC theo đúng định mức và model drive; xác nhận pha, cầu chì và contactor.','Cô lập nguồn, chờ xả điện; kiểm tra cáp U/V/W, cáp encoder/feedback, đầu nối, shield và tuyến cáp.','Cô lập cơ khí, kiểm tra kẹt, bạc đạn, vít me, dây đai, phanh motor và tải có tăng không.','Đối chiếu drive với motor và tham số theo manual đúng model; sao lưu trước khi thay đổi.','Nếu lỗi lặp lại sau khi kiểm tra cáp và cơ khí, đánh giá drive/amplifier hoặc liên hệ hãng.'];if(steps.length===repeated.length&&repeated.every((v,i)=>steps[i]===v))return [];return steps;};
 const savedRepairSteps=(item,scope)=>readVerificationRecords(scope,item).map(r=>{
  const parts=[];
  if(r.notes)parts.push('Ghi nhận sửa chữa thực tế'+(r.date?' ('+r.date+')':'')+': '+r.notes);
