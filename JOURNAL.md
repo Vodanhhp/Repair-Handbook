@@ -930,3 +930,38 @@ Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/indus
 - Rà các tài liệu dịch dài (đặc biệt Inovance SV660N) từng bảng mã, mã phụ, giá trị hex và số trang với PDF OEM; bản dịch chưa được kiểm định không được giới thiệu là bản dịch hoàn tất.
 - Kiểm tra các sơ đồ chân theo từng connector, revision và biến thể; không tạo pinout cho model chỉ có catalogue.
 - Kiểm tra các link OEM và kết quả triển khai Pages sau mỗi commit.
+
+
+## 15. Rà soát bổ sung các bảng lỗi OEM – 31/12/2026
+
+### INVT Goodrive20 V2.1
+- Đã đối chiếu manual OEM V2.1 và mở rộng bảng pan từ 3 nhóm lên 25 nhóm, gồm OUt1–3, OC1–3, OV1–3, UV, OL1/OL2, SPI/SPO, OH1/OH2, EF, CE, ItE, tE, EEP, PIDE, bCE, END, OL3, PCE, UPE/DNE, ETH1/ETH2, dEu, STo, LL và trạng thái PoFF.
+- Đã tách PoFF thành trạng thái mất nguồn (mục Other states), không gọi là fault thông thường.
+- Đã sửa lịch sử lỗi: P07.27 là fault hiện tại; P07.28–P07.32 là năm fault trước đó; P07.33–P07.56 là dữ liệu trạng thái của ba lần lỗi.
+- Link manual hiện mở trực tiếp PDF OEM V2.1. GD20 không gộp với GD20-EU/GD200A.
+
+### Inovance SV660N
+- Chỉ áp bảng lỗi đã nhập cho Troubleshooting Guide Data Code 19011908 revision B00 (04/2023).
+- Đã thêm E108.3 và E108.4; E108.4 được tách thành cảnh báo ghi EEPROM quá thường xuyên.
+- Đã tách E920.0 (điện trở tái sinh quá tải) và E922.0 (điện trở ngoài thấp hơn giới hạn tối thiểu).
+- E902.3 được ghi rõ B00-only; không áp cho B01/revision khác nếu chưa đối chiếu.
+- Module liên kết bản tóm tắt tiếng Việt đã kiểm soát. Bản dịch dài `INOVANCE-SV660N-TROUBLESHOOTING-VI.md` được đánh dấu là bản dịch làm việc chưa phê duyệt và không còn là link manualVi chính trên module.
+
+### JUKI SC-923
+- Mở rộng lên 30 nhóm mã/trạng thái trong module, gồm lỗi motor, encoder, nguồn, solenoid, IPM, EEPROM, grease-up và IT panel.
+- E730 encoder và E731 motor hole sensor được tách riêng; manual không có bước kiểm tra chi tiết cho E731 nên không sao chép quy trình E730 sang E731.
+- E703/E704 là lỗi không tương thích panel/model hoặc version khi có IT panel; không nhầm với E703 của HIKARI.
+- E053 và E000 là thông báo/trạng thái, E204/E205 là thông báo USB/buffer; không xếp vào fault drive.
+
+### HIKARI và Servo tổng quát
+- Tách bảng mã H9VIA/H9VII/H9VIIA/H99V theo manual/parts book đúng đời; H9VI để trống mã lỗi cho đến khi bảng mã riêng được đối chiếu.
+- E601/E602/E603 và E607/E608/E609 được tách thành từng mã riêng.
+- Các terminal L1c/L2c, CN1, CN2 và P-D-C trong phần Servo tổng quát được ghi là ví dụ theo model, không phải chuẩn chung.
+- 48 bộ “Hướng xử lý” Servo trùng lặp đã bị chặn khỏi giao diện để tránh hiển thị hướng dẫn không liên quan.
+
+### Kiểm tra sau chỉnh sửa
+- Classic inline JavaScript và hai renderer sơ đồ chân đều qua kiểm tra cú pháp.
+- 65 đường dẫn Markdown từ `index.html` đều trỏ tới file tồn tại.
+- Repository hiện có 92 file, 73 Markdown và 1 PDF (bản tiếng Việt MELSERVO-J4).
+
+**Trạng thái:** đây là đợt rà soát ưu tiên các nhóm có nguy cơ nhầm mã/nhầm manual. Chưa coi toàn bộ mọi alarm ở mọi hãng/model là đã xác minh; các module còn lại phải tiếp tục đối chiếu từng manual, frame, voltage class và revision.
