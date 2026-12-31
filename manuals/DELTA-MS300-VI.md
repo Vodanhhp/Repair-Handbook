@@ -4,7 +4,7 @@
 
 ## Tài liệu gốc
 - Delta Electronics, **MS300 Series User Manual**, English, bản 2024-04-30.
-- PDF lưu tại `manuals/original/DELTA_MS300_User_Manual_EN_20240430.pdf`.
+- PDF gốc không lưu trong repository theo quy ước dự án.
 - Nguồn hãng: [Delta File Center – MS300 User Manual](https://filecenter.deltaww.com/Products/download/06/060101/Manual/DELTA_IA-MDS_MS300_UM_EN_20240430.pdf).
 
 ## Phạm vi và cấu trúc
