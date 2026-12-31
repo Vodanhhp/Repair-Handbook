@@ -4,7 +4,7 @@
 
 ## Tài liệu gốc
 - Schneider Electric, **ATV320 Programming Manual**, document NVE41295, English V06, 2025-07-04.
-- PDF lưu tại `manuals/original/SCHNEIDER_ATV320_Programming_Manual_NVE41295-06_EN.pdf`.
+- PDF gốc không lưu trong repository theo quy ước dự án.
 - [Trang tải chính thức Schneider Electric](https://www.se.com/nl/en/download/document/NVE41295/).
 
 ## Mã lỗi thường gặp
