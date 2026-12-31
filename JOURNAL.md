@@ -918,7 +918,7 @@ Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/indus
 
 ### Kiểm tra cấu trúc repository
 
-- Lần kiểm tra GitHub tree ngày 31/12/2026: 92 file, gồm 73 Markdown và 1 PDF.
+- Lần kiểm tra GitHub tree ngày 31/12/2026: 93 file, gồm 74 Markdown và 1 PDF.
 - File PDF duy nhất: `manuals/original/MITSUBISHI_MR-J4_Troubleshooting_VI.pdf`.
 - Các manual OEM như INVT GD20, Omron 1S, SANYO DENKI R 3E, Siemens V90, Schneider ATV320 và Delta MS300 được dẫn qua link/cổng chính hãng, không tải vào repo.
 - Kiểm tra cú pháp inline JavaScript sau các chỉnh sửa: không có lỗi cú pháp ở script classic; script module dùng import ES module và cần được kiểm tra trong trình duyệt thực tế.
@@ -962,6 +962,6 @@ Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/indus
 ### Kiểm tra sau chỉnh sửa
 - Classic inline JavaScript và hai renderer sơ đồ chân đều qua kiểm tra cú pháp.
 - 65 đường dẫn Markdown từ `index.html` đều trỏ tới file tồn tại.
-- Repository hiện có 92 file, 73 Markdown và 1 PDF (bản tiếng Việt MELSERVO-J4).
+- Repository hiện có 93 file, 74 Markdown và 1 PDF (bản tiếng Việt MELSERVO-J4).
 
 **Trạng thái:** đây là đợt rà soát ưu tiên các nhóm có nguy cơ nhầm mã/nhầm manual. Chưa coi toàn bộ mọi alarm ở mọi hãng/model là đã xác minh; các module còn lại phải tiếp tục đối chiếu từng manual, frame, voltage class và revision.
