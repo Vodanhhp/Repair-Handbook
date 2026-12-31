@@ -813,3 +813,15 @@ Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, F
 Không tạo sơ đồ cho model chỉ vì cùng hãng hoặc cùng họ sản phẩm. Các nhóm đang chờ manual/sơ đồ đúng mã: servo còn lại (ASDA-A2, MR-JE, Sigma-7, SV660N, Leadshine EL7, Lexium 28E, MINAS A5/A7); PLC ngoài đúng CPU 1212C AC/DC/Relay; các AVR/đầu phát, máy nén khí và máy Bullmer cần đúng wiring diagram theo alternator/model/controller/frame/serial. DSE6110 không dùng sơ đồ DSE6120 vì tài liệu hãng nêu các terminal 33–36 không lắp trên DSE6110. SX460 manual hiện có yêu cầu tham chiếu alternator wiring diagram cho kết nối thực tế, nên chưa suy ra pin terminal từ tài liệu đó.
 
 Kiểm tra kỹ thuật: file renderer được chạy thử với 4 model module và 2 linh kiện; tất cả đều sinh bảng terminal và link manual. Main inline script của website qua kiểm tra cú pháp. Cần chờ Pages deploy và kiểm tra giao diện sau deploy trước khi xác nhận người dùng đã thấy.
+
+
+## Tiếp tục rà soát sơ đồ chân – servo và cảm biến (31/12/2026)
+
+Bổ sung các model đã có tài liệu manual/datasheet đủ để mô tả đúng phạm vi:
+
+- Delta ASDA-A2: manual hãng DELTA_IA-ASD_ASDA-A2_UM_SC_20240510. Đã bổ sung mạch lực, CN1 50-pin, tín hiệu encoder A/B/Z, pulse/sign, V_REF/T_REF, DI/DO và các cổng CN2–CN7. Ghi rõ A2-XN có CN-STO và có cấu hình CN1 khác; không áp bảng 50-pin cho toàn bộ biến thể. CN1 DI/DO programmable nên không gán tên chức năng cố định cho từng input.
+- Mitsubishi MR-JE-A: manual hãng SH030128. Bổ sung các pin CN1 có thể xác định; ghi rõ các chân 2, 19, 27, 41 phụ thuộc mode P/S/T; DOCOM/Plate không được short; CN1 nhìn từ phía đấu dây cable connector.
+- Leadshine EL7 AC Servo: manual hãng, Tables 4.3–4.7. Bổ sung CN1 DB44, CN2 encoder, CN3 USB, CN4/CN5 chỉ trên EL7-RS***Z; tách pulse 5V/24V và encoder differential/open-collector đúng ghi chú manual.
+- Omron E2E: datasheet D11E-EN-02A. Bổ sung DC 3-wire Brown/Black/Blue, NPN suffix C / PNP suffix B; ghi chú riêng pin 2 NC và biến thể M8/prewired.
+
+Kiểm tra chéo ASDA-A2 CN1: manual section 3.4.1, pp.3-33–3-35; mapping encoder: OA pin21, /OA pin22, /OB pin23, /OZ pin24, OB pin25, OCZ pin48, OZ pin50; pulse/sign và analog V_REF pin42, T_REF pin18. Chú ý bản A2-XN có section 3.14 riêng, CN1 50-pin và 26-pin tùy công suất/suffix.
