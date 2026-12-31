@@ -189,6 +189,8 @@ SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive par
 
 ## Rà soát repository và link manual – 31/12/2026
 
+- [Báo cáo rà soát kỹ thuật 31/12/2026](AUDIT-REPORT-2026-12-31.md) – kết quả đợt 1, lỗi đã sửa và phần còn chờ manual xác nhận.
+
 - GitHub tree hiện có 92 file: 73 Markdown, 1 PDF và các file mã nguồn/tài nguyên khác.
 - PDF duy nhất được giữ lại là bản tiếng Việt MELSERVO-J4 ở bảng phía trên. Không có PDF manual OEM gốc nào được lưu trong repository.
 - Đã loại bỏ các tham chiếu local tới PDF OEM không tồn tại trong repo; thay bằng URL/cổng tải chính hãng hoặc ghi chú chọn đúng revision.
