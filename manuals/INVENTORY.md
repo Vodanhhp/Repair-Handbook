@@ -155,3 +155,15 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | JUKI LIMISERVO X G | Servo · XC-GMF / XL-G554 / XL-G754 | [LIMISERVO X G catalog](https://www.juki.co.jp/industrial_e/admin/pdata/filedata/524/LimiServoXG.pdf) |
 
 **Phân loại:** Các bộ HIKARI H9 và JUKI SC/LIMISERVO được tài liệu hãng xác định là direct-drive/digital servo hoặc AC servo control system. Chưa tìm được model VFD độc lập đủ bằng chứng trong hai nhóm này, vì vậy không đưa nhầm vào category Biến tần. Những mã chưa có manual riêng được hiển thị như model tra cứu, không dùng chung alarm/pinout của model khác.
+
+
+### Bổ sung HIKARI direct-drive servo machine families
+
+| Series | Category trong app | Tài liệu |
+|---|---|---|
+| H8V / H8VF / H8VH | Servo · model registry; fault/pinout pending | [HIKARI H8V](https://hikarisewing.eu/en/hikari-h8v-lockstitch/) |
+| HT92V1 / HT92V2 / HT92V5 / HT92V6 | Servo · model registry; fault/pinout pending | [HIKARI HT92V1/HT92V2](https://hikarisewing.eu/en/hikari-ht92v-lockstitch/) |
+| HW78V | Servo · model registry; machine manual | [HW78V Instruction Manual](https://www.chinahikari.com/uploads/upload/files/20250530/43f42cf0fae89027134771d4dcd7d632.pdf) |
+| HW76V / HW72V | Servo · model registry; fault/pinout pending | [HIKARI Coverstitch / Interlock series](https://hikarisewing.eu/en/coverstitch-interlock-machines/) |
+
+**Phân biệt:** HX8V overlock được HIKARI mô tả là stepper-motor machine, không xếp vào Servo/VFD. Chưa gắn alarm hoặc sơ đồ chân cho 4 nhóm mới vì chưa có electrical-control manual đúng series.
