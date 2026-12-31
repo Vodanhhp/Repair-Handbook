@@ -4,7 +4,7 @@
 
 ## Tài liệu gốc
 - Siemens, **SINAMICS G120C Operating Instructions**, English 02/2026.
-- PDF lưu tại `manuals/original/SIEMENS_SINAMICS_G120C_Operating_Instructions_EN_0226.pdf`.
+- PDF gốc không lưu trong repository theo quy ước dự án; sử dụng cổng Siemens Support/Download ở trên để chọn đúng firmware và revision.
 - [Siemens SiePortal – SINAMICS G120C](https://sieportal.siemens.com/en-ww/products-services/10176713).
 - List Manual / Fault Messages: [Siemens Industry Online Support – 109751318](https://support.industry.siemens.com/cs/ww/en/view/109751318).
 
