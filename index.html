@@ -3244,8 +3244,9 @@ addJukiOEM('juki-sc920-922','JUKI SC-920 Instruction Manual (English), Error cod
 ]);
 
 
-const sc500=MODULES.find(m=>m.id==='juki-sc500-m50');
-if(sc500&&!sc500.cases.some(x=>x.id==='sc500-e924'))sc500.cases.push({id:'sc500-e924',code:'E924',state:'manual',title:'Lỗi motor driver',summary:'JUKI SC-500 manual ghi motor driver failure; bảng mã không cung cấp bước sửa board tại chỗ.',causes:['Motor driver hỏng theo bảng lỗi OEM.','Motor quá tải hoặc driver quá nhiệt.'],checks:['Ghi mã và thời điểm xuất hiện.','Kiểm tra cơ khí, motor và connector trước khi kết luận driver.','Kiểm tra nhiệt driver và lịch sử E007.'],fixes:['Loại trừ tải/cáp/motor; nếu E924 vẫn còn, chuyển dịch vụ JUKI kiểm tra/thay driver.'],safe:'Tắt nguồn, rút điện và chờ ít nhất 5 phút trước khi mở hộp. Không tháo connector khi đang có điện.',source:'JUKI SC-500 Instruction Manual, Error code list, pp.38–40; https://www.juki.co.jp/industrial_j/download_j/manual_j/sc500/SC500-EG.pdf'});
+addJukiOEM('juki-sc500-m50','JUKI SC-500 Instruction Manual (English), Error code list pp.38–40; OEM PDF https://www.juki.co.jp/industrial_j/download_j/manual_j/sc500/SC500-EG.pdf',[
+ {id:'sc500-e924',code:'E924',title:'Lỗi motor driver',summary:'JUKI SC-500 manual ghi motor driver failure; bảng mã không cung cấp bước sửa board tại chỗ.',causes:['Motor driver hỏng theo bảng lỗi OEM.','Motor quá tải hoặc driver quá nhiệt.'],checks:['Ghi mã và thời điểm xuất hiện.','Kiểm tra cơ khí, motor và connector trước khi kết luận driver.','Kiểm tra nhiệt driver và lịch sử E007.'],fixes:['Loại trừ tải/cáp/motor; nếu E924 vẫn còn, chuyển dịch vụ JUKI kiểm tra/thay driver.'],safe:'Tắt nguồn, rút điện và chờ ít nhất 5 phút trước khi mở hộp. Không tháo connector khi đang có điện.'}
+]);
 
 
 const JUKI_LIMISERVO_XG_FAULTS=true;
