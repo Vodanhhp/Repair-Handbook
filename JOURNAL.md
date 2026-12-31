@@ -965,3 +965,18 @@ Nguồn: [JUKI DU-140/DU-141H-7 catalog – SC-380](https://www.juki.co.jp/indus
 - Repository hiện có 93 file, 74 Markdown và 1 PDF (bản tiếng Việt MELSERVO-J4).
 
 **Trạng thái:** đây là đợt rà soát ưu tiên các nhóm có nguy cơ nhầm mã/nhầm manual. Chưa coi toàn bộ mọi alarm ở mọi hãng/model là đã xác minh; các module còn lại phải tiếp tục đối chiếu từng manual, frame, voltage class và revision.
+
+
+## 15. Quy ước version ứng dụng – bắt đầu 1.0.0
+
+Version được hiển thị ở dòng cuối giao diện website, theo định dạng `MAJOR.MINOR.PATCH`:
+
+- **MAJOR (số thứ nhất):** tăng 1 khi thay đổi giao diện/luồng sử dụng tổng thể. Ví dụ `1.0.0 → 2.0.0`.
+- **MINOR (số thứ hai):** tăng 1 khi thêm hoặc thay đổi nhóm máy, model máy hoặc module máy. Ví dụ `1.0.0 → 1.1.0`.
+- **PATCH (số thứ ba):** tăng 1 khi bổ sung/cập nhật linh kiện, biến tần, servo, PLC, pinout, manual hoặc pan bệnh ở cấp thiết bị/module mà không tạo nhóm máy/module mới. Ví dụ `1.0.0 → 1.0.1`.
+- Khi tăng MAJOR thì đặt MINOR và PATCH về 0; khi tăng MINOR thì đặt PATCH về 0.
+- Một đợt phát hành có nhiều loại thay đổi thì chỉ tăng cấp cao nhất bị tác động, không cộng dồn cả ba số.
+- Mỗi lần cập nhật version phải sửa cả dòng Version ở cuối `index.html` và ghi nội dung/phiên bản mới vào nhật ký này.
+- Không tự tăng version chỉ vì sửa lỗi nội bộ không làm thay đổi giao diện hoặc dữ liệu người dùng nhìn thấy; nếu bản sửa ảnh hưởng pan bệnh/manual/linh kiện thì tăng PATCH.
+
+**Version khởi tạo:** `1.0.0`.
