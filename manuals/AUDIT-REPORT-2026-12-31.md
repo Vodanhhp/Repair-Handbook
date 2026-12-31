@@ -83,3 +83,33 @@
 - Tách Fault, Warning, Status và thông báo IT panel.
 - Mỗi mã lỗi cần có nguyên nhân, phép kiểm tra và hướng xử lý tương ứng từ nguồn; không tái sử dụng một bộ fixes cho nhiều mã không liên quan.
 - Ghi rõ voltage class, frame, suffix, firmware và revision khi ảnh hưởng tới mã lỗi hoặc sơ đồ chân.
+
+
+## 7. Rà soát sâu Servo / Biến tần – Version 1.1.0
+
+### 7.1 Lỗi logic nạp pan OEM
+- Phát hiện các lời gọi mở rộng JUKI và Panasonic chạy trước khi module list được đăng ký; các lời gọi tìm module bằng `MODULES.find` bị no-op.
+- Đã sửa bằng hàng đợi và replay sau khi `JUKI_SEWING_SERVO_MODULES` / `PANASONIC_MINAS_MODULES` được push vào `MODULES`.
+- Đã chuyển phần mở rộng SC-500 E924 vào hàng đợi để không bị mất.
+
+### 7.2 Các manual JUKI đã dùng để bổ sung
+- SC-380 Engineer's Manual 29320900 No.01: E1/E2/E3/E4/E6/E8/E9, M5 và triệu chứng pedal/trimmer/presser lifter. Bản PDF là archive ngoài trang JUKI.
+- SC-800 Engineer's Manual: E3/E4/E5/E6/E7/E10/E11/E13/E20/E22/E24/E30/E31/E33/E41/E42/E43. E43 chỉ khi có optional bobbin-thread remaining device AE-4/AE-5. Bản PDF là archive.
+- SC-950/951: bảng lỗi DDL-9000C Engineer's Manual 40177390 No.E424-00; đã phân biệt warning/status và fault.
+- SC-952: LU-2828V-7/LU-2860V-7 Instruction Manual và Engineer's Manual No.E434-01. Các mã motor phụ là theo ứng dụng/option của đầu LU này.
+- SC-956A: LZ-2290C-S/SC-956A Instruction Manual, Section 5-7, printed pp.98–102. Tách khỏi SC-955/SC-957.
+- SV-520/550: Instruction Manual Rev 6B, Er-1…Er-12. Tách khỏi SV-71/SV-72/SV-82.
+
+### 7.3 Panasonic MINAS
+- Sửa thứ tự nạp các bộ lỗi A5/A6S/A7B/A7N; các bộ OEM mở rộng được replay sau khi mảng module đã đăng ký.
+- MINAS A6 giữ bộ alarm A0–A6 theo Operating Instructions (Overall) và cổng tài liệu Panasonic.
+
+### 7.4 Trạng thái theo nhóm
+- **Biến tần:** 12 model OEM + 1 module pan theo triệu chứng; tất cả có ít nhất một bộ pan bệnh, manual/source riêng.
+- **Servo:** các nhóm có manual đã được bổ sung pan tương ứng. Nhóm còn chờ manual lỗi đúng model: HIKARI H9VI, H9VIII/H9VIIC, H8V, HT92V, HW78V, HW76V/HW72V; JUKI SC-804/SC-900/SC-901, SC-955/SC-957, SV-71/SV-72/SV-82.
+- Các nhóm chờ manual vẫn giữ thông tin model và nguồn tra cứu; không tự sinh mã lỗi hoặc pinout.
+
+### 7.5 Kiểm tra kỹ thuật
+- JavaScript classic inline syntax: pass.
+- Kiểm tra tĩnh vị trí module push/replay: JUKI và Panasonic replay sau khi đăng ký mảng.
+- Cần tiếp tục xác nhận GitHub Pages deployment và thử trực tiếp các tab Servo/Biến tần sau deploy.
