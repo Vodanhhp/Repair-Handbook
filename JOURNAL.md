@@ -998,7 +998,7 @@ Version được hiển thị ở dòng cuối giao diện website, theo định
 - Tách **SV-520/550** khỏi SV-71/SV-72/SV-82; manual Rev 6B có mã Er-1…Er-12 riêng.
 - Bổ sung fault table cho **SC-380**, **SC-950/951**, **SC-952**, **SC-800**, **SC-956A**, **SV-520/550**.
 - SC-952 chỉ được gắn phạm vi manual LU-2828V-7/LU-2860V-7; các mã E967/E979/E980/E986/E987 liên quan các trục phụ/option, không áp sang mọi đầu máy dùng SC-952.
-- SC-956A chỉ theo LZ-2290C-S/SC-956A manual. SC-950/951 vẫn theo DDL-9000C Engineer's Manual. Không dùng chung pinout hoặc voltage class giữa các dòng.
+- SC-956A chỉ theo LZ-2290C-S/SC-956A manual. Sau khi kiểm tra bảng lỗi pp.100–102, đã loại E967/E979/E980/E986/E987 khỏi SC-956A; các mã E986/E987 và E967/E979/E980 thuộc bảng LU-2828V-7/SC-952, không được chép sang SC-956A. SC-956A giữ E985/E988 cho return-to-origin. SC-950/951 vẫn theo DDL-9000C Engineer's Manual. Không dùng chung pinout hoặc voltage class giữa các dòng.
 - SC-380, SC-800 và SV-520/550 hiện liên kết bản manual OEM lưu trữ ở website bên thứ ba; ghi rõ là bản archive, không giả là link JUKI-hosted.
 
 ### Panasonic MINAS – lỗi hàng đợi đã khắc phục
