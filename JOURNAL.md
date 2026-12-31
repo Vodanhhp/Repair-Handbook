@@ -835,3 +835,39 @@ Kiểm tra chéo ASDA-A2 CN1: manual section 3.4.1, pp.3-33–3-35; mapping enco
 - Kiểm tra renderer assets/diagrams/device-pinouts.js: JavaScript syntax pass; model keys lexium-28e và panasonic-cx400 khớp với ID dữ liệu hiện có trong index.html. Không thêm pinout cho SV660N hoặc Sigma-7 khi chưa có manual OEM đủ bảng chức năng/pin assignment.
 
 Nguồn OEM: [Schneider Lexium 28E User Guide EIO0000002454](https://download.se.com/files?p_Doc_Ref=EIO0000002454); [Panasonic CX-400 Ver.2](https://industry.panasonic.com/ap/en/products/fasys/sensor/photoelectric/cx-400).
+
+
+## Mở rộng Servo máy may HIKARI và JUKI (31/12/2026)
+
+Đã rà soát tài liệu hãng và thêm vào category **Servo** (không đưa nhầm vào Biến tần):
+
+### HIKARI – 6 module / 7 series máy
+- H9VI – Electrical Control System manual chính hãng.
+- H9VIA – Electrical Control Box manual chính hãng.
+- H9VII – Electrical Control System manual V1.01.
+- H9VIIA – Electrical Control Instruction Manual V1.00 riêng; không gộp với H9VII.
+- H99V – Parts Book chính hãng có bảng lỗi và mục socket definitions.
+- H9VIII / H9VIIC – đăng ký tra cứu theo series; chưa bật fault/pinout vì chưa xác minh được manual điều khiển riêng cho từng dòng.
+- Với H9VI, H9VIA, H9VII, H9VIIA và H99V, thêm các nhóm lỗi manual: E011/E012 motor signal; E021/E023 overload; E101 driver; E111/E112 overvoltage; E121/E122 undervoltage; E134 braking resistor/DBFLT; E301–E304 panel/HMI; E402/E403 pedal; E601–E612 STEP1/STEP2; E501/E502 safety/oil. Các bước đo/kiểm tra được viết lại theo đúng manual, không gán pin connector khi chưa có bảng pinout.
+
+### JUKI – 8 module, bao quát 18 mã/nhánh control box
+- SC-500 / M50.
+- SC-800 / SC-804 / SC-810 / SC-900 / SC-901 / SC-910 (đăng ký theo nhóm; phải xác định đúng motor/head compatibility).
+- SC-920 / M92; SC-921 / M51N; SC-922 / M51N.
+- SC-923 (đã thêm 5 nhóm pan theo manual: E007, E071, E072/E079, E303 và pedal neutral).
+- SC-950 / SC-951 (DDL-9000C).
+- SC-952.
+- SC-955 / SC-956A / SC-957.
+- LIMISERVO X G: XC-GMF*-10-05 / -20-05 / -20-07 và motor XL-G554-10Y / XL-G554-20Y / XL-G754-20Y.
+- Các nhóm JUKI chưa có manual service đủ rõ được đăng ký model và link tài liệu hãng, nhưng để trống fault/pinout thay vì áp mã lỗi của SC-923 hoặc drive khác.
+
+### Phân loại
+- Các dòng HIKARI nêu trên là máy may direct-drive/digital servo control system; hộp điều khiển tích hợp servo, không phải biến tần VFD đa dụng.
+- Các JUKI SC-series và LIMISERVO X G được tài liệu hãng mô tả là control box/AC servomotor/servo system. Chưa tìm thấy bằng chứng đủ tin cậy để đăng ký model nào trong danh sách này thành biến tần độc lập; vì vậy chưa thêm vào category Biến tần.
+- Chưa bật sơ đồ chân cho các hộp máy may chỉ có manual vận hành/mã lỗi mà chưa có pin assignment rõ ràng. SC-923 có connector references CN30/CN37/CN39/CN51 trong manual; chỉ CN51 có bảng chân I/O được trích riêng khi triển khai pinout sau.
+
+Nguồn OEM:
+- HIKARI: [H9VII Electrical Control Manual](https://en.chinahikari.com/uploads/upload/files/20250530/b2905c1b6326f827373a26e0ab6d3e3c.pdf), [H9VIA Electrical Control Manual](https://en.chinahikari.com/uploads/upload/files/20260304/910424216eef5743ef1f0b3ec72a8fbe.pdf), [H9VIIA Electrical Control Manual](https://en.chinahikari.com/uploads/upload/files/20261013/f9ecaac29f2926cc255abb95f679978e.pdf), [H9VI manual](https://www.chinahikari.com/uploads/upload/files/20251104/6abcfbf9c47876c87a56b2a4f03d3fe6.pdf), [H99V Parts Book](https://www.chinahikari.com/uploads/upload/files/20251120/8f5351efd1346014fe3b01e07f09971d.pdf), [HIKARI Download Center](https://en.chinahikari.com/download).
+- JUKI: [SC-923 Instruction Manual](https://www.juki.co.jp/industrial_j/download_j/manual_j/sc920_921_922_923/menu/sc923/pdf/instruction_eg.pdf), [SC-921/922/M51N catalog](https://www.juki.co.jp/industrial_e/products_e/related_e/controlbox_motor_panel_e/detail.php?cd=SC-921_SC-922_M51N_CP-18_180_E), [LIMISERVO X G catalog](https://www.juki.co.jp/industrial_e/admin/pdata/filedata/524/LimiServoXG.pdf), [DDL-9000C manual (SC-950/951)](https://juki.com/pub/media/wysiwyg/products/DDL9000CSeries_manual.pdf), [JUKI WebPartsList](https://www.juki.co.jp/partslist/?language=en).
+
+Kiểm tra code: 14 module mới có category servo; các script classic của index.html qua kiểm tra cú pháp. Cần chờ GitHub Pages deployment và kiểm tra dữ liệu live sau deploy.
