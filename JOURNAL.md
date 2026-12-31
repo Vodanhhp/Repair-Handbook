@@ -797,3 +797,19 @@ Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, F
 - Rà soát và sửa các điểm không đúng manual: GD10 dùng ROA/ROC, S5/Y và AI/AO; Siemens G120C FSAA–FSC dùng X136 cho analog input, X137 analog/digital output & motor temperature, X138 digital input, X139 digital output; GD200A phân biệt mạch lực 030G/037P trở xuống và 037G/045P trở lên; GD350 cập nhật manual V2.1 2026.
 - Chú thích chỉ nêu chức năng được manual xác nhận; ghi rõ chân lập trình được, phụ thuộc jumper, frame/công suất hoặc option. Không tự gán điện áp nguồn 220V cho mọi model.
 - Tài liệu nguồn được liên kết ngay trong mỗi sơ đồ; chưa đủ thông tin biến thể thì ghi giới hạn phạm vi, không suy diễn layout vật lý.
+
+
+## Sơ đồ chân thiết bị – mở rộng theo manual (31/12/2026)
+
+Đã bổ sung renderer dùng chung tại `assets/diagrams/device-pinouts.js`, theo cùng giao diện terminal nhỏ bên trái – chức năng bên phải như sơ đồ biến tần. Dữ liệu hiện chỉ bật cho các model đã tìm được tài liệu phù hợp và có thể xác định đúng phạm vi:
+
+- Delta ASDA-B2: mạch lực, CN2/CN3/CN5 và lưu ý CN1 thay đổi theo mode/parameter. Nguồn manual ASDA-B2, Chapter 3 Wiring.
+- Mitsubishi MELSERVO-J4 MR-J4-A / 03A6: TE1/TE2, CN1/CN2/CN2L/CN3/CN4/CN5/CN6/CN8; CN1 được ghi rõ phụ thuộc control mode. Manual SH030107.
+- Panasonic MINAS A6: các cổng X1–X6, nhóm nguồn theo frame và các tín hiệu X4 có pin được tài liệu hãng xác nhận. Không khẳng định một pinout chung cho mọi frame/loại SE-SG-SF.
+- Siemens S7-1200 CPU 1212C AC/DC/Relay, mã 6ES7212-1BE40-0XB0: X10/X11/X12 theo System Manual; không áp cho CPU khác kiểu nguồn/output.
+- Omron E5CC: terminal cơ bản và option, có cảnh báo phụ thuộc mã suffix.
+- Omron E3Z DC: dây màu/pin M8; phải xác định suffix NPN/PNP và connector variant.
+
+Không tạo sơ đồ cho model chỉ vì cùng hãng hoặc cùng họ sản phẩm. Các nhóm đang chờ manual/sơ đồ đúng mã: servo còn lại (ASDA-A2, MR-JE, Sigma-7, SV660N, Leadshine EL7, Lexium 28E, MINAS A5/A7); PLC ngoài đúng CPU 1212C AC/DC/Relay; các AVR/đầu phát, máy nén khí và máy Bullmer cần đúng wiring diagram theo alternator/model/controller/frame/serial. DSE6110 không dùng sơ đồ DSE6120 vì tài liệu hãng nêu các terminal 33–36 không lắp trên DSE6110. SX460 manual hiện có yêu cầu tham chiếu alternator wiring diagram cho kết nối thực tế, nên chưa suy ra pin terminal từ tài liệu đó.
+
+Kiểm tra kỹ thuật: file renderer được chạy thử với 4 model module và 2 linh kiện; tất cả đều sinh bảng terminal và link manual. Main inline script của website qua kiểm tra cú pháp. Cần chờ Pages deploy và kiểm tra giao diện sau deploy trước khi xác nhận người dùng đã thấy.
