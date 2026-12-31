@@ -4,7 +4,7 @@
 
 ## Manual gốc tham khảo
 
-**Delta ASDA-B2 User Manual (2023)**, Chapter 3 Wiring; Chapter 5 Trial Operation; Chapter 7 alarm list; Chapter 9 Troubleshooting. PDF lưu trong repo: `manuals/original/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf`.
+**Delta ASDA-B2 User Manual (2023)**, Chapter 3 Wiring; Chapter 5 Trial Operation; Chapter 7 alarm list; Chapter 9 Troubleshooting. [PDF chính hãng Delta](https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-B2_UM_EN_20230421.pdf). PDF OEM không lưu trong repository.
 
 **Giới hạn:** nguyên tắc đấu nối của Delta chỉ là căn cứ tham khảo. Sơ đồ chân, điện áp, định mức dòng, moment siết và giới hạn nguồn chỉ được lấy từ manual đúng model. Không áp dụng pinout hoặc định mức của ASDA-B2 cho Mitsubishi, Yaskawa, Panasonic, Schneider, Inovance, Leadshine hay các dòng servo khác.
 
