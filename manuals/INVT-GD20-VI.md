@@ -4,8 +4,9 @@
 
 ## Tài liệu gốc
 - INVT, **Goodrive20 Series VFD Operation Manual**, English V2.1.
-- PDF lưu tại `manuals/original/INVT_GOODRIVE20_Operation_Manual_EN_V2.1.pdf`.
-- [INVT – Goodrive20 VFD](https://www.invt.com/products/gd20-eu-series-vfd-drive-18) (tham khảo sản phẩm; manual GD20 thường là tài liệu riêng).
+- [INVT – Goodrive20 Series VFD Operation Manual V2.1 (PDF chính hãng)](https://www.invt.com/uploads/file1/20250902/GD20%20VFD%20Manual_V2.1.pdf).
+- [INVT – Goodrive20 Series product page](https://www.invt.com/products/gd20-series-vfd-14). Không nhầm với GD20-EU; hai dòng có manual/revision riêng.
+- PDF gốc không lưu trong repository theo quy ước dự án.
 
 ## Fault code được manual liệt kê
 - OC1 / OC2 / OC3: Overcurrent during acceleration / deceleration / constant speed.
