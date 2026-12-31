@@ -1,5 +1,5 @@
 # Kiểm kê tài liệu Repair Handbook
-*Cập nhật: 28/12/2026*
+*Cập nhật: 31/12/2026*
 
 ## Quyết định lưu trữ đã thống nhất
 
@@ -185,3 +185,17 @@ SC-510/M51 được tách khỏi SC-500/M50; không dùng chung pinout/drive par
 |---|---|---|
 | JUKI SC-380 | Servo · AC servomotor/controller | [DU-140/DU-141H-7 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/du140.pdf) |
 | JUKI SC-920C / M92 | Servo · control box / AC servomotor | [SC-920C/M92 catalog](https://www.juki.co.jp/industrial_e/download_e/catalog_e/sc920c_m92_cp18_cp180.pdf) |
+
+
+## Rà soát repository và link manual – 31/12/2026
+
+- GitHub tree hiện có 92 file: 73 Markdown, 1 PDF và các file mã nguồn/tài nguyên khác.
+- PDF duy nhất được giữ lại là bản tiếng Việt MELSERVO-J4 ở bảng phía trên. Không có PDF manual OEM gốc nào được lưu trong repository.
+- Đã loại bỏ các tham chiếu local tới PDF OEM không tồn tại trong repo; thay bằng URL/cổng tải chính hãng hoặc ghi chú chọn đúng revision.
+- Link OEM đã được bổ sung/cập nhật cho:
+  - [INVT Goodrive20 Operation Manual V2.1](https://www.invt.com/uploads/file1/20250902/GD20%20VFD%20Manual_V2.1.pdf) – phân biệt GD20 với GD20-EU.
+  - [Omron 1S User's Manual I586-E1-19](https://files.omron.eu/downloads/latest/manual/en/i586_1s_series_users_manual_en.pdf?v=0).
+  - [SANYO DENKI SANMOTION R 3E M0010973C](https://products.sanyodenki.com/info/unauth/sanmotion/manual/en/SANMOTION_R_3E_M0010973C.pdf) – chỉ Type S, AC 200 V, linear motor.
+  - [Siemens SINAMICS V90 Support](https://support.industry.siemens.com/cs/ww/en/view/109480673) – chọn đúng PTI/PN và voltage class.
+  - [Inovance SV660N Downloads](https://www.inovance.eu/south-korea/downloads) – có thể yêu cầu đăng nhập hoặc liên hệ hãng để lấy đúng troubleshooting guide.
+- Tài liệu nào chỉ là hướng dẫn tra cứu/triệu chứng phải giữ nhãn đó; không được gọi là bản dịch đầy đủ hoặc manual OEM.
