@@ -825,3 +825,13 @@ Bổ sung các model đã có tài liệu manual/datasheet đủ để mô tả 
 - Omron E2E: datasheet D11E-EN-02A. Bổ sung DC 3-wire Brown/Black/Blue, NPN suffix C / PNP suffix B; ghi chú riêng pin 2 NC và biến thể M8/prewired.
 
 Kiểm tra chéo ASDA-A2 CN1: manual section 3.4.1, pp.3-33–3-35; mapping encoder: OA pin21, /OA pin22, /OB pin23, /OZ pin24, OB pin25, OCZ pin48, OZ pin50; pulse/sign và analog V_REF pin42, T_REF pin18. Chú ý bản A2-XN có section 3.14 riêng, CN1 50-pin và 26-pin tùy công suất/suffix.
+
+
+## Tiếp tục sơ đồ chân – Lexium 28E và Panasonic CX-400 (31/12/2026)
+
+- Schneider Electric Lexium 28E: bổ sung sơ đồ connector CN1–CN9 và bảng CN1 Sub-D 50-pin theo User Guide EIO0000002454.04 (09/2025), trang 99–101; bổ sung CN2 encoder 6-pin theo trang 107. Phạm vi chỉ LXM28E EtherCAT, không áp sang Lexium 28A/28S. CN1 Reserved/NC không đấu; VDD là nguồn 24 V nội bộ cho I/O, không cấp thêm nguồn 24 V ngoài; CN9 STO không jumper tùy tiện. Vị trí connector vật lý phụ thuộc frame/công suất.
+- Panasonic CX-400 / CX-400 Ver.2: bổ sung pin M8 plug-in và M12, dây màu Brown/Blue/Black/Pink theo trang kỹ thuật chính hãng. Ghi rõ pin 2 M8 chỉ là BGS/FGS trên CX-44□; pin 2 M12 NC; emitter through-beam không có dây output black; NPN/PNP phải chọn theo suffix.
+- Rà soát Leadshine EL7 CN1: AI1− pin 40 được giữ trong nhóm analog input, không còn liệt kê nhầm là NC. NC chỉ liệt kê pin 15/22/38/42 theo bảng hiện hành.
+- Kiểm tra renderer assets/diagrams/device-pinouts.js: JavaScript syntax pass; model keys lexium-28e và panasonic-cx400 khớp với ID dữ liệu hiện có trong index.html. Không thêm pinout cho SV660N hoặc Sigma-7 khi chưa có manual OEM đủ bảng chức năng/pin assignment.
+
+Nguồn OEM: [Schneider Lexium 28E User Guide EIO0000002454](https://download.se.com/files?p_Doc_Ref=EIO0000002454); [Panasonic CX-400 Ver.2](https://industry.panasonic.com/ap/en/products/fasys/sensor/photoelectric/cx-400).
