@@ -48,6 +48,5 @@
 
 ## Nguồn
 - Fuji Electric, *ALPHA7 SX/VV/VC User's Manuals* và *ALPHA7 Instruction Manual*.
-- [PDF ALPHA7 User Manual gốc lưu trong repo](original/FUJI_ALPHA7_VC_Users_Manual_EN.pdf).
-- [Catalogue ALPHA7 gốc lưu trong repo](original/FUJI_ALPHA7_Catalog_EN.pdf).
+- [Fuji Electric ALPHA7 official download page](https://www.fujielectric.com/products/drives_inverters/servo/product_series/alpha7_download_pr.html). Chọn đúng VC/VV/SX, điện áp và revision; PDF OEM không lưu trong repository.
 - [Trang download chính thức Fuji Electric](https://www.fujielectric.com/products/drives_inverters/servo/product_series/alpha7_download_pr.html)
