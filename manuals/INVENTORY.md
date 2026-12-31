@@ -87,3 +87,8 @@ Mỗi dòng có file hướng dẫn tiếng Việt riêng trong `manuals/`; manu
 - Không tạo mã alarm, giá trị trip, torque, part number hoặc trình tự đại tu khi không có manual đúng model/revision.
 
 PDF/catalogue gốc không được lưu trong repo; link hãng/nguồn tham chiếu mở ở tab mới theo quy ước.
+
+
+## Sơ đồ chân biến tần – bản vẽ lại theo manual (31/12/2026)
+
+Đã bổ sung tab sơ đồ chân cho 12 dòng: Delta MS300, Mitsubishi FR-D700, Schneider ATV320, Siemens SINAMICS G120C, INVT GD20, GD10, GD200A, GD350, GD27, LS SV-iG5A, Fuji FRENIC-Mini C2 và Yaskawa GA500. Mỗi dòng có SVG riêng, chia nhóm terminal mạch động lực và điều khiển, thể hiện jack/vít đấu dây, manual nguồn và giới hạn biến thể. Đây là hình vẽ lại để tra cứu, không phải ảnh OEM. Layout có thể khác theo công suất, điện áp, frame, kiểu vỏ hoặc option; phải đọc nameplate và manual đúng mã trước khi đấu.

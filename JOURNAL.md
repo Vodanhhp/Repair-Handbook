@@ -774,3 +774,12 @@ Không lưu PDF/catalogue OEM vào repository; chỉ dẫn link nguồn theo quy
 ## 10. Sửa lỗi nạp danh mục máy nén khí (30/12/2026)
 
 Phát hiện 7 series mới (SWAN TS-AD, SWAN TMV, SWAN SN/N-Type, Fusheng GW, Fusheng Piston, DYNA B-Series, PUMA PK) bị lồng trong một mảng con của `COMPRESSOR_MODULES`, khiến bộ lọc danh mục chỉ nhận 9 nhóm cũ (21 pan). Đã sửa điểm nạp thành `MODULES.push(...COMPRESSOR_MODULES.flat())` để bung mảng con một cấp và đưa đủ 7 series vào danh mục. Tổng dự kiến sau sửa: 16 nhóm máy nén khí, 98 pan (21 cũ + 77 mới). Không thay đổi nội dung pan, không đụng dữ liệu tài khoản hoặc dự án khác.
+
+
+## 2026-12-31 – Sơ đồ terminal cho 12 dòng biến tần
+
+- Mở tab Sơ đồ chân cho 12 dòng biến tần thực tế; loại trừ module tổng hợp pan điện vì không phải model drive.
+- Thêm `assets/diagrams/inverter-pinouts.js`: dữ liệu SVG terminal riêng theo dòng, chia mạch động lực/điều khiển và thể hiện jack/vít.
+- Ghi rõ nguồn manual, vị trí tham chiếu và giới hạn frame/công suất/điện áp/kiểu vỏ. Không coi một layout áp dụng cho mọi biến thể.
+- Nguồn tham chiếu: Delta MS300; Mitsubishi FR-D700; Schneider ATV320 NVE41289; Siemens G120C Operating Instructions 02/2026; INVT GD20 V2.1, GD10 V2.9, GD200A V2.8, GD350 V2.0, GD27 V1.4; LS SV-iG5A; Fuji FRENIC-Mini C2; Yaskawa GA500 Technical Manual.
+- Không thay đổi pan lỗi, PLC, servo, Supabase hoặc workflow APK.
