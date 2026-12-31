@@ -111,3 +111,15 @@ Renderer: `assets/diagrams/device-pinouts.js`.
 | Omron E3Z DC | Wire color/pin M8, phụ thuộc suffix NPN/PNP | [E3Z Instruction Sheet](https://files.omron.eu/downloads/latest/manual/en/5724207-2_e3z_instruction_sheet_en.pdf?v=1) |
 
 **Chưa bật sơ đồ** cho các model khác khi chưa có đúng manual/hardware wiring diagram. Đặc biệt không dùng wiring diagram DSE6120 cho DSE6110; manual DSE ghi terminal 33–36 không có trên 6110. SX460 manual A043Y696 yêu cầu xem alternator wiring diagram để xác định đấu nối, nên chưa dựng pinout riêng chỉ từ tài liệu AVR. Compressor và máy đồng bộ cần đúng model/controller/serial diagram.
+
+
+## Rà soát bổ sung sơ đồ chân servo / cảm biến (31/12/2026)
+
+| Model | Phạm vi sơ đồ | Tài liệu hãng |
+|---|---|---|
+| Delta ASDA-A2 | Mạch lực, CN1 50-pin, CN2–CN7; CN1 26-pin/A2-XN/STO được cảnh báo là biến thể khác | [ASDA-A2 User Manual 20240510](https://filecenter.deltaww.com/Products/download/06/060201/Manual/DELTA_IA-ASD_ASDA-A2_UM_SC_20240510.pdf) |
+| Mitsubishi MR-JE-A | CN1 signal pins và các connector; mode P/S/T có khác biệt chân lệnh | [MR-JE-A Instruction Manual SH030128](https://dl.mitsubishielectric.com/dl/fa/document/manual/servo/sh030128/sh030128j.pdf) |
+| Leadshine EL7 | CN1 DB44, CN2 encoder, CN3 USB, CN4/CN5 chỉ trên RS variant | [EL7 AC Servo Drive User Manual](https://www.leadshine.com/upfiles/downloads/3e6c894dd58e36eb7ae550db1a831b33_1652862288796.pdf) |
+| Omron E2E | DC 3-wire NPN/PNP và dây/pin theo family suffix | [E2E Datasheet D11E-EN-02A](https://edata.omron.com.au/eData/Prox/D11E-EN-02A.pdf) |
+
+**Ghi chú đối chiếu:** ASDA-A2 CN1 pin map theo manual section 3.4.1; các DI/DO lập trình được nên không gán mặc định một chức năng cụ thể. MR-JE-A pin 2/19/27/41 đổi designation theo mode P/S/T. EL7-RS***Z mới có CN4/CN5 serial. E2E suffix C/B phân biệt NPN/PNP trong nhóm datasheet này; không áp ra mọi dòng E2E.
