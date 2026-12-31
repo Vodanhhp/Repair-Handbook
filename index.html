@@ -349,6 +349,9 @@ body:before{
 .pinout-compact .pin-source .btn{display:inline-block;margin-top:8px}
 @media(max-width:420px){.pinout-compact .pin-row{grid-template-columns:112px minmax(0,1fr);gap:7px;padding:7px;font-size:12px}.pinout-compact .pin-code{font-size:11px}}
 
+
+.repair-version{max-width:960px;margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));text-align:center;color:var(--m);font-size:12px;letter-spacing:.2px;opacity:.85}
+.repair-version strong{color:var(--g);font-weight:700}
 </style>
 </head>
 <body>
@@ -370,6 +373,7 @@ body:before{
   <a class="iconbtn" id="barHome" href="#/" aria-label="Trang chủ" title="Trang chủ">⌂</a>
 </header>
 <main class="wrap" id="app"></main>
+<div class="repair-version" id="repairVersion" role="contentinfo">Version <strong>1.0.0</strong></div>
 <aside class="pwa-install-banner" id="pwaInstallBanner" hidden aria-live="polite">
   <div class="pwa-install-icon" aria-hidden="true">⚙</div>
   <div class="pwa-install-copy"><strong>Đưa sổ tay ra màn hình chính</strong><span id="pwaInstallMessage">Cài Sổ tay sửa chữa thiết bị công nghiệp để mở nhanh như một ứng dụng.</span></div>
