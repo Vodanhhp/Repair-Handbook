@@ -4764,7 +4764,7 @@ function route(){
   if(!m){renderHome();return}
   if(p[2]==='f'&&p[3]){renderModuleFault(m,m.cases.find(x=>x.id===p[3]));return}
   if(p[2]==='d'&&p[3]){const d=(m.datasheets||[]).find(x=>x.id===p[3]);if(!d){renderModule(m,'parts');return}renderDatasheet(m,d,'modules');return}
-  renderModule(m,['manuals','info','parts'].includes(p[2])?p[2]:'faults');return;
+  renderModule(m,['manuals','info','parts','pinout'].includes(p[2])?p[2]:'faults');return;
  }
  if(p[0]==='m'){
   const m=machine(p[1]);
