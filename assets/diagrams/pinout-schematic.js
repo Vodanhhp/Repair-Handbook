@@ -262,8 +262,8 @@
     content.innerHTML=renderSvg(model);
     var svg=content.querySelector('svg');
     if(svg){ ovW=parseFloat(svg.getAttribute('width'))||W; ovH=parseFloat(svg.getAttribute('height'))||1000; }
-    overlay._reset();
     overlay.hidden=false;
+    overlay._reset();
     document.body.style.overflow='hidden';
   }
   function closeOverlay(){
