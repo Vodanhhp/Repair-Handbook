@@ -224,7 +224,8 @@
     var content=overlay.querySelector('.pinout-overlay-content');
     function apply(){ content.style.transform='translate('+ovTx+'px,'+ovTy+'px) scale('+ovScale+')'; content.style.transformOrigin='0 0'; }
     function fit(){
-      var sw=stage.clientWidth||1, sh=stage.clientHeight||1;
+      var sw=stage.clientWidth||overlay.clientWidth||window.innerWidth||1;
+      var sh=stage.clientHeight||overlay.clientHeight||window.innerHeight||1;
       var s=Math.min(sw/ovW, sh/ovH, 1);
       ovScale=s; ovTx=(sw-ovW*s)/2; ovTy=(sh-ovH*s)/2; apply();
     }
@@ -264,6 +265,7 @@
     if(svg){ ovW=parseFloat(svg.getAttribute('width'))||W; ovH=parseFloat(svg.getAttribute('height'))||1000; }
     overlay.hidden=false;
     overlay._reset();
+    if(window.requestAnimationFrame) requestAnimationFrame(function(){ if(overlay && !overlay.hidden) overlay._reset(); });
     document.body.style.overflow='hidden';
   }
   function closeOverlay(){
