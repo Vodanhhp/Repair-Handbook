@@ -11,10 +11,10 @@ Cập nhật: 2027-01-02
 - [x] Nút "Bảng chân" ẩn/hiện bảng chữ. Đã bỏ tab "Sơ đồ" bị trùng với nút "Xem sơ đồ".
 - [x] Sửa lỗi bấm "Xem sơ đồ" mà khung trắng: SVG thiếu width/height nên co về 0; đã thêm kích thước và căn vừa màn hình.
 - [x] Kiểm tra trên trang live: máy tính và khổ điện thoại 375px, hình vừa khung và căn giữa, zoom, kéo, đóng đều chạy.
+- [x] APK Android: gói www đã có assets/diagrams (inverter-pinouts.js, device-pinouts.js, pinout-schematic.js) và `zoomEnabled: true`; build GitHub Actions cho commit 9070741a thành công, đã tải về kiểm tra bên trong APK.
 
 ## Đang làm
-- [ ] APK Android: thêm assets/diagrams vào gói www và bật `zoomEnabled` trong capacitor.config.json, build lại bằng GitHub Actions để APK có sơ đồ chân mới.
-- [ ] Cài APK mới trên điện thoại và thử bấm "Xem sơ đồ", zoom, kéo thực tế.
+- [ ] Cài APK mới (release apk-latest) trên điện thoại, gỡ app cũ trước, rồi thử bấm "Xem sơ đồ", zoom, kéo thực tế.
 
 ## Còn lại (khi cần)
 - [ ] Thêm model mới nếu Tuấn muốn (mỗi model phải có manual/datasheet hãng để đối chiếu chân).
@@ -27,3 +27,4 @@ Cập nhật: 2027-01-02
 - `db26dd04`, `1751acfc` renderer kiểu datasheet + overlay + sửa khung/nhãn
 - `ba656db4`, `a8a10144`, `08cc8ac8` sửa lỗi mở sơ đồ không thấy hình
 - `39f5b742` bỏ tab "Sơ đồ" trùng, thêm nút "Bảng chân"
+- `9070741a` APK gói kèm assets/diagrams + bật zoomEnabled + thêm docs/TIEN_DO.md
