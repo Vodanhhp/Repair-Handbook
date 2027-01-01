@@ -304,9 +304,9 @@
   function render(model){
     var mid=storeModel(model);
     var head='<div class="pinout-head"><h2>'+esc(model.name)+' · Sơ đồ chân</h2><p class="meta">'+esc(model.scope||'')+'</p></div>';
-    var openBtn='<div class="pinout-openrow"><button type="button" class="btn primary" data-pinout-open="'+mid+'">Xem sơ đồ</button><span class="pinout-openhint">Mở sơ đồ toàn màn hình (zoom/kéo)</span></div>';
-    var tabs='<div class="pinout-tabs" role="tablist"><button type="button" class="pinout-tab active" data-pinout-tab="schematic">Sơ đồ</button><button type="button" class="pinout-tab" data-pinout-tab="table">Bảng</button></div>';
-    var paneSvg='<div class="pinout-pane" data-pinout-pane="schematic"><div class="pinout-placeholder">Bấm <b>Xem sơ đồ</b> để mở sơ đồ mạch điện toàn màn hình. SVG chỉ được dựng khi bấm.</div></div>';
+    var openBtn='<div class="pinout-openrow"><button type="button" class="btn primary" data-pinout-open="'+mid+'">Xem sơ đồ</button><button type="button" class="pinout-tab" data-pinout-tab="table">Bảng chân</button><span class="pinout-openhint">Sơ đồ mở toàn màn hình, zoom/kéo được</span></div>';
+    var tabs='';
+    var paneSvg='';
     var src='<div class="pin-source"><b>Manual đối chiếu:</b> '+esc(model.manual||'');
     if(model.source) src+='<br><b>Nguồn xác minh từng chân:</b> '+esc(model.source);
     src+='<br><a class="btn primary" href="'+esc(model.url||'#')+'" target="_blank" rel="noopener">Mở manual / tài liệu hãng ↗</a></div>';
@@ -323,8 +323,11 @@
     if(!btn) return;
     var wrap=btn.closest('.pinout-wrap'); if(!wrap) return;
     var tab=btn.getAttribute('data-pinout-tab');
-    wrap.querySelectorAll('[data-pinout-tab]').forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-pinout-tab')===tab); });
-    wrap.querySelectorAll('[data-pinout-pane]').forEach(function(p){ p.hidden=p.getAttribute('data-pinout-pane')!==tab; });
+    var pane=wrap.querySelector('[data-pinout-pane="'+tab+'"]');
+    var open=pane&&pane.hidden;
+    wrap.querySelectorAll('[data-pinout-pane]').forEach(function(p){ p.hidden=true; });
+    wrap.querySelectorAll('[data-pinout-tab]').forEach(function(b){ b.classList.remove('active'); });
+    if(open){ pane.hidden=false; btn.classList.add('active'); }
   });
 
   window.PinoutSchematic={render:render,renderSvg:renderSvg,renderTable:renderTable,types:TYPE_LABEL};
