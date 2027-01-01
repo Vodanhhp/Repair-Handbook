@@ -1,8 +1,7 @@
 name: Build Repair Handbook Android APK
 
 on:
-  push:
-    branches: [main]
+  # Chỉ build APK khi bấm tay (Actions > Run workflow). Đẩy code lên main chỉ cập nhật web.
   workflow_dispatch:
 
 permissions:
