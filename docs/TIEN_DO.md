@@ -12,6 +12,7 @@ Cập nhật: 2027-01-02
 - [x] Sửa lỗi bấm "Xem sơ đồ" mà khung trắng: SVG thiếu width/height nên co về 0; đã thêm kích thước và căn vừa màn hình.
 - [x] Kiểm tra trên trang live: máy tính và khổ điện thoại 375px, hình vừa khung và căn giữa, zoom, kéo, đóng đều chạy.
 - [x] APK Android: gói www đã có assets/diagrams (inverter-pinouts.js, device-pinouts.js, pinout-schematic.js) và `zoomEnabled: true`; build GitHub Actions cho commit 9070741a thành công, đã tải về kiểm tra bên trong APK.
+- [x] Workflow build-apk.yml chỉ chạy tay (workflow_dispatch). Đẩy code lên main giờ chỉ cập nhật web, không tự build APK.
 
 ## Đang làm
 - [ ] Cài APK mới (release apk-latest) trên điện thoại, gỡ app cũ trước, rồi thử bấm "Xem sơ đồ", zoom, kéo thực tế.
@@ -28,3 +29,4 @@ Cập nhật: 2027-01-02
 - `ba656db4`, `a8a10144`, `08cc8ac8` sửa lỗi mở sơ đồ không thấy hình
 - `39f5b742` bỏ tab "Sơ đồ" trùng, thêm nút "Bảng chân"
 - `9070741a` APK gói kèm assets/diagrams + bật zoomEnabled + thêm docs/TIEN_DO.md
+- `8b82c7b7` workflow build-apk.yml chỉ chạy tay
