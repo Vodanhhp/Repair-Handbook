@@ -109,8 +109,9 @@
     return s;
   }
 
-  function drawSide(s,pins,side,topY){
-    if(!pins.length) return;
+  function drawSide(pins,side,topY){
+    if(!pins.length) return '';
+    var s='';
     var edge=side==='L'?XL:XR;
     var outer=side==='L'?300:1360;
     var symX=side==='L'?278:1382;
@@ -146,6 +147,7 @@
       if(g.type==='ac') s+=text(labelX,ym+16,'1/3 pha tùy model','p-tiny',anchor);
       if(g.type==='motor') s+=text(labelX,ym+16,'U / V / W','p-tiny',anchor);
     }
+    return s;
   }
 
   function renderSvg(model){
@@ -180,7 +182,7 @@
         s+=text(XL+28,y+22,b.title,'p-sec','start','#9fb3c2');
         y+=HEAD;
       }
-      drawSide(s,b.left,'L',y); drawSide(s,b.right,'R',y);
+      s+=drawSide(b.left,'L',y); s+=drawSide(b.right,'R',y);
       y+=b.bodyH+16;
     }
     var ly=blockBottom+42;
