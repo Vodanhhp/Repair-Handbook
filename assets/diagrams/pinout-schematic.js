@@ -133,11 +133,11 @@
     /* white background */
     s+='<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>';
     /* outer frame */
-    s+=line(12,12,W-12,H-12,BLACK,STROKE);
+    s+='<rect x="12" y="12" width="'+(W-24)+'" height="'+(H-24)+'" fill="none" stroke="'+BLACK+'" stroke-width="'+STROKE+'"/>';
     /* title top-left */
     s+=text(30,46,shortCode(model.name||'So do chan',46),'p-title','start',BLACK,26,true);
     s+=text(30,68,shortCode((model.scope||'')+'  ·  Sơ đồ mạch điện',92),'p-sub','start','#444',14,false);
-    if(model.manual) s+=text(30,86,'Manual: '+shortCode(model.manual||'-',100),'p-sub','start','#666',12,false);
+    if(model.manual) s+=text(30,86,'Manual: '+shortCode(model.manual||'-',62),'p-sub','start','#666',12,false);
     /* top-right info box */
     var ix=W-300, iy=20, iw=270, ih=124;
     s+=line(ix,iy,ix+iw,iy,BLACK,STROKE);
@@ -146,7 +146,7 @@
     s+=line(ix,iy+ih,ix,iy,BLACK,STROKE);
     var iy2=iy+20;
     s+=text(ix+10,iy2,'Model: '+shortCode(model.name||'',34),'p-info','start',BLACK,12,true); iy2+=18;
-    s+=text(ix+10,iy2,'Nguồn manual: '+shortCode(model.manual||'-',34),'p-info','start',BLACK,12,false); iy2+=18;
+    s+=text(ix+10,iy2,'Nguồn: '+shortCode(model.manual||'-',28),'p-info','start',BLACK,12,false); iy2+=18;
     s+=text(ix+10,iy2,'Ký hiệu: IEC','p-info','start',BLACK,12,false); iy2+=18;
     var vtxt = (model.verified!==false)?'Đã đối chiếu manual':'Chưa xác minh đầy đủ';
     s+=text(ix+10,iy2,vtxt,'p-info','start',BLACK,12,true); iy2+=18;
@@ -186,7 +186,7 @@
       var col=COL[legend[li][0]];
       s+='<circle cx="'+lx+'" cy="'+ly+'" r="5" fill="'+col+'"/>';
       s+=text(lx+10,ly+4,legend[li][1],'p-legend','start',BLACK,12,false);
-      lx+=legend[li][1].length*7+26;
+      lx+=legend[li][1].length*8.6+34;
     }
     s+=text(34,ly+26,'Chân là vòng tròn tại mép khối U1. Màu dây = loại tín hiệu. Nội dung chi tiết xem tab Bảng.','p-tiny','start','#555',11,false);
     if(model.warning){ var wlines=wrap('LƯU Ý: '+model.warning,150); for(var wi=0;wi<wlines.length;wi++){ s+=text(34,ly+44+wi*14,wlines[wi],'p-tiny','start','#b3261e',11,true); } }
