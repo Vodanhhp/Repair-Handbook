@@ -33,14 +33,19 @@ jobs:
 
       - name: Package the actual Repair website
         run: |
-          mkdir -p www/icons
+          mkdir -p www/icons www/assets/diagrams
           cp index.html www/index.html
           cp manifest.webmanifest www/manifest.webmanifest
           cp icons/* www/icons/
+          # Pinout diagram data and renderer (loaded lazily by index.html).
+          cp assets/diagrams/*.js www/assets/diagrams/
           # PWA installation prompt and service worker are browser-only.
           printf '%s\n' "/* Native APK: PWA installation UI is not needed. */" > www/pwa.js
           test -s www/index.html
           test -s www/icons/repair-handbook.svg
+          test -s www/assets/diagrams/inverter-pinouts.js
+          test -s www/assets/diagrams/device-pinouts.js
+          test -s www/assets/diagrams/pinout-schematic.js
           # PDFs and manuals remain hosted online, never bundled in the APK.
           if find www -type f | grep -E '\.(pdf|PDF)$'; then
             echo "PDF files must remain hosted online, not bundled in the APK."
@@ -55,6 +60,7 @@ jobs:
             "appName": "So tay sua chua thiet bi cong nghiep 247",
             "webDir": "www",
             "backgroundColor": "#171c22",
+            "zoomEnabled": true,
             "plugins": {
               "SplashScreen": {
                 "launchAutoHide": true,
@@ -205,6 +211,8 @@ jobs:
           grep -q "Sổ tay sửa chữa thiết bị công nghiệp 247" www/index.html
           grep -q "REPAIR_REMOTE_MANUAL_BASE" www/index.html
           test ! -d www/manuals
+          test -s www/assets/diagrams/pinout-schematic.js
+          grep -q '"zoomEnabled": true' capacitor.config.json
 
       - name: Build debug APK
         run: |
@@ -225,5 +233,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk Repair-Handbook.apk
-          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --target "$GITHUB_SHA" --title "Repair Handbook APK (bản mới nhất)" --notes "APK mới nhất của Repair Handbook, build tự động từ nhánh main. Bản này đặt thanh trạng thái và thanh điều hướng cùng màu nền web (#171c22)." --latest
+          NOTES="APK mới nhất của Repair Handbook, build tự động từ nhánh main. Bản này có sơ đồ chân kiểu mạch điện (nút Xem sơ đồ, zoom và kéo) và bật zoom trang trong app."
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --target "$GITHUB_SHA" --title "Repair Handbook APK (bản mới nhất)" --notes "$NOTES" --latest
+          gh release edit apk-latest --notes "$NOTES" >/dev/null
           gh release upload apk-latest Repair-Handbook.apk --clobber
