@@ -1,0 +1,33 @@
+name: apply-index
+on:
+  push:
+    paths:
+      - .github/workflows/apply-index.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply index.html from tmpfiles
+        run: |
+          set -e
+          curl -sSL -o /tmp/i.zip "https://tmpfiles.org/dl/1798866882.4948c9a6d190b296/wme9fHLg3EkG/push-index.zip"
+          rm -rf /tmp/x && mkdir /tmp/x && cd /tmp/x
+          unzip -o -q i.zip
+          cp index.html "$GITHUB_WORKSPACE/index.html"
+          cd "$GITHUB_WORKSPACE"
+          md5sum index.html
+          git config user.name "Vodanhhp"
+          git config user.email "tuanluongpham@gmail.com"
+          git add index.html
+          git commit -m "feat: thêm 37 mã linh kiện/phụ kiện dùng chung vào PART_MODULES"
+          git push origin main
+      - name: Remove temp workflow
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git rm -q .github/workflows/apply-index.yml || true
+          git commit -m "chore: xóa workflow tạm" || true
+          git push origin main || true
