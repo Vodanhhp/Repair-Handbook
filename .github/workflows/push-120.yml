@@ -1,0 +1,22 @@
+name: push-120
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tai va giai nen
+        run: |
+          curl -sL -o fix.zip "https://tmpfiles.org/dl/1798896235.5bc6c305c2ad6f87/w2esfiI5X6Aa/rh-120-fix.zip"
+          md5sum fix.zip
+          unzip -o fix.zip -d .
+          md5sum index.html assets/diagrams/device-pinouts.js docs/TIEN_DO.md
+      - name: Commit va push
+        run: |
+          git config user.name "Repair Handbook Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add index.html assets/diagrams/device-pinouts.js docs/TIEN_DO.md
+          git commit -m "feat: so do chan cho 40 ma linh kien, version 1.2.0"
+          git push
