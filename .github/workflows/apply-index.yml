@@ -3,31 +3,37 @@ on:
   push:
     paths:
       - .github/workflows/apply-index.yml
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   apply:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Apply index.html from tmpfiles
+      - name: Download and apply
         run: |
-          set -e
-          curl -sSL -o /tmp/i.zip "https://tmpfiles.org/dl/1798866882.4948c9a6d190b296/wme9fHLg3EkG/push-index.zip"
-          rm -rf /tmp/x && mkdir /tmp/x && cd /tmp/x
-          unzip -o -q i.zip
-          cp index.html "$GITHUB_WORKSPACE/index.html"
-          cd "$GITHUB_WORKSPACE"
+          set -eux
+          exec 2> /tmp/trace.txt
+          curl -fsSL -o /tmp/i.zip "https://tmpfiles.org/dl/1798866882.4948c9a6d190b296/wme9fHLg3EkG/push-index.zip"
+          ls -l /tmp/i.zip
+          rm -rf /tmp/x
+          mkdir /tmp/x
+          unzip -o -q /tmp/i.zip -d /tmp/x
+          ls -l /tmp/x
+          cp /tmp/x/index.html index.html
           md5sum index.html
           git config user.name "Vodanhhp"
           git config user.email "tuanluongpham@gmail.com"
           git add index.html
-          git commit -m "feat: thêm 37 mã linh kiện/phụ kiện dùng chung vào PART_MODULES"
-          git push origin main
-      - name: Remove temp workflow
-        if: always()
+          git commit -m "feat: them 37 ma linh kien phu kien dung chung"
+          git push
+      - name: Report failure
+        if: failure()
         run: |
-          cd "$GITHUB_WORKSPACE"
-          git rm -q .github/workflows/apply-index.yml || true
-          git commit -m "chore: xóa workflow tạm" || true
-          git push origin main || true
+          cp /tmp/trace.txt apply-error.log || echo "no trace" > apply-error.log
+          git add -f apply-error.log
+          git commit -m "debug: apply error log" || true
+          git push || true
