@@ -2,6 +2,17 @@
 
 Cập nhật: 2027-01-02
 
+## Phiên bản 1.2.0 (2027-01-02)
+- [x] Nâng version `index.html` từ 1.1.0 lên 1.2.0: thêm bộ dữ liệu sơ đồ chân cho linh kiện/phụ kiện (trung tu).
+- [x] Rà 58 mã trong `PART_MODULES` của main (51 mã trong mảng const + 7 mã `PART_MODULES.push`), đối chiếu manual/datasheet/catalog hãng.
+- [x] Thêm 40 entry sơ đồ chân vào `assets/diagrams/device-pinouts.js` (cảm biến, contactor, relay, điện trở hãm, filter EMC, cáp encoder, option card, quạt); cả 40 id đều có trong `PART_MODULES` nên nút "Xem sơ đồ" hiện trên trang từng mã.
+- [x] Giữ nguyên 12 biến tần, các model thiết bị hiện có, giao diện và `PART_MODULES`; không sửa `pinout-schematic.js`.
+- [x] 4 mã đã có sơ đồ từ trước (`omron-e5cc`, `omron-e3z`, `omron-e2e`, `panasonic-cx400`) giữ nguyên.
+- [x] 13 mã không thêm vì tài liệu không có sơ đồ chân/bảng chân (chỉ có thông số, kích thước, sơ đồ lắp): `schneider-compact-nsx`, `mitsubishi-nf-ws-v`, `abb-tmax-xt`, `mitsubishi-fr-abr`, `schneider-atv-reactor`, `omron-mx2-reactor`, `mitsubishi-fr-reactor`, `mte-rl-dc-link`, `siemens-motion-connect-encoder`, `mitsubishi-encoder-cable`, `lapp-oelflex-servo-encoder`, `omron-mx2-internal-fan`, `mitsubishi-freqrol-fan`.
+- [x] `autonics-ct-counter` không thêm vì tài liệu chỉ có hình wiring, không có bảng chân dạng chữ đủ để xác minh từng terminal. Tổng: 44/58 mã có sơ đồ chân (4 mã cũ + 40 mã mới), 14 mã không có bảng chân trong tài liệu hãng.
+- [x] Sửa phần tra cứu: `hasRepairPartPinout` / `renderRepairPartPinout` nhận cả entry trong `P` và trong `D`, để sơ đồ của mã linh kiện hiện đúng trên trang linh phụ kiện.
+- [x] Kiểm tra cú pháp JS và tải `index.html`; kiểm tra cả 44 mã có sơ đồ đều render được, không lỗi.
+
 ## Đã xong
 - [x] Đợt 1: 12 model biến tần (assets/diagrams/inverter-pinouts.js) chuyển sang schema `pins`.
 - [x] Đợt 2: các model thiết bị (servo, PLC, cảm biến, bộ điều nhiệt) trong assets/diagrams/device-pinouts.js.
